@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هاف مون كافيه — Half Moon Café | دمياط الجديدة</title>
+<script>document.documentElement.className+=' js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --card:#ffffff; --ink:#241b14; --muted:#8d7f71;
+  --esp:#241a13; --esp-deep:#171008;
+  --caramel:#cf9550; --caramel-soft:#f4e6d0; --line:#eadfcd; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+.ribbon{background:var(--esp-deep);color:#efe3d0;text-align:center;font-size:13px;padding:8px 12px}
+.ribbon b{color:var(--caramel)}
+
+header{background:linear-gradient(180deg,rgba(23,16,8,.60) 0%,rgba(23,16,8,.94) 100%),url('img/hero.jpg') center/cover no-repeat;color:#f7efe2;padding:64px 0 34px;text-align:center}
+header .moon{color:var(--caramel);font-size:22px;letter-spacing:6px;margin-bottom:10px}
+h1{font-family:'Amiri',serif;font-size:44px;font-weight:700;line-height:1.3}
+h1 span{color:var(--caramel)}
+header .tag{color:#d8c8b0;font-size:15px;margin-top:4px}
+header .intro{color:#eadfcd;font-size:14px;margin-top:12px;opacity:.92;max-width:440px;margin-inline:auto}
+.rating{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:rgba(244,230,208,.12);border:1px solid rgba(244,230,208,.32);color:#f4e6d0;font-size:13.5px;padding:6px 16px;border-radius:999px}
+.rating .st{color:var(--caramel)}
+header .demo-note{display:block;width:fit-content;margin:12px auto 0;background:rgba(244,230,208,.10);color:#d8c8b0;font-size:12.5px;padding:5px 16px;border-radius:999px;border:1px dashed rgba(244,230,208,.30)}
+
+.info-strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.info-strip span{display:flex;align-items:center;gap:5px}
+.info-strip b{color:var(--esp);font-weight:500}
+
+nav.cats{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+nav.cats .row{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;transition:background .2s,color .2s,border-color .2s}
+nav.cats a:active{background:var(--caramel-soft);border-color:var(--caramel)}
+
+section{padding:30px 0 4px;scroll-margin-top:64px}
+h2{font-family:'Amiri',serif;font-size:30px;text-align:center;color:var(--esp)}
+h2::after{content:"";display:block;width:44px;height:2px;background:var(--caramel);margin:8px auto 0;border-radius:2px}
+.sec-sub{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 20px}
+.cover{width:100%;height:170px;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin-bottom:16px;box-shadow:0 6px 20px rgba(36,27,20,.08)}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:12px;display:flex;gap:13px;align-items:center;transition:transform .18s,box-shadow .18s}
+.item:active{transform:scale(.985);box-shadow:0 2px 10px rgba(36,27,20,.06)}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:14px;flex:none;border:1px solid var(--line)}
+.item .body{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:16px;line-height:1.5}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.7;margin-top:1px}
+.price{font-family:'Amiri',serif;font-size:19px;color:var(--caramel);white-space:nowrap;font-weight:700}
+.price small{font-size:12px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.badge{display:inline-block;background:var(--caramel-soft);color:#8a5a1e;font-size:11px;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;font-weight:500}
+.sample-note{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 12px}
+
+.why{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;align-items:flex-start}
+.why .ic{color:var(--caramel);font-size:19px;line-height:1.5}
+.why .t{font-weight:700;font-size:15px}
+.why .d{color:var(--muted);font-size:13px}
+
+footer{margin-top:36px;background:var(--esp-deep);color:#d8c8b0;padding:30px 0 100px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:20px;color:#f7efe2}
+footer .wl span{color:var(--caramel)}
+footer p{font-size:13px;margin-top:4px}
+
+.wa-fab{position:fixed;bottom:18px;inset-inline-start:16px;z-index:50;display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(31,170,85,.35);transition:transform .18s}
+.wa-fab:active{transform:scale(.95)}
+.wa-fab svg{width:22px;height:22px;fill:#fff;flex:none}
+
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
+@media (min-width:681px){h1{font-size:54px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <div class="wrap">
+    <div class="moon">◐ ◐ ◐</div>
+    <h1>هاف مون <span>كافيه</span></h1>
+    <p class="tag">Half Moon Café · enjoy your comfort</p>
+    <p class="intro">قهوتك المفضلة، ساقعة أو سخنة، في أهدى كورنر في دمياط الجديدة — من 9 الصبح لحد 3 بالليل.</p>
+    <span class="rating"><span class="st">★★★★★</span> 4.5 · تقييم روادنا</span>
+    <span class="demo-note">صفحة تجريبية صممتها ويب لاب لـ هاف مون كافيه</span>
+  </div>
+</header>
+
+<div class="info-strip">
+  <span>🕐 <b>يوميًا 9 صباحًا – 3 بالليل</b></span>
+  <span>📍 <b>شارع 15، بجوار الاستاد، دمياط الجديدة</b></span>
+  <span>🛵 <b>توصيل متاح</b></span>
+</div>
+
+<nav class="cats">
+  <div class="row">
+    <a href="#hot">القهوة السخنة</a>
+    <a href="#cold">القهوة الساقعة</a>
+    <a href="#shake">فرابتشينو وشيك</a>
+    <a href="#fresh">مشروبات طازجة</a>
+    <a href="#dessert">الحلو</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="hot">
+  <h2>القهوة السخنة</h2>
+  <p class="sec-sub">بتتعمل قدامك على مزاجك</p>
+  <img class="cover reveal" src="img/cov-hot.jpg" alt="تحضير القهوة" loading="lazy">
+  <div class="item reveal"><img class="thumb" src="img/items/espresso.jpg" alt="إسبريسو" loading="lazy"><div class="body"><div class="name">إسبريسو</div><div class="desc">شوت مركّز من بن محمص طازة، سنجل أو دابل</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/turkish.jpg" alt="قهوة مصرية" loading="lazy"><div class="body"><div class="name">قهوة مصرية</div><div class="desc">على الطريقة البلدي، سادة أو مظبوطة أو زيادة</div></div><div class="price">25 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/cortado.jpg" alt="كورتادو" loading="lazy"><div class="body"><div class="name">كورتادو</div><div class="desc">إسبريسو ولبن بنسبة مظبوطة، ناعم ومتوازن</div></div><div class="price">45 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/cappuccino.jpg" alt="كابتشينو" loading="lazy"><div class="body"><div class="name">كابتشينو<span class="badge">الأكثر طلبًا</span></div><div class="desc">فوم كريمي ورشة كاكاو، بالنكهة اللي تحبها</div></div><div class="price">50 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/latte.jpg" alt="لاتيه" loading="lazy"><div class="body"><div class="name">لاتيه</div><div class="desc">لبن مبخر حريري على إسبريسو، لاتيه آرت على الوش</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/mocha.jpg" alt="موكا" loading="lazy"><div class="body"><div class="name">موكا</div><div class="desc">قهوة وشوكولاتة وكريمة مخفوقة، للي بيحب الحلو</div></div><div class="price">60 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/hotchoc.jpg" alt="هوت شوكلت" loading="lazy"><div class="body"><div class="name">هوت شوكلت</div><div class="desc">شوكولاتة حقيقية سايحة مع لبن سخن ومارشميلو</div></div><div class="price">50 <small>ج.م</small></div></div>
+</section>
+
+<section id="cold">
+  <h2>القهوة الساقعة</h2>
+  <p class="sec-sub">انتعاش في كل رشفة</p>
+  <img class="cover reveal" src="img/cov-cold.jpg" alt="مشروبات هاف مون الساقعة" loading="lazy">
+  <div class="item reveal"><img class="thumb" src="img/items/icedlatte.jpg" alt="آيس لاتيه" loading="lazy"><div class="body"><div class="name">آيس لاتيه<span class="badge">الأكثر طلبًا</span></div><div class="desc">طبقات لبن وإسبريسو على تلج، الصورة اللي شفتها عندنا</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/icedmocha.jpg" alt="آيس موكا" loading="lazy"><div class="body"><div class="name">آيس موكا</div><div class="desc">قهوة ساقعة بصوص الشوكولاتة وكريمة</div></div><div class="price">65 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/icedam.jpg" alt="آيس أمريكانو" loading="lazy"><div class="body"><div class="name">آيس أمريكانو</div><div class="desc">خفيف ومنعش، طعم قهوة واضح من غير لبن</div></div><div class="price">45 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/icedcap.jpg" alt="آيس كابتشينو" loading="lazy"><div class="body"><div class="name">آيس كابتشينو</div><div class="desc">فوم بارد كثيف فوق إسبريسو وتلج</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/coldbrew.jpg" alt="كولد برو" loading="lazy"><div class="body"><div class="name">كولد برو<span class="badge">جديد</span></div><div class="desc">منقوع بارد 12 ساعة، ناعم وقليل الحموضة</div></div><div class="price">60 <small>ج.م</small></div></div>
+</section>
+
+<section id="shake">
+  <h2>فرابتشينو وميلك شيك</h2>
+  <p class="sec-sub">الحاجة التقيلة اللي تستاهلها</p>
+  <div class="item reveal"><img class="thumb" src="img/items/frapcaramel.jpg" alt="فرابتشينو كراميل" loading="lazy"><div class="body"><div class="name">فرابتشينو كراميل<span class="badge">الأكثر طلبًا</span></div><div class="desc">قهوة مثلجة مخفوقة بصوص الكراميل وكريمة</div></div><div class="price">70 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/shakevan.jpg" alt="ميلك شيك فانيليا" loading="lazy"><div class="body"><div class="name">ميلك شيك فانيليا</div><div class="desc">آيس كريم فانيليا حقيقي، قوام تقيل</div></div><div class="price">60 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/shakechoc.jpg" alt="ميلك شيك شوكولاتة" loading="lazy"><div class="body"><div class="name">ميلك شيك شوكولاتة</div><div class="desc">بلجيكي غني، مع صوص شوكولاتة زيادة لو حابب</div></div><div class="price">65 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/shakestraw.jpg" alt="ميلك شيك فراولة" loading="lazy"><div class="body"><div class="name">ميلك شيك فراولة</div><div class="desc">فراولة طبيعية مهروسة مع آيس كريم</div></div><div class="price">65 <small>ج.م</small></div></div>
+</section>
+
+<section id="fresh">
+  <h2>مشروبات طازجة</h2>
+  <p class="sec-sub">بتتعصر وتتعمل لحظتها</p>
+  <div class="item reveal"><img class="thumb" src="img/items/orange.jpg" alt="عصير برتقال" loading="lazy"><div class="body"><div class="name">عصير برتقال</div><div class="desc">برتقال بلدي بيتعصر قدامك</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/mango.jpg" alt="عصير مانجو" loading="lazy"><div class="body"><div class="name">عصير مانجو</div><div class="desc">مانجو طبيعي، قوامه تقيل وحلويته من غير سكر</div></div><div class="price">40 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/lemonmint.jpg" alt="ليمون بالنعناع" loading="lazy"><div class="body"><div class="name">ليمون بالنعناع</div><div class="desc">منعش، نعناع طازة مدقوق على ليمون بلدي</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/smoothie.jpg" alt="سموذي فراولة" loading="lazy"><div class="body"><div class="name">سموذي فراولة</div><div class="desc">فراولة وزبادي، خفيف ومليان</div></div><div class="price">45 <small>ج.م</small></div></div>
+</section>
+
+<section id="dessert">
+  <h2>الحلو</h2>
+  <p class="sec-sub">صاحب القهوة الأصلي</p>
+  <img class="cover reveal" src="img/cov-dessert.jpg" alt="ركن القهوة" loading="lazy">
+  <div class="item reveal"><img class="thumb" src="img/items/cheesecake.jpg" alt="تشيز كيك" loading="lazy"><div class="body"><div class="name">تشيز كيك</div><div class="desc">قطعة كريمية بصوص التوت أو الكراميل</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/brownie.jpg" alt="براونيز" loading="lazy"><div class="body"><div class="name">براونيز</div><div class="desc">شوكولاتة غامقة، سخن مع بولة آيس كريم</div></div><div class="price">50 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/cookies.jpg" alt="كوكيز" loading="lazy"><div class="body"><div class="name">كوكيز</div><div class="desc">بقطع الشوكولاتة، طري من جوه، ٣ قطع</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item reveal"><img class="thumb" src="img/items/cinnamon.jpg" alt="سينامون رول" loading="lazy"><div class="body"><div class="name">سينامون رول<span class="badge">جديد</span></div><div class="desc">طازة من الفرن، بجلايز السكر والقرفة</div></div><div class="price">45 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>ليه المنيو الإلكتروني؟</h2>
+  <p class="sec-sub">التجربة اللي روادك يستحقوها</p>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">يفتح في ثانية</div><div class="d">الزبون يمسح كود الـQR من على الترابيزة والمنيو قدامه، من غير برامج ولا تحميل.</div></div></div>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">يتعدّل في دقيقة</div><div class="d">سعر اتغير أو صنف خلص؟ التعديل بيظهر فورًا، من غير مطبعة ولا ورق جديد.</div></div></div>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">شكل يليق بمكانك</div><div class="d">ألوانك وصورك واسمك، منيو يخلي الزبون يطلب وهو مبسوط.</div></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف تجريبية لغرض العرض</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>منيو إلكتروني لكافيهك؟ كلمنا على واتساب من الزرار اللي تحت.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/201008119151" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  عايز منيو زي ده لكافيهك؟ كلمنا
+</a>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.05});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+</body>
+</html>
