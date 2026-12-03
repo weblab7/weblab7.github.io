@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كافيه النيل — نموذج تجريبي من ويب لاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6ef; --card:#ffffff; --ink:#3a2e24; --muted:#8a7a68;
+  --brass:#b3894d; --brass-soft:#efe3cd; --line:#e9dfcf; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+/* demo ribbon */
+.ribbon{background:var(--ink);color:#f4e9d6;text-align:center;font-size:13px;padding:8px 12px;letter-spacing:.3px}
+.ribbon b{color:#e8c98f}
+
+/* header */
+header{padding:56px 0 30px;text-align:center}
+header .stars{color:var(--brass);letter-spacing:10px;font-size:14px;margin-bottom:14px}
+h1{font-family:'Amiri',serif;font-size:46px;font-weight:700;color:var(--ink)}
+header .tag{color:var(--muted);font-size:15px;margin-top:4px}
+header .demo-note{display:inline-block;margin-top:16px;background:var(--brass-soft);color:#7c5a24;font-size:13.5px;padding:7px 18px;border-radius:999px;border:1px solid var(--line)}
+
+/* sections */
+section{padding:26px 0 6px}
+h2{font-family:'Amiri',serif;font-size:30px;text-align:center;color:var(--ink)}
+.sec-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.item .name{font-weight:700;font-size:16.5px}
+.item .desc{color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:2px}
+.price{font-family:'Amiri',serif;font-size:19px;color:var(--brass);white-space:nowrap;font-weight:700}
+.price small{font-size:12px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.badge{display:inline-block;background:var(--brass-soft);color:#7c5a24;font-size:11.5px;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+
+.sample-note{text-align:center;color:var(--muted);font-size:12.5px;padding:6px 0 10px}
+
+/* footer */
+footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 90px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:20px;color:var(--ink)}
+footer .wl span{color:var(--brass)}
+footer p{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* floating whatsapp */
+.wa-fab{position:fixed;bottom:18px;inset-inline-start:16px;z-index:50;display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(31,170,85,.35)}
+.wa-fab svg{width:22px;height:22px;fill:#fff;flex:none}
+@media (min-width:641px){h1{font-size:54px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <div class="wrap">
+    <div class="stars">✦ ✦ ✦</div>
+    <h1>كافيه النيل</h1>
+    <p class="tag">قهوة مختصة · قهوة مصرية · حلويات بيتي</p>
+    <span class="demo-note">ده مثال لشغل ويب لاب، مش كافيه حقيقي</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>المشروبات الساخنة</h2>
+  <p class="sec-sub">على مزاجك، ساخنة وطازة</p>
+  <div class="item"><div><div class="name">قهوة مصرية<span class="badge">الأكثر طلبًا</span></div><div class="desc">على الرمل، سادة أو مظبوطة أو زيادة</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">شاي بالنعناع</div><div class="desc">نعناع طازة، على الطريقة البلدي</div></div><div class="price">25 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كابتشينو</div><div class="desc">إسبريسو ولبن مخفوق بطبقة كثيفة</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">هوت شوكلت</div><div class="desc">شوكولاتة بلجيكية غنية</div></div><div class="price">50 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">سحلب</div><div class="desc">بالمكسرات والقرفة، شتوي أصلي</div></div><div class="price">45 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>المشروبات الباردة</h2>
+  <p class="sec-sub">للحر والعطش</p>
+  <div class="item"><div><div class="name">آيس لاتيه</div><div class="desc">إسبريسو بارد مع لبن وثلج</div></div><div class="price">60 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كركديه بارد</div><div class="desc">منعش، بالسكر أو بدون</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">عصير مانجو</div><div class="desc">مانجو طبيعي يتعمل قدامك</div></div><div class="price">45 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">ليمون بالنعناع</div><div class="desc">كلاسيك مصري مجدد</div></div><div class="price">35 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>الحلويات</h2>
+  <p class="sec-sub">بتتعمل كل يوم</p>
+  <div class="item"><div><div class="name">كنافة بالمانجو<span class="badge">جديد</span></div><div class="desc">كنافة ناعمة مع مانجو وكريمة</div></div><div class="price">65 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">بسبوسة بالقشطة</div><div class="desc">سخنة، بالسيرب على مزاجك</div></div><div class="price">40 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">تشيز كيك</div><div class="desc">توت أو لوتس</div></div><div class="price">70 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">أم علي</div><div class="desc">بالمكسرات والقشطة، فرن</div></div><div class="price">50 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>الفطار</h2>
+  <p class="sec-sub">من ٨ الصبح لحد ١٢ الضهر</p>
+  <div class="item"><div><div class="name">فول بالزيت الحار</div><div class="desc">مع عيش بلدي سخن</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">بيض بالبسطرمة</div><div class="desc">في طاجن، مع جبنة رومي</div></div><div class="price">60 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">جبنة قديمة بالطماطم</div><div class="desc">مع زعتر وزيتون</div></div><div class="price">45 <small>ج.م</small></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف تجريبية لغرض العرض</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>منيو إلكتروني لمشروعك؟ كلمنا على واتساب من الزرار اللي تحت.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/201008119151" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  عايز منيو زي ده؟ كلمنا
+</a>
+
+</body>
+</html>
