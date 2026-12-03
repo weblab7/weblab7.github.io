@@ -1,1 +1,267 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تمال — قهوة مختصة</title>
+<meta name="description" content="تمال، قهوة مختصة في جدة، حي الصفا. منيو تجريبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2ea;
+  --card:#fffdf9;
+  --ink:#2e2620;
+  --ink2:#7a6c5f;
+  --accent:#a4763b;
+  --hair:#e7ddcd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  font-weight:400;
+}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(247,242,234,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--hair);
+}
+nav .bar{
+  max-width:680px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+nav .brand{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:18px}
+nav .links a{
+  color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:400;
+  padding:6px 2px;
+}
+nav .links a:hover{color:var(--accent)}
+
+/* Header */
+header{text-align:center;padding:52px 20px 26px}
+.ornament{color:var(--accent);font-size:20px;letter-spacing:6px;margin-bottom:14px}
+h1{
+  font-family:'Amiri',serif;
+  font-size:58px;
+  font-weight:700;
+  line-height:1.2;
+}
+.tagline{color:var(--ink2);font-size:15px;font-weight:300;margin-top:8px;letter-spacing:.5px}
+.divider{width:56px;height:1px;background:var(--accent);margin:22px auto 0;opacity:.6}
+
+/* Hero */
+.hero{padding:12px 0 8px}
+.hero img{
+  width:100%;border-radius:18px;display:block;
+  box-shadow:0 10px 30px rgba(46,38,32,.10);
+}
+
+/* About */
+.about{margin-top:44px;text-align:center;padding:0 6px}
+.about h2,.section h2{
+  font-family:'Amiri',serif;font-size:27px;color:var(--ink);font-weight:700;
+}
+.about p{
+  color:var(--ink2);font-weight:300;font-size:15px;
+  margin-top:12px;max-width:460px;margin-inline:auto;
+}
+
+/* Menu */
+.section{margin-top:48px}
+.section h2{text-align:center}
+.section .sub{
+  text-align:center;color:var(--ink2);font-size:13px;font-weight:300;margin-top:2px;
+}
+.card{
+  background:var(--card);border:1px solid var(--hair);
+  border-radius:16px;padding:8px 22px;margin-top:18px;
+}
+.item{display:flex;align-items:baseline;gap:10px;padding:15px 0}
+.item + .item{border-top:1px dashed var(--hair)}
+.item .name{font-weight:500;font-size:16px;white-space:nowrap}
+.item .dots{flex:1;border-bottom:2px dotted var(--hair);transform:translateY(-4px);min-width:24px}
+.item .price{font-weight:700;color:var(--accent);font-size:15px;white-space:nowrap}
+.item .price small{font-weight:400;font-size:11px;color:var(--ink2)}
+.item .desc{display:block;font-size:12.5px;color:var(--ink2);font-weight:300;margin-top:2px}
+.item .col{flex:0 1 auto}
+.star{
+  display:inline-block;color:var(--accent);font-size:11px;
+  border:1px solid var(--accent);border-radius:20px;
+  padding:1px 8px;margin-right:8px;vertical-align:2px;opacity:.85;
+}
+.note{
+  text-align:center;color:var(--ink2);font-size:12px;font-weight:300;margin-top:14px;
+}
+
+/* Gallery */
+.gallery{margin-top:48px}
+.gallery .grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;
+}
+.gallery img{
+  width:100%;border-radius:14px;display:block;
+  box-shadow:0 6px 18px rgba(46,38,32,.08);
+}
+
+/* Info */
+.info{
+  margin-top:48px;background:var(--card);border:1px solid var(--hair);
+  border-radius:16px;padding:28px 24px;text-align:center;
+}
+.info h2{font-family:'Amiri',serif;font-size:25px;margin-bottom:14px}
+.info p{color:var(--ink2);font-size:14.5px;font-weight:300;margin:6px 0}
+.info b{color:var(--ink);font-weight:500}
+.info a{color:var(--accent);text-decoration:none;font-weight:500}
+.info .row{margin:12px 0}
+.qr-link{
+  display:inline-block;margin-top:16px;
+  border:1px solid var(--accent);color:var(--accent);
+  border-radius:30px;padding:9px 22px;font-size:14px;font-weight:500;
+  text-decoration:none;
+}
+
+footer{text-align:center;padding:38px 20px 48px;color:var(--ink2);font-size:12px;font-weight:300}
+footer .f-orn{color:var(--accent);margin-bottom:8px;font-size:14px;letter-spacing:4px}
+
+@media (min-width:768px){
+  .wrap{max-width:680px}
+  h1{font-size:66px}
+  .gallery .grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="bar">
+    <a class="brand" href="#top">تمال</a>
+    <div class="links">
+      <a href="#about">عنّا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#visit">زيارتك</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="ornament">✦ ✦ ✦</div>
+  <h1>تمال</h1>
+  <div class="tagline">قهوة مختصة · جدة، حي الصفا</div>
+  <div class="divider"></div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <img src="hero.jpg" alt="أجواء تمال: قهوة وتارت بيكان على طاولة خشبية">
+  </div>
+
+  <div class="about" id="about">
+    <h2>بيت ثاني لمحبي القهوة</h2>
+    <p>تمال كافيه قهوة مختصة بأجواء بيت دافية: سجاد فارسي، جلسات أرضية مريحة، وهدوء يخليك تطوّل. قهوتنا سلسة وكلاسيكية، وحلانا يُجهّز طازج كل يوم.</p>
+  </div>
+
+  <div id="menu">
+  <div class="section">
+    <h2>المشروبات الساخنة</h2>
+    <div class="sub">قهوة مختصة من بن محمّص بعناية</div>
+    <div class="card">
+      <div class="item"><span class="name">اسبريسو</span><span class="dots"></span><span class="price">12 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">أمريكانو</span><span class="dots"></span><span class="price">14 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كورتادو</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">فلات وايت</span><span class="dots"></span><span class="price">17 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كابتشينو</span><span class="dots"></span><span class="price">17 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">لاتيه</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">سبانيش لاتيه</span><span class="dots"></span><span class="price">19 <small>ر.س</small></span></div>
+      <div class="item"><span class="col"><span class="name">قهوة اليوم V60</span><span class="desc">محصول مختار يوميًا، إيحاءات واضحة</span></span><span class="dots"></span><span class="price">22 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>المشروبات الباردة</h2>
+    <div class="sub">منعشة على مدار السنة</div>
+    <div class="card">
+      <div class="item"><span class="name">آيس لاتيه</span><span class="dots"></span><span class="price">19 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس سبانيش لاتيه</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس أمريكانو</span><span class="dots"></span><span class="price">15 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس V60</span><span class="dots"></span><span class="price">23 <small>ر.س</small></span></div>
+      <div class="item"><span class="col"><span class="name">كولد برو الخريف<span class="star">موسمي</span></span><span class="desc">كولد برو منقوع بقشر البرتقال والقرفة</span></span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>المنعشات</h2>
+    <div class="sub">خفيفة ومرطبة</div>
+    <div class="card">
+      <div class="item"><span class="name">ماتشا لاتيه</span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس ماتشا</span><span class="dots"></span><span class="price">25 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">موهيتو التوت</span><span class="dots"></span><span class="price">22 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس تي خوخ</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كركديه بارد</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>الفطور والمخبوزات</h2>
+    <div class="sub">تُخبز كل صباح</div>
+    <div class="card">
+      <div class="item"><span class="name">كرواسون زبدة</span><span class="dots"></span><span class="price">12 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كرواسون جبن</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">توست أفوكادو</span><span class="dots"></span><span class="price">26 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">سينامون رول</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كوكيز</span><span class="dots"></span><span class="price">10 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>الحلا</h2>
+    <div class="sub">يُجهّز طازج كل يوم</div>
+    <div class="card">
+      <div class="item"><span class="col"><span class="name">تارت البيكان بالكراميل<span class="star">الأكثر طلبًا</span></span><span class="desc">طبقة كراميل غنية فوق بيكان محمّص</span></span><span class="dots"></span><span class="price">26 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كيكة الليمون</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كيكة الجزر</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">تشيز كيك</span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">تيراميسو</span><span class="dots"></span><span class="price">25 <small>ر.س</small></span></div>
+    </div>
+    <div class="note">الأسعار تجريبية لغرض العرض</div>
+  </div>
+  </div>
+
+  <div class="gallery">
+    <div class="section" style="margin-top:0">
+      <h2>من أجوائنا</h2>
+      <div class="sub">دفء البيت ورائحة البن</div>
+    </div>
+    <div class="grid">
+      <img src="gal-1.jpg" alt="فلات وايت بجانب كرواسون على طاولة خشبية">
+      <img src="gal-2.jpg" alt="ركن جلسات أرضية بسجاد فارسي ووسائد">
+    </div>
+  </div>
+
+  <div class="info" id="visit">
+    <h2>تفضّل بزيارتنا</h2>
+    <div class="row"><p><b>العنوان</b></p><p>جدة، حي الصفا، شارع ملا نيازي</p></div>
+    <div class="row"><p><b>الدوام</b></p><p>السبت – الأربعاء: ٧ صباحًا – ١ منتصف الليل<br>الخميس: ٧ صباحًا – ٢ بعد منتصف الليل<br>الجمعة: ١ ظهرًا – ٢ بعد منتصف الليل</p></div>
+    <div class="row"><p><b>التواصل</b></p><p><a href="tel:+966531180387" dir="ltr">+966 53 118 0387</a> · <a href="https://instagram.com/tmal.sa" dir="ltr">@tmal.sa</a></p></div>
+    <a class="qr-link" href="qr.html">صفحة رمز QR للطاولات</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="f-orn">✦</div>
+  <div>منيو تجريبي لغرض العرض — الأصناف والأسعار تُظبط على منيو الكافيه النهائي</div>
+</footer>
+
+</body>
+</html>
