@@ -21,7 +21,7 @@ body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:va
 .ribbon{background:var(--green-deep);color:#f0e6cf;text-align:center;font-size:13px;padding:8px 12px}
 .ribbon b{color:#e8c98f}
 
-header{background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);color:#f6efdd;padding:52px 0 34px;text-align:center}
+header{background:linear-gradient(180deg,rgba(24,46,33,.72) 0%,rgba(24,46,33,.93) 100%),url('img/hero.jpg') center/cover no-repeat;color:#f6efdd;padding:64px 0 38px;text-align:center}
 header .stars{color:var(--gold);letter-spacing:10px;font-size:14px;margin-bottom:12px}
 h1{font-family:'Amiri',serif;font-size:46px;font-weight:700}
 header .tag{color:#d9cba6;font-size:15px;margin-top:4px}
@@ -36,6 +36,12 @@ nav.cats a:active{background:var(--gold-soft)}
 
 section{padding:28px 0 4px;scroll-margin-top:64px}
 h2{font-family:'Amiri',serif;font-size:29px;text-align:center;color:var(--green)}
+.cover{width:100%;height:150px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin-bottom:16px}
+.thumb{width:58px;height:58px;object-fit:cover;border-radius:12px;flex:none;border:1px solid var(--line)}
+.why{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;align-items:flex-start}
+.why .ic{color:var(--gold);font-size:19px;line-height:1.4}
+.why .t{font-weight:700;font-size:15px}
+.why .d{color:var(--muted);font-size:13px}
 .sec-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .item .name{font-weight:700;font-size:16.5px}
@@ -64,6 +70,7 @@ footer p{font-size:13px;margin-top:4px}
     <div class="stars">✦ ✦ ✦</div>
     <h1>مطعم الزعفران</h1>
     <p class="tag">أكل مصري وشرقي · مشويات · أسماك</p>
+    <p class="tag" style="margin-top:10px;font-size:14px;opacity:.9">من قلب المطبخ المصري، طواجن على أصولها ومشويات على الفحم، والحلو بيتعمل كل يوم.</p>
     <span class="demo-note">ده مثال لشغل ويب لاب، مش مطعم حقيقي</span>
   </div>
 </header>
@@ -84,6 +91,7 @@ footer p{font-size:13px;margin-top:4px}
 <section id="app">
   <h2>المقبلات</h2>
   <p class="sec-sub">بداية تفتح النفس</p>
+  <img class="cover" src="img/cat-app.jpg" alt="مقبلات شرقية" loading="lazy">
   <div class="item"><div><div class="name">حمص بالطحينة</div><div class="desc">بزيت الزيتون البكر، مع عيش بلدي سخن</div></div><div class="price">55 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">بابا غنوج</div><div class="desc">بتنجان مشوي على الفحم بالطحينة</div></div><div class="price">50 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">ورق عنب</div><div class="desc">محشي رز بالشبت والليمون، ٨ قطع</div></div><div class="price">65 <small>ج.م</small></div></div>
@@ -95,6 +103,7 @@ footer p{font-size:13px;margin-top:4px}
 <section id="main">
   <h2>الأطباق الرئيسية</h2>
   <p class="sec-sub">أكل بيتي بطعم الزمن الجميل</p>
+  <img class="cover" src="img/cat-main.jpg" alt="محشي مشكل" loading="lazy">
   <div class="item"><div><div class="name">مولوخية بالأرانب<span class="badge">طبق البيت</span></div><div class="desc">مولوخية خضرا بالثوم والكزبرة، مع أرز أبيض</div></div><div class="price">220 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">محشي مشكل</div><div class="desc">كرنب وكوسا وبتنجان وفلفل، بالصلصة</div></div><div class="price">130 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">فتة بالخل والثوم</div><div class="desc">بأرز وشعيرية ولحمة بلدي</div></div><div class="price">180 <small>ج.م</small></div></div>
@@ -106,8 +115,9 @@ footer p{font-size:13px;margin-top:4px}
 <section id="grill">
   <h2>المشويات</h2>
   <p class="sec-sub">على فحم طبيعي، بتتشوح قدامك</p>
-  <div class="item"><div><div class="name">مشكل مشويات<span class="badge">الأشهر</span></div><div class="desc">كفتة، شيش طاووق، ريش ضاني، كباب حلة — مع أرز وشوربة</div></div><div class="price">420 <small>ج.م</small></div></div>
-  <div class="item"><div><div class="name">ريش ضاني</div><div class="desc">متبلة بالثوم والزعتر، نص كيلو</div></div><div class="price">380 <small>ج.م</small></div></div>
+  <img class="cover" src="img/cat-grill.jpg" alt="مشويات على الفحم" loading="lazy">
+  <div class="item"><img class="thumb" src="img/sig-kofta.jpg" alt="مشكل مشويات" loading="lazy"><div><div class="name">مشكل مشويات<span class="badge">الأشهر</span></div><div class="desc">كفتة، شيش طاووق، ريش ضاني، كباب حلة — مع أرز وشوربة</div></div><div class="price">420 <small>ج.م</small></div></div>
+  <div class="item"><img class="thumb" src="img/sig-lamb.jpg" alt="ريش ضاني" loading="lazy"><div><div class="name">ريش ضاني</div><div class="desc">متبلة بالثوم والزعتر، نص كيلو</div></div><div class="price">380 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">كفتة بلدي</div><div class="desc">لحمة صافي بالبقدونس والبهارات، نص كيلو</div></div><div class="price">300 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">شيش طاووق</div><div class="desc">فراخ متبلة بالزبادي والثوم، مع ثومية</div></div><div class="price">190 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">طرب حلبي</div><div class="desc">كفتة ملفوفة بدهن الخروف، نص كيلو</div></div><div class="price">330 <small>ج.م</small></div></div>
@@ -117,8 +127,9 @@ footer p{font-size:13px;margin-top:4px}
 <section id="sea">
   <h2>المأكولات البحرية</h2>
   <p class="sec-sub">طازة يوميًا من السوق</p>
+  <img class="cover" src="img/cat-sea.jpg" alt="مأكولات بحرية" loading="lazy">
   <div class="item"><div><div class="name">سمك بلطي مشوي</div><div class="desc">على الفحم، مع أرز صيادية وسلطة</div></div><div class="price">200 <small>ج.م</small></div></div>
-  <div class="item"><div><div class="name">جمبري مقلي<span class="badge">طازة</span></div><div class="desc">جمبري جامبو بالثوم والليمون</div></div><div class="price">350 <small>ج.م</small></div></div>
+  <div class="item"><img class="thumb" src="img/sig-shrimp.jpg" alt="جمبري مقلي" loading="lazy"><div><div class="name">جمبري مقلي<span class="badge">طازة</span></div><div class="desc">جمبري جامبو بالثوم والليمون</div></div><div class="price">350 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">سمك بوري سنجاري</div><div class="desc">محشي بالبصل والطماطم والفلفل في الفرن</div></div><div class="price">280 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">كاليماري مقلي</div><div class="desc">حلقات ذهبية مع طحينة وعيش</div></div><div class="price">240 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">طاجن سي فود</div><div class="desc">جمبري وكاليماري وفيليه بصلصة بيضا</div></div><div class="price">380 <small>ج.م</small></div></div>
@@ -127,7 +138,8 @@ footer p{font-size:13px;margin-top:4px}
 <section id="dessert">
   <h2>الحلويات</h2>
   <p class="sec-sub">ختامها مسك</p>
-  <div class="item"><div><div class="name">أم علي بالمكسرات<span class="badge">الأكثر طلبًا</span></div><div class="desc">فرن، بالقشطة والبندق واللوز</div></div><div class="price">75 <small>ج.م</small></div></div>
+  <img class="cover" src="img/cat-dessert.jpg" alt="حلويات شرقية" loading="lazy">
+  <div class="item"><img class="thumb" src="img/sig-omali.jpg" alt="أم علي" loading="lazy"><div><div class="name">أم علي بالمكسرات<span class="badge">الأكثر طلبًا</span></div><div class="desc">فرن، بالقشطة والبندق واللوز</div></div><div class="price">75 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">كنافة نابلسية</div><div class="desc">بجبنة عكاوي والقطر</div></div><div class="price">85 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">بقلاوة مشكلة</div><div class="desc">عش البلبل وكل واشكر، ٦ قطع</div></div><div class="price">90 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">رز بلبن</div><div class="desc">فرن، بقشرة قشطة</div></div><div class="price">50 <small>ج.م</small></div></div>
@@ -137,12 +149,21 @@ footer p{font-size:13px;margin-top:4px}
 <section id="drinks">
   <h2>المشروبات</h2>
   <p class="sec-sub">ساقعة وسخنة</p>
+  <img class="cover" src="img/cat-drinks.jpg" alt="مشروبات" loading="lazy">
   <div class="item"><div><div class="name">قهوة مصرية</div><div class="desc">على الرمل، سادة أو مظبوطة أو زيادة</div></div><div class="price">35 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">شاي مغربي</div><div class="desc">بالنعناع الطازة، إبريق كامل</div></div><div class="price">40 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">عصير قصب</div><div class="desc">طبيعي يتعصر قدامك</div></div><div class="price">30 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">عصير برتقال</div><div class="desc">برتقال بلدي طازة</div></div><div class="price">35 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">كركديه مثلج</div><div class="desc">منعش، بالسكر أو بدون</div></div><div class="price">30 <small>ج.م</small></div></div>
   <div class="item"><div><div class="name">عرقسوس</div><div class="desc">عصير بلدي أصلي</div></div><div class="price">25 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>ليه المنيو الإلكتروني؟</h2>
+  <p class="sec-sub">التجربة اللي زبونك يستحقها</p>
+  <div class="why"><div class="ic">✦</div><div><div class="t">يفتح في ثانية</div><div class="d">الزبون يمسح كود الـQR من على الترابيزة والمنيو قدامه، من غير برامج ولا تحميل.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">يتعدّل في دقيقة</div><div class="d">سعر اتغير أو صنف خلص؟ التعديل بيظهر فورًا، من غير مطبعة ولا ورق جديد.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">شكل يليق بمكانك</div><div class="d">ألوان وصور على ذوق مطعمك، تخلي الزبون يطلب وهو مبسوط.</div></div></div>
 </section>
 
 <p class="sample-note">الأسعار والأصناف تجريبية لغرض العرض</p>
