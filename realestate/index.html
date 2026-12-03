@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وعد الريان للتسويق العقاري — دمياط الجديدة</title>
+<script>document.documentElement.className+=' js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1d2733; --muted:#7c8794;
+  --navy:#132a40; --navy-deep:#0b1c2d;
+  --gold:#c9a24e; --gold-soft:#f3ead2; --line:#e6e1d4; --wa:#1faa55;
+  --red:#b8434a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+.ribbon{background:var(--navy-deep);color:#dfe7ef;text-align:center;font-size:13px;padding:8px 12px}
+.ribbon b{color:var(--gold)}
+
+header{background:linear-gradient(180deg,rgba(11,28,45,.55) 0%,rgba(11,28,45,.93) 100%),url('img/hero.jpg') center/cover no-repeat;color:#f2f0e9;padding:70px 0 44px;text-align:center}
+header .brand{font-family:'Amiri',serif;font-size:46px;font-weight:700;line-height:1.35}
+header .brand span{color:var(--gold)}
+header .tag{color:#c8d3de;font-size:15px;margin-top:2px}
+header .intro{color:#dfe7ef;font-size:14.5px;margin-top:12px;opacity:.92;max-width:480px;margin-inline:auto}
+.rating{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#f3ead2;font-size:13.5px;padding:6px 16px;border-radius:999px}
+.rating .st{color:var(--gold)}
+header .demo-note{display:block;width:fit-content;margin:12px auto 0;background:rgba(255,255,255,.08);color:#c8d3de;font-size:12.5px;padding:5px 16px;border-radius:999px;border:1px dashed rgba(255,255,255,.28)}
+
+.search{display:flex;gap:8px;max-width:520px;margin:22px auto 0;background:#fff;border-radius:999px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.search input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;padding:10px 18px;border-radius:999px;background:transparent;color:var(--ink);min-width:0}
+.search button{border:0;background:var(--gold);color:#fff;font-family:inherit;font-weight:700;font-size:14.5px;padding:10px 26px;border-radius:999px;cursor:pointer;transition:background .2s}
+.search button:active{background:#a9883c}
+
+.stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line)}
+.stats div{padding:18px 30px;text-align:center}
+.stats .n{font-family:'Amiri',serif;font-size:27px;font-weight:700;color:var(--navy)}
+.stats .n i{font-style:normal;color:var(--gold)}
+.stats .l{font-size:12.5px;color:var(--muted)}
+
+section{padding:36px 0 6px;scroll-margin-top:10px}
+h2{font-family:'Amiri',serif;font-size:30px;text-align:center;color:var(--navy)}
+h2::after{content:"";display:block;width:44px;height:2px;background:var(--gold);margin:8px auto 0;border-radius:2px}
+.sec-sub{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 22px}
+
+.feat-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.feat-row::-webkit-scrollbar{display:none}
+.feat-row .card{flex:0 0 78%;scroll-snap-align:center}
+@media(min-width:720px){.feat-row .card{flex:0 0 46%}}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:500;border-radius:999px;padding:7px 16px;cursor:pointer;transition:all .18s}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+select.chip{appearance:none;padding-inline-end:30px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%237c8794'/></svg>") no-repeat left 14px center}
+.count{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 18px}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:active{transform:scale(.985)}
+.card .ph{position:relative;height:190px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:active .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 12px;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.badge.new{background:var(--gold)}
+.badge.ex{background:var(--navy)}
+.badge.sold{background:var(--red)}
+.card.sold .ph img{filter:grayscale(.55)}
+.card.sold .ph::after{content:"تم البيع";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,28,45,.45);color:#fff;font-family:'Amiri',serif;font-size:26px;font-weight:700}
+.card .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .price{font-family:'Amiri',serif;font-size:22px;font-weight:700;color:var(--gold)}
+.card .price small{font-size:12.5px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.card .name{font-weight:700;font-size:16px;line-height:1.6}
+.card .loc{color:var(--muted);font-size:13px}
+.card .specs{display:flex;gap:14px;border-top:1px solid var(--line);margin-top:auto;padding-top:10px;font-size:13px;color:var(--muted)}
+.card .specs b{color:var(--ink);font-weight:500}
+.card.hidden{display:none}
+
+.why{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-bottom:11px;align-items:flex-start}
+.why .ic{color:var(--gold);font-size:19px;line-height:1.5}
+.why .t{font-weight:700;font-size:15px}
+.why .d{color:var(--muted);font-size:13px}
+.sample-note{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 16px}
+
+footer{margin-top:40px;background:var(--navy-deep);color:#c8d3de;padding:32px 0 110px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:20px;color:#f2f0e9}
+footer .wl span{color:var(--gold)}
+footer p{font-size:13px;margin-top:4px}
+
+.wa-fab{position:fixed;bottom:18px;inset-inline-start:16px;z-index:50;display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(31,170,85,.35);transition:transform .18s}
+.wa-fab:active{transform:scale(.95)}
+.wa-fab svg{width:22px;height:22px;fill:#fff;flex:none}
+
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <div class="wrap">
+    <h1 class="brand">وعد <span>الريان</span></h1>
+    <p class="tag">للتسويق العقاري — دمياط الجديدة ودمياط ورأس البر</p>
+    <p class="intro">شقتك، دوبلكسك، أو محلك التجاري في أحسن مناطق دمياط الجديدة — بأسعار حقيقية وصور واضحة، ومعاينة على الطبيعة.</p>
+    <span class="rating"><span class="st">★★★★★</span> 4.9 · ثقة أكثر من 600 عميل</span>
+    <form class="search" id="searchForm">
+      <input type="search" id="q" placeholder="دوّر بالمنطقة أو نوع العقار… مثال: الحي الثالث">
+      <button type="submit">ابحث</button>
+    </form>
+    <span class="demo-note">العقارات المعروضة أمثلة تجريبية لغرض العرض</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="reveal"><div class="n"><i>+</i>850</div><div class="l">عقار تم تسويقه</div></div>
+  <div class="reveal"><div class="n">12</div><div class="l">سنة خبرة بالسوق</div></div>
+  <div class="reveal"><div class="n"><i>+</i>600</div><div class="l">عميل سعيد</div></div>
+  <div class="reveal"><div class="n">4.9<i>★</i></div><div class="l">تقييم عملائنا</div></div>
+</div>
+
+<main class="wrap">
+
+<section id="featured">
+  <h2>عقارات مميزة</h2>
+  <p class="sec-sub">اختياراتنا لهذا الأسبوع</p>
+  <div class="feat-row" id="featRow"></div>
+</section>
+
+<section id="listings">
+  <h2>أحدث العقارات</h2>
+  <p class="sec-sub">صور حقيقية وأسعار واضحة، من غير مفاجآت</p>
+
+  <div class="filters">
+    <button class="chip on" data-f="type" data-v="all">الكل</button>
+    <button class="chip" data-f="type" data-v="apt">شقق</button>
+    <button class="chip" data-f="type" data-v="duplex">دوبلكس</button>
+    <button class="chip" data-f="type" data-v="shop">محلات</button>
+    <select class="chip" id="priceSel">
+      <option value="all">أي سعر</option>
+      <option value="p1">أقل من مليون</option>
+      <option value="p2">1 – 2 مليون</option>
+      <option value="p3">أكثر من 2 مليون</option>
+    </select>
+    <select class="chip" id="roomSel">
+      <option value="all">أي عدد غرف</option>
+      <option value="2">غرفتين</option>
+      <option value="3">3 غرف</option>
+      <option value="4">4 غرف فأكثر</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+  <h2>ليه وعد الريان؟</h2>
+  <p class="sec-sub">شغلنا واضح من أول مكالمة</p>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">عقارات مفحوصة</div><div class="d">كل عقار بنشوفه ونراجع أوراقه قبل ما يتعرض، فأنت بتعاين حاجة حقيقية مش إعلان وهمي.</div></div></div>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">أسعار السوق الحقيقية</div><div class="d">بنقولك سعر المنطقة بالتفصيل وبنساعدك تفاوض صح، من غير تضخيم ولا مبالغة.</div></div></div>
+  <div class="why reveal"><div class="ic">✦</div><div><div class="t">معاينة في وقتك</div><div class="d">كلّمنا واتساب ونحدد ميعاد معاينة على الطبيعة في نفس اليوم غالبًا.</div></div></div>
+</section>
+
+<p class="sample-note">الأسعار والعقارات المعروضة أمثلة تجريبية لغرض العرض</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>عايز موقع زي ده لشركتك؟ كلمنا على واتساب من الزرار اللي تحت.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/201008119151" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  عايز موقع زي ده لشركتك؟ كلمنا
+</a>
+
+<script>
+var PROPS = [
+ {img:'img/p1.jpg', price:'1,250,000', name:'شقة سوبر لوكس 145 م²', loc:'الحي الثالث، دمياط الجديدة', m:145, r:3, b:2, type:'apt', badge:'ex', feat:0},
+ {img:'img/p2.jpg', price:'850,000', name:'شقة تشطيب ممتاز 110 م²', loc:'المنطقة المركزية، دمياط الجديدة', m:110, r:2, b:1, type:'apt', badge:'new', feat:0},
+ {img:'img/p3.jpg', price:'2,400,000', name:'دوبلكس بحديقة 260 م²', loc:'الحي الأول، دمياط الجديدة', m:260, r:4, b:3, type:'duplex', badge:'ex', feat:1},
+ {img:'img/p4.jpg', price:'1,650,000', name:'محل تجاري 45 م² على شارع رئيسي', loc:'شارع الجمهورية، دمياط الجديدة', m:45, r:0, b:1, type:'shop', badge:'ex', feat:0},
+ {img:'img/p5.jpg', price:'1,600,000', name:'شقة بإطلالة مفتوحة 175 م²', loc:'الحي الخامس، دمياط الجديدة', m:175, r:3, b:2, type:'apt', badge:'', feat:0},
+ {img:'img/p6.jpg', price:'1,950,000', name:'شاليه 95 م² قريب من الشاطئ', loc:'رأس البر — شاطئ المعمورة', m:95, r:2, b:1, type:'apt', badge:'new', feat:1},
+ {img:'img/p7.jpg', price:'1,100,000', name:'شقة 130 م² دور ثالث', loc:'الحي الثاني، دمياط الجديدة', m:130, r:3, b:2, type:'apt', badge:'sold', feat:0},
+ {img:'img/p8.jpg', price:'3,200,000', name:'دوبلكس فاخر 300 م² على الكورنيش', loc:'كورنيش النيل، دمياط', m:300, r:5, b:3, type:'duplex', badge:'', feat:0},
+ {img:'img/p9.jpg', price:'1,400,000', name:'محل 60 م² بواجهة زجاج', loc:'المنطقة التجارية، الحي السادس', m:60, r:0, b:1, type:'shop', badge:'', feat:0},
+ {img:'img/p10.jpg', price:'720,000', name:'شقة اقتصادية 95 م²', loc:'الحي الرابع، دمياط الجديدة', m:95, r:2, b:1, type:'apt', badge:'', feat:0},
+ {img:'img/p11.jpg', price:'2,850,000', name:'بنتهاوس 220 م² بتراس كبير', loc:'الحي المتميز، دمياط الجديدة', m:220, r:4, b:3, type:'duplex', badge:'ex', feat:1},
+ {img:'img/p12.jpg', price:'980,000', name:'شقة 160 م² ببرج هادئ', loc:'عزبة البرج، دمياط', m:160, r:3, b:2, type:'apt', badge:'new', feat:0}
+];
+var BADGE = {new:'جديد', ex:'حصري', sold:'تم البيع'};
+
+function cardHTML(p){
+  var specs = '<div class="specs"><span>المساحة <b>'+p.m+' م²</b></span>' +
+    (p.r ? '<span>الغرف <b>'+p.r+'</b></span>' : '<span>محل تجاري</span>') +
+    '<span>الحمام <b>'+p.b+'</b></span></div>';
+  var badge = p.badge ? '<span class="badge '+p.badge+'">'+BADGE[p.badge]+'</span>' : '';
+  return '<article class="card reveal '+(p.badge==='sold'?'sold':'')+'" data-type="'+p.type+'" data-price="'+p.price.replace(/,/g,'')+'" data-rooms="'+p.r+'" data-text="'+(p.name+' '+p.loc)+'">' +
+    '<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+badge+'</div>' +
+    '<div class="info"><div class="price">'+p.price+' <small>ج.م</small></div>' +
+    '<div class="name">'+p.name+'</div><div class="loc">📍 '+p.loc+'</div>'+specs+'</div></article>';
+}
+
+var grid = document.getElementById('grid');
+grid.innerHTML = PROPS.map(cardHTML).join('');
+document.getElementById('featRow').innerHTML = PROPS.filter(function(p){return p.feat}).map(cardHTML).join('');
+
+var state = {type:'all', price:'all', rooms:'all', q:''};
+var count = document.getElementById('count');
+
+function apply(){
+  var n = 0;
+  grid.querySelectorAll('.card').forEach(function(c){
+    var ok = true;
+    var price = +c.dataset.price, rooms = +c.dataset.rooms;
+    if (state.type !== 'all' && c.dataset.type !== state.type) ok = false;
+    if (state.price === 'p1' && price >= 1000000) ok = false;
+    if (state.price === 'p2' && (price < 1000000 || price > 2000000)) ok = false;
+    if (state.price === 'p3' && price <= 2000000) ok = false;
+    if (state.rooms !== 'all'){
+      if (state.rooms === '4') { if (rooms < 4) ok = false; }
+      else if (rooms !== +state.rooms) ok = false;
+    }
+    if (state.q && c.dataset.text.indexOf(state.q) === -1) ok = false;
+    c.classList.toggle('hidden', !ok);
+    if (ok) n++;
+  });
+  count.textContent = n ? n + ' عقار مطابق لبحثك' : 'لا توجد عقارات مطابقة — جرّب فلاتر أوسع';
+}
+
+document.querySelectorAll('.chip[data-f="type"]').forEach(function(ch){
+  ch.addEventListener('click', function(){
+    document.querySelectorAll('.chip[data-f="type"]').forEach(function(x){x.classList.remove('on')});
+    ch.classList.add('on');
+    state.type = ch.dataset.v;
+    apply();
+  });
+});
+document.getElementById('priceSel').addEventListener('change', function(e){ state.price = e.target.value; apply(); });
+document.getElementById('roomSel').addEventListener('change', function(e){ state.rooms = e.target.value; apply(); });
+document.getElementById('searchForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  state.q = document.getElementById('q').value.trim();
+  apply();
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+});
+apply();
+
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin: '0px 0px -8% 0px', threshold: 0.05});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+</body>
+</html>
