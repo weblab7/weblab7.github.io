@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم الزعفران — نموذج تجريبي من ويب لاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ec; --card:#ffffff; --ink:#2c241b; --muted:#8b7c68;
+  --green:#21402e; --green-deep:#182e21;
+  --gold:#c09a4e; --gold-soft:#f0e4c8; --line:#e9ddc8; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+.ribbon{background:var(--green-deep);color:#f0e6cf;text-align:center;font-size:13px;padding:8px 12px}
+.ribbon b{color:#e8c98f}
+
+header{background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);color:#f6efdd;padding:52px 0 34px;text-align:center}
+header .stars{color:var(--gold);letter-spacing:10px;font-size:14px;margin-bottom:12px}
+h1{font-family:'Amiri',serif;font-size:46px;font-weight:700}
+header .tag{color:#d9cba6;font-size:15px;margin-top:4px}
+header .demo-note{display:inline-block;margin-top:16px;background:rgba(240,228,200,.14);color:#f0e4c8;font-size:13.5px;padding:7px 18px;border-radius:999px;border:1px solid rgba(240,228,200,.35)}
+
+/* sticky category nav */
+nav.cats{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+nav.cats .row{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+nav.cats a:active{background:var(--gold-soft)}
+
+section{padding:28px 0 4px;scroll-margin-top:64px}
+h2{font-family:'Amiri',serif;font-size:29px;text-align:center;color:var(--green)}
+.sec-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.item .name{font-weight:700;font-size:16.5px}
+.item .desc{color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:2px}
+.price{font-family:'Amiri',serif;font-size:19px;color:var(--gold);white-space:nowrap;font-weight:700}
+.price small{font-size:12px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.badge{display:inline-block;background:var(--gold-soft);color:#8a651f;font-size:11.5px;border-radius:999px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+.sample-note{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 12px}
+
+footer{margin-top:36px;background:var(--green-deep);color:#d9cba6;padding:30px 0 100px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:20px;color:#f6efdd}
+footer .wl span{color:var(--gold)}
+footer p{font-size:13px;margin-top:4px}
+
+.wa-fab{position:fixed;bottom:18px;inset-inline-start:16px;z-index:50;display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(31,170,85,.35)}
+.wa-fab svg{width:22px;height:22px;fill:#fff;flex:none}
+@media (min-width:681px){h1{font-size:56px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <div class="wrap">
+    <div class="stars">✦ ✦ ✦</div>
+    <h1>مطعم الزعفران</h1>
+    <p class="tag">أكل مصري وشرقي · مشويات · أسماك</p>
+    <span class="demo-note">ده مثال لشغل ويب لاب، مش مطعم حقيقي</span>
+  </div>
+</header>
+
+<nav class="cats">
+  <div class="row">
+    <a href="#app">المقبلات</a>
+    <a href="#main">الأطباق الرئيسية</a>
+    <a href="#grill">المشويات</a>
+    <a href="#sea">المأكولات البحرية</a>
+    <a href="#dessert">الحلويات</a>
+    <a href="#drinks">المشروبات</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="app">
+  <h2>المقبلات</h2>
+  <p class="sec-sub">بداية تفتح النفس</p>
+  <div class="item"><div><div class="name">حمص بالطحينة</div><div class="desc">بزيت الزيتون البكر، مع عيش بلدي سخن</div></div><div class="price">55 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">بابا غنوج</div><div class="desc">بتنجان مشوي على الفحم بالطحينة</div></div><div class="price">50 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">ورق عنب</div><div class="desc">محشي رز بالشبت والليمون، ٨ قطع</div></div><div class="price">65 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كبة مقلية<span class="badge">الأكثر طلبًا</span></div><div class="desc">محشية لحمة وصنوبر، ٤ قطع</div></div><div class="price">75 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">شوربة عدس</div><div class="desc">على الطريقة المصرية، مع عيش محمص</div></div><div class="price">40 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">سلطة زوادي</div><div class="desc">خضار بلدي مقطع بصلصة الليمون والكمون</div></div><div class="price">35 <small>ج.م</small></div></div>
+</section>
+
+<section id="main">
+  <h2>الأطباق الرئيسية</h2>
+  <p class="sec-sub">أكل بيتي بطعم الزمن الجميل</p>
+  <div class="item"><div><div class="name">مولوخية بالأرانب<span class="badge">طبق البيت</span></div><div class="desc">مولوخية خضرا بالثوم والكزبرة، مع أرز أبيض</div></div><div class="price">220 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">محشي مشكل</div><div class="desc">كرنب وكوسا وبتنجان وفلفل، بالصلصة</div></div><div class="price">130 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">فتة بالخل والثوم</div><div class="desc">بأرز وشعيرية ولحمة بلدي</div></div><div class="price">180 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">طاجن أوعكعة باللحمة</div><div class="desc">لحمة بالبصل والسمن البلدي في الفرن</div></div><div class="price">210 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كشري الزعفران</div><div class="desc">بالدقة والشطة، حجم عائلي متاح</div></div><div class="price">70 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">حمام محشي</div><div class="desc">محشي فريك أو رز، حمامتين</div></div><div class="price">240 <small>ج.م</small></div></div>
+</section>
+
+<section id="grill">
+  <h2>المشويات</h2>
+  <p class="sec-sub">على فحم طبيعي، بتتشوح قدامك</p>
+  <div class="item"><div><div class="name">مشكل مشويات<span class="badge">الأشهر</span></div><div class="desc">كفتة، شيش طاووق، ريش ضاني، كباب حلة — مع أرز وشوربة</div></div><div class="price">420 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">ريش ضاني</div><div class="desc">متبلة بالثوم والزعتر، نص كيلو</div></div><div class="price">380 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كفتة بلدي</div><div class="desc">لحمة صافي بالبقدونس والبهارات، نص كيلو</div></div><div class="price">300 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">شيش طاووق</div><div class="desc">فراخ متبلة بالزبادي والثوم، مع ثومية</div></div><div class="price">190 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">طرب حلبي</div><div class="desc">كفتة ملفوفة بدهن الخروف، نص كيلو</div></div><div class="price">330 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">فراخ مشوية</div><div class="desc">فرخة كاملة على الفحم، مع أرز وسلطة</div></div><div class="price">230 <small>ج.م</small></div></div>
+</section>
+
+<section id="sea">
+  <h2>المأكولات البحرية</h2>
+  <p class="sec-sub">طازة يوميًا من السوق</p>
+  <div class="item"><div><div class="name">سمك بلطي مشوي</div><div class="desc">على الفحم، مع أرز صيادية وسلطة</div></div><div class="price">200 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">جمبري مقلي<span class="badge">طازة</span></div><div class="desc">جمبري جامبو بالثوم والليمون</div></div><div class="price">350 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">سمك بوري سنجاري</div><div class="desc">محشي بالبصل والطماطم والفلفل في الفرن</div></div><div class="price">280 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كاليماري مقلي</div><div class="desc">حلقات ذهبية مع طحينة وعيش</div></div><div class="price">240 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">طاجن سي فود</div><div class="desc">جمبري وكاليماري وفيليه بصلصة بيضا</div></div><div class="price">380 <small>ج.م</small></div></div>
+</section>
+
+<section id="dessert">
+  <h2>الحلويات</h2>
+  <p class="sec-sub">ختامها مسك</p>
+  <div class="item"><div><div class="name">أم علي بالمكسرات<span class="badge">الأكثر طلبًا</span></div><div class="desc">فرن، بالقشطة والبندق واللوز</div></div><div class="price">75 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كنافة نابلسية</div><div class="desc">بجبنة عكاوي والقطر</div></div><div class="price">85 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">بقلاوة مشكلة</div><div class="desc">عش البلبل وكل واشكر، ٦ قطع</div></div><div class="price">90 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">رز بلبن</div><div class="desc">فرن، بقشرة قشطة</div></div><div class="price">50 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">آيس كريم</div><div class="desc">مانجو أو فراولة أو فانيليا، ٣ بولات</div></div><div class="price">60 <small>ج.م</small></div></div>
+</section>
+
+<section id="drinks">
+  <h2>المشروبات</h2>
+  <p class="sec-sub">ساقعة وسخنة</p>
+  <div class="item"><div><div class="name">قهوة مصرية</div><div class="desc">على الرمل، سادة أو مظبوطة أو زيادة</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">شاي مغربي</div><div class="desc">بالنعناع الطازة، إبريق كامل</div></div><div class="price">40 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">عصير قصب</div><div class="desc">طبيعي يتعصر قدامك</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">عصير برتقال</div><div class="desc">برتقال بلدي طازة</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">كركديه مثلج</div><div class="desc">منعش، بالسكر أو بدون</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div><div class="name">عرقسوس</div><div class="desc">عصير بلدي أصلي</div></div><div class="price">25 <small>ج.م</small></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف تجريبية لغرض العرض</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>منيو إلكتروني لمطعمك؟ كلمنا على واتساب من الزرار اللي تحت.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/201008119151" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  عايز منيو زي ده لمطعمك؟ كلمنا
+</a>
+
+</body>
+</html>
