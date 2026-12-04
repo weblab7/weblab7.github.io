@@ -504,6 +504,7 @@ $('#itFile').addEventListener('change', function () {
   downscale(f, function (data) {
     newImg = data;
     $('#itPrev').innerHTML = data ? '<img src="' + data + '" alt="" class="previmg">' : '<div class="prevempty">الصورة مش مقروءة، جرب صورة تانية</div>';
+    var sb = $('#itSave'); if (sb) sb.scrollIntoView({ block: 'nearest' });
   });
 });
 

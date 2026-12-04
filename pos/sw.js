@@ -1,4 +1,4 @@
-const VER = 'choo-pos-v4';
+const VER = 'choo-pos-v5';
 const SHELL = [
   './', './index.html', './dashboard.html', './manifest.json',
   './style.css?v=11', './app.js?v=11', './db.js?v=11', './dash.js?v=11',

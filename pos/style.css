@@ -215,4 +215,10 @@ img{display:block}
 .item.addtile .plusph svg{width:34px;height:34px}
 .item.addtile .tx{text-align:center}
 .prevempty{font-size:11.5px;color:var(--muted);font-weight:700;background:#fbf8f1;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
-.previmg{width:100%;max-height:190px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.previmg{width:100%;max-height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+
+/* shift archive rows: give the label its own width so the total never crowds it */
+.daylist .dayrow{display:flex;align-items:flex-start;gap:12px}
+.daylist .dayrow .d{flex:1;min-width:0}
+.daylist .dayrow .d .n{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.8}
+.daylist .dayrow .t{flex:none;white-space:nowrap;padding-top:2px}
