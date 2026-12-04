@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رافا · قهوة مزاج — حائل | نموذج تصميم من ويب لاب</title>
+<meta name="description" content="رافا قهوة مختصة — حائل. منيو المشروبات والحلويات، وقهوة رافا للجمعة. نموذج تصميم من ويب لاب.">
+<link rel="icon" href="img/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#F1E9E3;
+  --sand-2:#E6D8CD;
+  --sand-3:#D9C6B9;
+  --ink:#382E28;
+  --ink-2:#6C5B50;
+  --mauve:#A87B71;
+  --mauve-2:#8A5E55;
+  --gold:#C09455;
+  --cream:#FCF7F2;
+  --line:rgba(56,46,40,.14);
+  --line-2:rgba(56,46,40,.07);
+  --sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --disp:"Amiri","IBM Plex Sans Arabic",serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.75}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-family:var(--disp);font-weight:700;line-height:1.3}
+p{margin:0}
+.wrap{width:min(1080px,90vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ribbon */
+.ribbon{background:var(--ink);color:#EFE1D5;font-size:11px;letter-spacing:.02em;padding:8px 12px;text-align:center}
+.ribbon b{color:var(--gold);font-weight:600}
+.ribbon span{opacity:.75}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(241,233,227,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background .3s var(--ease)}
+header.stuck{border-bottom-color:var(--line);background:rgba(241,233,227,.96)}
+.head{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:72px}
+.brand small{display:block;font-size:9px;letter-spacing:.3em;color:var(--ink-2);margin-top:2px}
+nav{margin-inline-start:auto;display:none;gap:26px;font-size:13.5px;color:var(--ink-2)}
+nav a{position:relative;padding:4px 0;transition:color .2s}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--mauve);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+nav a:hover{color:var(--mauve-2)}
+nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 22px;font-weight:500;font-size:14px;border:1px solid transparent;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+.btn svg{width:17px;height:17px;fill:currentColor;flex:none}
+.btn-solid{background:var(--ink);color:var(--cream);box-shadow:0 14px 28px -18px rgba(56,46,40,.9)}
+.btn-solid:hover{background:var(--mauve-2);transform:translateY(-2px);box-shadow:0 18px 32px -16px rgba(138,94,85,.7)}
+.btn-line{border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--mauve);color:var(--mauve-2);transform:translateY(-2px)}
+.head .btn{padding:10px 16px;font-size:12.5px;margin-inline-start:auto}
+@media(min-width:900px){
+  nav{display:flex}
+  .head .btn{margin-inline-start:0}
+}
+
+/* hero */
+.hero{padding:34px 0 8px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-start:-18%;top:-30%;width:70vw;height:70vw;max-width:620px;max-height:620px;background:radial-gradient(circle at 40% 40%,rgba(168,123,113,.16),transparent 62%);border-radius:50%;pointer-events:none}
+.hero-grid{display:grid;gap:26px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.24em;color:var(--mauve-2);margin-bottom:14px}
+.eyebrow i{width:26px;height:1px;background:var(--mauve);display:inline-block}
+.hero h1{font-size:clamp(38px,11vw,68px);letter-spacing:-.01em;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--mauve-2)}
+.hero .lead{margin-top:14px;font-size:15px;line-height:1.95;color:var(--ink-2);max-width:40ch;font-weight:300}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-2)}
+.facts span{display:flex;align-items:center;gap:7px}
+.facts i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+.hero-figure{position:relative;justify-self:center;width:100%;max-width:440px}
+.arch{border-radius:220px 220px 14px 14px;overflow:hidden;background:var(--sand-2);box-shadow:0 40px 70px -50px rgba(56,46,40,.9)}
+.arch img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:center 42%;transform:scale(1.02);animation:heroIn 1.5s var(--ease) both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:scale(1.02)}}
+.stamp{position:absolute;inset-inline-start:-14px;bottom:26px;background:var(--cream);border-radius:999px;padding:10px 18px 10px 14px;display:flex;align-items:center;gap:9px;box-shadow:0 18px 34px -22px rgba(56,46,40,.75);animation:float 6s ease-in-out infinite}
+.stamp b{font-family:var(--disp);font-size:17px;color:var(--mauve-2)}
+.stamp small{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--ink-2)}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media(min-width:900px){
+  .hero{padding:52px 0 18px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+  .hero .lead{font-size:16px}
+}
+
+/* marquee band */
+.band{margin-top:34px;border-block:1px solid var(--line-2);background:linear-gradient(90deg,transparent,rgba(217,198,185,.35),transparent);overflow:hidden}
+.band-in{display:flex;gap:34px;padding:14px 0;white-space:nowrap;font-family:var(--disp);font-size:15px;color:var(--mauve-2);animation:slide 26s linear infinite}
+.band-in span{display:inline-flex;align-items:center;gap:34px}
+.band-in span::after{content:"✦";color:var(--gold);font-size:11px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* section frame */
+section{position:relative}
+.sec{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head .num{font-family:var(--disp);font-size:12px;letter-spacing:.3em;color:var(--mauve);display:block;margin-bottom:8px}
+.sec-head h2{font-size:clamp(26px,6.4vw,40px)}
+.sec-head p{font-size:13.5px;color:var(--ink-2);max-width:44ch;font-weight:300}
+
+/* philosophy */
+.phil{background:var(--cream);border-block:1px solid var(--line-2)}
+.phil-grid{display:grid;gap:18px;margin-top:8px}
+.phil-card{padding:22px 20px;border:1px solid var(--line-2);border-radius:16px;background:linear-gradient(180deg,#fff,var(--cream));transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.phil-card:hover{transform:translateY(-4px);box-shadow:0 26px 40px -34px rgba(56,46,40,.8);border-color:rgba(168,123,113,.35)}
+.phil-card h3{font-size:19px;margin-bottom:6px}
+.phil-card p{font-size:13px;color:var(--ink-2);line-height:1.9;font-weight:300}
+.phil-card .k{font-size:10px;letter-spacing:.26em;color:var(--gold);display:block;margin-bottom:10px}
+@media(min-width:760px){.phil-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+
+/* menu */
+.menu-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:22px;scrollbar-width:none}
+.menu-tabs::-webkit-scrollbar{display:none}
+.menu-tabs a{flex:none;font-size:12.5px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);transition:.25s var(--ease)}
+.menu-tabs a:hover,.menu-tabs a.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.menu-block{margin-bottom:34px}
+.menu-block:last-child{margin-bottom:0}
+.mb-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mb-head h3{font-size:clamp(21px,5.2vw,27px);color:var(--mauve-2)}
+.mb-head span{font-size:11px;letter-spacing:.22em;color:var(--ink-2);opacity:.7;margin-inline-start:auto}
+.items{display:grid;gap:0}
+.item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line-2);transition:background .25s var(--ease),padding .25s var(--ease)}
+.item:hover{background:rgba(252,247,242,.75);padding-inline:10px;border-radius:10px}
+.item-main{flex:1;min-width:0}
+.item h4{font-family:var(--sans);font-weight:500;font-size:15.5px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item h4 .tag{font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;color:var(--mauve-2);border:1px solid rgba(168,123,113,.4);border-radius:999px;padding:2px 7px;font-weight:400}
+.item p{font-size:12.5px;color:var(--ink-2);font-weight:300;line-height:1.8;margin-top:2px}
+.price{font-family:var(--disp);font-size:17px;color:var(--ink);white-space:nowrap;text-align:end;line-height:1.4}
+.price small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;color:var(--ink-2);opacity:.8}
+.price .two{display:flex;gap:12px;justify-content:flex-end}
+.price .two div{text-align:center}
+.price .two em{display:block;font-family:var(--sans);font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--mauve-2);margin-top:-2px}
+@media(min-width:820px){
+  .items{grid-template-columns:1fr 1fr;gap:0 34px}
+}
+
+/* feature photos */
+.feat-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.feat{position:relative;border-radius:14px;overflow:hidden;background:var(--sand-2);isolation:isolate}
+.feat img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1.08;transition:transform .8s var(--ease),filter .5s}
+.feat:hover img{transform:scale(1.06)}
+.feat figcaption{position:absolute;inset-inline:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(40,32,27,.72));color:#FBF3EC;font-size:12.5px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.feat figcaption b{font-family:var(--disp);font-size:16px;font-weight:700}
+.feat figcaption span{font-size:11px;opacity:.85;font-family:var(--disp)}
+@media(min-width:760px){
+  .feat-grid{grid-template-columns:repeat(4,1fr)}
+  .feat:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .feat:nth-child(1) img{aspect-ratio:1/1.02}
+}
+
+/* friday */
+.friday{background:var(--ink);color:#EFE3D8;border-radius:22px;overflow:hidden;display:grid;gap:0}
+.friday figure{margin:0;position:relative}
+.friday figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;opacity:.96}
+.friday .txt{padding:28px 24px 30px}
+.friday .k{font-size:10.5px;letter-spacing:.28em;color:var(--gold);display:block;margin-bottom:12px}
+.friday h3{font-size:clamp(25px,6.6vw,34px);color:#FBF1E7}
+.friday p{font-size:13.5px;line-height:1.95;color:#D8C8BC;font-weight:300;margin-top:10px;max-width:42ch}
+.liters{display:flex;gap:12px;margin:20px 0 22px;flex-wrap:wrap}
+.liter{border:1px solid rgba(239,227,216,.24);border-radius:14px;padding:12px 16px;min-width:130px}
+.liter b{display:block;font-family:var(--disp);font-size:22px;color:#FBF1E7}
+.liter span{font-size:11px;color:#C7B4A7}
+.friday .btn-solid{background:var(--gold);color:#2C231E;box-shadow:none}
+.friday .btn-solid:hover{background:#D6A961}
+@media(min-width:820px){
+  .friday{grid-template-columns:1fr 1fr;align-items:stretch}
+  .friday figure img{aspect-ratio:auto;height:100%}
+  .friday .txt{padding:40px 38px}
+}
+
+/* visit */
+.visit-grid{display:grid;gap:14px;margin-top:6px}
+.visit-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--cream);transition:border-color .3s,transform .3s var(--ease)}
+.visit-card:hover{border-color:rgba(168,123,113,.5);transform:translateY(-3px)}
+.visit-card .k{font-size:10px;letter-spacing:.26em;color:var(--gold);display:block;margin-bottom:8px}
+.visit-card h4{font-family:var(--disp);font-size:19px;margin-bottom:4px}
+.visit-card p{font-size:13px;color:var(--ink-2);line-height:1.85;font-weight:300}
+.visit-card a{color:var(--mauve-2);border-bottom:1px solid rgba(168,123,113,.35)}
+@media(min-width:760px){.visit-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+
+/* footer */
+footer{background:var(--sand-2);margin-top:56px;padding:38px 0 26px;border-top:1px solid var(--line)}
+.foot{display:grid;gap:22px}
+.foot .brand img{width:92px;opacity:.95}
+.foot p{font-size:12.5px;color:var(--ink-2);line-height:1.9;font-weight:300;max-width:44ch}
+.foot .note{font-size:11.5px;color:#8A7A6E;line-height:1.85;margin-top:10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2)}
+.foot-links a:hover{color:var(--mauve-2)}
+.credit{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#8A7A6E}
+.credit b{color:var(--ink);font-weight:600}
+@media(min-width:760px){.foot{grid-template-columns:1.2fr .8fr;gap:34px}}
+
+/* fab */
+.fab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:70;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;box-shadow:0 18px 34px -14px rgba(56,46,40,.85);transition:transform .3s var(--ease),background .3s}
+.fab:hover{transform:translateY(-3px) scale(1.04);background:var(--mauve-2)}
+.fab svg{width:25px;height:25px;fill:currentColor}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .arch img,.band-in,.stamp{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><b>ويب لاب</b> · نموذج تصميم تجريبي · <span>الأسعار أمثلة للعرض فقط</span></div>
+
+<header id="top">
+  <div class="wrap head">
+    <a class="brand" href="#top" aria-label="رافا">
+      <img src="img/logo-dark.png" alt="رافا — قهوة مزاج">
+    </a>
+    <nav>
+      <a href="#menu">المنيو</a>
+      <a href="#sweets">الحلويات</a>
+      <a href="#friday">قهوة الجمعة</a>
+      <a href="#visit">الموقع</a>
+    </nav>
+    <a class="btn btn-solid" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B1%D8%A7%D9%81%D8%A7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1.1-3.2-.9s-3.4-3.5-3.5-3.7c-.1-.2-.8-1.2-.8-2.2 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.4 1 1.7 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>
+      اطلب على واتساب
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i></i>قهوة مختصة · حائل</span>
+      <h1>قهوة على <em>مزاجك</em></h1>
+      <p class="lead">في رافا نُحضّر القهوة على مهل، من حبّة مختارة إلى كوب يليق بوقتك. منيو كامل من المشروبات الساخنة والباردة، ومعها حلى طازج كل يوم.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B1%D8%A7%D9%81%D8%A7" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1.1-3.2-.9s-3.4-3.5-3.5-3.7c-.1-.2-.8-1.2-.8-2.2 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.4 1 1.7 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>
+          اطلب على واتساب
+        </a>
+        <a class="btn btn-line" href="#menu">تصفّح المنيو</a>
+      </div>
+      <div class="facts">
+        <span><i></i>حذيفة ابن عبيد المرادي · حائل</span>
+        <span><i></i>طلب واستفسار على واتساب</span>
+        <span><i></i>حلى طازج يوميًا</span>
+      </div>
+    </div>
+    <figure class="hero-figure reveal d1">
+      <div class="arch">
+        <img src="img/hero-box.jpg" alt="قهوة رافا — عبوة رافا مع ورود" fetchpriority="high">
+      </div>
+      <div class="stamp">
+        <b>قهوة مزاج</b>
+        <small>RAFA · HAIL</small>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-in">
+    <span>قهوة مزاج</span><span>حبّة مختصة</span><span>حلى طازج</span><span>قهوة الجمعة</span><span>حائل</span>
+    <span>قهوة مزاج</span><span>حبّة مختصة</span><span>حلى طازج</span><span>قهوة الجمعة</span><span>حائل</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="sec phil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="num">٠١ — فلسفتنا</span>
+        <h2>نبدأ من الحبّة، وننتهي عند مزاجك</h2>
+      </div>
+      <p>ثلاثة أشياء لا نتنازل عنها في رافا: حبّة جيدة، تحضير على مهل، ومكان تحب أن تجلس فيه.</p>
+    </div>
+    <div class="phil-grid">
+      <article class="phil-card reveal">
+        <span class="k">حبّة مختصة</span>
+        <h3>قهوة تُختار بعناية</h3>
+        <p>نعتمد حبوبًا مختصة، ونحمّصها بدرجة تُظهر حلاوة القهوة قبل مرارتها.</p>
+      </article>
+      <article class="phil-card reveal d1">
+        <span class="k">تحضير هادئ</span>
+        <h3>كل كوب على مهل</h3>
+        <p>الطعم يحتاج وقتًا. لذلك يُحضَّر كل كوب بهدوء، لا على عجل.</p>
+      </article>
+      <article class="phil-card reveal d2">
+        <span class="k">مكان يليق بوقتك</span>
+        <h3>جلسة تهدّي البال</h3>
+        <p>إضاءة خفيفة، رائحة قهوة طازجة، وجلسة تسمح لك أن تتوقف قليلًا.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="num">٠٢ — المنيو</span>
+        <h2>المنيو الكامل</h2>
+      </div>
+      <p>أسعار المنيو كما هي في رافا. اختر ما يناسب مزاجك، وأرسل طلبك على واتساب.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <a href="#hot" class="on">مشروبات ساخنة</a>
+      <a href="#cold">مشروبات باردة</a>
+      <a href="#sweets">حلويات</a>
+      <a href="#friday">قهوة الجمعة</a>
+    </div>
+
+    <div class="menu-block" id="hot">
+      <div class="mb-head reveal">
+        <h3>مشروبات ساخنة</h3>
+        <span>HOT DRINKS</span>
+      </div>
+      <div class="items">
+        <div class="item reveal">
+          <div class="item-main"><h4>إسبريسو</h4><p>مركّز ومتوازن، من حبوب مختصة.</p></div>
+          <div class="price">7.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>قهوة اليوم <span class="tag">حار</span></h4><p>تحضير يومي متجدد، يُختار كل صباح.</p></div>
+          <div class="price"><div class="two"><div>5.95<em>صغير</em></div><div>7.95<em>كبير</em></div></div><small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كورتادو</h4><p>توازن دقيق بين الإسبريسو والحليب.</p></div>
+          <div class="price">10.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>فلات وايت</h4><p>إسبريسو مع حليب مخملي ورغوة ناعمة.</p></div>
+          <div class="price">10.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>ميكاتو</h4><p>إسبريسو مائل للحليب، بلمسة كراميل خفيفة.</p></div>
+          <div class="price">10.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>موكا <span class="tag">حار</span></h4><p>إسبريسو مع شوكولاتة وحليب ساخن.</p></div>
+          <div class="price">11.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كراميل سينابون</h4><p>إسبريسو مع كراميل وحليب، بنكهة دافئة.</p></div>
+          <div class="price">13.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>هوت شوكلت</h4><p>شوكولاتة ساخنة كريمية، مع كريمة مخفوقة.</p></div>
+          <div class="price">14.95<small>ر.س</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-block" id="cold">
+      <div class="mb-head reveal">
+        <h3>مشروبات باردة</h3>
+        <span>COLD DRINKS</span>
+      </div>
+      <div class="items">
+        <div class="item reveal">
+          <div class="item-main"><h4>سينش لاتيه</h4><p>إسبريسو بارد مع حليب مكثّف محلّى ونكهة كراميل.</p></div>
+          <div class="price">13.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>قهوة اليوم <span class="tag">بارد</span></h4><p>قهوة اليوم محضّرة باردة، خفيفة ومنعشة.</p></div>
+          <div class="price"><div class="two"><div>4.95<em>صغير</em></div><div>7.95<em>كبير</em></div></div><small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>V60</h4><p>تحضير قطرة بقطرة، يُظهر طبقات النكهة.</p></div>
+          <div class="price">9.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>موكا <span class="tag">بارد</span></h4><p>قهوة وشوكولاتة باردة، غنية ومنعشة.</p></div>
+          <div class="price">11.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>ماتشا</h4><p>شاي أخضر ياباني مع الحليب، بنكهة خضراء منعشة.</p></div>
+          <div class="price"><div class="two"><div>7.95<em>صغير</em></div><div>13.95<em>كبير</em></div></div><small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>ماتشا كريما</h4><p>ماتشا مع كريمة ناعمة، حلى وكوب في واحد.</p></div>
+          <div class="price">17.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>إيتسي خوخ</h4><p>خوخ وكركديه، مشروب خفيف ومنعش.</p></div>
+          <div class="price">9.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كركدية <span class="tag">ساخن أو مثلج</span></h4><p>كركديه طبيعي، يُقدَّم كما تحب.</p></div>
+          <div class="price"><div class="two"><div>7.95<em>صغير</em></div><div>9.95<em>كبير</em></div></div><small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>رافا موهيتو</h4><p>نعناع وليمون، مع لمسة شاي أخضر.</p></div>
+          <div class="price">9.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>فروز بيري</h4><p>توت مثلّج بارد، منعش بلونه الجميل.</p></div>
+          <div class="price">13.95<small>ر.س</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-block" id="sweets">
+      <div class="mb-head reveal">
+        <h3>الحلويات</h3>
+        <span>DESSERTS</span>
+      </div>
+      <div class="items">
+        <div class="item reveal">
+          <div class="item-main"><h4>كوكيز</h4><p>كوكيز طري بقطع الشوكولاتة.</p></div>
+          <div class="price">8.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كوكيز الزعتر</h4><p>حلى من الزعتر والسمسم، محضّر بطريقة بيتية.</p></div>
+          <div class="price">8.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كرانشي</h4><p>مقرمش من كل جهة، بحشوة غنية.</p></div>
+          <div class="price">6.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>براونيز</h4><p>براونيز غني بطبقة شوكولاتة، طعمه لذيذ.</p></div>
+          <div class="price">9.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>بودينق بيكان</h4><p>بودينق كراميل بيكان، حلى دافئ ومريح.</p></div>
+          <div class="price">11.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>بودينق كوكيز <span class="tag">٣ حبات</span></h4><p>بودينق كوكيز بطبقة مقرمشة من الأعلى.</p></div>
+          <div class="price">11.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>بودينق كيك</h4><p>كريمي، غني، ويُقدَّم باردًا.</p></div>
+          <div class="price">9.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>قطع الجوزاء <span class="tag">٣ قطع</span></h4><p>شوكولاتة بلجيكية بحشوة بندق وجوز.</p></div>
+          <div class="price">11.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>لافا كيك</h4><p>كيك شوكولاتة بقلب سائل، يُقدَّم ساخنًا.</p></div>
+          <div class="price">14.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>ماتيلدا كيك</h4><p>طبقات كيك شوكولاتة مع كريمة ناعمة.</p></div>
+          <div class="price">14.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>تشيز مقلوب</h4><p>تشيز كيك بطبقة كراميل وقطع بندق.</p></div>
+          <div class="price">17.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كيك شوكو بيري</h4><p>كيك شوكولاتة مع طبقة بيري.</p></div>
+          <div class="price">16.95<small>ر.س</small></div>
+        </div>
+        <div class="item reveal">
+          <div class="item-main"><h4>كيك لندن</h4><p>قطعة شوكولاتة غنية، مثالية مع القهوة.</p></div>
+          <div class="price">16.95<small>ر.س</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE PHOTOS -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="num">٠٣ — من الكوب</span>
+        <h2>لقطات من رافا</h2>
+      </div>
+      <p>من كوب القهوة إلى قطعة الحلى، كل شيء يُقدَّم بعناية.</p>
+    </div>
+    <div class="feat-grid">
+      <figure class="feat reveal">
+        <img src="img/cortado.jpg" alt="كورتادو رافا" loading="lazy">
+        <figcaption><b>كورتادو</b><span>10.95 ر.س</span></figcaption>
+      </figure>
+      <figure class="feat reveal d1">
+        <img src="img/cookies.jpg" alt="كوكيز رافا" loading="lazy">
+        <figcaption><b>كوكيز</b><span>8.95 ر.س</span></figcaption>
+      </figure>
+      <figure class="feat reveal d2">
+        <img src="img/lava-cake.jpg" alt="لافا كيك رافا" loading="lazy">
+        <figcaption><b>لافا كيك</b><span>14.95 ر.س</span></figcaption>
+      </figure>
+      <figure class="feat reveal d1">
+        <img src="img/mojito.jpg" alt="رافا موهيتو" loading="lazy">
+        <figcaption><b>رافا موهيتو</b><span>9.95 ر.س</span></figcaption>
+      </figure>
+      <figure class="feat reveal d2">
+        <img src="img/karkade.jpg" alt="كركدية رافا" loading="lazy">
+        <figcaption><b>كركدية</b><span>7.95 ر.س</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FRIDAY -->
+<section class="sec" id="friday" style="padding-top:0">
+  <div class="wrap">
+    <div class="friday reveal">
+      <figure>
+        <img src="img/hero-box.jpg" alt="قهوة رافا — لتر" loading="lazy">
+      </figure>
+      <div class="txt">
+        <span class="k">الجمعة · قهوة رافا</span>
+        <h3>قهوة رافا للجمعة</h3>
+        <p>قهوة بوتيك تُحضَّر لك باللتر، لتبدأ جمعتك على مزاج هادئ مع من تحب.</p>
+        <div class="liters">
+          <div class="liter"><b>29.95</b><span>اللتر · ر.س</span></div>
+          <div class="liter"><b>39.95</b><span>اللتر ونصف · ر.س</span></div>
+        </div>
+        <a class="btn btn-solid" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D9%87%D9%88%D8%A9%20%D8%B1%D8%A7%D9%81%D8%A7%20%D9%84%D9%84%D8%AC%D9%85%D8%B9%D8%A9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1.1-3.2-.9s-3.4-3.5-3.5-3.7c-.1-.2-.8-1.2-.8-2.2 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.4 1 1.7 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>
+          اطلب قهوة الجمعة
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="num">٠٤ — زورونا</span>
+        <h2>موقع رافا</h2>
+      </div>
+      <p>في حائل، على حذيفة ابن عبيد المرادي. الطلب والاستفسار على واتساب.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <span class="k">العنوان</span>
+        <h4>حائل</h4>
+        <p>7688 حذيفة ابن عبيد المرادي، HDDA5560، حائل.<br>
+        <a href="https://www.google.com/maps/search/?api=1&query=%D8%AD%D8%B0%D9%8A%D9%81%D8%A9%20%D8%A7%D8%A8%D9%86%20%D8%B9%D8%A8%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AF%D9%8A%20%D8%AD%D8%A7%D8%A6%D9%84" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></p>
+      </div>
+      <div class="visit-card reveal d1">
+        <span class="k">الطلب</span>
+        <h4>على واتساب</h4>
+        <p>أرسل طلبك أو استفسارك، ونرد عليك في أسرع وقت. متاح للطلبات الخارجية.</p>
+      </div>
+      <div class="visit-card reveal d2">
+        <span class="k">قهوة الجمعة</span>
+        <h4>لتر أو لتر ونصف</h4>
+        <p>اطلب قهوة رافا باللتر لجمعتك، وتُحضَّر لك طازجة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" aria-label="رافا">
+        <img src="img/logo-dark.png" alt="رافا — قهوة مزاج">
+      </a>
+      <p style="margin-top:12px">قهوة مختصة في حائل. نُحضّر القهوة على مهل، ونقدّم حلى طازج كل يوم.</p>
+      <p class="note">هذا نموذج تصميم تجريبي من <b>ويب لاب</b>، وليس الموقع الرسمي لمقهى رافا. الأسعار والصور أمثلة للعرض فقط.</p>
+    </div>
+    <div>
+      <div class="foot-links">
+        <a href="#menu">المنيو</a>
+        <a href="#sweets">الحلويات</a>
+        <a href="#friday">قهوة الجمعة</a>
+        <a href="#visit">الموقع</a>
+      </div>
+      <p style="margin-top:12px">للطلب والاستفسار عبر واتساب، أو لطلب موقع مشابه لمقهاك.</p>
+    </div>
+  </div>
+  <div class="wrap credit">
+    <span>© <span id="yr">2026</span> رافا · قهوة مزاج</span>
+    <span>نموذج من <b>ويب لاب</b> — تصميم مواقع ومتابعة رقمية للمقاهي</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B1%D8%A7%D9%81%D8%A7" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5 0-1.1.1-3.2-.9s-3.4-3.5-3.5-3.7c-.1-.2-.8-1.2-.8-2.2 0-1 .5-1.5.7-1.7.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.4 1 1.7 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var head = document.querySelector('header');
+  var onScroll = function(){ head.classList.toggle('stuck', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // active tab highlight
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.menu-tabs a'));
+  var targets = tabs.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var setActive = function(){
+    var y = window.scrollY + 180, cur = targets[0];
+    targets.forEach(function(t){ if (t.offsetTop <= y) cur = t; });
+    tabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
+  };
+  window.addEventListener('scroll', setActive, {passive:true}); setActive();
+})();
+</script>
+</body>
+</html>
