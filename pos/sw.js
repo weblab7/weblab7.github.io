@@ -1,7 +1,7 @@
-const VER = 'choo-pos-v1';
+const VER = 'choo-pos-v2';
 const SHELL = [
   './', './index.html', './dashboard.html', './manifest.json',
-  './style.css?v=10', './app.js?v=10', './db.js?v=10', './dash.js?v=10',
+  './style.css?v=11', './app.js?v=11', './db.js?v=11', './dash.js?v=11',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', function (e) {

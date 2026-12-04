@@ -71,12 +71,42 @@ function render(orders) {
   $('#stamp').textContent = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 
+async function renderShifts(orders) {
+  var list = await DB.shiftList(20);
+  var box = document.getElementById('shiftNow');
+  if (!list) { box.innerHTML = '<div class="empty">تعذر تحميل الورديات</div>'; return; }
+  var open = list.filter(function (s) { return s.status === 'open'; })[0];
+  if (!open) { box.innerHTML = '<div class="empty">مفيش وردية مفتوحة</div>'; }
+  else {
+    var mine = orders.filter(function (o) { return String(o.shift_id) === String(open.id); });
+    var tot = sum(mine);
+    var cash = sum(mine.filter(function (o) { return o.payment === 'cash'; }));
+    var visa = sum(mine.filter(function (o) { return o.payment !== 'cash'; }));
+    var top = topN(mine, 1)[0];
+    var st = new Date(open.opened_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('shiftWhen').textContent = 'بدأت ' + st;
+    box.innerHTML = '<div class="frow"><span class="l">إجمالي الوردة<span>' + mine.length + ' طلب · ' + money(cash) + ' كاش · ' + money(visa) + ' فيزا</span></span>' +
+      '<span class="r">' + money(tot) + ' ج.م</span></div>' +
+      '<div class="frow"><span class="l">الأكثر مبيعًا<span>' + (top ? esc(top.name) : '—') + '</span></span>' +
+      '<span class="r">' + (top ? top.q + ' ×' : '') + '</span></div>';
+  }
+  var closed = list.filter(function (s) { return s.status === 'closed'; }).slice(0, 6);
+  document.getElementById('shiftList').innerHTML = closed.length ? closed.map(function (sh) {
+    var st = new Date(sh.opened_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    var en = sh.closed_at ? new Date(sh.closed_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '—';
+    var d = new Date(sh.opened_at).toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' });
+    return '<div class="frow"><span class="l">' + d + ' · ' + st + ' → ' + en + '<span>' + (sh.order_count || 0) + ' طلب · كاش ' + money(sh.cash_total || 0) + ' · فيزا ' + money(sh.visa_total || 0) + '</span></span>' +
+      '<span class="r">' + money(sh.total || 0) + ' ج.م</span></div>';
+  }).join('') : '<div class="empty">مفيش ورديات مقفولة لسه</div>';
+}
+
 async function load() {
   var pill = $('#live');
   var orders = await allOrders();
   if (!orders.length && !navigator.onLine) { pill.className = 'pill off'; pill.querySelector('span').textContent = 'غير متصل'; }
   else { pill.className = 'pill'; pill.querySelector('span').textContent = 'مباشر'; }
   render(orders);
+  try { await renderShifts(orders); } catch (e) { }
 }
 
 (async function () {

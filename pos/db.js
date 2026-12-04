@@ -147,3 +147,52 @@ var DB = {
     return s.n;
   }
 };
+
+/* ---------- shifts (وردة) ---------- */
+Object.assign(DB, {
+  shift: jget('wlpos.shift', null),
+
+  async currentShift() {
+    var local = jget('wlpos.shift', null);
+    try {
+      var r = await sb('pos_shifts?status=eq.open&select=*&order=opened_at.desc&limit=1');
+      if (r.ok) {
+        var rows = await r.json();
+        if (rows.length) { this.shift = rows[0]; jset('wlpos.shift', rows[0]); return this.shift; }
+      }
+    } catch (e) { }
+    if (local && local.status === 'open') { this.shift = local; return local; }
+    return this.newShift();
+  },
+
+  async newShift() {
+    var s = { id: uid(), opened_at: new Date().toISOString(), day: todayKey(), status: 'open', order_count: 0, total: 0, cash_total: 0, visa_total: 0, best_item: '', device: 'cashier' };
+    this.shift = s; jset('wlpos.shift', s);
+    try { await sb('pos_shifts', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify([s]) }); } catch (e) { this.online = false; }
+    return s;
+  },
+
+  async closeShift(t) {
+    var s = this.shift; if (!s) return null;
+    var patch = { status: 'closed', closed_at: new Date().toISOString(), order_count: t.count, total: t.total, cash_total: t.cash, visa_total: t.visa, best_item: t.best };
+    Object.assign(s, patch); jset('wlpos.shift', s);
+    try { await sb('pos_shifts?id=eq.' + encodeURIComponent(s.id), { method: 'PATCH', body: JSON.stringify(patch) }); } catch (e) { this.online = false; }
+    return s;
+  },
+
+  async shiftList(limit) {
+    try {
+      var r = await sb('pos_shifts?select=*&order=opened_at.desc&limit=' + (limit || 40));
+      if (r.ok) return await r.json();
+    } catch (e) { this.online = false; }
+    return null;
+  },
+
+  nextNo(shiftId) {
+    var s = jget(LS.seq, {}) || {};
+    if (s.shift !== shiftId) s = { shift: shiftId, n: 0 };
+    s.n = (s.n || 0) + 1;
+    jset(LS.seq, s);
+    return s.n;
+  }
+});

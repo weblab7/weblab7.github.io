@@ -70,7 +70,8 @@ function renderCart() {
   $('#total').innerHTML = money(total) + '<small>ج.م</small>';
   $('#cnt').textContent = count;
   $('#checkout').disabled = !state.lines.length;
-  $('#ordno').textContent = '#' + (jget(LS.seq, {}).day === todayKey() ? (jget(LS.seq, {}).n || 0) + 1 : 1);
+  var sq = jget(LS.seq, {});
+  $('#ordno').textContent = '#' + (DB.shift && sq.shift === DB.shift.id ? (sq.n || 0) + 1 : 1);
 }
 
 function renderAll() { renderChips(); renderGrid(); renderCart(); }
@@ -123,9 +124,10 @@ async function confirmPay() {
   var cash = Number($('#cashIn').value || 0);
   if (pay === 'cash' && cash > 0 && cash < t) { $('#payErr').classList.add('on'); return; }
   var day = todayKey();
-  var no = DB.nextNo(day);
+  var shiftId = DB.shift ? DB.shift.id : null;
+  var no = DB.nextNo(shiftId);
   var o = {
-    id: uid(), order_no: no, day: day, created_at: new Date().toISOString(),
+    id: uid(), order_no: no, day: day, shift_id: shiftId, created_at: new Date().toISOString(),
     total: Math.round(t * 100) / 100, payment: pay,
     lines: state.lines.map(function (l) { return { name: l.name, price: l.price, qty: l.qty }; }),
     device: 'cashier'
@@ -322,6 +324,79 @@ function renderSettings() {
   };
 }
 
+/* ---------- shifts ---------- */
+function shiftOf(all, id) { return all.filter(function (o) { return String(o.shift_id) === String(id); }); }
+function sumP(o, pay) { return o.filter(function (x) { return pay === 'cash' ? x.payment === 'cash' : x.payment !== 'cash'; }).reduce(function (s, x) { return s + Number(x.total || 0); }, 0); }
+function hhmm(iso) { try { return new Date(iso).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return '—'; } }
+function ddmm(iso) { try { return new Date(iso).toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }); } catch (e) { return ''; } }
+
+function statBox(label, value, small) {
+  return '<div class="stat"><span>' + label + '</span><b>' + value + (small ? ' <small>' + small + '</small>' : '') + '</b></div>';
+}
+
+async function openShift() {
+  openMask('mShift');
+  $('#shiftBody').innerHTML = '<div class="stat"><span>جاري التحميل</span><b>…</b></div>';
+  var all = await allOrders();
+  var cur = DB.shift || await DB.currentShift();
+  var list = await DB.shiftList(40);
+  var mine = shiftOf(all, cur.id);
+  var best = bestSeller(mine);
+  var total = sumOf(mine);
+  var html = '<div class="shiftbar"><span>الوردية الحالية بدأت <b>' + hhmm(cur.opened_at) + '</b> · ' + ddmm(cur.opened_at) + '</span><span>#' + (jget(LS.seq, {}).n || 0) + ' طلب</span></div>';
+  html += '<div class="stats">' +
+    statBox('إجمالي الوردة', money(total), 'ج.م') +
+    statBox('عدد الطلبات', mine.length) +
+    statBox('متوسط الفاتورة', mine.length ? money(total / mine.length) : 0, 'ج.م') +
+    statBox('كاش', money(sumP(mine, 'cash')), 'ج.م') +
+    statBox('فيزا', money(sumP(mine, 'visa')), 'ج.م') +
+    statBox('الأكثر مبيعًا', best ? esc(best.name) + ' ×' + best.q : '—') +
+    '</div>';
+  html += '<button class="bigclose" id="doCloseShift">قفل الوردة وفتح وردية جديدة</button>';
+
+  var closed = (list || []).filter(function (s) { return s.status === 'closed'; });
+  html += '<div class="trow" style="margin-bottom:10px"><span style="font-weight:800;color:var(--ink)">ورديات سابقة</span></div>';
+  if (!closed.length) {
+    html += '<div class="daylist"><div class="dayrow"><span class="d">مفيش ورديات مقفولة لسه</span></div></div>';
+  } else {
+    html += '<div class="daylist">' + closed.slice(0, 12).map(function (sh) {
+      var os = shiftOf(all, sh.id);
+      var cnt = sh.order_count != null ? sh.order_count : os.length;
+      var tot = sh.total != null ? Number(sh.total) : sumOf(os);
+      return '<button class="dayrow" data-shift="' + sh.id + '"><span class="d">' + ddmm(sh.opened_at) + ' · ' + hhmm(sh.opened_at) + ' → ' + (sh.closed_at ? hhmm(sh.closed_at) : '—') +
+        '<span class="n" style="display:block">' + cnt + ' طلب · كاش ' + money(sh.cash_total || 0) + ' · فيزا ' + money(sh.visa_total || 0) + (sh.best_item ? ' · الأكثر: ' + esc(sh.best_item) : '') + '</span></span>' +
+        '<span class="t">' + money(tot) + ' ج.م</span></button>' +
+        '<div class="suborders" id="shsub-' + sh.id + '" style="display:none">' +
+        (os.length ? os.map(function (o) {
+          return '<div><span>#' + o.order_no + ' · ' + hhmm(o.created_at) + ' · ' + (o.payment === 'cash' ? 'كاش' : 'فيزا') + '</span><b>' + money(o.total) + ' ج.م</b></div>';
+        }).join('') : '<div><span>تفاصيل الطلبات مش محمّلة على الجهاز ده</span><b></b></div>') +
+        '</div>';
+    }).join('') + '</div>';
+  }
+  $('#shiftBody').innerHTML = html;
+  $('#doCloseShift').onclick = closeCurrentShift;
+}
+
+async function closeCurrentShift() {
+  var all = await allOrders();
+  var cur = DB.shift;
+  var mine = shiftOf(all, cur.id);
+  var best = bestSeller(mine);
+  var totals = {
+    count: mine.length, total: sumOf(mine),
+    cash: sumP(mine, 'cash'), visa: sumP(mine, 'visa'),
+    best: best ? best.name + ' ×' + best.q : ''
+  };
+  if (!confirm('تقفل الوردة؟\n\nإجمالي الوردة: ' + money(totals.total) + ' ج.م في ' + totals.count + ' طلب.\nهتتقفل وتتحفظ في الورديات السابقة، وهتبدأ وردية جديدة من الصفر.')) return;
+  await DB.closeShift(totals);
+  await DB.newShift();
+  state.lines = []; state.cat = 'all'; state.q = '';
+  var q = $('#q'); if (q) q.value = '';
+  renderAll();
+  toast('الوردة اتقفلت · وردية جديدة من الصفر');
+  openShift();
+}
+
 /* ---------- masks ---------- */
 function openMask(id) { $('#' + id).classList.add('on'); }
 function closeMask(id) { $('#' + id).classList.remove('on'); }
@@ -372,6 +447,12 @@ document.addEventListener('click', function (e) {
   }
   var c = e.target.closest('[data-close]');
   if (c) { closeMask(c.getAttribute('data-close')); return; }
+  var sr = e.target.closest('[data-shift]');
+  if (sr) {
+    var sb = document.getElementById('shsub-' + sr.getAttribute('data-shift'));
+    if (sb) sb.style.display = sb.style.display === 'none' ? 'block' : 'none';
+    return;
+  }
   var dr = e.target.closest('.dayrow');
   if (dr) {
     var sub = document.getElementById('sub-' + dr.getAttribute('data-day'));
@@ -387,6 +468,7 @@ $('#confirmPay').onclick = confirmPay;
 $('#btnPrint').onclick = function () { window.print(); };
 $('#btnNew').onclick = newOrder;
 $('#btnDay').onclick = openDay;
+$('#btnShift').onclick = openShift;
 $('#btnSet').onclick = openSet;
 
 init();
