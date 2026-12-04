@@ -7,6 +7,7 @@
 .ribbon{background:#241a11;color:#e0a33e;font-size:11.5px;font-weight:700;text-align:center;padding:9px 12px;border-bottom:1px solid #33261a}
 .hero{position:relative;padding:34px 20px 30px;overflow:hidden;background:
  repeating-linear-gradient(45deg,#1b130c 0 14px,#170f09 14px 28px)}
+@media(min-width:760px){.hero{padding-inline:calc(50% - 310px)}}
 .hero:before{content:"";position:absolute;inset:auto -30px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(224,163,62,.18),transparent 70%)}
 .hero>*{position:relative;z-index:2}
 .kicker{font-size:11px;letter-spacing:4px;color:#e0a33e;font-weight:800}
@@ -31,7 +32,7 @@ li:last-child{border-bottom:0}
 .info{background:#1d150e;border:1px solid #33261a;border-radius:18px;padding:18px;font-size:12.5px;line-height:2;color:#c8b79c;margin-top:12px}
 .info b{color:#e0a33e}
 .foot{text-align:center;font-size:10.5px;color:#8c7c66;margin-top:18px;line-height:1.9}
-.fab{position:fixed;inset-inline:16px;bottom:16px;background:#e0a33e;color:#20150b;border-radius:14px;padding:15px;text-align:center;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.fab{position:fixed;inset-inline:16px;max-width:560px;margin-inline:auto;bottom:16px;background:#e0a33e;color:#20150b;border-radius:14px;padding:15px;text-align:center;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .fab svg{width:20px;height:20px}
 </style></head><body>
 <div class="ribbon">نموذج تجريبي من ويب لاب — صفحة عرض فقط</div>
