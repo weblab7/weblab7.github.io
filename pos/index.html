@@ -8,7 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f4a3c">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -50,6 +54,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
       لوحة المالك
     </a>
+    <button class="tbtn" id="btnInstall" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      تثبيت
+    </button>
     <button class="tbtn" id="btnSet">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.3a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6V4a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4.9Z"/></svg>
       الإعدادات
@@ -150,7 +158,26 @@
   </div>
 </div>
 
-<script src="db.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="db.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    var b = document.getElementById('btnInstall'); if (b) b.style.display = '';
+  });
+  window.addEventListener('appinstalled', function () {
+    var b = document.getElementById('btnInstall'); if (b) b.style.display = 'none';
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#btnInstall'); if (!b) return;
+    if (deferred) { deferred.prompt(); deferred = null; b.style.display = 'none'; }
+    else if (typeof toast === 'function') { toast('من قائمة المتصفح اختار «تثبيت التطبيق»'); }
+  });
+})();
+</script>
+
 </body>
 </html>
