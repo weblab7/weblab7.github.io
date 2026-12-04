@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم چوو — چوو سيستم</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <rect x="2" y="2" width="60" height="60" rx="18" fill="#f4efe4" opacity=".08"/>
+    <path d="M18 24h22v12a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11V24Z" stroke="#f4efe4" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M40 27h4.5a5.5 5.5 0 0 1 0 11H40" stroke="#f4efe4" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M24 18c0-2 2-2 2-4M31 18c0-2 2-2 2-4" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+  <div class="word">چوو سيستم</div>
+  <div class="sub">CHOO SYSTEM · POS</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect width="64" height="64" rx="19" fill="#2f4a3c"/>
+      <path d="M18 24h22v12a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11V24Z" stroke="#f4efe4" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M40 27h4.5a5.5 5.5 0 0 1 0 11H40" stroke="#f4efe4" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M24 18c0-2 2-2 2-4M31 18c0-2 2-2 2-4" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <div><b id="cafeName">مطعم چوو</b><span>نظام كاشير · چوو سيستم</span></div>
+  </div>
+  <div class="mid"></div>
+  <div class="cashier">
+    <img src="img/owner.jpg" alt="">
+    <div><b>يوسف</b><span>كاشير الوردية</span></div>
+  </div>
+  <div class="clock" id="clock"></div>
+  <div class="pill" id="sync"><i></i><span>متصل</span></div>
+  <nav>
+    <button class="tbtn" id="btnDay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg>
+      تقفيل اليوم
+    </button>
+    <a class="tbtn" href="dashboard.html" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      لوحة المالك
+    </a>
+    <button class="tbtn" id="btnSet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.3a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6V4a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4.9Z"/></svg>
+      الإعدادات
+    </button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="menu">
+    <div class="menuhead">
+      <div class="search">
+        <input id="q" type="search" placeholder="ابحث عن صنف..." autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="cart">
+    <div class="carthead">
+      <h2>الطلب الحالي</h2>
+      <span class="ordno" id="ordno">#1</span>
+    </div>
+    <div class="lines" id="lines"></div>
+    <div class="totals">
+      <div class="trow"><span>عدد الأصناف</span><b id="cnt">0</b></div>
+      <div class="trow big"><span>الإجمالي</span><b id="total">0<small>ج.م</small></b></div>
+    </div>
+    <div class="pay">
+      <button data-pay="cash" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>
+        كاش
+      </button>
+      <button data-pay="visa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+        فيزا
+      </button>
+    </div>
+    <div class="foot">
+      <button class="cta" id="checkout" disabled>إتمام الدفع</button>
+      <button class="ghost" id="clear">تفريغ الطلب</button>
+    </div>
+  </aside>
+</main>
+
+<!-- checkout -->
+<div class="mask" id="mPay">
+  <div class="sheet">
+    <div class="sh"><h3>إتمام الدفع</h3><button class="x" data-close="mPay">×</button></div>
+    <div class="sb">
+      <div class="paybox"><span>الإجمالي المطلوب</span><b id="payTotal">0 ج.م</b></div>
+      <div class="field" id="cashWrap">
+        <label>المبلغ المستلم من العميل</label>
+        <input id="cashIn" type="number" inputmode="numeric" step="1" placeholder="0">
+      </div>
+      <div class="chg" id="chgWrap"><span>الباقي للعميل</span><b id="chg">0 ج.م</b></div>
+      <div class="err" id="payErr">المبلغ المستلم أقل من الإجمالي</div>
+      <div class="btnrow">
+        <button class="btn alt" data-close="mPay">إلغاء</button>
+        <button class="btn copper" id="confirmPay">تأكيد وطباعة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- receipt -->
+<div class="mask" id="mRcpt">
+  <div class="sheet">
+    <div class="sh"><h3>الفاتورة</h3><button class="x" data-close="mRcpt">×</button></div>
+    <div class="sb">
+      <div id="rcpt"></div>
+      <div class="btnrow">
+        <button class="btn alt" id="btnPrint">طباعة</button>
+        <button class="btn" id="btnNew">طلب جديد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- day close -->
+<div class="mask" id="mDay">
+  <div class="sheet wide">
+    <div class="sh"><h3>تقفيل اليوم</h3><button class="x" data-close="mDay">×</button></div>
+    <div class="sb">
+      <div class="stats" id="dayStats"></div>
+      <div class="trow" style="margin-bottom:10px"><span style="font-weight:800;color:var(--ink)">أيام سابقة</span></div>
+      <div class="daylist" id="dayList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="mask" id="mSet">
+  <div class="sheet wide">
+    <div class="sh"><h3>الإعدادات</h3><button class="x" data-close="mSet">×</button></div>
+    <div class="sb" id="setBody"></div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

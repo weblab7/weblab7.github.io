@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المالك — چوو سيستم</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f4a3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f3ec;--card:#fffdf9;--ink:#1e211d;--muted:#827c70;--line:#e7dfd1;--olive:#2f4a3c;--olive-d:#22382d;--olive-l:#eaf0ea;--copper:#b9713f;--gold:#c9a86a;--sh:0 10px 30px rgba(47,74,60,.07),0 2px 6px rgba(47,74,60,.05)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,Tahoma,sans-serif;padding:0 0 34px}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.top svg{width:34px;height:34px;flex:none}
+.top b{font-size:15px;font-weight:800;display:block;line-height:1.2}
+.top span{font-size:10.5px;color:var(--muted);letter-spacing:.6px}
+.pill{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:var(--olive-l);color:var(--olive-d);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800}
+.pill.off{background:#fbeee9;color:#a8472f}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.wrap{padding:16px 16px 0;max-width:520px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#2f4a3c,#22382d);color:#f5f0e4;border-radius:22px;padding:20px 20px 18px;box-shadow:0 16px 40px rgba(34,56,45,.22);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(201,168,106,.16)}
+.hero .lab{font-size:12px;color:#b9c9bc;font-weight:700;letter-spacing:.4px}
+.hero .big{font-size:38px;font-weight:900;letter-spacing:-1px;margin-top:6px;display:flex;align-items:baseline;gap:6px}
+.hero .big small{font-size:14px;font-weight:700;color:#c9d6c8;letter-spacing:0}
+.hero .sub{margin-top:12px;font-size:12px;color:#a9bdac;font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
+.hero .sub b{color:#f0e6cf}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 12px;box-shadow:var(--sh)}
+.st span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.st b{font-size:17px;font-weight:800;color:var(--olive-d);letter-spacing:-.3px}
+.st b small{font-size:9.5px;font-weight:700;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;box-shadow:var(--sh)}
+.card h3{margin:0 0 12px;font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.card h3 em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
+.ti{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-bottom:11px}
+.ti .n{font-size:12.5px;font-weight:700}
+.ti .q{font-size:11.5px;color:var(--copper);font-weight:800}
+.bar{grid-column:1/-1;height:6px;border-radius:99px;background:#efe8db;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b9713f,#c9a86a)}
+.days{display:flex;align-items:flex-end;gap:7px;height:112px;padding-top:6px}
+.day{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.day .col{width:100%;background:#eae2d4;border-radius:8px 8px 4px 4px;min-height:4px;position:relative;transition:height .3s}
+.day .col.on{background:linear-gradient(180deg,#3d6150,#2f4a3c)}
+.day .dl{font-size:9.5px;color:var(--muted);font-weight:700}
+.day .vl{font-size:9px;color:var(--muted);font-weight:700}
+.feed{display:flex;flex-direction:column}
+.frow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1ebdf;font-size:12.5px}
+.frow:last-child{border-bottom:0}
+.frow .l{font-weight:700}
+.frow .l span{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.frow .r{font-weight:800;color:var(--olive-d)}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--olive-l);color:var(--olive-d);margin-inline-start:6px}
+.tag.v{background:#f7ece3;color:#8a4f24}
+.foot{text-align:center;font-size:10.5px;color:var(--muted);margin-top:18px;font-weight:700;line-height:1.9}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:22px 0;font-weight:700}
+a.back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--olive-d);font-weight:800;text-decoration:none;background:var(--olive-l);padding:7px 12px;border-radius:999px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top">
+  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="19" fill="#2f4a3c"/><path d="M18 24h22v12a11 11 0 0 1-11 11h0a11 11 0 0 1-11-11V24Z" stroke="#f4efe4" stroke-width="2.6" stroke-linejoin="round"/><path d="M40 27h4.5a5.5 5.5 0 0 1 0 11H40" stroke="#f4efe4" stroke-width="2.6" stroke-linecap="round"/><path d="M24 18c0-2 2-2 2-4M31 18c0-2 2-2 2-4" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <div><b>لوحة المالك</b><span>چوو سيستم · CHOO SYSTEM</span></div>
+  <div class="pill" id="live"><i></i><span>مباشر</span></div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="lab">مبيعات النهارده</div>
+    <div class="big"><span id="todayTotal">0</span><small>ج.م</small></div>
+    <div class="sub"><span>آخر تحديث <b id="stamp">—</b></span><span id="bizName">مطعم چوو</span></div>
+  </div>
+
+  <div class="grid3">
+    <div class="st"><span>عدد الطلبات</span><b id="todayCount">0</b></div>
+    <div class="st"><span>متوسط الفاتورة</span><b id="avg">0 <small>ج.م</small></b></div>
+    <div class="st"><span>الأكثر مبيعًا</span><b id="best" style="font-size:13px">—</b></div>
+  </div>
+
+  <div class="card"><h3>الأصناف الأعلى مبيعًا <em>النهارده</em></h3><div id="topItems"></div></div>
+
+  <div class="card"><h3>آخر 7 أيام <em>إجمالي المبيعات</em></h3><div class="days" id="days"></div></div>
+
+  <div class="grid3">
+    <div class="st"><span>مبيعات الشهر</span><b id="monthTotal">0 <small>ج.م</small></b></div>
+    <div class="st"><span>طلبات الشهر</span><b id="monthCount">0</b></div>
+    <div class="st"><span>كاش / فيزا</span><b id="split" style="font-size:12.5px">—</b></div>
+  </div>
+
+  <div class="card"><h3>آخر الطلبات <em>مباشر</em></h3><div class="feed" id="feed"><div class="empty">مفيش طلبات لسه</div></div></div>
+
+  <div class="foot">نموذج تجريبي — چوو سيستم · CHOO SYSTEM<br>الأرقام دي تجريبية للعرض فقط</div>
+  <div style="text-align:center"><a class="back" href="index.html">← رجوع للكاشير</a></div>
+</div>
+<script src="db.js"></script>
+<script src="dash.js"></script>
+</body>
+</html>
