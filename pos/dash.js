@@ -58,7 +58,7 @@ function render(orders) {
   $('#monthCount').textContent = mo.length;
   var cash = sum(t.filter(function (o) { return o.payment === 'cash'; }));
   var visa = sum(t.filter(function (o) { return o.payment !== 'cash'; }));
-  $('#split').textContent = money(cash) + ' / ' + money(visa);
+  $('#split').textContent = money(cash) + ' كاش · ' + money(visa) + ' فيزا';
 
   var feed = orders.slice(0, 8);
   $('#feed').innerHTML = feed.length ? feed.map(function (o) {
