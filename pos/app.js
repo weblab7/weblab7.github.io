@@ -415,6 +415,8 @@ async function init() {
   renderChips(); renderCart();
   await DB.loadSettings();
   await DB.loadItems();
+  try { await DB.currentShift(); } catch (e) { }
+  renderCart();
   $('#cafeName').textContent = DB.settings.cafe_name || 'لمّة';
   renderGrid();
   window.updateSyncUI();
