@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burning Daylight Coffee Co. — Albuquerque, NM</title>
+<meta name="description" content="Coffee roasters by morning, beer and wine by evening. 800 3rd Street NW, Albuquerque.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a09; --bg2:#141110; --fg:#f4ead9; --muted:#a2937f; --card:#161211;
+  --accent:#e33a2b; --accent2:#f0a92e; --line:rgba(244,234,217,.14);
+  --shadow:0 30px 60px -30px rgba(0,0,0,.9);
+}
+body[data-mode="day"]{
+  --bg:#f6efe1; --bg2:#efe4cf; --fg:#191310; --muted:#6d5c4b; --card:#fffbf2;
+  --accent:#c8342b; --accent2:#a9711f; --line:rgba(25,19,16,.16);
+  --shadow:0 30px 60px -34px rgba(60,40,20,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;transition:background .5s,color .5s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.display{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92}
+.serif{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:80;background:var(--accent);color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 10px;font-weight:500}
+header{position:fixed;top:28px;left:0;right:0;z-index:70;transition:.35s}
+header.solid{background:rgba(12,10,9,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body[data-mode="day"] header.solid{background:rgba(246,239,225,.92)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand img{height:42px;width:auto}
+nav{display:flex;gap:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+nav a{transition:.25s;position:relative;padding-bottom:3px}
+nav a:hover{color:var(--fg)}
+nav a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:.3s}
+nav a:hover::after{width:100%}
+.hright{display:flex;align-items:center;gap:10px}
+.switch{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px}
+.switch button{background:transparent;border:0;color:var(--muted);font-family:inherit;font-size:10.5px;letter-spacing:.14em;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.3s;text-transform:uppercase}
+.switch button.on{background:var(--fg);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 24px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border-radius:2px;transition:.28s;border:1px solid var(--accent)}
+.btn:hover{background:transparent;color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:150px 0 70px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.86) 0%,rgba(12,10,9,.55) 40%,rgba(12,10,9,.94) 100%)}
+.hero .inner{position:relative;z-index:2;width:100%}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--accent2)}
+.hero h1{font-size:clamp(58px,11vw,150px);color:#f7efe1;text-shadow:0 20px 60px rgba(0,0,0,.6)}
+.hero h1 span{display:block}
+.hero .tag{font-size:clamp(20px,2.6vw,30px);color:#efe3d0;margin-top:8px}
+.hero .tag em{font-style:italic;font-family:'DM Serif Display',serif;color:var(--accent2)}
+.hero p.lead{color:#d9ccba;max-width:52ch;margin-top:22px;font-size:15.5px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(244,234,217,.18);color:#c8baa7;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.neon{font-family:'Bebas Neue',sans-serif;color:#ff5340;text-shadow:0 0 4px rgba(255,83,64,.9),0 0 18px rgba(255,83,64,.65),0 0 40px rgba(255,83,64,.35);animation:flicker 7s infinite}
+@keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:.55}98%{opacity:1}99%{opacity:.7}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.marquee div{display:flex;gap:40px;white-space:nowrap;padding:12px 0;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.24em;color:var(--muted);animation:slide 30s linear infinite}
+.marquee span{display:inline-flex;gap:40px;align-items:center}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:96px 0;scroll-margin-top:104px}
+.sec-top{margin-bottom:48px;max-width:60ch}
+.sec-top .kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.sec-top h2{font-size:clamp(38px,5.4vw,70px)}
+.sec-top p{color:var(--muted);margin-top:16px;font-size:15.5px}
+.shifts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.shift{position:relative;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:.4s;box-shadow:var(--shadow)}
+.shift:hover{transform:translateY(-6px);border-color:var(--accent)}
+.shift .ph{height:260px;overflow:hidden}
+.shift .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s}
+.shift:hover .ph img{transform:scale(1.06)}
+.shift .body{padding:26px 26px 30px}
+.shift h3{font-size:34px;margin-bottom:6px}
+.shift .when{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:14px}
+.shift p{color:var(--muted);font-size:14.5px}
+.shift ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.shift li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:5px 11px;color:var(--muted)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.drinks{border-top:1px solid var(--line)}
+.drink{padding:18px 0;border-bottom:1px solid var(--line);transition:.3s}
+.drink:hover{padding-left:8px}
+.drink h4{font-family:'DM Serif Display',serif;font-style:italic;font-size:19px;font-weight:400}
+.drink p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.flavors{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.flavors span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--accent2);color:var(--accent2);padding:6px 12px}
+.food{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.food article{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.35s}
+.food article:hover{transform:translateY(-4px);border-color:var(--accent2)}
+.food img{width:100%;height:220px;object-fit:cover;transition:transform 1s}
+.food article:hover img{transform:scale(1.05)}
+.food .cap{padding:18px 20px 22px}
+.food h4{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:.04em}
+.food p{color:var(--muted);font-size:13px;margin-top:4px}
+.note{margin-top:34px;font-size:12.5px;color:var(--muted);border-left:2px solid var(--accent);padding-left:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.gallery figure{overflow:hidden;border:1px solid var(--line);position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.gallery figure:hover img{transform:scale(1.07)}
+.g-tall{grid-row:span 2}
+.g-wide{grid-column:span 2}
+.visit{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.rows{border-top:1px solid var(--line);margin-top:26px}
+.rows div{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows span:first-child{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.visitimg{border:1px solid var(--line);overflow:hidden}
+.visitimg img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cta{position:relative;border:1px solid var(--line);background:var(--card);padding:64px 40px;text-align:center;overflow:hidden;box-shadow:var(--shadow)}
+.cta::before{content:"";position:absolute;inset:-60% 20% 30% 20%;background:radial-gradient(closest-side,rgba(227,58,43,.22),transparent);pointer-events:none}
+.cta h2{font-size:clamp(36px,5vw,68px);position:relative}
+.cta p{color:var(--muted);max-width:50ch;margin:16px auto 28px;position:relative;font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0 44px;font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.frow img{height:26px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+  .shifts,.menu,.visit{grid-template-columns:1fr;gap:24px}
+  .food{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .g-tall{grid-row:span 1}.g-wide{grid-column:span 2}
+  nav{display:none}
+  section{padding:64px 0;scroll-margin-top:96px}
+  .hero{min-height:92vh;padding:130px 0 54px}
+  .cta{padding:40px 22px}
+  .brand img{height:34px}
+}
+</style>
+</head>
+<body data-mode="night">
+
+<div class="ribbon">WebLab — demo preview · sample pricing</div>
+
+<header id="hdr">
+  <div class="wrap hrow">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Burning Daylight Coffee Roasters"></a>
+    <nav>
+      <a href="#shifts">Two Shifts</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">The Room</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="hright">
+      <div class="switch">
+        <button id="btnDay">Day</button>
+        <button id="btnNight" class="on">Night</button>
+      </div>
+      <a class="btn" href="https://wa.me/201008119151?text=Hi%21%20I%20saw%20the%20Burning%20Daylight%20demo%20site%20from%20WebLab%20and%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">Say hello</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bg"><img src="img/hero.jpg" alt="Burning Daylight interior with beer and wine neon"></div>
+  <div class="wrap inner">
+    <div class="eyebrow">Albuquerque, NM · 800 3rd St NW</div>
+    <h1><span>Burning</span><span>Daylight</span></h1>
+    <div class="tag">Coffee by day. <em>Beer &amp; wine</em> after.</div>
+    <p class="lead">A roastery and a bar in the same room — inside the flea market building downtown. Espresso and seasonal lattes from 6:30 in the morning, pancakes and green chile grilled cheese through the day, then draft beer, wine and mimosas when the <span class="neon">neon</span> comes on.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/201008119151?text=Hi%21%20I%20saw%20the%20Burning%20Daylight%20demo%20site%20from%20WebLab%20and%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">Start a conversation</a>
+      <a class="btn ghost" href="#menu">See the menu</a>
+    </div>
+    <div class="meta">
+      <span>Mon–Fri 6:30a – 7:00p</span>
+      <span>Sat–Sun 8:30a – 5:00p</span>
+      <span>Laptops welcome</span>
+      <span>(505) 585-0906</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div><span>Coffee · Beer · Wine · Mimosas · Pancakes · Green Chile Grilled Cheese · Downtown ABQ ·&nbsp;</span><span>Coffee · Beer · Wine · Mimosas · Pancakes · Green Chile Grilled Cheese · Downtown ABQ ·&nbsp;</span></div></div>
+
+<section id="shifts">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="kicker">Two shifts, one room</div>
+      <h2>The daylight shift<br>and the after-dark one</h2>
+      <p>Most places pick a lane. This one keeps both: a working roastery in the morning, a low-lit bar in the evening, same counter, same people.</p>
+    </div>
+    <div class="shifts">
+      <article class="shift reveal">
+        <div class="ph"><img src="img/cup.jpg" alt="Cappuccino and a hand pie"></div>
+        <div class="body">
+          <div class="when">From 6:30 am</div>
+          <h3>Coffee &amp; pastry</h3>
+          <p>Espresso pulled to order, cold brew on tap, seasonal lattes built on house syrups, and the pastry case that keeps the downtown crowd coming back.</p>
+          <ul><li>Espresso</li><li>Cold brew</li><li>Seasonal lattes</li><li>Pastries</li></ul>
+        </div>
+      </article>
+      <article class="shift reveal">
+        <div class="ph"><img src="img/hero.jpg" alt="Beer and wine neon over the bar"></div>
+        <div class="body">
+          <div class="when">Later in the day</div>
+          <h3>Beer, wine &amp; mimosas</h3>
+          <p>Draft taps, wine by the glass and mimosas, poured under the red sign. It is a coffee shop that happens to have a bar — which is exactly why people stay.</p>
+          <ul><li>Draft beer</li><li>Wine</li><li>Mimosas</li><li>Evening snacks</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="kicker">On the board</div>
+      <h2>Seasonal drinks</h2>
+      <p>The board changes with the season. Here is what is pouring now.</p>
+    </div>
+    <div class="menu">
+      <div class="col reveal">
+        <h3>Hot</h3>
+        <div class="sub">Served all morning</div>
+        <div class="drinks">
+          <div class="drink"><h4>The Yuletide</h4><p>Orange cardamom mocha with a tangy orange zest.</p></div>
+          <div class="drink"><h4>The Toasty Elf</h4><p>Coconut cream latte with toasted coconut shavings.</p></div>
+          <div class="drink"><h4>Cabin Fever</h4><p>Creamy egg nog with two shots of espresso, whipped cream and a dash of cinnamon.</p></div>
+          <div class="drink"><h4>The Cozy Orchard</h4><p>Steamed apple cider topped with whipped cream, caramel drizzle and cinnamon.</p></div>
+        </div>
+        <div class="flavors">
+          <span>Tiramisu</span><span>Toasted coconut</span><span>Gingerbread</span><span>Toasted marshmallow</span><span>Egg nog</span>
+        </div>
+      </div>
+      <div class="col reveal">
+        <h3>Cold</h3>
+        <div class="sub">Festive &amp; iced</div>
+        <div class="drinks">
+          <div class="drink"><h4>The Dirty Santa</h4><p>Root beer topped with a creamy gingerbread cold foam.</p></div>
+          <div class="drink"><h4>The Starry Night</h4><p>Iced London Fog with an airy lavender cold foam.</p></div>
+          <div class="drink"><h4>The Scrooge</h4><p>Cold brew under a velvety tiramisu cold foam.</p></div>
+          <div class="drink"><h4>The Grinch</h4><p>Fizzy Sprite with lime syrup and a creamy cherry cold foam.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="food">
+      <article class="reveal"><img src="img/sandwich.jpg" alt="Green chile grilled cheese"><div class="cap"><h4>Green Chile Grilled Cheese</h4><p>The New Mexico order: melted cheese, roasted green chile, pressed until it crackles.</p></div></article>
+      <article class="reveal"><img src="img/croissant.jpg" alt="Croissant"><div class="cap"><h4>Pancakes &amp; Pastry</h4><p>Pancakes in the morning, laminated pastry all day, and whatever the case has that week.</p></div></article>
+      <article class="reveal"><img src="img/love.jpg" alt="Cookie with ice cream"><div class="cap"><h4>Cinnamon Roll &amp; Ice Cream</h4><p>Warm roll, cold scoop, chocolate drizzle. Order it after the beer, not before.</p></div></article>
+    </div>
+    <p class="note">Menu rotates with the season and the taps change weekly — ask what is on today.</p>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="kicker">The room</div>
+      <h2>Inside the flea market building</h2>
+      <p>Red neon, checkered paper, a red Beetle out front and a lot of regulars.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g-tall"><img src="img/interior.jpg" alt="Interior with coffee neon"></figure>
+      <figure class="g-wide"><img src="img/building.jpg" alt="The building on 3rd Street"></figure>
+      <figure><img src="img/espresso.jpg" alt="Espresso machine"></figure>
+      <figure><img src="img/croissant.jpg" alt="Croissant"></figure>
+      <figure class="g-wide"><img src="img/thermos.jpg" alt="Coffee on the road"></figure>
+      <figure><img src="img/gift.jpg" alt="Coffee gift set"></figure>
+      <figure><img src="img/love.jpg" alt="Cookie"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="sec-top" style="margin-bottom:0">
+        <div class="kicker">Visit</div>
+        <h2>800 3rd Street NW</h2>
+      </div>
+      <div class="rows reveal">
+        <div><span>Address</span><span>800 3rd St NW, Albuquerque, NM 87102</span></div>
+        <div><span>Mon – Fri</span><span>6:30 am – 7:00 pm</span></div>
+        <div><span>Sat – Sun</span><span>8:30 am – 5:00 pm</span></div>
+        <div><span>Phone</span><span>(505) 585-0906</span></div>
+        <div><span>Find us</span><span>Inside the flea market building, downtown</span></div>
+      </div>
+      <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn" href="https://wa.me/201008119151?text=Hi%21%20I%20saw%20the%20Burning%20Daylight%20demo%20site%20from%20WebLab%20and%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">Message us</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Burning+Daylight+Coffee+800+3rd+St+NW+Albuquerque+NM" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <div class="visitimg reveal"><img src="img/building.jpg" alt="Burning Daylight on 3rd Street"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>See you at <span class="neon">daylight</span></h2>
+      <p>Coffee at 6:30, beer at six. Tell us what you need — a table for the morning rush, a private evening, or the whole room.</p>
+      <a class="btn" href="https://wa.me/201008119151?text=Hi%21%20I%20saw%20the%20Burning%20Daylight%20demo%20site%20from%20WebLab%20and%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">Start a conversation</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span style="display:flex;align-items:center;gap:10px"><img src="img/logo.png" alt=""> WebLab · demo preview — sample pricing</span>
+    <span>Burning Daylight Coffee Co. · Albuquerque, NM</span>
+  </div>
+</footer>
+
+<script>
+const body=document.body, bDay=document.getElementById('btnDay'), bNight=document.getElementById('btnNight');
+function mode(m){ body.dataset.mode=m; bDay.classList.toggle('on',m==='day'); bNight.classList.toggle('on',m==='night'); }
+bDay.addEventListener('click',()=>mode('day'));
+bNight.addEventListener('click',()=>mode('night'));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>50),{passive:true});
+</script>
+</body>
+</html>
