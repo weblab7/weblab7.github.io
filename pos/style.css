@@ -197,3 +197,6 @@ img{display:block}
 .cashier img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #ece2cd}
 .cashier b{display:block;font-size:12.5px;font-weight:800;line-height:1.2}
 .cashier span{display:block;font-size:10px;color:var(--muted);font-weight:700}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);background:var(--olive-d);color:#f6f1e6;font-size:13px;font-weight:800;padding:12px 20px;border-radius:12px;box-shadow:0 14px 34px rgba(20,30,24,.28);z-index:200;opacity:0;transition:.25s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}

@@ -1,6 +1,12 @@
 /* WebLab POS — cashier logic */
 const $ = function (s, r) { return (r || document).querySelector(s); };
 const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function toast(msg) {
+  var d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(function () { d.classList.add('on'); }, 20);
+  setTimeout(function () { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 300); }, 2100);
+}
 function money(n) { return (Math.round(Number(n) * 100) / 100).toLocaleString('en-US'); }
 function catName(c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i][1]; return c; }
 
@@ -131,6 +137,7 @@ async function confirmPay() {
   renderCart();
   await DB.saveOrder(o);
   window.updateSyncUI();
+  toast(o.payment === 'cash' ? 'تم حفظ الطلب · كاش' : 'تم حفظ الطلب · فيزا');
   setTimeout(function () { DB.flush().then(window.updateSyncUI); }, 1200);
 }
 
@@ -309,7 +316,7 @@ function renderSettings() {
     await DB.saveSettings({ cafe_name: $('#setName').value.trim() || 'مطعم چوو', pass: $('#setPass').value.trim() || '1234' });
     await DB.loadItems();
     $('#cafeName').textContent = DB.settings.cafe_name;
-    $('#setMsg').textContent = 'اتحفظ ✓';
+    toast('اتحفظ ✓');
     renderSettings(); renderGrid(); renderCart();
     window.updateSyncUI();
   };
