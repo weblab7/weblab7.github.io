@@ -33,7 +33,7 @@ function render(orders) {
 
   var max = top.length ? top[0].q : 1;
   $('#topItems').innerHTML = top.length ? top.map(function (x) {
-    return '<div class="ti"><span class="n">' + esc(x.name) + '</span><span class="q">' + x.q + ' طلب</span>' +
+    return '<div class="ti"><span class="n">' + esc(x.name) + '</span><span class="q">' + x.q + ' ×</span>' +
       '<span class="bar"><i style="width:' + Math.max(6, Math.round(x.q / max * 100)) + '%"></i></span></div>';
   }).join('') : '<div class="empty">لسه مفيش مبيعات النهارده</div>';
 
@@ -58,7 +58,7 @@ function render(orders) {
   $('#monthCount').textContent = mo.length;
   var cash = sum(t.filter(function (o) { return o.payment === 'cash'; }));
   var visa = sum(t.filter(function (o) { return o.payment !== 'cash'; }));
-  $('#split').textContent = money(cash) + ' كاش · ' + money(visa) + ' فيزا';
+  $('#split').textContent = money(cash) + ' · ' + money(visa);
 
   var feed = orders.slice(0, 8);
   $('#feed').innerHTML = feed.length ? feed.map(function (o) {
