@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2f4a3c">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon-32.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -49,10 +49,6 @@
     <button class="tbtn shiftbtn" id="btnShift">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       قفل الوردة
-    </button>
-    <button class="tbtn" id="btnDay">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg>
-      تقفيل اليوم
     </button>
     <a class="tbtn" href="dashboard.html" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -94,11 +90,11 @@
     <div class="pay">
       <button data-pay="cash" class="on">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>
-        كاش
+        نقدي
       </button>
-      <button data-pay="visa">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
-        فيزا
+      <button data-pay="vodafone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        فودافون كاش
       </button>
     </div>
     <div class="foot">
@@ -142,14 +138,20 @@
   </div>
 </div>
 
-<!-- day close -->
-<div class="mask" id="mDay">
-  <div class="sheet wide">
-    <div class="sh"><h3>تقفيل اليوم</h3><button class="x" data-close="mDay">×</button></div>
+<!-- new item -->
+<div class="mask" id="mItem">
+  <div class="sheet">
+    <div class="sh"><h3>صنف جديد</h3><button class="x" data-close="mItem">×</button></div>
     <div class="sb">
-      <div class="stats" id="dayStats"></div>
-      <div class="trow" style="margin-bottom:10px"><span style="font-weight:800;color:var(--ink)">أيام سابقة</span></div>
-      <div class="daylist" id="dayList"></div>
+      <div class="field"><label>اسم الصنف</label><input id="itName" placeholder="مثال: كبدة إسكندراني" autocomplete="off"></div>
+      <div class="field"><label>السعر (ج.م)</label><input id="itPrice" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+      <div class="field"><label>القسم</label><select id="itCat"></select></div>
+      <div class="field"><label>صورة الصنف</label><input id="itFile" type="file" accept="image/*"></div>
+      <div id="itPrev" style="margin-top:6px"></div>
+      <div class="btnrow">
+        <button class="btn alt" data-close="mItem">إلغاء</button>
+        <button class="btn" id="itSave">حفظ الصنف</button>
+      </div>
     </div>
   </div>
 </div>
@@ -170,8 +172,8 @@
   </div>
 </div>
 
-<script src="db.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="db.js?v=13"></script>
+<script src="app.js?v=13"></script>
 <script>
 (function(){
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }

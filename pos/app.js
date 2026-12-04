@@ -9,6 +9,7 @@ function toast(msg) {
 }
 function money(n) { return (Math.round(Number(n) * 100) / 100).toLocaleString('en-US'); }
 function catName(c) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i][1]; return c; }
+function payName(p) { return (p || 'cash') === 'cash' ? 'نقدي' : 'فودافون كاش'; }
 
 var state = { cat: 'all', q: '', lines: [], pay: 'cash', day: todayKey() };
 
@@ -47,7 +48,10 @@ function renderGrid() {
       '<span class="ph"><img src="' + esc(it.img || '') + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>' +
       '<span class="tx"><span class="nm">' + esc(it.name) + '</span>' +
       '<span class="pr">' + money(it.price) + ' <small>ج.م</small></span></span></button>';
-  }).join('');
+  }).join('') +
+    '<button class="item addtile" id="addTile">' +
+    '<span class="ph plusph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>' +
+    '<span class="tx"><span class="nm">صنف جديد</span><span class="pr" style="font-size:12.5px;color:var(--muted)">إضافة صنف للقائمة</span></span></button>';
 }
 
 function lineQty(id) { var l = state.lines.filter(function (x) { return x.id === id; })[0]; return l ? l.qty : 0; }
@@ -139,7 +143,7 @@ async function confirmPay() {
   renderCart();
   await DB.saveOrder(o);
   window.updateSyncUI();
-  toast(o.payment === 'cash' ? 'تم حفظ الطلب · كاش' : 'تم حفظ الطلب · فيزا');
+  toast('تم حفظ الطلب · ' + payName(o.payment));
   setTimeout(function () { DB.flush().then(window.updateSyncUI); }, 1200);
 }
 
@@ -162,7 +166,7 @@ function showReceipt(o, cash) {
     '<div class="rrow"><span>طلب رقم</span><span>#' + o.order_no + '</span></div>' +
     '<div class="rrow"><span>' + d + '</span><span>' + tm + '</span></div><hr>' + rows + '<hr>' +
     '<div class="rtot"><span>الإجمالي</span><span>' + money(o.total) + ' ج.م</span></div>' +
-    '<div class="rrow"><span>طريقة الدفع</span><span>' + (o.payment === 'cash' ? 'كاش' : 'فيزا') + '</span></div>' +
+    '<div class="rrow"><span>طريقة الدفع</span><span>' + payName(o.payment) + '</span></div>' +
     extra + '<div class="rfoot">شكرًا لزيارتكم · نورتونا<br>الأسعار والفاتورة دي تجريبية للعرض فقط</div>' +
     '<div class="rband">CHOO SYSTEM · نموذج تجريبي</div></div>';
   $('#mRcpt').classList.add('printme');
@@ -196,43 +200,6 @@ function bestSeller(orders) {
 }
 
 function sumOf(orders) { return orders.reduce(function (s, o) { return s + Number(o.total || 0); }, 0); }
-
-async function openDay() {
-  openMask('mDay');
-  $('#dayStats').innerHTML = '<div class="stat"><span>جاري التحميل</span><b>…</b></div>';
-  $('#dayList').innerHTML = '';
-  var orders = await allOrders();
-  var today = todayKey();
-  var t = orders.filter(function (o) { return o.day === today; });
-  var cash = t.filter(function (o) { return o.payment === 'cash'; });
-  var visa = t.filter(function (o) { return o.payment !== 'cash'; });
-  var best = bestSeller(t);
-  $('#dayStats').innerHTML =
-    '<div class="stat"><span>إجمالي اليوم</span><b>' + money(sumOf(t)) + ' <small>ج.م</small></b></div>' +
-    '<div class="stat"><span>عدد الطلبات</span><b>' + t.length + '</b></div>' +
-    '<div class="stat"><span>متوسط الفاتورة</span><b>' + (t.length ? money(sumOf(t) / t.length) : 0) + ' <small>ج.م</small></b></div>' +
-    '<div class="stat"><span>الأكثر مبيعًا</span><b style="font-size:15px">' + (best ? esc(best.name) + ' ×' + best.q : '—') + '</b></div>' +
-    '<div class="stat"><span>كاش</span><b>' + money(sumOf(cash)) + ' <small>ج.م</small></b></div>' +
-    '<div class="stat"><span>فيزا</span><b>' + money(sumOf(visa)) + ' <small>ج.م</small></b></div>';
-
-  var byDay = {};
-  orders.forEach(function (o) { (byDay[o.day] = byDay[o.day] || []).push(o); });
-  var days = Object.keys(byDay).sort().reverse().slice(0, 14);
-  if (!days.length) { $('#dayList').innerHTML = '<div class="dayrow"><span class="d">مفيش طلبات لسه</span></div>'; return; }
-  $('#dayList').innerHTML = days.map(function (d) {
-    var os = byDay[d];
-    var bs = bestSeller(os);
-    var label = new Date(d + 'T12:00:00').toLocaleDateString('ar-EG', { weekday: 'long', day: '2-digit', month: 'long' });
-    return '<button class="dayrow" data-day="' + d + '"><span class="d">' + label + (d === today ? ' · النهارده' : '') +
-      '<span class="n" style="display:block">' + os.length + ' طلب · ' + (bs ? 'الأكثر: ' + esc(bs.name) : '') + '</span></span>' +
-      '<span class="t">' + money(sumOf(os)) + ' ج.م</span></button>' +
-      '<div class="suborders" id="sub-' + d + '" style="display:none">' +
-      os.map(function (o) {
-        var tm = new Date(o.created_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        return '<div><span>#' + o.order_no + ' · ' + tm + ' · ' + (o.payment === 'cash' ? 'كاش' : 'فيزا') + '</span><b>' + money(o.total) + ' ج.م</b></div>';
-      }).join('') + '</div>';
-  }).join('');
-}
 
 /* ---------- settings ---------- */
 var unlocked = false;
@@ -324,11 +291,12 @@ function renderSettings() {
   };
 }
 
-/* ---------- shifts ---------- */
+/* ---------- shifts (وردية) ---------- */
 function shiftOf(all, id) { return all.filter(function (o) { return String(o.shift_id) === String(id); }); }
-function sumP(o, pay) { return o.filter(function (x) { return pay === 'cash' ? x.payment === 'cash' : x.payment !== 'cash'; }).reduce(function (s, x) { return s + Number(x.total || 0); }, 0); }
+function sumPay(o, val) { return o.filter(function (x) { return (x.payment || 'cash') === val; }).reduce(function (s, x) { return s + Number(x.total || 0); }, 0); }
 function hhmm(iso) { try { return new Date(iso).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return '—'; } }
-function ddmm(iso) { try { return new Date(iso).toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }); } catch (e) { return ''; } }
+function dayLabelFull(iso) { try { return new Date(iso).toLocaleDateString('ar-EG', { weekday: 'long', day: '2-digit', month: 'long' }); } catch (e) { return ''; } }
+function shiftName(iso) { try { var h = new Date(iso).getHours(); return (h >= 5 && h < 15) ? 'وردية صباحية' : 'وردية مسائية'; } catch (e) { return 'وردية'; } }
 
 function statBox(label, value, small) {
   return '<div class="stat"><span>' + label + '</span><b>' + value + (small ? ' <small>' + small + '</small>' : '') + '</b></div>';
@@ -343,32 +311,35 @@ async function openShift() {
   var mine = shiftOf(all, cur.id);
   var best = bestSeller(mine);
   var total = sumOf(mine);
-  var html = '<div class="shiftbar"><span>الوردية الحالية بدأت <b>' + hhmm(cur.opened_at) + '</b> · ' + ddmm(cur.opened_at) + '</span><span>#' + (jget(LS.seq, {}).n || 0) + ' طلب</span></div>';
+  var html = '<div class="shiftbar"><span><b>' + shiftName(cur.opened_at) + '</b> · ' + dayLabelFull(cur.opened_at) + '</span><span>بدأت ' + hhmm(cur.opened_at) + '</span></div>';
   html += '<div class="stats">' +
     statBox('إجمالي الوردة', money(total), 'ج.م') +
     statBox('عدد الطلبات', mine.length) +
     statBox('متوسط الفاتورة', mine.length ? money(total / mine.length) : 0, 'ج.م') +
-    statBox('كاش', money(sumP(mine, 'cash')), 'ج.م') +
-    statBox('فيزا', money(sumP(mine, 'visa')), 'ج.م') +
+    statBox('نقدي', money(sumPay(mine, 'cash')), 'ج.م') +
+    statBox('فودافون كاش', money(sumPay(mine, 'vodafone')), 'ج.م') +
     statBox('الأكثر مبيعًا', best ? esc(best.name) + ' ×' + best.q : '—') +
     '</div>';
   html += '<button class="bigclose" id="doCloseShift">قفل الوردة وفتح وردية جديدة</button>';
 
   var closed = (list || []).filter(function (s) { return s.status === 'closed'; });
-  html += '<div class="trow" style="margin-bottom:10px"><span style="font-weight:800;color:var(--ink)">ورديات سابقة</span></div>';
+  html += '<div class="trow" style="margin-bottom:10px"><span style="font-weight:800;color:var(--ink)">أرشيف الورديات المقفولة</span></div>';
   if (!closed.length) {
     html += '<div class="daylist"><div class="dayrow"><span class="d">مفيش ورديات مقفولة لسه</span></div></div>';
   } else {
-    html += '<div class="daylist">' + closed.slice(0, 12).map(function (sh) {
+    html += '<div class="daylist">' + closed.slice(0, 20).map(function (sh) {
       var os = shiftOf(all, sh.id);
       var cnt = sh.order_count != null ? sh.order_count : os.length;
       var tot = sh.total != null ? Number(sh.total) : sumOf(os);
-      return '<button class="dayrow" data-shift="' + sh.id + '"><span class="d">' + ddmm(sh.opened_at) + ' · ' + hhmm(sh.opened_at) + ' → ' + (sh.closed_at ? hhmm(sh.closed_at) : '—') +
-        '<span class="n" style="display:block">' + cnt + ' طلب · كاش ' + money(sh.cash_total || 0) + ' · فيزا ' + money(sh.visa_total || 0) + (sh.best_item ? ' · الأكثر: ' + esc(sh.best_item) : '') + '</span></span>' +
+      var cash = sh.cash_total != null ? Number(sh.cash_total) : sumPay(os, 'cash');
+      var vf = sh.visa_total != null ? Number(sh.visa_total) : sumPay(os, 'vodafone');
+      return '<button class="dayrow" data-shift="' + sh.id + '"><span class="d">' + shiftName(sh.opened_at) + ' · ' + dayLabelFull(sh.opened_at) +
+        '<span class="n" style="display:block">' + hhmm(sh.opened_at) + ' → ' + (sh.closed_at ? hhmm(sh.closed_at) : '—') + ' · ' + cnt + ' طلب</span>' +
+        '<span class="n" style="display:block">نقدي ' + money(cash) + ' · فودافون كاش ' + money(vf) + (sh.best_item ? ' · الأكثر: ' + esc(sh.best_item) : '') + '</span></span>' +
         '<span class="t">' + money(tot) + ' ج.م</span></button>' +
         '<div class="suborders" id="shsub-' + sh.id + '" style="display:none">' +
         (os.length ? os.map(function (o) {
-          return '<div><span>#' + o.order_no + ' · ' + hhmm(o.created_at) + ' · ' + (o.payment === 'cash' ? 'كاش' : 'فيزا') + '</span><b>' + money(o.total) + ' ج.م</b></div>';
+          return '<div><span>#' + o.order_no + ' · ' + hhmm(o.created_at) + ' · ' + payName(o.payment) + '</span><b>' + money(o.total) + ' ج.م</b></div>';
         }).join('') : '<div><span>تفاصيل الطلبات مش محمّلة على الجهاز ده</span><b></b></div>') +
         '</div>';
     }).join('') + '</div>';
@@ -380,14 +351,15 @@ async function openShift() {
 async function closeCurrentShift() {
   var all = await allOrders();
   var cur = DB.shift;
+  if (!cur) { toast('مفيش وردية مفتوحة'); return; }
   var mine = shiftOf(all, cur.id);
   var best = bestSeller(mine);
   var totals = {
     count: mine.length, total: sumOf(mine),
-    cash: sumP(mine, 'cash'), visa: sumP(mine, 'visa'),
+    cash: sumPay(mine, 'cash'), visa: sumPay(mine, 'vodafone'),
     best: best ? best.name + ' ×' + best.q : ''
   };
-  if (!confirm('تقفل الوردة؟\n\nإجمالي الوردة: ' + money(totals.total) + ' ج.م في ' + totals.count + ' طلب.\nهتتقفل وتتحفظ في الورديات السابقة، وهتبدأ وردية جديدة من الصفر.')) return;
+  if (!confirm('تقفل ' + shiftName(cur.opened_at) + '؟\n\nإجمالي الوردة: ' + money(totals.total) + ' ج.م في ' + totals.count + ' طلب.\nهتتحفظ في أرشيف الورديات، والكاشير هيبدأ وردية جديدة من الصفر.')) return;
   await DB.closeShift(totals);
   await DB.newShift();
   state.lines = []; state.cat = 'all'; state.q = '';
@@ -427,9 +399,63 @@ async function init() {
   setTimeout(function () { $('#splash').classList.add('gone'); }, 1050);
 }
 
+/* ---------- add item (from cashier) ---------- */
+var newImg = '';
+function downscale(file, cb) {
+  var fr = new FileReader();
+  fr.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var max = 640, w = img.width, h = img.height;
+      if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      var q = 0.82, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 190000 && q > 0.4) { q -= 0.12; out = c.toDataURL('image/jpeg', q); }
+      cb(out);
+    };
+    img.onerror = function () { cb(''); };
+    img.src = fr.result;
+  };
+  fr.onerror = function () { cb(''); };
+  fr.readAsDataURL(file);
+}
+
+function openAddItem() {
+  newImg = '';
+  $('#itName').value = ''; $('#itPrice').value = '';
+  $('#itCat').innerHTML = CATS.map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + '</option>'; }).join('');
+  $('#itPrev').innerHTML = '<div class="prevempty">اختار صورة من المعرض أو الكاميرا (اختياري)</div>';
+  openMask('mItem');
+  setTimeout(function () { $('#itName').focus(); }, 150);
+}
+
+async function saveNewItem() {
+  var name = $('#itName').value.trim();
+  var price = Number($('#itPrice').value || 0);
+  if (!name) { toast('اكتب اسم الصنف'); return; }
+  if (!(price > 0)) { toast('اكتب سعر أكبر من صفر'); return; }
+  var btn = $('#itSave');
+  btn.disabled = true; btn.textContent = 'جاري الحفظ…';
+  var it = { name: name, price: price, cat: $('#itCat').value, img: newImg || 'img/pos-latte.jpg', active: true, sort: (DB.items.length || 0) + 1 };
+  try {
+    await DB.saveItem(it);
+    await DB.loadItems();
+    renderGrid(); renderCart();
+    closeMask('mItem');
+    toast('الصنف اتضاف ✓');
+    window.updateSyncUI();
+  } catch (e) {
+    toast('مش اتضاف، جرب تاني');
+  }
+  btn.disabled = false; btn.textContent = 'حفظ الصنف';
+}
+
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-cat]');
   if (t) { state.cat = t.getAttribute('data-cat'); renderChips(); renderGrid(); return; }
+  var at = e.target.closest('#addTile');
+  if (at) { openAddItem(); return; }
   var it = e.target.closest('.item');
   if (it && !it.disabled) { addItem(it.getAttribute('data-id')); return; }
   var q = e.target.closest('.line [data-act]');
@@ -469,8 +495,16 @@ $('#cashIn') && $('#cashIn').addEventListener('input', updateChange);
 $('#confirmPay').onclick = confirmPay;
 $('#btnPrint').onclick = function () { window.print(); };
 $('#btnNew').onclick = newOrder;
-$('#btnDay').onclick = openDay;
 $('#btnShift').onclick = openShift;
 $('#btnSet').onclick = openSet;
+$('#itSave').onclick = saveNewItem;
+$('#itFile').addEventListener('change', function () {
+  var f = this.files && this.files[0]; if (!f) return;
+  $('#itPrev').innerHTML = '<div class="prevempty">جاري تجهيز الصورة…</div>';
+  downscale(f, function (data) {
+    newImg = data;
+    $('#itPrev').innerHTML = data ? '<img src="' + data + '" alt="" class="previmg">' : '<div class="prevempty">الصورة مش مقروءة، جرب صورة تانية</div>';
+  });
+});
 
 init();

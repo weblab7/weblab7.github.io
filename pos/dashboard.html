@@ -62,6 +62,26 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',syste
 .foot{text-align:center;font-size:10.5px;color:var(--muted);margin-top:18px;font-weight:700;line-height:1.9}
 .empty{color:var(--muted);font-size:12px;text-align:center;padding:22px 0;font-weight:700}
 a.back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--olive-d);font-weight:800;text-decoration:none;background:var(--olive-l);padding:7px 12px;border-radius:999px;margin-top:14px}
+
+.addbtn{width:100%;margin-top:12px;background:var(--olive);color:#f7f2e7;border:0;border-radius:16px;padding:14px;font-family:inherit;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sh)}
+.addbtn svg{width:17px;height:17px}
+.mask{position:fixed;inset:0;background:rgba(20,30,24,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.mask.on{display:flex}
+.sheet{background:var(--card);border-radius:22px;box-shadow:0 30px 80px rgba(20,30,24,.28);width:100%;max-width:480px;max-height:88vh;overflow:auto}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh h3{margin:0;font-size:15px;font-weight:800}
+.sh .x{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.sb{padding:16px 18px 20px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none}
+.btnrow{display:flex;gap:10px;margin-top:16px}
+.btnrow .btn{flex:1;border:0;border-radius:12px;padding:13px 18px;font-family:inherit;font-size:14px;font-weight:800}
+.btn{background:var(--olive);color:#f7f2e7}
+.btn.alt{background:#f1eadd;color:var(--olive-d)}
+.prevempty{font-size:11.5px;color:var(--muted);font-weight:700;background:#fbf8f1;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+.previmg{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.arch .l span{line-height:1.7}
 </style>
 </head>
 <body>
@@ -73,38 +93,50 @@ a.back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var
 
 <div class="wrap">
   <div class="hero">
-    <div class="lab">مبيعات النهارده</div>
-    <div class="big"><span id="todayTotal">0</span><small>ج.م</small></div>
-    <div class="sub"><span>آخر تحديث <b id="stamp">—</b></span><span id="bizName">مطعم چوو</span></div>
+    <div class="lab" id="shiftLab">مبيعات الوردية الحالية</div>
+    <div class="big"><span id="shiftTotal">0</span><small>ج.م</small></div>
+    <div class="sub"><span id="shiftWhen2">—</span><span>آخر تحديث <b id="stamp">—</b></span></div>
   </div>
 
   <div class="grid3">
-    <div class="st"><span>عدد الطلبات</span><b id="todayCount">0</b></div>
+    <div class="st"><span>عدد الطلبات</span><b id="shiftCount">0</b></div>
     <div class="st"><span>متوسط الفاتورة</span><b id="avg">0 <small>ج.م</small></b></div>
     <div class="st"><span>الأكثر مبيعًا</span><b id="best" style="font-size:13px">—</b></div>
   </div>
 
-  <div class="card"><h3>الوردية الحالية <em id="shiftWhen">—</em></h3><div id="shiftNow"></div></div>
+  <button class="addbtn" id="btnAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>صنف جديد</button>
 
-  <div class="card"><h3>الأصناف الأعلى مبيعًا <em>النهارده</em></h3><div id="topItems"></div></div>
+  <div class="card"><h3>تفاصيل الوردية الحالية <em id="shiftBadge">—</em></h3><div id="shiftNow"></div></div>
 
-  <div class="card"><h3>آخر 7 أيام <em>إجمالي المبيعات</em></h3><div class="days" id="days"></div></div>
+  <div class="card"><h3>الأصناف الأعلى مبيعًا <em>الوردية الحالية</em></h3><div id="topItems"></div></div>
 
-  <div class="card"><h3>ورديات سابقة <em>آخر 6</em></h3><div id="shiftList"></div></div>
-
-  <div class="grid3">
-    <div class="st"><span>مبيعات الشهر</span><b id="monthTotal">0 <small>ج.م</small></b></div>
-    <div class="st"><span>طلبات الشهر</span><b id="monthCount">0</b></div>
-    <div class="st"><span>كاش / فيزا</span><b id="split" style="font-size:12.5px">—</b></div>
-  </div>
+  <div class="card"><h3>أرشيف الورديات <em id="archCount">—</em></h3><div id="shiftList"></div></div>
 
   <div class="card"><h3>آخر الطلبات <em>مباشر</em></h3><div class="feed" id="feed"><div class="empty">مفيش طلبات لسه</div></div></div>
 
   <div class="foot">نموذج تجريبي — چوو سيستم · CHOO SYSTEM<br>الأرقام دي تجريبية للعرض فقط</div>
   <div style="text-align:center"><a class="back" href="index.html">← رجوع للكاشير</a></div>
 </div>
-<script src="db.js?v=12"></script>
-<script src="dash.js?v=12"></script>
+
+<div class="mask" id="mItem">
+  <div class="sheet">
+    <div class="sh"><h3>صنف جديد</h3><button class="x" data-close="mItem">×</button></div>
+    <div class="sb">
+      <div class="field"><label>اسم الصنف</label><input id="itName" placeholder="مثال: كبدة إسكندراني" autocomplete="off"></div>
+      <div class="field"><label>السعر (ج.م)</label><input id="itPrice" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+      <div class="field"><label>القسم</label><select id="itCat"></select></div>
+      <div class="field"><label>صورة الصنف</label><input id="itFile" type="file" accept="image/*"></div>
+      <div id="itPrev" style="margin-top:6px"></div>
+      <div class="btnrow">
+        <button class="btn alt" data-close="mItem">إلغاء</button>
+        <button class="btn" id="itSave">حفظ الصنف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="db.js?v=13"></script>
+<script src="dash.js?v=13"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>

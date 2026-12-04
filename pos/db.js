@@ -4,6 +4,18 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 
 const LS = { items: 'wlpos.items', orders: 'wlpos.orders', queue: 'wlpos.queue', set: 'wlpos.settings', seq: 'wlpos.seq' };
 
+/* data epoch — bump this to clear stale local caches on every device */
+const EPOCH = 'choo-clean-2026-12-04';
+(function () {
+  try {
+    if (localStorage.getItem('wlpos.epoch') !== EPOCH) {
+      localStorage.removeItem(LS.orders); localStorage.removeItem(LS.queue);
+      localStorage.removeItem(LS.seq); localStorage.removeItem('wlpos.shift');
+      localStorage.setItem('wlpos.epoch', EPOCH);
+    }
+  } catch (e) { }
+})();
+
 function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 function uid() { return (crypto.randomUUID ? crypto.randomUUID() : 'o' + Date.now() + Math.random().toString(16).slice(2)); }
