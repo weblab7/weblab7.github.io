@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سافوي | قهوة مختصة — النسيم الغربي، الرياض</title>
+<meta name="description" content="سافوي SAVOY — قهوة مختصة وكوكيز في حي النسيم الغربي بالرياض، مفتوح ٢٤ ساعة.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1D17; --panel:#122A22; --panel2:#17342A;
+  --gold:#F2C230; --gold-soft:#E3C878; --ivory:#F7F2E6; --ivory-2:#EFE7D6;
+  --green:#1F4D3A; --muted:#6C7A70; --line:rgba(242,194,48,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:'Tajawal',system-ui,sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden}
+h1,h2,h3,.kufi{font-family:'Reem Kufi',serif;font-weight:600;line-height:1.4}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+.ribbon{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;background:rgba(14,29,23,.94);border-bottom:1px solid var(--line);color:var(--gold-soft);font-size:12.5px;display:flex;justify-content:center;gap:12px;padding:7px 12px}
+.ribbon b{color:var(--ivory);font-weight:500}
+header{position:fixed;inset-block-start:34px;inset-inline:0;z-index:50;transition:.35s}
+header.solid{background:rgba(14,29,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:18px}
+.brand img{height:38px;width:auto}
+nav{display:flex;gap:24px;font-size:14px;color:var(--gold-soft)}
+nav a{transition:.25s;position:relative;padding-block:3px}
+nav a:hover{color:var(--ivory)}
+nav a::after{content:"";position:absolute;inset-block-end:0;inset-inline-start:0;width:0;height:1px;background:var(--gold);transition:.3s}
+nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#12211B;padding:11px 24px;border-radius:2px;font-size:14px;font-weight:700;transition:.25s;border:1px solid var(--gold)}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.outline{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.btn.outline:hover{background:var(--gold);color:#12211B;border-color:var(--gold)}
+.hero{position:relative;padding:160px 0 80px;background:radial-gradient(70% 60% at 15% 0%,rgba(31,77,58,.55),transparent 65%),var(--ink);overflow:hidden}
+.hero::after{content:"";position:absolute;inset-block-end:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.01em}
+h1 .gold{color:var(--gold);display:block}
+h1 .sub{display:block;font-size:clamp(19px,2.4vw,27px);color:var(--ivory);margin-top:10px;font-weight:400}
+.lead{color:#CBD6CF;font-size:16.5px;max-width:46ch;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-size:12.5px;color:var(--gold-soft);border:1px solid var(--line);padding:6px 14px;border-radius:2px;background:rgba(242,194,48,.05)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.heroimg{position:relative}
+.heroimg .frame{border:1px solid var(--line);padding:10px;background:rgba(255,255,255,.02)}
+.heroimg img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.heroimg .badge{position:absolute;inset-block-end:-18px;inset-inline-start:-18px;background:var(--gold);color:#12211B;padding:12px 18px;font-family:'Reem Kufi',serif;font-size:15px;line-height:1.3;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.heroimg .badge small{display:block;font-family:'Tajawal';font-size:11.5px;opacity:.8;font-weight:500}
+section{padding:88px 0}
+.light{background:var(--ivory);color:#16261F}
+.light .eyebrow{color:#8A6D1E}
+.light .eyebrow::before{background:#8A6D1E}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:44px;flex-wrap:wrap}
+.sec-top h2{font-size:clamp(27px,3.6vw,42px)}
+.sec-top p{max-width:46ch;font-size:14.5px;color:var(--muted)}
+.num{font-family:'Reem Kufi',serif;color:var(--gold);font-size:13px;letter-spacing:.2em;display:block;margin-bottom:8px}
+.light .num{color:#A98526}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(22,38,31,.14)}
+.item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px 4px;border-bottom:1px solid rgba(22,38,31,.14);transition:.3s}
+.item:hover{background:rgba(31,77,58,.045)}
+.item .ico{width:64px;height:64px;overflow:hidden;border-radius:50%;border:1px solid rgba(22,38,31,.18)}
+.item .ico img{width:100%;height:100%;object-fit:cover}
+.item h3{font-size:19px;color:#14231C}
+.item .quote{font-size:13px;color:#5C6B62;margin-top:6px;font-style:italic;direction:ltr;text-align:right}
+.item .meter{display:flex;align-items:center;gap:10px;margin-top:10px}
+.bar{flex:1;height:3px;background:rgba(22,38,31,.14);position:relative;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--green);width:0;transition:width 1.2s ease}
+.pct{font-size:12px;color:#3C5348;font-weight:500}
+.note{margin-top:26px;font-size:13px;color:#6B7A71;border-inline-start:2px solid var(--gold);padding-inline-start:14px}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:12px}
+.gallery figure{overflow:hidden;position:relative;border:1px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.gallery figure:hover img{transform:scale(1.06)}
+.g1{grid-column:span 5;grid-row:span 2}
+.g2{grid-column:span 4;grid-row:span 2}
+.g3{grid-column:span 3;grid-row:span 1}
+.g4{grid-column:span 3;grid-row:span 1}
+.g5{grid-column:span 3;grid-row:span 2}
+.g6{grid-column:span 3;grid-row:span 2}
+.g7{grid-column:span 3;grid-row:span 1}
+.g8{grid-column:span 3;grid-row:span 1}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.voice{border-top:2px solid var(--gold);padding-top:20px}
+.voice p{font-size:15px;color:#D6DFD8}
+.voice .who{margin-top:14px;font-size:12px;color:var(--gold-soft);letter-spacing:.12em}
+.info{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows span:first-child{color:var(--gold-soft);font-size:13px;letter-spacing:.06em}
+.rows span:last-child{color:var(--ivory);text-align:left}
+.cta{position:relative;background:linear-gradient(150deg,#1B3D30,#0E1D17 70%);border:1px solid var(--line);padding:56px 40px;text-align:center;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:-40% 30% 40% -10%;background:radial-gradient(closest-side,rgba(242,194,48,.16),transparent)}
+.cta h2{font-size:clamp(26px,3.6vw,40px);position:relative}
+.cta p{color:var(--gold-soft);margin:16px auto 28px;max-width:48ch;position:relative;font-size:15px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:12.5px;color:#8B9A91}
+.frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.frow img{height:22px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .hgrid,.info{grid-template-columns:1fr;gap:34px}
+  .hero{padding:140px 0 64px}
+  .heroimg .badge{inset-inline-start:12px;inset-block-end:-14px}
+  nav{display:none}
+  .items{grid-template-columns:1fr}
+  .voices{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(6,1fr);grid-auto-rows:110px}
+  .g1{grid-column:span 6;grid-row:span 2}
+  .g2{grid-column:span 3;grid-row:span 2}
+  .g3{grid-column:span 3}.g4{grid-column:span 3}.g7{grid-column:span 3}.g8{grid-column:span 3}
+  .g5{grid-column:span 3;grid-row:span 2}.g6{grid-column:span 3;grid-row:span 2}
+  section{padding:64px 0}
+  .cta{padding:34px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><span><b>ويب لاب</b> — نموذج تجريبي · الأسعار أمثلة</span></div>
+
+<header id="hdr">
+  <div class="wrap hrow">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="سافوي قهوة مختصة"></a>
+    <nav>
+      <a href="#items">الأصناف</a>
+      <a href="#gallery">من داخل سافوي</a>
+      <a href="#voices">آراء الزوار</a>
+      <a href="#info">الموقع</a>
+    </nav>
+    <a class="btn" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B3%D8%A7%D9%81%D9%88%D9%8A%20%D9%85%D9%86%20%D9%88%D9%8A%D8%A8%20%D9%84%D8%A7%D8%A8%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="eyebrow reveal">الرياض · النسيم الغربي</div>
+      <h1 class="reveal"><span class="gold">سافوي</span><span class="sub">قهوة مختصة، وكوكيز يتذكرها الزوار.</span></h1>
+      <p class="lead reveal">مقهى صغير في شارع سعد بن أبي وقاص، يقدّم قهوة مختصة بأسعار خفيفة، وآيسد V60 وماتشا وكركديه يتكرر ذكرها في التقييمات. مفتوح ٢٤ ساعة.</p>
+      <div class="chips reveal">
+        <span class="chip">★ ٤.٨ من ١٥٣ تقييم</span>
+        <span class="chip">مفتوح ٢٤ ساعة</span>
+        <span class="chip">خيار يومي بسعر خفيف</span>
+      </div>
+      <div class="actions reveal">
+        <a class="btn" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B3%D8%A7%D9%81%D9%88%D9%8A%20%D9%85%D9%86%20%D9%88%D9%8A%D8%A8%20%D9%84%D8%A7%D8%A8%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+        <a class="btn outline" href="#items">الأصناف الممدوحة</a>
+      </div>
+    </div>
+    <div class="heroimg reveal">
+      <div class="frame"><img src="img/c1.jpg" alt="قهوة وكوكيز من سافوي"></div>
+      <div class="badge">الكوكيز<small>الأكثر ثناءً بين الزوار</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="items" class="light">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <span class="num reveal">٠١ — الأصناف</span>
+        <h2 class="reveal">ما يتحدث عنه الزوار</h2>
+      </div>
+      <p class="reveal">جمعناها من تقييمات الزوار: الأصناف التي تكرر ذكرها، ونسبة الرضا عنها كما وردت.</p>
+    </div>
+    <div class="items" id="itemsGrid"></div>
+    <p class="note reveal">قائمة الأسعار النهائية من الكاشير. هذا نموذج تجريبي، والأسعار المعروضة هنا أمثلة.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <span class="num reveal">٠٢ — المكان</span>
+        <h2 class="reveal">من داخل سافوي</h2>
+      </div>
+      <p class="reveal">لقطات من المقهى: الكوب الأخضر، التحضير، والحلى الذي يجعل الناس يعودون.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g1"><img src="img/c7.jpg" alt="تحضير القهوة"></figure>
+      <figure class="g2"><img src="img/c6.jpg" alt="قطعة تيراميسو"></figure>
+      <figure class="g3"><img src="img/c2.jpg" alt="تشيز البيكان"></figure>
+      <figure class="g4"><img src="img/c8.jpg" alt="وافل ستكس"></figure>
+      <figure class="g5"><img src="img/c5.jpg" alt="الباريستا"></figure>
+      <figure class="g6"><img src="img/c4.jpg" alt="قهوتان مع الورد"></figure>
+      <figure class="g7"><img src="img/c9.jpg" alt="واجهة سافوي"></figure>
+      <figure class="g8"><img src="img/c3.jpg" alt="حلى بالكوب"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="voices" class="light">
+  <div class="wrap">
+    <div class="sec-top">
+      <div>
+        <span class="num reveal">٠٣ — الزوار</span>
+        <h2 class="reveal">بكلامهم</h2>
+      </div>
+      <p class="reveal">مقتطفات من تقييمات حقيقية، بترجمتها.</p>
+    </div>
+    <div class="voices">
+      <div class="voice reveal">
+        <p>«طلبت آيسد V60، وكانت منعشة بشكل يرفع المزاج فعلًا.»</p>
+        <div class="who">زائر · تقييم على قوقل</div>
+      </div>
+      <div class="voice reveal">
+        <p>«الكوكيز عندهم شيء ثاني، صدقًا فيها إدمان.»</p>
+        <div class="who">زائر · تقييم على قوقل</div>
+      </div>
+      <div class="voice reveal">
+        <p>«جربت الماتشا والكركديه، الطعم مضبوط ومنعش جدًا.»</p>
+        <div class="who">زائر · تقييم على قوقل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap info">
+    <div>
+      <span class="num reveal">٠٤ — الموقع</span>
+      <h2 class="reveal" style="font-size:clamp(26px,3.4vw,40px);margin-bottom:22px">نستقبلك في النسيم الغربي</h2>
+      <div class="rows reveal">
+        <div><span>العنوان</span><span>شارع سعد بن أبي وقاص، النسيم الغربي، الرياض ١٤٢٣٥</span></div>
+        <div><span>الهاتف</span><span dir="ltr">+966 53 319 2668</span></div>
+        <div><span>الدوام</span><span>مفتوح ٢٤ ساعة، طوال الأسبوع</span></div>
+        <div><span>الطلب</span><span>عبر واتساب</span></div>
+      </div>
+      <div class="actions reveal">
+        <a class="btn" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B3%D8%A7%D9%81%D9%88%D9%8A%20%D9%85%D9%86%20%D9%88%D9%8A%D8%A8%20%D9%84%D8%A7%D8%A8%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">تواصل واتساب</a>
+        <a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=%D8%B3%D8%A7%D9%81%D9%88%D9%8A+%D9%82%D9%87%D9%88%D8%A9+%D9%85%D8%AE%D8%AA%D8%B5%D8%A9+%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6&query_place_id=ChIJ1YS9LvOpLz4RiloT8ixIhlg" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>
+      </div>
+    </div>
+    <div class="reveal" style="border:1px solid var(--line);padding:10px">
+      <img src="img/c10.jpg" alt="كوكيز سافوي" style="width:100%;aspect-ratio:1;object-fit:cover">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>قهوة مختصة، بلا تعقيد</h2>
+      <p>مرّ علينا في النسيم الغربي، أو راسلنا على واتساب لأي طلب أو استفسار.</p>
+      <a class="btn" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%88%D9%82%D8%B9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B3%D8%A7%D9%81%D9%88%D9%8A%20%D9%85%D9%86%20%D9%88%D9%8A%D8%A8%20%D9%84%D8%A7%D8%A8%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84" target="_blank" rel="noopener">واتساب سافوي</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span style="display:flex;align-items:center;gap:9px"><img src="img/logo.png" alt=""> ويب لاب · نموذج تجريبي — الأسعار أمثلة</span>
+    <span>سافوي SAVOY · قهوة مختصة · الرياض</span>
+  </div>
+</footer>
+
+<script>
+const items = [
+ {n:"كوكيز", d:"الأكثر ثناءً: طرية، وفيها إدمان على كلام الزوار.", pct:90, img:"img/c10.jpg", q:"Their cookies are something else entirely, addictive."},
+ {n:"قهوة مختصة", d:"مذاق متوازن وقيمة ممتازة مقابل السعر.", pct:88, img:"img/c7.jpg", q:"Their coffee is amazing, especially today's coffee."},
+ {n:"آيسد V60", d:"منعش ويُذكر كأفضل طلب بارد عندهم.", pct:83, img:"img/c4.jpg", q:"We ordered the V60 iced, and it's an incredible mood booster."},
+ {n:"وافل", d:"محبوب، خصوصًا وافل ستكس مع الشوكولاتة.", pct:78, img:"img/c8.jpg", q:"I had a cold coffee and a very delicious waffle today."},
+ {n:"ماتشا", d:"طعم مضبوط ومتقن، بحسب الزوار.", pct:75, img:"img/c3.jpg", q:"I tried the matcha and hibiscus; the taste was just right."},
+ {n:"شاي الكركديه", d:"منعش وطعمه متوازن.", pct:74, img:"img/c2.jpg", q:"Very refreshing, the taste was just right."},
+ {n:"شوكولاتة ساخنة", d:"من المشروبات المحبوبة في القائمة.", pct:72, img:"img/c6.jpg", q:"I tried their coffee, matcha, and hot chocolate."},
+ {n:"فرنش توست", d:"طعمه جيد، مع ملاحظة على القوام أحيانًا.", pct:67, img:"img/c1.jpg", q:"The French toast was delicious."}
+];
+const grid=document.getElementById('itemsGrid');
+grid.innerHTML=items.map(i=>`
+  <article class="item reveal">
+    <div class="ico"><img src="${i.img}" alt="${i.n}" loading="lazy"></div>
+    <div>
+      <h3>${i.n}</h3>
+      <div class="quote">${i.q}</div>
+      <div class="meter"><div class="bar"><i data-w="${i.pct}"></i></div><span class="pct">${i.pct}٪ إيجابي</span></div>
+      <div style="font-size:13.5px;color:#4E6157;margin-top:8px">${i.d}</div>
+    </div>
+  </article>`).join('');
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';bio.unobserve(e.target);}})},{threshold:.4});
+document.querySelectorAll('.bar i').forEach(b=>bio.observe(b));
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+</script>
+</body>
+</html>
