@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سيف قهوة مختصة · Saif Coffee — نموذج تصميم من ويب لاب</title>
+<meta name="description" content="سيف قهوة مختصة — جدة، بريمان والصالحية. مفتوح ٢٤ ساعة. نموذج تصميم من ويب لاب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14171D;
+  --ink-2:#1D222B;
+  --sand:#C9C2A9;
+  --bone:#F2EEE4;
+  --white:#FBFAF6;
+  --grey:#8E8F87;
+  --line:rgba(201,194,169,.22);
+  --sans:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --disp:"Amiri",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1040px,92vw);margin-inline:auto}
+
+.ribbon{background:var(--ink);color:#D9D3C2;font-size:11.5px;padding:7px 12px;text-align:center}
+.ribbon b{color:var(--sand)}
+
+header{position:sticky;top:0;z-index:50;background:rgba(242,238,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(20,23,29,.10)}
+.head{display:flex;align-items:center;gap:12px;padding:9px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:30px;height:auto}
+.brand .nm{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--grey);margin-top:3px}
+nav{margin-inline-start:auto;display:none;gap:20px;font-size:13.5px;color:#4A4D45}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:2px;padding:12px 20px;font-weight:700;font-size:13.5px;border:1px solid transparent;transition:.16s}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn-ink{background:var(--ink);color:var(--bone)}
+.btn-line{border-color:rgba(20,23,29,.22);color:var(--ink)}
+.btn-sand{background:var(--sand);color:var(--ink)}
+.head .btn-ink{margin-inline-start:auto;padding:9px 14px;font-size:12.5px}
+@media(min-width:880px){nav{display:flex}.head .btn-ink{margin-inline-start:0}}
+
+/* hero */
+.hero{background:var(--ink);color:var(--bone);padding:34px 0 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-start:-10%;top:-30%;width:60%;height:120%;background:radial-gradient(circle,rgba(201,194,169,.10),transparent 65%)}
+.hero-grid{display:grid;gap:20px;position:relative}
+.hero .mark{width:104px;opacity:.95}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,10vw,58px);line-height:1.15;margin:12px 0 8px}
+.hero h1 span{display:block;font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.34em;color:var(--sand);margin-top:10px}
+.hero p{margin:0 0 18px;font-size:14px;line-height:1.85;color:#B9B7AB;max-width:38ch}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:11.5px;color:var(--sand);letter-spacing:.06em}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-meta i{width:5px;height:5px;background:var(--sand);border-radius:50%;display:inline-block}
+.hero-cta{display:flex;gap:9px;flex-wrap:wrap;padding-bottom:26px}
+.hero-cta .btn{border-radius:2px}
+.hero-shots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero-shots figure{margin:0;overflow:hidden;position:relative}
+.hero-shots img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.hero-shots figcaption{position:absolute;inset-inline-start:8px;bottom:8px;font-size:9.5px;letter-spacing:.16em;color:var(--bone);background:rgba(20,23,29,.6);padding:3px 7px}
+@media(min-width:880px){
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding-bottom:30px}
+  .hero-shots{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+}
+
+/* strip of facts */
+.facts{background:var(--sand);color:var(--ink)}
+.facts .row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:11px 0;font-size:11.5px;letter-spacing:.1em}
+.facts b{font-weight:700}
+
+section{padding:40px 0}
+.kicker{font-size:10.5px;letter-spacing:.28em;color:var(--grey);margin-bottom:8px}
+h2{margin:0 0 8px;font-family:var(--disp);font-weight:700;font-size:clamp(24px,6vw,34px);line-height:1.25}
+.lead{margin:0 0 20px;color:#55584F;font-size:13.5px;line-height:1.85;max-width:54ch}
+
+/* menu */
+.menu{display:grid;gap:12px}
+@media(min-width:820px){.menu{grid-template-columns:1fr 1fr;align-items:start}}
+.blk{border-top:2px solid var(--ink);padding-top:10px}
+.blk h3{margin:0 0 8px;font-family:var(--disp);font-size:20px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.blk h3 small{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--grey);font-weight:400}
+.mi{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted rgba(20,23,29,.18);font-size:13.5px}
+.mi .n{font-weight:500}
+.mi .l{flex:1;border-bottom:1px dotted rgba(20,23,29,.16);transform:translateY(-4px)}
+.mi .p{font-weight:700;font-size:13px;white-space:nowrap}
+.mi .p small{font-weight:400;font-size:10px;color:var(--grey);margin-inline-start:2px}
+.note{margin-top:14px;font-size:11px;color:var(--grey);line-height:1.7}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:3px;background:#fff}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:20px 9px 8px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(to top,rgba(20,23,29,.8),transparent)}
+.gal figcaption span{color:var(--sand);margin-inline-start:4px;font-weight:400}
+
+/* branch + pitch */
+.split{display:grid;gap:12px}
+@media(min-width:820px){.split{grid-template-columns:1fr 1fr}}
+.card{background:var(--white);border:1px solid rgba(20,23,29,.10);padding:20px}
+.card.dark{background:var(--ink);color:var(--bone);border-color:transparent}
+.card h3{margin:0 0 6px;font-family:var(--disp);font-size:22px}
+.card p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#5C5F56}
+.card.dark p{color:#B4B2A6}
+.spec{display:flex;gap:9px;align-items:center;font-size:12.5px;margin-bottom:7px}
+.spec b{font-size:9.5px;letter-spacing:.14em;background:var(--sand);color:var(--ink);padding:2px 6px;border-radius:2px}
+.why{display:grid;gap:10px;margin-top:14px}
+@media(min-width:760px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{border-top:1px solid var(--line);padding-top:10px}
+.why b{display:block;font-size:14px;margin-bottom:4px;color:var(--bone)}
+.why p{font-size:12.5px;color:#A9A79B;margin:0;line-height:1.75}
+
+/* order */
+.order{background:var(--sand);color:var(--ink);padding:32px 20px;text-align:center}
+.order h2{margin-bottom:8px}
+.order p{margin:0 0 18px;font-size:13.5px;color:#4A4D45}
+.order .btn{background:var(--ink);color:var(--bone);padding:14px 26px}
+
+footer{background:var(--ink);color:#B4B2A6;padding:26px 0 92px}
+.foot{display:flex;flex-direction:column;gap:12px}
+.foot .brand .nm{color:var(--bone)}
+
+footer p{margin:0;font-size:11px;line-height:1.8;color:#9A988D;max-width:60ch}
+footer .meta{font-size:9.5px;letter-spacing:.22em;color:#7E7C73}
+@media(min-width:760px){.foot{flex-direction:row;justify-content:space-between;align-items:center}}
+
+.fab{position:fixed;inset-inline-start:14px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 26px rgba(37,211,102,.38)}
+.fab svg{width:27px;height:27px;fill:#fff}
+
+html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><b>ويب لاب</b> · نموذج تصميم تجريبي · الأسعار أمثلة للعرض فقط</div>
+
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top">
+      <img src="img/logo.png" alt="شعار سيف قهوة مختصة" width="30" height="30">
+      <span><span class="nm">سيف</span><small>SAIF COFFEE · JEDDAH</small></span>
+    </a>
+    <nav>
+      <a href="#menu">المنيو</a>
+      <a href="#gallery">الأصناف</a>
+      <a href="#branch">الفروع</a>
+    </nav>
+    <a class="btn btn-ink" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20%D9%82%D9%87%D9%88%D8%A9" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+      اطلب على واتساب
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <img class="mark" src="img/logo-light.png" alt="سيف" width="104" height="104">
+        <h1>قهوة مختصة<span>SAIF COFFEE · JEDDAH · OPEN 24H</span></h1>
+        <p>سيف قهوة مختصة — بريمان والصالحية في جدة. مفتوح ٢٤ ساعة، ومنيو كامل على جوالك مع الطلب على واتساب.</p>
+        <div class="hero-meta">
+          <span><i></i> مفتوح ٢٤ ساعة</span>
+          <span><i></i> فرعين في جدة</span>
+          <span><i></i> قهوة اليوم · V60 · حلويات</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-sand" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20%D9%82%D9%87%D9%88%D8%A9" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn btn-line" style="border-color:rgba(242,238,228,.35);color:var(--bone)" href="#menu">شوف المنيو</a>
+        </div>
+      </div>
+      <div class="hero-shots reveal">
+        <figure><img src="img/store.jpg" alt="واجهة فرع سيف قهوة" width="600" height="750"><figcaption>OUR PLACE</figcaption></figure>
+        <figure><img src="img/spanish-latte.jpg" alt="سبانيش لاتيه من سيف" width="600" height="750"><figcaption>SPANISH LATTE</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap row">
+      <span><b>٢٤ ساعة</b> مفتوح كل يوم</span>
+      <span><b>بريمان</b> · الصالحية · جدة</span>
+      <span><b>QR</b> منيو إلكتروني</span>
+      <span><b>واتساب</b> طلب مباشر</span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">MENU · المنيو</div>
+        <h2>المنيو كامل، بالأسعار</h2>
+        <p class="lead">نفس منيو سيف، بس إلكتروني: العميل يفتحه من QR على الطاولة أو من واتساب، ويطلب من جواله.</p>
+      </div>
+      <div class="menu">
+        <div class="blk reveal">
+          <h3>القهوة الساخنة <small>HOT</small></h3>
+          <div class="mi"><span class="n">إسبريسو</span><span class="l"></span><span class="p">5<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كورتادو</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كابتشينو</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">فلات وايت</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">لاتيه</span><span class="l"></span><span class="p">8<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">أمريكانو</span><span class="l"></span><span class="p">9<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">موكا</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">قهوة تركية</span><span class="l"></span><span class="p">5<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">قهوة سعودية</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">هوت شوكلت</span><span class="l"></span><span class="p">12<small>ر.س</small></span></div>
+        </div>
+
+        <div class="blk reveal">
+          <h3>المشروبات الباردة <small>ICE</small></h3>
+          <div class="mi"><span class="n">آيس لاتيه</span><span class="l"></span><span class="p">8<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">آيس سبانيش لاتيه</span><span class="l"></span><span class="p">9<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">آيس موكا</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">آيس وايت موكا</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">آيس ماتشا</span><span class="l"></span><span class="p">12<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كركديه</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كركديه ١ لتر</span><span class="l"></span><span class="p">15<small>ر.س</small></span></div>
+        </div>
+
+        <div class="blk reveal">
+          <h3>القهوة المقطرة <small>V60</small></h3>
+          <div class="mi"><span class="n">V60 إثيوبيا كورما حار</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 إثيوبيا كورما بارد</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 كولومبيا حار</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 كولومبيا بارد</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 أوغندا حار</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 أوغندا بارد</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 خوخ كولومبي حار</span><span class="l"></span><span class="p">14<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 خوخ كولومبي بارد</span><span class="l"></span><span class="p">14<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">V60 هارز حار / بارد</span><span class="l"></span><span class="p">14<small>ر.س</small></span></div>
+        </div>
+
+        <div class="blk reveal">
+          <h3>قهوة اليوم <small>COFFEE OF THE DAY</small></h3>
+          <div class="mi"><span class="n">أوغندا حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كولومبيا حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">إثيوبيا كورما حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">جواتيمالا حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كولد برو</span><span class="l"></span><span class="p">12<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">قهوة اليوم ١ لتر</span><span class="l"></span><span class="p">15<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">قهوة اليوم ٢ لتر</span><span class="l"></span><span class="p">20<small>ر.س</small></span></div>
+        </div>
+
+        <div class="blk reveal">
+          <h3>الحلويات <small>SWEETS</small></h3>
+          <div class="mi"><span class="n">كوكيز</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">إنجلش كيك</span><span class="l"></span><span class="p">9<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">بودنغ شوكولاتة</span><span class="l"></span><span class="p">11<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">ملتيدا</span><span class="l"></span><span class="p">12<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">بسبوسة</span><span class="l"></span><span class="p">12<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">ميلك كيك مانجو</span><span class="l"></span><span class="p">14<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كيك فول سوداني</span><span class="l"></span><span class="p">14<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">تيراميسو</span><span class="l"></span><span class="p">15<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">دولسي كيك</span><span class="l"></span><span class="p">15<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">تشيز كيك</span><span class="l"></span><span class="p">16<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">هوني كيك</span><span class="l"></span><span class="p">16<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">لندن كيك</span><span class="l"></span><span class="p">16<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">ترافل باشن فروت مانجو</span><span class="l"></span><span class="p">16<small>ر.س</small></span></div>
+        </div>
+
+        <div class="blk reveal">
+          <h3>المخبوزات <small>BAKERS</small></h3>
+          <div class="mi"><span class="n">دوناتس</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">كرواسون جبن</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">خلية سينبون</span><span class="l"></span><span class="p">19<small>ر.س</small></span></div>
+          <div class="mi"><span class="n">خلية بيكان</span><span class="l"></span><span class="p">22<small>ر.س</small></span></div>
+        </div>
+      </div>
+      <p class="note reveal">الأسعار والأصناف في هذا النموذج مأخوذة من منيو سيف كعرض للفكرة، والمنيو النهائي يتحدد من الكافيه.</p>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">FROM SAIF</div>
+        <h2>من أصناف سيف</h2>
+      </div>
+      <div class="gal">
+        <figure class="reveal"><img src="img/spanish-latte.jpg" alt="سبانيش لاتيه" loading="lazy"><figcaption>سبانيش لاتيه <span>9 ر.س</span></figcaption></figure>
+        <figure class="reveal"><img src="img/mango-cake.jpg" alt="ميلك كيك مانجو" loading="lazy"><figcaption>ميلك كيك مانجو <span>14 ر.س</span></figcaption></figure>
+        <figure class="reveal"><img src="img/cinnabon.jpg" alt="خلية سينبون" loading="lazy"><figcaption>خلية سينبون <span>19 ر.س</span></figcaption></figure>
+        <figure class="reveal"><img src="img/frenchtoast.jpg" alt="فرنش توست" loading="lazy"><figcaption>فرنش توست <span>18 ر.س</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="branch" style="padding-top:0">
+    <div class="wrap split">
+      <div class="card reveal">
+        <h3>الفروع</h3>
+        <p>فرعين في جدة، مفتوحين ٢٤ ساعة.</p>
+        <div class="spec"><b>01</b> بريمان — شارع حيدة بن معاوية</div>
+        <div class="spec"><b>02</b> الصالحية — جدة</div>
+        <div class="spec"><b>24H</b> مفتوح طول اليوم</div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-ink" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20-%20%D8%A8%D8%B1%D9%8A%D9%85%D8%A7%D9%86" target="_blank" rel="noopener">اطلب من بريمان</a>
+          <a class="btn btn-line" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20-%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب من الصالحية</a>
+        </div>
+      </div>
+      <div class="card dark reveal">
+        <h3>ليش موقع خاص؟</h3>
+        <p>بدل ما الطلب يمر على تطبيقات التوصيل بنسبة، الموقع يخلي العميل يطلب منك مباشرة.</p>
+        <div class="why">
+          <div><b>منيو إلكتروني</b><p>تغيّر السعر أو الصنف في دقيقة، والعميل يشوف النسخة الجديدة على طول.</p></div>
+          <div><b>الأوردر على واتساب</b><p>الطلب يوصل على واتساب الفرع مباشرة، بدون عمولة.</p></div>
+          <div><b>QR لكل فرع</b><p>ملصق على الطاولة يفتح منيو الفرع والطلب بضغطة.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="order reveal">
+        <h2>اطلب قهوتك الآن</h2>
+        <p>سيف مفتوح ٢٤ ساعة — اختار من المنيو وأرسل الطلب على واتساب.</p>
+        <a class="btn" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20%D9%82%D9%87%D9%88%D8%A9" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <img src="img/logo-light.png" alt="سيف" width="26" height="26">
+      <span><span class="nm">سيف</span><small>SAIF COFFEE</small></span>
+    </div>
+    <p>هذا الموقع نموذج تصميم من ويب لاب، وليس الموقع الرسمي للكافيه. الاسم والفروع تعرض الفكرة فقط، والأسعار أمثلة للعرض.</p>
+    <p class="meta">ويب لاب · WEBLAB</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201008119151?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%B3%D9%8A%D9%81%20%D9%82%D9%87%D9%88%D8%A9" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+</a>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
