@@ -3,37 +3,22 @@ var CATS=[['all','الكل','#0b1f4a'],['tee','تيشيرتات','#2563eb'],['ho
 var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
 var BG={tee:'#e3ecff',hood:'#efe7ff',pants:'#dcf5f1',dress:'#fde4f0',shoe:'#ffe9d9',acc:'#fff1d0'};
 var P=[
-{id:'p1',n:'تيشيرت قطن أبيض',p:350,c:'tee',t:'tee',col:'#f8fafc'},
-{id:'p2',n:'بولو كحلي',p:480,c:'tee',t:'polo',col:'#1e3a8a'},
-{id:'p3',n:'تيشيرت أخضر زيتي',p:390,c:'tee',t:'tee',col:'#4d7c5b'},
-{id:'p4',n:'هودي رمادي',p:950,c:'hood',t:'hood',col:'#94a3b8'},
-{id:'p5',n:'جاكيت جينز',p:1250,c:'hood',t:'jacket',col:'#5b8fd1'},
-{id:'p6',n:'هودي بنفسجي',p:980,c:'hood',t:'hood',col:'#7c3aed'},
-{id:'p7',n:'جينز أزرق',p:899,c:'pants',t:'jeans',col:'#2f5fa8'},
-{id:'p8',n:'بنطلون كحلي',p:750,c:'pants',t:'jeans',col:'#1f2a44'},
-{id:'p9',n:'فستان وردي',p:980,c:'dress',t:'dress',col:'#ec6fa6'},
-{id:'p10',n:'فستان أسود',p:1100,c:'dress',t:'dress',col:'#1f2937'},
-{id:'p11',n:'سنيكرز أبيض',p:1450,c:'shoe',t:'shoe',col:'#f1f5f9'},
-{id:'p12',n:'سنيكرز برتقالي',p:1350,c:'shoe',t:'shoe',col:'#f97316'},
-{id:'p13',n:'كاب أسود',p:250,c:'acc',t:'cap',col:'#111827'},
-{id:'p14',n:'شنطة جلد',p:780,c:'acc',t:'bag',col:'#a0652d'}];
+{id:'p1',n:'تيشيرت قطن أبيض',p:350,c:'tee',img:'tee-white'},
+{id:'p2',n:'بولو أبيض',p:480,c:'tee',img:'polo-white'},
+{id:'p3',n:'قميص أخضر',p:390,c:'tee',img:'tee-green'},
+{id:'p4',n:'هودي أبيض',p:950,c:'hood',img:'hoodie-white'},
+{id:'p5',n:'هودي أسود',p:980,c:'hood',img:'hoodie-black'},
+{id:'p6',n:'جاكيت جينز',p:1250,c:'hood',img:'jacket-denim'},
+{id:'p7',n:'جينز أزرق',p:899,c:'pants',img:'jeans-blue'},
+{id:'p8',n:'بنطلون بيج',p:750,c:'pants',img:'pants-beige'},
+{id:'p9',n:'فستان أسود',p:1100,c:'dress',img:'dress-black'},
+{id:'p10',n:'فستان أحمر',p:980,c:'dress',img:'dress-red'},
+{id:'p11',n:'سنيكرز أبيض',p:1450,c:'shoe',img:'sneaker-white'},
+{id:'p12',n:'سنيكرز أزرق',p:1350,c:'shoe',img:'sneaker-blue'},
+{id:'p13',n:'كابات',p:250,c:'acc',img:'caps'},
+{id:'p14',n:'شنطة جلد',p:780,c:'acc',img:'bag-leather'}];
 function pid(id){return P.filter(function(x){return x.id===id})[0]}
-function shade(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(v){return Math.max(0,Math.min(255,Math.round(v+(a<0?v*a:(255-v)*a))))}return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1)}
-function art(t,c){var d=shade(c,-.18),l=shade(c,.22),k=shade(c,-.32),s='';
-var gid='g'+Math.random().toString(36).slice(2,7);
-var defs='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+l+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient></defs>';
-var F='fill="url(#'+gid+')"';
-if(t==='tee')s='<path '+F+' d="M62 30l24-9q14 14 28 0l24 9 32 32-22 20-12-10v100H64V72L52 82 30 62z"/><path d="M86 21q14 14 28 0" fill="none" stroke="'+k+'" stroke-width="3"/><path d="M64 150h72" stroke="'+d+'" stroke-width="2" opacity=".5"/>';
-else if(t==='polo')s='<path '+F+' d="M62 30l24-9 14 10 14-10 24 9 32 32-22 20-12-10v100H64V72L52 82 30 62z"/><path d="M86 21l14 20 14-20-8-6-6 8-6-8z" fill="#fff" opacity=".92"/><path d="M100 41v36" stroke="'+k+'" stroke-width="3"/><circle cx="100" cy="52" r="2.4" fill="#fff"/><circle cx="100" cy="64" r="2.4" fill="#fff"/>';
-else if(t==='hood')s='<path '+F+' d="M58 40l26-14q16 10 32 0l26 14 30 62-22 14-6-12v66H56v-66l-6 12-22-14z"/><path d="M84 26q16 26 32 0q-2-16-16-16T84 26z" fill="'+d+'"/><path d="M84 26q16 20 32 0" fill="none" stroke="'+k+'" stroke-width="3"/><path d="M72 128h56l8 30H64z" fill="'+d+'" opacity=".55"/><path d="M96 44v24M104 44v24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
-else if(t==='jacket')s='<path '+F+' d="M56 34l26-12 18 14 18-14 26 12 30 66-22 14-6-12v68H54v-68l-6 12-22-14z"/><path d="M100 36v132" stroke="'+k+'" stroke-width="3"/><rect x="66" y="92" width="24" height="26" rx="3" fill="none" stroke="'+k+'" stroke-width="2.4"/><rect x="110" y="92" width="24" height="26" rx="3" fill="none" stroke="'+k+'" stroke-width="2.4"/><circle cx="100" cy="64" r="2.6" fill="#fcd34d"/><circle cx="100" cy="100" r="2.6" fill="#fcd34d"/><circle cx="100" cy="136" r="2.6" fill="#fcd34d"/><path d="M82 22l18 22 18-22" fill="none" stroke="'+k+'" stroke-width="3"/>';
-else if(t==='jeans')s='<path '+F+' d="M62 20h76l10 160h-40l-8-92-8 92H52z"/><rect x="62" y="20" width="76" height="12" fill="'+k+'" opacity=".55"/><path d="M100 32v56" stroke="'+k+'" stroke-width="2.4"/><path d="M68 40q10 4 14 18" fill="none" stroke="#fcd34d" stroke-width="2" opacity=".85"/><path d="M132 40q-10 4-14 18" fill="none" stroke="#fcd34d" stroke-width="2" opacity=".85"/>';
-else if(t==='dress')s='<path '+F+' d="M78 18l10 22h24l10-22 10 6-8 36 26 124H50l26-124-8-36z"/><path d="M82 70h36" stroke="'+k+'" stroke-width="3"/><path d="M88 40q12 14 24 0" fill="none" stroke="'+k+'" stroke-width="2.4"/><path d="M76 120q24 14 48 0" fill="none" stroke="'+k+'" stroke-width="2" opacity=".5"/>';
-else if(t==='shoe')s='<path '+F+' d="M24 128q2-30 14-34l26-4q10-26 28-14 8 14 26 22 30 8 52 22 6 4 4 14H28q-4 0-4-6z"/><path d="M24 142h156v10q0 8-8 8H34q-10 0-10-10z" fill="'+(c==='#f1f5f9'?'#cbd5e1':'#fff')+'"/><path d="M70 92l30 28M84 80l30 28" stroke="'+k+'" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M38 128q30-10 70 4" fill="none" stroke="'+k+'" stroke-width="2.4" opacity=".5"/>';
-else if(t==='cap')s='<path '+F+' d="M44 120q0-70 62-70 54 0 54 70z"/><path d="M110 118q50-6 78 12-16 14-78 4z" fill="'+d+'"/><path d="M106 50v68" stroke="'+k+'" stroke-width="2.4" opacity=".6"/><circle cx="104" cy="50" r="4" fill="'+k+'"/>';
-else if(t==='bag')s='<path d="M72 74q0-38 28-38t28 38" fill="none" stroke="'+k+'" stroke-width="9" stroke-linecap="round"/><rect x="40" y="70" width="120" height="92" rx="16" '+F+'/><path d="M40 98h120" stroke="'+k+'" stroke-width="3" opacity=".6"/><rect x="90" y="92" width="20" height="16" rx="4" fill="#fcd34d"/>';
-return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+defs+s+'</svg>'}
-function thumb(p){return '<span class="thumb" style="background:'+BG[p.c]+'">'+art(p.t,p.col)+'</span>'}
+function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg" alt="" loading="lazy">'}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
