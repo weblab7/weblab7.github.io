@@ -199,7 +199,7 @@
       ? '<div><span>خصم</span><span>-' + money(order.discount) + '</span></div>' : '';
     var pay = order.payment === 'wallet' ? 'فودافون كاش' : 'كاش';
     return '' +
-      '<div class="r-head"><strong>' + esc(brandName()) + '</strong><span>CHOO SYSTEM</span></div>' +
+      '<div class="r-head"><strong>' + esc(brandName()) + '</strong><span>فاتورة</span></div>' +
       '<div class="r-meta"><span>فاتورة رقم #' + order.order_no + '</span><span>' + fmtDate(order.created_at) + ' — ' + fmtTime(order.created_at) + '</span></div>' +
       '<table><thead><tr><th>الصنف</th><th class="n">عدد</th><th class="n">الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="r-tot">' +
