@@ -1,43 +1,18 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f4a"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="shop.css?v=14"><title>كاشير محل الملابس</title></head><body>
-<script src="shop.js?v=14"></script>
-<script>document.write(topbar('كاشير محل الملابس · ويب لاب'))</script>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f4a"><meta name="robots" content="noindex">
+<title>كاشير بوتيك تريند</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if(window.matchMedia('(max-width:719px)').matches){location.replace('owner/')}</script>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="cashier.css?v=1"></head><body>
+<header class="top">
+ <img class="logo" src="icons/icon-192.png" alt=""><div class="bn"><b>بوتيك تريند</b><span>كاشير المحل</span></div>
+ <div class="shiftbar"><div class="si"><span>الوردية</span><b id="shState">مقفولة</b></div><div class="si"><span>فواتير</span><b id="shN">0</b></div><div class="si"><span>إجمالي</span><b id="shT">0</b></div><button class="gb" id="shBtn">قفل الوردية</button></div>
+ <div class="tr"><button class="inst" id="instBtn" hidden>تثبيت على الكمبيوتر</button><div class="pill" id="net"><i></i><span>متصل</span></div><div class="clk" id="clk">--:--</div></div>
+</header>
 <div class="pg"><div class="till">
-<div><input class="search" id="q" placeholder="ابحث عن صنف…" autocomplete="off"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
-<div class="cartwrap"><div class="cart" id="cartbox"></div></div>
+ <div><input class="search" id="q" placeholder="ابحث عن صنف…" autocomplete="off"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+ <div class="cartwrap"><div class="cart" id="cartbox"></div></div>
 </div></div>
-<button class="bar" id="bar"><span id="barc">السلة</span><b id="bart">0 ج.م</b></button>
-<div class="mask" id="mCart"><div class="sheet"><div class="cart" id="cartbox2" style="border:0;border-radius:24px 24px 0 0;box-shadow:none"></div></div></div>
-<div class="mask mid" id="mRc"><div class="sheet" id="rcpt"><div class="rc" id="rcbody"></div></div></div>
-<script>document.write(nav('t'))</script>
-<script>
-var cat='all',q='',cart={};
-function cnt(){var n=0;for(var k in cart)n+=cart[k];return n}
-function totals(){var s=0;for(var k in cart)s+=pid(k).p*cart[k];var d=s>=2000?Math.round(s*.1):0;return {s:s,d:d,t:s-d}}
-function chips(){document.getElementById('chips').innerHTML=CATS.map(function(c){return '<button class="chip'+(cat===c[0]?' on':'')+'" style="'+(cat===c[0]?'background:'+c[2]:'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'}).join('')}
-function grid(){var a=P.filter(function(p){return (cat==='all'||p.c===cat)&&(!q||p.n.indexOf(q)>-1)});
- document.getElementById('grid').innerHTML=a.map(function(p){var cn=CATS.filter(function(c){return c[0]===p.c})[0];return '<button class="prod'+(cart[p.id]?' in':'')+'" data-p="'+p.id+'"><div class="art" style="background:'+BG[p.c]+'"><img class="ph" src="img/'+p.img+'.jpg?v=14" alt="'+p.n+'" loading="lazy"><span class="tg" style="background:'+cn[2]+'">'+cn[1]+'</span><span class="qn">'+(cart[p.id]||'')+'</span></div><div class="b"><div class="n">'+p.n+'</div><div class="m"><span class="p">'+fmt(p.p)+' <small>ج.م</small></span><span class="add">+</span></div></div></button>'}).join('')||'<div class="empty" style="grid-column:1/-1">مفيش أصناف بالاسم ده</div>'}
-function cartHtml(){var t=totals(),keys=Object.keys(cart),n=cnt();
- return '<div class="hd"><div><b>الفاتورة الحالية</b><br><span>'+n+' قطعة</span></div><span>'+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})+'</span></div>'+
- '<div class="lines">'+(keys.length?keys.map(function(k){var p=pid(k);return '<div class="ln">'+thumb(p)+'<div class="i"><b>'+p.n+'</b><span>'+fmt(p.p)+' ج.م</span></div><div class="qty"><button data-m="'+k+'">−</button><b>'+cart[k]+'</b><button data-a="'+k+'">+</button></div><div class="s">'+fmt(p.p*cart[k])+'</div></div>'}).join(''):'<div class="empty">اضغط على أي صنف عشان يتضاف للفاتورة</div>')+'</div>'+
- '<div class="tot"><div class="r"><span>المجموع</span><span>'+fmt(t.s)+' ج.م</span></div><div class="r"><span>خصم ١٠٪ فوق ٢٠٠٠ ج.م</span><span>'+(t.d?'− '+fmt(t.d)+' ج.م':'—')+'</span></div><div class="g"><span>الإجمالي</span><b>'+fmt(t.t)+' <small>ج.م</small></b></div></div>'+
- '<div class="pay"><button class="c" data-pay="cash"'+(n?'':' disabled')+'>نقدي</button><button class="v" data-pay="vodafone"'+(n?'':' disabled')+'>فودافون كاش</button><button class="z" data-pay="visa"'+(n?'':' disabled')+'>فيزا</button></div>'}
-function render(){grid();var h=cartHtml();document.getElementById('cartbox').innerHTML=h;document.getElementById('cartbox2').innerHTML=h;var t=totals(),n=cnt();document.getElementById('barc').textContent=n?('السلة · '+n+' قطعة'):'السلة فاضية';document.getElementById('bart').textContent=fmt(t.t)+' ج.م'}
-function add(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
-function checkout(py){var t=totals(),sh=openShift(),all=orders(),mine=all.filter(function(o){return o.shift_id===sh.id});
- var o={id:'o'+Date.now(),no:mine.length+1,created_at:new Date().toISOString(),total:t.t,subtotal:t.s,discount:t.d,payment:py,shift_id:sh.id,lines:Object.keys(cart).map(function(k){var p=pid(k);return {id:k,name:p.n,price:p.p,qty:cart[k]}})};
- all.push(o);js('wlshop.orders',all);cart={};render();document.getElementById('mCart').classList.remove('on');
- document.getElementById('rcbody').innerHTML='<h2>فاتورة #'+o.no+'</h2><div class="sub">بوتيك تريند · '+new Date(o.created_at).toLocaleString('ar-EG')+'</div>'+o.lines.map(function(l){return '<div class="rw"><span>'+l.name+' × '+l.qty+'</span><span>'+fmt(l.price*l.qty)+'</span></div>'}).join('')+(o.discount?'<div class="rw"><span>خصم</span><span>− '+fmt(o.discount)+'</span></div>':'')+'<div class="rt"><span>الإجمالي</span><span>'+fmt(o.total)+' ج.م</span></div><div class="rw"><span>الدفع</span><span>'+pname(py)+'</span></div><div class="ok">تم تسجيل البيعة في الوردية</div><div class="btns"><button class="b2" id="rnew">فاتورة جديدة</button><button class="b1" id="rprint">طباعة الفاتورة</button></div>';
- document.getElementById('mRc').classList.add('on')}
-document.addEventListener('click',function(e){var t;
- if(t=e.target.closest('[data-c]')){cat=t.dataset.c;chips();grid();return}
- if(t=e.target.closest('[data-p]')){add(t.dataset.p,1);return}
- if(t=e.target.closest('[data-a]')){add(t.dataset.a,1);return}
- if(t=e.target.closest('[data-m]')){add(t.dataset.m,-1);return}
- if(t=e.target.closest('[data-pay]')){checkout(t.dataset.pay);return}
- if(e.target.closest('#bar')){document.getElementById('mCart').classList.add('on');return}
- if(e.target.id==='mCart'){e.target.classList.remove('on');return}
- if(e.target.closest('#rnew')){document.getElementById('mRc').classList.remove('on');return}
- if(e.target.closest('#rprint')){window.print();return}});
-document.getElementById('q').oninput=function(){q=this.value.trim();grid()};
-chips();render();
-</script></body></html>
+<div class="mask" id="mRc"><div class="sheet" id="rcpt"><div class="rc" id="rcbody"></div></div></div>
+<div class="mask" id="mSh"><div class="sheet small"><div class="rc" id="shbody"></div></div></div>
+<script src="catalog.js?v=1"></script><script src="store.js?v=1"></script><script src="cashier.js?v=1"></script>
+</body></html>
