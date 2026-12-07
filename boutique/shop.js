@@ -5,7 +5,7 @@ var BG={tee:'#e3ecff',hood:'#efe7ff',pants:'#dcf5f1',dress:'#fde4f0',shoe:'#ffe9
 var P=[
 {id:'p1',n:'تيشيرت قطن أبيض',p:350,c:'tee',img:'tee-white'},
 {id:'p2',n:'بولو أبيض',p:480,c:'tee',img:'polo-white'},
-{id:'p3',n:'قميص أخضر',p:390,c:'tee',img:'tee-green'},
+{id:'p3',n:'تيشيرت أخضر',p:390,c:'tee',img:'tee-green'},
 {id:'p4',n:'هودي أبيض',p:950,c:'hood',img:'hoodie-white'},
 {id:'p5',n:'جاكيت أسود',p:980,c:'hood',img:'hoodie-black'},
 {id:'p6',n:'جاكيت جينز',p:1250,c:'hood',img:'jacket-denim'},
@@ -18,7 +18,7 @@ var P=[
 {id:'p13',n:'كابات',p:250,c:'acc',img:'caps'},
 {id:'p14',n:'شنطة جلد',p:780,c:'acc',img:'bag-leather'}];
 function pid(id){return P.filter(function(x){return x.id===id})[0]}
-function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg?v=7" alt="" loading="lazy">'}
+function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg?v=8" alt="" loading="lazy">'}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
