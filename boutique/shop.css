@@ -31,7 +31,7 @@ button{font-family:inherit;cursor:pointer}
 .prod .tg{position:absolute;top:9px;inset-inline-start:9px;font-size:10px;font-weight:800;color:#fff;border-radius:99px;padding:3px 9px}
 .prod .qn{position:absolute;top:9px;inset-inline-end:9px;background:var(--navy);color:#fff;border-radius:99px;min-width:24px;height:24px;display:none;place-items:center;font-size:12px;font-weight:900;padding:0 7px}
 .prod.in .qn{display:grid}
-.prod .b{padding:10px 12px 12px}.prod .n{font-size:13px;font-weight:800;line-height:1.35}
+.prod .b{padding:10px 12px 12px}.prod .n{font-size:13px;font-weight:800;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prod .m{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .prod .p{font-size:15px;font-weight:900;color:var(--navy)}.prod .p small{font-size:10px;color:var(--mut);font-weight:700}
 .prod .add{width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;border:0;display:grid;place-items:center;font-size:18px;font-weight:700}
