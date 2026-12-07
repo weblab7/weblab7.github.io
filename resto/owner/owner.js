@@ -158,6 +158,11 @@
     todays.forEach(function (o) {
       sales += +o.total;
       if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
+      if (o.refunded_at) {
+        var rf = +o.refund_total || 0;
+        sales -= rf;
+        if (o.payment === 'wallet') wallet -= rf; else if (o.payment === 'card') card -= rf; else cash -= rf;
+      }
       (o.lines || []).forEach(function (l) {
         profit += ((+l.price) - (+l.cost || 0)) * (+l.qty);
         if (!counts[l.name]) counts[l.name] = { qty: 0, total: 0 };
