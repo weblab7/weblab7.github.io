@@ -334,6 +334,7 @@
     $('#setLogo').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0];
       if (!f) return;
+      if ($('#logoName')) $('#logoName').textContent = f.name;
       var fr = new FileReader();
       fr.onload = function () {
         var img = new Image();
