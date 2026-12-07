@@ -146,7 +146,32 @@
     <div class="modal-actions">
       <button class="btn primary" id="loginOk" type="button">دخول</button>
     </div>
-    <p class="login-hint">نسخة جديدة لسه مفيش حساب؟ افتح لوحة المالك على الموبايل وأنشئ حساب المالك، وبعدها ادخل بيه هنا.</p>
+    <p class="login-hint" id="loginHint">نسخة جديدة لسه مفيش حساب؟ افتح لوحة المالك على الموبايل وأنشئ حساب المالك، وبعدها ادخل بيه هنا.</p>
+
+    <div id="loginSetup" hidden>
+      <div class="setup-note">مفيش نت ومفيش حساب على الجهاز ده. اعمل حساب المالك هنا واشتغل عادي، وأول ما النت يرجع هيتسجل في قاعدة المطعم.</div>
+      <label class="rfd-lbl">اسم المستخدم<input id="suUser" autocomplete="username" maxlength="20"></label>
+      <label class="rfd-lbl">كلمة المرور<input id="suPass" type="password" autocomplete="new-password"></label>
+      <label class="rfd-lbl">تأكيد كلمة المرور<input id="suPass2" type="password" autocomplete="new-password"></label>
+      <div class="pin-err" id="suErr" hidden></div>
+      <div class="modal-actions">
+        <button class="btn primary" id="suSave" type="button">إنشاء حساب المالك</button>
+      </div>
+      <p class="login-hint">كلمة المرور اللي هتكتبها هي اللي هتدخل بيها بعد كده — اكتب واحدة تفتكرها، مفيش كلمة سر جاهزة.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="regOverlay" hidden>
+  <div class="modal small">
+    <h3>سجّل حساب المالك في قاعدة البيانات</h3>
+    <p class="rfd-line">الحساب اللي عملته على الجهاز ده لسه محلي. اكتب كلمة مروره مرة واحدة عشان يتسجل في قاعدة المطعم ويشتغل من الموبايل كمان.</p>
+    <label class="rfd-lbl">كلمة المرور<input id="regPass" type="password" autocomplete="current-password"></label>
+    <div class="pin-err" id="regErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="regOk" type="button">تسجيل</button>
+      <button class="btn ghost" id="regLater" type="button">بعدين</button>
+    </div>
   </div>
 </div>
 

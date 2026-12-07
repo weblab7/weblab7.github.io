@@ -122,6 +122,78 @@
     applySession();
     toast((offline ? 'دخلت بدون نت · ' : 'أهلاً ') + name);
     setTimeout(function () { $('#search').focus(); }, 200);
+    setTimeout(offerRegistration, 1200);
+  }
+
+  var LO_KEY = 'resto.localowner.v1';
+
+  function loadLocalOwner() {
+    try { return JSON.parse(localStorage.getItem(LO_KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function saveLocalOwner(o) {
+    try { localStorage.setItem(LO_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function hasAccounts() {
+    if (Object.keys(loadCreds()).length) return true;
+    return !!(window.RESTO_OFFLINE_CRED && window.RESTO_OFFLINE_CRED.hash);
+  }
+
+  function showSetup(on) {
+    var box = $('#loginSetup');
+    if (!box) return;
+    box.hidden = !on;
+    if ($('#loginHint')) $('#loginHint').hidden = !!on;
+    if (on) setTimeout(function () { if ($('#suUser')) $('#suUser').focus(); }, 120);
+  }
+
+  function doLocalSetup() {
+    var u = ($('#suUser').value || '').trim();
+    var p = $('#suPass').value || '';
+    var p2 = $('#suPass2').value || '';
+    var err = function (m) { $('#suErr').textContent = m; $('#suErr').hidden = false; };
+    $('#suErr').hidden = true;
+    if (!u) return err('اكتب اسم المستخدم');
+    if (p.length < 4) return err('كلمة المرور 4 حروف أو أرقام على الأقل');
+    if (p !== p2) return err('كلمتا المرور مش زي بعض');
+    $('#suSave').disabled = true;
+    saveCred(u, p).then(function () {
+      saveLocalOwner({ user: u, synced: false, blocked: false });
+      enterApp(u, true);
+      toast('اتعمل حساب المالك على الجهاز ده');
+    }).then(function () { $('#suSave').disabled = false; });
+  }
+
+  function offerRegistration() {
+    var lo = loadLocalOwner();
+    if (!lo || lo.synced || lo.blocked || !navigator.onLine) return;
+    if ($('#regOverlay').hidden === false) return;
+    $('#regPass').value = '';
+    $('#regErr').hidden = true;
+    $('#regOverlay').hidden = false;
+  }
+
+  function registerLocalOwner() {
+    var lo = loadLocalOwner();
+    if (!lo) { $('#regOverlay').hidden = true; return; }
+    var p = $('#regPass').value || '';
+    if (!p) { $('#regErr').textContent = 'اكتب كلمة المرور'; $('#regErr').hidden = false; return; }
+    $('#regOk').disabled = true;
+    Store.rpc('resto_setup', { p_user: lo.user, p_pass: p }).then(function (ok) {
+      if (ok) {
+        saveLocalOwner({ user: lo.user, synced: true, blocked: false });
+        $('#regOverlay').hidden = true;
+        toast('تم تسجيل حساب المالك في قاعدة البيانات');
+      } else {
+        saveLocalOwner({ user: lo.user, synced: false, blocked: true });
+        $('#regErr').textContent = 'قاعدة البيانات فيها حساب مالك بالفعل — الحساب ده هيفضل على الجهاز ده بس';
+        $('#regErr').hidden = false;
+      }
+    }).catch(function () {
+      $('#regErr').textContent = 'مش قادر أسجل دلوقتي، جرّب تاني';
+      $('#regErr').hidden = false;
+    }).then(function () { $('#regOk').disabled = false; });
   }
 
   function doSignIn() {
@@ -143,9 +215,14 @@
       /* مفيش نت: نقبل الحساب المحفوظ على الجهاز ده */
       checkCredOffline(u, p).then(function (ok) {
         if (ok) { enterApp(u, true); return; }
+        if (!navigator.onLine && !hasAccounts()) {
+          $('#loginErr').hidden = true;
+          showSetup(true);
+          return;
+        }
         $('#loginErr').textContent = navigator.onLine
           ? 'مش قادر أدخل دلوقتي، جرّب تاني'
-          : 'مفيش نت ومفيش حساب محفوظ على الجهاز ده — أول دخول محتاج نت';
+          : 'كلمة المرور مش مظبوطة على الجهاز ده — جرّب تاني';
         $('#loginErr').hidden = false;
       });
     }).then(function () { btn.disabled = false; });
@@ -689,6 +766,14 @@
     $('#loginOk').addEventListener('click', doSignIn);
     $('#loginPassT').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doSignIn(); } });
     $('#loginUserT').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#loginPassT').focus(); } });
+    if ($('#suSave')) {
+      $('#suSave').addEventListener('click', doLocalSetup);
+      $('#suPass2').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLocalSetup(); } });
+    }
+    if ($('#regOk')) {
+      $('#regOk').addEventListener('click', registerLocalOwner);
+      $('#regLater').addEventListener('click', function () { $('#regOverlay').hidden = true; });
+    }
     if ($('#roleBtn')) {
       $('#roleBtn').addEventListener('click', function () {
         if (!session) { showGate(''); return; }
