@@ -38,6 +38,7 @@
   </div>
 
   <div class="topright">
+    <button class="btn ghost small" id="invBtn">الفواتير</button>
     <button class="btn ghost small" id="custListBtn">العملاء</button>
     <button class="btn ghost small" id="menuBtn">المنيو</button>
     <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
@@ -139,6 +140,15 @@
     </div>
     <div id="adminList" class="admin-list"></div>
     <div class="modal-actions"><button class="btn ghost" id="closeMenuBtn">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- الفواتير -->
+<div class="overlay dock" id="invOverlay" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h3>الفواتير</h3><button class="xbtn" id="closeInv" type="button">×</button></div>
+    <input id="invSearch" class="csearch" type="search" placeholder="ابحث برقم الفاتورة أو اسم العميل" autocomplete="off">
+    <div class="clist" id="invRows"></div>
   </div>
 </div>
 

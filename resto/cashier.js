@@ -119,6 +119,35 @@
       '</button>';
   }
 
+  function invMatches(o, q) {
+    if (!q) return true;
+    var s = String(o.order_no || '') + ' ' + String(o.customer_name || '') + ' ' + (o.lines || []).map(function (l) { return l.name; }).join(' ');
+    return s.toLowerCase().indexOf(q) >= 0;
+  }
+
+  function renderInvList() {
+    var q = ($('#invSearch').value || '').trim().toLowerCase();
+    var rows = Store.orders().filter(function (o) { return invMatches(o, q); }).slice(0, 200);
+    var el = $('#invRows');
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty">' + (q ? 'مفيش فاتورة بالرقم أو الاسم ده.' : 'لسه مفيش فواتير على الجهاز.<br>أول طلب تقفله هيظهر هنا ويفضل محفوظ حتى لو النت قطع.') + '</div>';
+      return;
+    }
+    el.innerHTML = rows.map(function (o) {
+      return '<button class="crow" type="button" data-inv="' + esc(o.id) + '">' +
+        '<span class="cr-main"><b>#' + esc(o.order_no) + ' · ' + money(o.total) + ' ج.م</b><i>' + esc(fmtDate(o.created_at)) + ' · ' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</i></span>' +
+        '<span class="cr-side"><b>' + (o.lines || []).length + ' صنف</b><i>' + esc((o.lines || []).map(function (l) { return l.name; }).slice(0, 2).join(' · ')) + '</i></span>' +
+        '</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.crow'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-inv');
+        var o = Store.orders().filter(function (x) { return String(x.id) === id; })[0];
+        if (o) showReceipt(o);
+      });
+    });
+  }
+
   function renderCustList() {
     var q = ($('#custSearch').value || '').trim().toLowerCase();
     var rows = custStats().filter(function (c) {
@@ -405,6 +434,13 @@
     });
 
     $('#custBtn').addEventListener('click', function () { openCustForm(null); });
+    $('#invBtn').addEventListener('click', function () {
+      $('#invOverlay').hidden = false;
+      $('#invSearch').value = '';
+      renderInvList();
+    });
+    $('#closeInv').addEventListener('click', function () { $('#invOverlay').hidden = true; });
+    $('#invSearch').addEventListener('input', renderInvList);
     $('#custListBtn').addEventListener('click', function () {
       $('#custListOverlay').hidden = false;
       $('#custDetail').hidden = true; $('#custRows').hidden = false; $('#custSearch').hidden = false;
