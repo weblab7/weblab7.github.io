@@ -100,15 +100,17 @@ button,input{font-family:inherit}
 .card{
   border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;
   padding:0 0 10px;text-align:right;transition:transform .1s ease,box-shadow .15s ease,border-color .15s;
-  display:flex;flex-direction:column;
+  display:block;position:relative;
 }
 .card:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(12,40,32,.12);border-color:#c9dbd2}
 .card:active{transform:translateY(0)}
-.card img{width:100%;height:98px;object-fit:cover;display:block;background:#eee}
-.cname{font-size:13.5px;font-weight:700;padding:8px 10px 2px;line-height:1.3}
-.cprice{font-size:13px;font-weight:800;color:var(--green);padding:0 10px;font-variant-numeric:tabular-nums}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card img{width:100%;height:92px;object-fit:cover;display:block;background:#eee}
+.cname{display:block;font-size:13.5px;font-weight:700;padding:8px 10px 2px;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cprice{display:block;font-size:13px;font-weight:800;color:var(--green);padding:0 10px;font-variant-numeric:tabular-nums}
 .cprice i{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600}
-.card .add{margin:8px 10px 0;background:#f2f7f4;color:var(--green);border:1px dashed #bfd6cc;border-radius:9px;padding:6px;font-size:12px;font-weight:800}
+.card .add{display:block;margin:8px 10px 0;background:#f2f7f4;color:var(--green);border:1px dashed #bfd6cc;border-radius:9px;padding:6px;font-size:12px;font-weight:800;text-align:center}
 .card:hover .add{background:var(--green);color:#fff;border-style:solid}
 
 /* ===== سلة الطلب ===== */
@@ -120,8 +122,8 @@ button,input{font-family:inherit}
 .empty{color:var(--muted);text-align:center;padding:44px 10px;font-size:13.5px;line-height:1.9}
 .empty b{display:block;font-size:15px;color:#41564e;margin-bottom:4px}
 .line{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px dashed var(--line)}
-.line .lname{font-size:13.5px;font-weight:700;line-height:1.3}
-.line .lunit{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.line .lname{font-size:13.5px;font-weight:700;line-height:1.3;min-width:0;overflow:hidden}
+.line .lunit{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qty{display:flex;align-items:center;gap:6px;background:#f4f7f5;border-radius:9px;padding:3px}
 .qty button{width:26px;height:26px;border:0;border-radius:7px;background:#fff;color:var(--green);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .qty button:hover{background:var(--green);color:#fff}

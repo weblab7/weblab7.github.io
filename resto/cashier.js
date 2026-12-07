@@ -66,12 +66,12 @@
       return;
     }
     $('#grid').innerHTML = items.map(function (it) {
-      return '<button class="card" data-add="' + it.id + '">' +
+      return '<div class="card" role="button" tabindex="0" data-add="' + it.id + '">' +
         (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '') +
         '<span class="cname">' + esc(it.name) + '</span>' +
         '<span class="cprice">' + money(it.price) + ' <i>ج.م</i></span>' +
         '<span class="add">إضافة للطلب</span>' +
-        '</button>';
+        '</div>';
     }).join('');
   }
 
@@ -200,6 +200,13 @@
 
     $('#grid').addEventListener('click', function (e) {
       var b = e.target.closest('[data-add]'); if (!b) return;
+      addItem(b.getAttribute('data-add'));
+    });
+
+    $('#grid').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var b = e.target.closest('[data-add]'); if (!b) return;
+      e.preventDefault();
       addItem(b.getAttribute('data-add'));
     });
 
