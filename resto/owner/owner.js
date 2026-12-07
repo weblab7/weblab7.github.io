@@ -13,6 +13,7 @@
   var pickedDay = '';
   var term = '';
   var allOrders = [];
+  var allShifts = [];
   var items = [];
   var customers = [];
   var timer = null;
@@ -191,6 +192,31 @@
     }
   }
 
+  function renderShifts() {
+    var box = $('#shiftList'); if (!box) return;
+    if (!allShifts.length) {
+      box.innerHTML = '<div class="shift-empty">لسه مفيش ورديات مقفولة.<br>أول ما تقفل وردية على الكاشير هتلاقيها هنا.</div>';
+      return;
+    }
+    box.innerHTML = allShifts.map(function (s) {
+      var counted = (+s.counted_cash >= 0);
+      var diff = +s.cash_diff || 0;
+      var cashLine;
+      if (!counted) { cashLine = '<div class="shift-cash">الدرج ماتعدّش في الوردية دي</div>'; }
+      else if (Math.abs(diff) < 0.005) { cashLine = '<div class="shift-cash ok">الدرج مطابق — ' + money(s.counted_cash) + ' ج.م</div>'; }
+      else if (diff > 0) { cashLine = '<div class="shift-cash bad">زيادة في الدرج ' + money(diff) + ' ج.م (معدود ' + money(s.counted_cash) + ')</div>'; }
+      else { cashLine = '<div class="shift-cash bad">عجز في الدرج ' + money(-diff) + ' ج.م (معدود ' + money(s.counted_cash) + ')</div>'; }
+      return '<div class="shift-row">' +
+        '<div class="shift-top"><b>' + fmtDate(s.opened_at) + '</b><span>' + fmtTime(s.opened_at) + ' — ' + (s.closed_at ? fmtTime(s.closed_at) : '—') + ' · ' + (s.orders_count || 0) + ' طلب</span></div>' +
+        '<div class="shift-figs">' +
+          '<div><span>نقدي</span><b>' + money(s.cash_total) + '</b></div>' +
+          '<div><span>فودافون كاش</span><b>' + money(s.wallet_total) + '</b></div>' +
+          '<div><span>فيزا</span><b>' + money(s.card_total) + '</b></div>' +
+        '</div>' + cashLine +
+      '</div>';
+    }).join('');
+  }
+
   function renderOrders() {
     var rows = allOrders.filter(inRange).filter(matches);
     var sum = rows.reduce(function (a, o) { return a + (+o.total); }, 0);
@@ -313,8 +339,12 @@
       .then(function (rows) { customers = rows || []; })
       .catch(function () { customers = []; });
 
-    return Promise.all([p1, p2i, p3]).then(function () {
-      renderToday(); renderOrders(); renderItems(); renderCustomers();
+    var p4 = Store.rpc('resto_shifts_feed', { p_token: session.token, p_limit: 20 })
+      .then(function (rows) { allShifts = rows || []; })
+      .catch(function () { allShifts = []; });
+
+    return Promise.all([p1, p2i, p3, p4]).then(function () {
+      renderToday(); renderOrders(); renderItems(); renderCustomers(); renderShifts();
     });
   }
 
