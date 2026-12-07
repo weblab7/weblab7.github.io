@@ -49,6 +49,9 @@ function pickCust(){
  $('csave').onclick=function(){var n=$('cn').value.trim(),p=T.normPhone($('cph').value);if(!n){$('cerr').textContent='اكتب اسم العميل';return}if(p.length<7||p.length>15){$('cerr').textContent='رقم الموبايل مش مظبوط';return}
   cust=Store.addCustomer(n,p);m.close();render()};
  $('cx2').onclick=m.close}
+function records(){T.Auth.ensure(function(){
+ var m=document.createElement('div');m.className='recov';m.innerHTML='<div class="rbar"><b>السجلات</b><span>العملاء · الفواتير · التقارير</span><button id="rclose">رجوع للكاشير</button></div><iframe id="rfr" title="السجلات" src="owner/?embed=1"></iframe>';document.body.appendChild(m);
+ m.querySelector('#rclose').onclick=function(){m.remove();Store.refreshCatalog().then(function(){onCat()})}})}
 function manage(addNow){T.Auth.ensure(function(){
  var m=T.modal('<h2>إدارة الأصناف</h2><p class="sub">اللي بتضيفه أو بتعدله هنا بيظهر في الكاشير وعلى موبايل المالك.</p><div id="mbox"></div><button class="btn sec block" id="mclose" style="margin-top:14px">تمام</button>');
  $('mclose').onclick=function(){m.close();Store.refreshCatalog().then(function(){onCat()})};
@@ -72,7 +75,7 @@ document.addEventListener('click',function(e){var t;
  if(e.target.closest('#cuBtn')){pickCust();return}
  if(e.target.closest('[data-cx]')){cust=null;render();return}
  if(e.target.closest('#firstItem')){manage(true);return}
- if(e.target.closest('#mgBtn')){manage(false);return}});
+ if(e.target.closest('#recBtn')){records();return}if(e.target.closest('#mgBtn')){manage(false);return}});
 document.addEventListener('input',function(e){if(e.target.id==='dAmt'){dMode='amt';dVal=Math.max(0,+e.target.value||0);render()}});
 $('q').oninput=function(){q=this.value.trim();grid()};
 var lk=document.createElement('div');lk.id='lockbox';lk.className='lock';lk.innerHTML='<div><h3>الوردية مقفولة</h3><p>افتح وردية جديدة عشان تبدأ تسجّل الفواتير</p><button class="btn pri big" id="openSh">فتح الوردية</button></div>';document.body.appendChild(lk);
@@ -88,3 +91,5 @@ window.addEventListener('appinstalled',function(){$('instBtn').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 Store.init();onCat();
 })();
+
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('owner/sw.js',{scope:'owner/'}).catch(function(){})}catch(e){}

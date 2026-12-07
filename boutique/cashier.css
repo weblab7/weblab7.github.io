@@ -68,3 +68,6 @@ body{overflow:hidden}
 .clist{margin:8px 0 4px;max-height:210px;overflow:auto}.crow{display:flex;width:100%;align-items:center;gap:10px;padding:8px 6px;border-radius:14px;text-align:start}.crow:hover{background:var(--sky)}.crow b{display:block;font-size:13.5px;font-weight:800}
 .empty-note{color:var(--mut);text-align:center;padding:14px;font-weight:700;font-size:13px}
 .cnew{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.cnew>b{display:block;margin-bottom:6px;font-weight:900}.cnew .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recov{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.recov .rbar{display:flex;align-items:center;gap:14px;padding:12px 22px;background:linear-gradient(135deg,#241b19,#4b3a32);color:#fff}.recov .rbar b{font-size:18px;font-weight:900}.recov .rbar span{font-size:12px;color:#cdb99f;font-weight:700;flex:1}.recov .rbar button{border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:13px;padding:9px 18px}.recov .rbar button:hover{background:rgba(255,255,255,.28)}
+.recov iframe{flex:1;border:0;width:100%;background:var(--bg)}
