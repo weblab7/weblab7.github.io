@@ -542,7 +542,7 @@
     $('#search').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
         var code = e.target.value.trim();
-        var byCode = code ? items.filter(function (it) { return it.barcode && String(it.barcode) === code; })[0] : null;
+        var byCode = code ? Store.cachedItems().filter(function (it) { return it.barcode && String(it.barcode) === code; })[0] : null;
         if (byCode) { addItem(byCode.id); e.target.value = ''; term = ''; renderGrid(); e.target.select(); return; }
         var first = visibleItems()[0];
         if (first) { addItem(first.id); e.target.select(); }
