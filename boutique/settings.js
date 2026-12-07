@@ -97,10 +97,12 @@ function backup(box){
   '<button class="btn pri block" id="bkdl">تنزيل نسخة احتياطية</button>'+
   '<h3 style="font-size:15px;font-weight:900;margin:20px 0 4px">استرجاع من ملف</h3>'+
   '<p class="sub">بيرجّع بيانات المحل زي ما كانت في الملف. البيانات الحالية بتتستبدل.</p>'+
-  '<input type="file" id="bkin" accept="application/json,.json"><button class="btn sec block" id="bkrs" disabled>استرجاع</button>'+
+  '<input type="file" id="bkin" accept="application/json,.json" hidden><button type="button" class="btn sec block" id="bkpick">اختار ملف النسخة</button><div class="sub" id="bkname" style="margin:8px 0 10px">مفيش ملف مختار</div><button class="btn sec block" id="bkrs" disabled>استرجاع</button>'+
   '<div class="err" id="bke"></div>';
  var data=null,inp=box.querySelector('#bkin'),rs=box.querySelector('#bkrs');
+ box.querySelector('#bkpick').onclick=function(){inp.click()};
  inp.onchange=function(){var f=this.files&&this.files[0];data=null;rs.disabled=true;box.querySelector('#bke').textContent='';
+  box.querySelector('#bkname').textContent=f?f.name:'مفيش ملف مختار';
   if(!f)return;var r=new FileReader();
   r.onload=function(){try{var j=JSON.parse(r.result);
     if(!j||j.app!=='choo-boutique'){box.querySelector('#bke').textContent='الملف ده مش نسخة احتياطية من چوو';return}
