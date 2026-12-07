@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چوو سيستم — كاشير المطعم</title>
+<meta name="theme-color" content="#0b3b2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cashier.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" class="brand-logo">
+    <div class="brand-text">
+      <strong>مطعم چوو</strong>
+      <span>چوو سيستم</span>
+    </div>
+  </div>
+
+  <div class="shiftbar" id="shiftBar">
+    <div class="shift-info">
+      <span class="lbl">الوردية</span>
+      <span id="shiftState">مغلقة</span>
+    </div>
+    <div class="shift-nums">
+      <div><span>طلبات</span><b id="shiftOrders">0</b></div>
+      <div><span>إجمالي</span><b id="shiftTotal">0.00</b></div>
+    </div>
+    <button class="btn ghost small" id="closeShiftBtn">قفل الوردية</button>
+  </div>
+
+  <div class="topright">
+    <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
+    <div class="pill" id="netPill"><i></i><span>متصل</span></div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="menu">
+    <div class="menu-head">
+      <input id="search" class="search" type="search" placeholder="ابحث عن صنف في المنيو..." autocomplete="off">
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="cart">
+    <div class="cart-head">
+      <h2>الطلب الحالي</h2>
+      <span class="orderno" id="orderNoPreview">#—</span>
+    </div>
+
+    <div class="lines" id="lines"></div>
+
+    <div class="totals">
+      <div class="row"><span>الإجمالي الفرعي</span><b id="subtotal">0.00</b></div>
+      <div class="row discount">
+        <span>خصم</span>
+        <div class="discount-ctl">
+          <input id="discount" type="number" min="0" step="1" value="0" inputmode="decimal">
+          <button class="chip" data-pct="5">5%</button>
+          <button class="chip" data-pct="10">10%</button>
+          <button class="chip" data-pct="0">بدون</button>
+        </div>
+      </div>
+      <div class="row total"><span>الإجمالي</span><b id="total">0.00 <i>ج.م</i></b></div>
+    </div>
+
+    <div class="pay">
+      <span class="lbl">طريقة الدفع</span>
+      <div class="pay-opts">
+        <button class="pay-opt active" data-pay="cash">كاش</button>
+        <button class="pay-opt" data-pay="wallet">فودافون كاش</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="confirmBtn" disabled>تأكيد الدفع وطباعة الفاتورة</button>
+      <button class="btn ghost" id="clearBtn">إلغاء الطلب</button>
+    </div>
+  </aside>
+</main>
+
+<!-- شاشة فتح الوردية -->
+<div class="overlay" id="startShiftOverlay" hidden>
+  <div class="modal small">
+    <img src="icons/icon-192.png" alt="" class="modal-logo">
+    <h3>ابدأ وردية جديدة</h3>
+    <p>لازم تفتح وردية قبل ما تسجل أي طلب، عشان حساب آخر اليوم يطلع مظبوط.</p>
+    <button class="btn primary" id="openShiftBtn">فتح وردية</button>
+  </div>
+</div>
+
+<!-- ملخص قفل الوردية -->
+<div class="overlay" id="closeShiftOverlay" hidden>
+  <div class="modal">
+    <h3>ملخص الوردية</h3>
+    <div class="summary" id="shiftSummary"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="confirmCloseBtn">تأكيد قفل الوردية</button>
+      <button class="btn ghost" id="cancelCloseBtn">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- الفاتورة -->
+<div class="overlay" id="receiptOverlay" hidden>
+  <div class="modal receipt-modal">
+    <div class="receipt" id="receipt"></div>
+    <div class="modal-actions noprint">
+      <button class="btn primary" id="printBtn">طباعة الفاتورة</button>
+      <button class="btn ghost" id="newOrderBtn">طلب جديد</button>
+    </div>
+  </div>
+</div>
+
+<script src="store.js"></script>
+<script src="cashier.js"></script>
+</body>
+</html>

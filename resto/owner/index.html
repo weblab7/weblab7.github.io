@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المالك — مطعم چوو</title>
+<meta name="theme-color" content="#0b3b2e">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="owner.css">
+</head>
+<body>
+
+<header class="head">
+  <div class="head-row">
+    <div class="brand">
+      <img src="../icons/icon-192.png" alt="">
+      <div>
+        <strong>مطعم چوو</strong>
+        <span>لوحة المالك</span>
+      </div>
+    </div>
+    <button class="refresh" id="refreshBtn" title="تحديث">
+      <span class="dot" id="liveDot"></span>
+      <span id="updatedAt">—</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <span class="hero-lbl">مبيعات النهاردة</span>
+    <div class="hero-val"><b id="todaySales">0.00</b><i>ج.م</i></div>
+    <div class="hero-sub" id="todayDate">—</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>عدد الطلبات</span><b id="todayOrders">0</b></div>
+    <div class="stat"><span>متوسط الطلب</span><b id="avgOrder">0.00</b></div>
+  </section>
+
+  <section class="pay-split">
+    <div><span>كاش</span><b id="cashTotal">0.00</b></div>
+    <div><span>فودافون كاش</span><b id="walletTotal">0.00</b></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>الأكثر مبيعًا</h2><span>من طلبات النهاردة</span></div>
+    <div class="best" id="bestList"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>سجل الطلبات</h2><span id="ordersCount">—</span></div>
+    <div class="filters">
+      <div class="chips" id="dayChips">
+        <button class="chip active" data-range="today">النهاردة</button>
+        <button class="chip" data-range="yesterday">أمس</button>
+        <button class="chip" data-range="7">آخر ٧ أيام</button>
+        <button class="chip" data-range="all">كل الأيام</button>
+      </div>
+      <div class="filter-row">
+        <input type="date" id="dayPick" class="daypick">
+        <input type="search" id="orderSearch" class="search" placeholder="ابحث باسم الصنف أو رقم الفاتورة">
+      </div>
+    </div>
+    <div class="orders" id="ordersList"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>المنيو والأسعار</h2><span id="itemsCount">—</span></div>
+    <div class="items" id="itemsList"></div>
+  </section>
+
+  <footer class="foot">چوو سيستم لإدارة المطاعم</footer>
+</main>
+
+<script src="../store.js"></script>
+<script src="owner.js"></script>
+</body>
+</html>
