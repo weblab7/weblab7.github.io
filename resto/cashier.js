@@ -363,7 +363,7 @@
     $('#confirmBtn').addEventListener('click', function () {
       if (!cart.length) return;
       if (!Store.shift()) { renderShift(); return; }
-      var order = Store.placeOrder(cart, { discount: discount, payment: payment });
+      var order = Store.placeOrder(cart, { discount: discount, payment: payment, customer: currentCustomer });
       currentCustomer = null;
       cart = []; discount = 0; payment = 'cash';
       $('#discount').value = 0;

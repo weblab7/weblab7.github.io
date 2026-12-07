@@ -122,6 +122,7 @@
         total: round2(subtotal - discount),
         payment: opts.payment === 'wallet' ? 'wallet' : 'cash',
         lines: cart.map(function (l) { return { id: l.id, name: l.name, price: +l.price, qty: +l.qty }; }),
+        customer_id: (opts.customer && opts.customer.id) || null,
         shift_id: shift ? shift.id : null,
         device: 'cashier'
       };
