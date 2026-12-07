@@ -132,6 +132,20 @@
   </div>
 </div>
 
+<!-- رمز المالك -->
+<div class="overlay" id="pinOverlay" hidden>
+  <div class="modal small">
+    <h3>رمز المالك</h3>
+    <p id="pinReason">اكتب رمز المالك عشان تكمل</p>
+    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
+    <div class="pin-err" id="pinErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="pinOk" type="button">تأكيد</button>
+      <button class="btn ghost" id="pinCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <!-- الفاتورة -->
 <div class="overlay" id="receiptOverlay" hidden>
   <div class="modal receipt-modal">

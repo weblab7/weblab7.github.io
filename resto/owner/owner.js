@@ -425,6 +425,7 @@
     });
 
     $('#settingsBtn').addEventListener('click', openSettings);
+    bindPinSettings();
     $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });
 
     $('#setLogo').addEventListener('change', function (e) {
@@ -494,11 +495,37 @@
     }).join('');
   }
 
+  function refreshPinState() {
+    Store.rpc('resto_owner_pin_state').then(function (r) {
+      var el = $('#pinState'); if (!el) return;
+      el.textContent = (r && r.set) ? 'الرمز مفعّل — الكاشير بيطلبه قبل الفواتير وقفل الوردية.' : 'مفيش رمز — الكاشير بيفتح الفواتير ويقفل الوردية من غير رمز.';
+    }).catch(function () {});
+  }
+
+  function bindPinSettings() {
+    $('#savePin').addEventListener('click', function () {
+      var v = ($('#setPin').value || '').trim();
+      if (!/^[0-9]{4,6}$/.test(v)) { toast('الرمز 4 أرقام على الأقل'); return; }
+      Store.rpc('resto_set_owner_pin', { p_token: session.token, p_pin: v }).then(function () {
+        $('#setPin').value = '';
+        toast('تم حفظ رمز المالك');
+        refreshPinState();
+      }).catch(function () { toast('مش قادر أحفظ دلوقتي'); });
+    });
+    $('#clearPin').addEventListener('click', function () {
+      Store.rpc('resto_clear_owner_pin', { p_token: session.token }).then(function () {
+        toast('تم إزالة رمز المالك');
+        refreshPinState();
+      }).catch(function () { toast('مش قادر أعدّل دلوقتي'); });
+    });
+  }
+
   function openSettings() {
     var s = Store.cachedSettings() || {};
     $('#logoPrev').src = s.logo || '../icons/icon-192.png';
     $('#setUser').value = session ? session.username : '';
     renderThemes();
+    refreshPinState();
     $('#settingsSheet').hidden = false;
   }
 

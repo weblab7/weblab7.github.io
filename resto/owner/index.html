@@ -168,6 +168,17 @@
     </section>
 
     <section class="set-sec">
+      <h3>رمز المالك</h3>
+      <p class="set-hint">4 أرقام تفتح بها الفواتير وقفل الوردية وعدّ الدرج على الكاشير. الكاشير نفسه بيفضل مفتوح من غير تسجيل دخول.</p>
+      <div class="set-row">
+        <input id="setPin" inputmode="numeric" maxlength="6" placeholder="4 أرقام" autocomplete="off">
+        <button class="btn primary small" id="savePin" type="button">حفظ الرمز</button>
+      </div>
+      <p class="set-hint" id="pinState">—</p>
+      <button class="btn ghost small" id="clearPin" type="button" style="margin-top:8px">إزالة الرمز</button>
+    </section>
+
+    <section class="set-sec">
       <h3>بيانات الدخول</h3>
       <label class="set-lbl">اسم المستخدم الجديد<input id="setUser" autocomplete="username"></label>
       <label class="set-lbl">كلمة المرور الجديدة<input id="setPass" type="password" autocomplete="new-password"></label>

@@ -36,6 +36,34 @@
   var cart = [];
   var discount = 0;
   var payment = 'cash';
+  var pinSet = false, pinCb = null;
+
+  function loadPinState() {
+    return Store.rpc('resto_owner_pin_state')
+      .then(function (r) { pinSet = !!(r && r.set); })
+      .catch(function () { pinSet = false; });
+  }
+
+  function showPinErr(msg) { $('#pinErr').textContent = msg; $('#pinErr').hidden = false; }
+
+  function requirePin(reason, cb) {
+    if (!pinSet) { cb(); return; }
+    pinCb = cb;
+    $('#pinReason').textContent = reason;
+    $('#pinInput').value = '';
+    $('#pinErr').hidden = true;
+    $('#pinOverlay').hidden = false;
+    setTimeout(function () { $('#pinInput').focus(); }, 120);
+  }
+
+  function checkPin() {
+    var v = ($('#pinInput').value || '').trim();
+    if (!/^[0-9]{4,6}$/.test(v)) { showPinErr('الرمز 4 أرقام على الأقل'); return; }
+    Store.rpc('resto_check_owner_pin', { p_pin: v }).then(function (ok) {
+      if (ok) { $('#pinOverlay').hidden = true; var f = pinCb; pinCb = null; if (f) f(); }
+      else { showPinErr('الرمز غلط'); }
+    }).catch(function () { showPinErr('مش قادر أتحقق دلوقتي — جرّب تاني'); });
+  }
   function payLabel(p) { return p === 'wallet' ? 'فودافون كاش' : (p === 'card' ? 'فيزا' : 'كاش'); }
   var activeCat = 'all';
   var term = '';
@@ -436,10 +464,16 @@
     });
 
     $('#custBtn').addEventListener('click', function () { openCustForm(null); });
+    $('#pinOk').addEventListener('click', checkPin);
+    $('#pinCancel').addEventListener('click', function () { pinCb = null; $('#pinOverlay').hidden = true; });
+    $('#pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkPin(); } });
+
     $('#invBtn').addEventListener('click', function () {
-      $('#invOverlay').hidden = false; document.body.classList.add('panel-open');
-      $('#invSearch').value = '';
-      renderInvList();
+      requirePin('فتح الفواتير والإلغاء', function () {
+        $('#invOverlay').hidden = false; document.body.classList.add('panel-open');
+        $('#invSearch').value = '';
+        renderInvList();
+      });
     });
     $('#closeInv').addEventListener('click', function () { $('#invOverlay').hidden = true; document.body.classList.remove('panel-open'); });
     $('#invSearch').addEventListener('input', renderInvList);
@@ -505,6 +539,10 @@
     });
 
     $('#closeShiftBtn').addEventListener('click', function () {
+      requirePin('قفل الوردية وعدّ الدرج', openCloseSummary);
+    });
+
+    function openCloseSummary() {
       var s = Store.shift(); if (!s) return;
       var st = Store.shiftStats();
       $('#shiftSummary').innerHTML = summaryHTML(st, s.opened_at, null);
@@ -513,7 +551,7 @@
       $('#cashDiff').className = 'cash-diff';
       $('#closeShiftOverlay').hidden = false;
       setTimeout(function () { $('#countedCash').focus(); }, 100);
-    });
+    }
 
     $('#cancelCloseBtn').addEventListener('click', function () { $('#closeShiftOverlay').hidden = true; });
 
@@ -698,6 +736,7 @@
 
     applyBrand();
     Store.loadSettings().then(applyBrand);
+    loadPinState();
     Store.refreshItems().then(function () { renderGrid(); });
 
     if ('serviceWorker' in navigator) {
