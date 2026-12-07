@@ -100,3 +100,6 @@ button{font-family:inherit;cursor:pointer}
 .fd b{font-weight:800}.fd span{display:block;font-size:11px;color:var(--mut);font-weight:700}
 .tag{font-size:10px;font-weight:900;border-radius:7px;padding:3px 8px;margin-inline-start:6px}
 .tag.cash{background:#e6f7ee;color:#0b7a3e}.tag.vf{background:#fdecec;color:#b4262b}.tag.visa{background:#e5eeff;color:#1b3fa8}
+.till>div{min-width:0}.till{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.till{grid-template-columns:minmax(0,1fr) 400px}}
+.pg{overflow-x:hidden}
