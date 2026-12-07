@@ -104,3 +104,4 @@ button{font-family:inherit;cursor:pointer}
 @media(min-width:900px){.till{grid-template-columns:minmax(0,1fr) 400px}}
 .pg{overflow-x:hidden}
 @media(min-width:900px){.lines{max-height:calc(100vh - 470px);min-height:150px}.cart .hd{padding:11px 16px}.pay{padding:10px 14px 12px}.cartwrap{top:72px}.ln{padding:8px 0}.thumb{width:40px;height:40px}}
+@media(min-width:900px){body{padding-bottom:0}.nav{position:static;max-width:1180px;margin:14px auto 22px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:6px 10px}.cartwrap{top:78px}.cart{max-height:calc(100vh - 110px)}.lines{flex:1;min-height:0;max-height:none}.pay{padding-bottom:14px}}
