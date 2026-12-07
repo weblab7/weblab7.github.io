@@ -181,17 +181,6 @@
   </div>
 </div>
 
-<script src="../store.js"></script>
-<script src="owner.js"></script>
-<div class="sheet" id="recoverySheet" hidden>
-  <div class="sheet-card">
-    <div class="sheet-head"><h2>كود الاستعادة</h2></div>
-    <p class="set-hint">ده الكود اللي يرجّعك لحسابك لو نسيت كلمة المرور. اكتبه في مكان آمن دلوقتي، مش هيتعرض تاني. الكود بيشتغل مرة واحدة، وأي كلمة مرور جديدة بتعمل كود جديد.</p>
-    <div class="rcode" id="rcodeText">—</div>
-    <button class="btn primary" id="copyCode" type="button">انسخ الكود</button>
-    <button class="btn ghost" id="doneCode" type="button">حفظته، تمام</button>
-  </div>
-</div>
 <div class="sheet" id="custSheet" hidden>
   <div class="sheet-card">
     <div class="sheet-head">
@@ -202,5 +191,17 @@
     <div class="orders" id="custOrders"></div>
   </div>
 </div>
+<div class="sheet" id="recoverySheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>كود الاستعادة</h2></div>
+    <p class="set-hint">ده الكود اللي يرجّعك لحسابك لو نسيت كلمة المرور. اكتبه في مكان آمن دلوقتي، مش هيتعرض تاني. الكود بيشتغل مرة واحدة، وأي كلمة مرور جديدة بتعمل كود جديد.</p>
+    <div class="rcode" id="rcodeText">—</div>
+    <button class="btn primary" id="copyCode" type="button">انسخ الكود</button>
+    <button class="btn ghost" id="doneCode" type="button">حفظته، تمام</button>
+  </div>
+</div>
+
+<script src="../store.js"></script>
+<script src="owner.js"></script>
 </body>
 </html>
