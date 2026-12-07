@@ -108,7 +108,6 @@
     applyBrand();
     Store.loadSettings().then(applyBrand);
     startDashboard();
-    maybeShowRecovery(false);
   }
 
   function doLogin(user, pass, btn) {
@@ -364,7 +363,9 @@
       $('#gateErr').hidden = true;
       Store.rpc('resto_setup', { p_user: u, p_pass: p }).then(function (ok) {
         if (!ok) { showErr('الاسم لازم ٣ حروف على الأقل وكلمة المرور ٦ على الأقل'); return; }
-        return doLogin(u, p, null);
+        return doLogin(u, p, null).then(function () {
+          setTimeout(function () { maybeShowRecovery(true); }, 900);
+        });
       }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
     });
 
