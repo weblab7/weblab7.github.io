@@ -73,8 +73,9 @@
     $('#app').hidden = true;
     $('#gate').hidden = false;
     Store.rpc('resto_has_account').then(function (has) {
-      $('#loginForm').hidden = has === true;
-      $('#setupForm').hidden = has !== true;
+      $('#loginForm').hidden = has !== true;
+      $('#setupForm').hidden = has === true;
+      if ($('#forgotBtn')) $('#forgotBtn').hidden = has !== true;
       $('#gateSub').hidden = has !== true;
       if (has !== true) $('#gateSub').textContent = 'أول مرة تفتح النظام: اختار اسم مستخدم وكلمة مرور لحسابك.';
       setTimeout(function () { (has === true ? $('#loginUser') : $('#setupUser')).focus(); }, 200);
