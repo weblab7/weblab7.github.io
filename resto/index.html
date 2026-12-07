@@ -38,13 +38,14 @@
       <div><span>طلبات</span><b id="shiftOrders">0</b></div>
       <div><span>إجمالي</span><b id="shiftTotal">0.00</b></div>
     </div>
-    <button class="btn ghost small" id="closeShiftBtn">قفل الوردية</button>
+    <button class="btn ghost small admin-only" id="closeShiftBtn">قفل الوردية</button>
   </div>
 
   <div class="topright">
-    <button class="btn ghost small" id="invBtn">الفواتير</button>
+    <button class="btn ghost small admin-only" id="invBtn">الفواتير</button>
     <button class="btn ghost small" id="custListBtn">العملاء</button>
-    <button class="btn ghost small" id="menuBtn">المنيو</button>
+    <button class="btn ghost small admin-only" id="menuBtn">المنيو</button>
+    <button class="btn ghost small" id="roleBtn">دخول</button>
     <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
     <div class="pill" id="netPill"><i></i><span>متصل</span></div>
     <div class="clock" id="clock">--:--</div>
@@ -134,6 +135,21 @@
 </div>
 
 <!-- رمز المالك -->
+<div class="overlay" id="loginOverlay" hidden>
+  <div class="modal small">
+    <h3>دخول</h3>
+    <p class="rfd-line">ادخل بحساب الكاشير، أو افتح وضع المدير برمز المالك.</p>
+    <label class="rfd-lbl">اسم المستخدم<input id="loginUserT" autocomplete="username"></label>
+    <label class="rfd-lbl">كلمة المرور<input id="loginPassT" type="password" autocomplete="current-password"></label>
+    <div class="pin-err" id="loginErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="loginOk" type="button">دخول</button>
+      <button class="btn ghost" id="ownerPinBtn" type="button">دخول المالك بالرمز</button>
+      <button class="btn ghost" id="loginCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="refundOverlay" hidden>
   <div class="modal small">
     <h3>استرجاع فاتورة</h3>

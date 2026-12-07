@@ -37,6 +37,60 @@
   var discount = 0;
   var payment = 'cash';
   var pinSet = false, pinCb = null;
+  var role = 'cashier', roleUser = '';
+
+  function loadRole() {
+    try {
+      var a = JSON.parse(localStorage.getItem('resto.auth.v1') || 'null');
+      if (a && a.role === 'admin') { role = 'admin'; roleUser = a.username || ''; }
+      else if (a && a.username) { role = 'cashier'; roleUser = a.username; }
+    } catch (e) {}
+  }
+
+  function saveRole() {
+    try {
+      if (role === 'admin' && roleUser) localStorage.setItem('resto.auth.v1', JSON.stringify({ role: role, username: roleUser }));
+      else localStorage.removeItem('resto.auth.v1');
+    } catch (e) {}
+  }
+
+  function applyRole() {
+    document.body.classList.toggle('is-admin', role === 'admin');
+    var b = $('#roleBtn');
+    if (b) {
+      b.textContent = role === 'admin' ? ('مدير' + (roleUser ? ': ' + roleUser : '') + ' · خروج') : (roleUser ? ('كاشير: ' + roleUser) : 'دخول');
+      b.classList.toggle('isadmin', role === 'admin');
+    }
+  }
+
+  function becomeAdmin(name) {
+    role = 'admin'; roleUser = name || ''; saveRole(); applyRole();
+    toast('وضع المدير مفتوح');
+  }
+
+  function becomeCashier(name) {
+    role = 'cashier'; roleUser = name || ''; saveRole(); applyRole();
+    ['#invOverlay', '#menuOverlay', '#refundOverlay', '#loginOverlay'].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+  }
+
+  function doLoginUser() {
+    var u = ($('#loginUserT').value || '').trim();
+    var p = $('#loginPassT').value || '';
+    if (!u || !p) { $('#loginErr').textContent = 'اكتب اسم المستخدم وكلمة المرور'; $('#loginErr').hidden = false; return; }
+    $('#loginOk').disabled = true;
+    Store.rpc('resto_login_user', { p_user: u, p_pass: p }).then(function (res) {
+      if (!res || !res.ok) {
+        $('#loginErr').textContent = 'اسم المستخدم أو كلمة المرور غلط';
+        $('#loginErr').hidden = false; return;
+      }
+      $('#loginOverlay').hidden = true;
+      if (res.role === 'admin') { becomeAdmin(res.username || u); }
+      else { becomeCashier(res.username || u); toast('أهلاً ' + (res.username || u)); }
+    }).catch(function () {
+      $('#loginErr').textContent = 'مش قادر أدخل دلوقتي، جرّب تاني';
+      $('#loginErr').hidden = false;
+    }).then(function () { $('#loginOk').disabled = false; });
+  }
 
   function loadPinState() {
     return Store.rpc('resto_owner_pin_state')
@@ -593,6 +647,22 @@
     });
 
     $('#printBtn').addEventListener('click', function () { window.print(); });
+    loadRole(); applyRole();
+    if ($('#roleBtn')) {
+      $('#roleBtn').addEventListener('click', function () {
+        if (role === 'admin') { becomeCashier(''); toast('خرجت من وضع المدير'); return; }
+        $('#loginErr').hidden = true;
+        $('#loginUserT').value = ''; $('#loginPassT').value = '';
+        $('#loginOverlay').hidden = false;
+        setTimeout(function () { $('#loginUserT').focus(); }, 120);
+      });
+      $('#loginOk').addEventListener('click', doLoginUser);
+      $('#loginCancel').addEventListener('click', function () { $('#loginOverlay').hidden = true; });
+      $('#ownerPinBtn').addEventListener('click', function () {
+        $('#loginOverlay').hidden = true;
+        requirePin('فتح وضع المدير — اكتب رمز المالك', function () { becomeAdmin(''); });
+      });
+    }
     if ($('#refundOk')) {
       $('#refundOk').addEventListener('click', submitRefund);
       $('#refundCancel').addEventListener('click', function () { $('#refundOverlay').hidden = true; });

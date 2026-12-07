@@ -307,3 +307,7 @@ body.panel-open main.layout{padding-inline-start:min(520px,44vw)}
 .rfd-line{margin:2px 0 10px;color:var(--muted);font-size:13px;font-weight:800}
 .rfd-lbl{display:block;margin-bottom:10px;font-size:12px;font-weight:800;color:var(--muted)}
 .rfd-lbl input{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px;background:var(--white)}
+
+/* ===== الصلاحيات ===== */
+body:not(.is-admin) .admin-only{display:none !important}
+#roleBtn.isadmin{border-color:var(--green);color:var(--green)}
