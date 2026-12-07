@@ -267,6 +267,8 @@
     });
   }
 
+  function on(id, ev, fn) { var el = document.getElementById(id.replace('#', '')); if (el) el.addEventListener(ev, fn); }
+
   function bindAuth() {
     $('#loginForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -283,17 +285,17 @@
       }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
     });
 
-    $('#forgotBtn').addEventListener('click', function () {
+    on('#forgotBtn', 'click', function () {
       $('#loginForm').hidden = true; $('#setupForm').hidden = true;
       $('#forgotBtn').hidden = true; $('#gateErr').hidden = true;
       $('#resetForm').hidden = false;
       $('#resetUser').focus();
     });
-    $('#resetBack').addEventListener('click', function () {
+    on('#resetBack', 'click', function () {
       $('#resetForm').hidden = true; $('#forgotBtn').hidden = false;
       $('#loginForm').hidden = false; $('#gateErr').hidden = true;
     });
-    $('#resetForm').addEventListener('submit', function (e) {
+    on('#resetForm', 'submit', function (e) {
       e.preventDefault();
       $('#gateErr').hidden = true;
       Store.rpc('resto_recovery_reset', {
@@ -308,16 +310,16 @@
         toast('تم تغيير كلمة المرور، ادخل بيها دلوقتي');
       }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
     });
-    $('#copyCode').addEventListener('click', function () {
+    on('#copyCode', 'click', function () {
       var t = $('#rcodeText').textContent || '';
       if (navigator.clipboard) navigator.clipboard.writeText(t);
       toast('تم نسخ الكود');
     });
-    $('#doneCode').addEventListener('click', function () {
+    on('#doneCode', 'click', function () {
       localStorage.setItem('resto.recoveryShown', '1');
       $('#recoverySheet').hidden = true;
     });
-    $('#newRecovery').addEventListener('click', function () { maybeShowRecovery(true); });
+    on('#newRecovery', 'click', function () { maybeShowRecovery(true); });
 
     $('#settingsBtn').addEventListener('click', openSettings);
     $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });
