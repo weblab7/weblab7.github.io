@@ -18,7 +18,7 @@ var P=[
 {id:'p13',n:'كابات',p:250,c:'acc',img:'caps'},
 {id:'p14',n:'شنطة جلد',p:780,c:'acc',img:'bag-leather'}];
 function pid(id){return P.filter(function(x){return x.id===id})[0]}
-function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg" alt="" loading="lazy">'}
+function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg?v=7" alt="" loading="lazy">'}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
