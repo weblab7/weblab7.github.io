@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f4a"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="shop.css?v=1"><title>لوحة المالك</title></head><body>
+<script src="shop.js?v=1"></script>
+<script>document.write(topbar('لوحة المالك'))</script>
+<div class="pg" id="pg"></div>
+<script>document.write(nav('d'))</script>
+<script>
+function build(){var all=orders(),sh=openShift(),today=dkey(),days=[];
+ for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=dkey(d);var a=all.filter(function(o){return dkey(new Date(o.created_at))===k});days.push({k:k,l:d.toLocaleDateString('ar-EG',{weekday:'short'}),v:sum(a),n:a.length})}
+ var td=days[6],yd=days[5],wk=days.reduce(function(s,d){return s+d.v},0),wn=days.reduce(function(s,d){return s+d.n},0);
+ var dl=yd.v?Math.round((td.v-yd.v)/yd.v*100):0;
+ var tdo=all.filter(function(o){return dkey(new Date(o.created_at))===today});
+ var mx=Math.max.apply(null,days.map(function(d){return d.v}))||1,W=340,H=170,bw=34,gap=(W-7*bw)/8;
+ var svg='<svg class="chart" viewBox="0 0 '+W+' '+(H+34)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>';
+ for(var g=0;g<4;g++){var gy=10+g*(H-10)/3;svg+='<line x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'" stroke="#e8eefa" stroke-width="1"/>'}
+ var pts=[];
+ days.forEach(function(d,i){var h=Math.max(6,(H-34)*d.v/mx),x=gap+i*(bw+gap),y=H-h;pts.push((x+bw/2)+','+(y-6));
+  svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="9" fill="url(#'+(i===6?'gt':'gb')+')"/><text x="'+(x+bw/2)+'" y="'+(y-12)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#0b1f4a" font-family="Cairo">'+(d.v>=1000?(d.v/1000).toFixed(1)+'k':d.v)+'</text><text x="'+(x+bw/2)+'" y="'+(H+18)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(i===6?'#ea580c':'#6b7691')+'" font-family="Cairo">'+d.l+'</text>'});
+ svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#0b1f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg>';
+ var ic={a:'<path d="M3 17l6-6 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',b:'<path d="M6 3h12l2 5H4zM4 8h16v13H4z" fill="none" stroke="#fff" stroke-width="2"/>',c:'<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v10M9 9.5h4.5a2 2 0 010 4H9.5" fill="none" stroke="#fff" stroke-width="2"/>',d:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 11h5M18.5 8.5v5" fill="none" stroke="#fff" stroke-width="2"/>'};
+ function k(c,l,v,s,i){return '<div class="kpi '+c+'"><svg viewBox="0 0 24 24">'+ic[i]+'</svg><span>'+l+'</span><b>'+v+'</b><div class="d">'+s+'</div></div>'}
+ var h='<div class="kpis">'+k('k1','مبيعات النهارده',fmt(td.v)+' <small>ج.م</small>',(dl>=0?'▲ ':'▼ ')+Math.abs(dl)+'٪ عن إمبارح','a')+k('k2','عدد الفواتير',td.n,'متوسط الفاتورة '+fmt(td.n?td.v/td.n:0)+' ج.م','b')+k('k3','مبيعات الأسبوع',fmt(wk)+' <small>ج.م</small>',wn+' فاتورة','c')+k('k4','أعلى يوم',fmt(mx)+' <small>ج.م</small>',days.filter(function(d){return d.v===mx})[0].l,'d')+'</div>';
+ h+='<div class="two"><div class="card"><h3>مبيعات آخر ٧ أيام <em>ج.م</em></h3>'+svg+'</div>';
+ var mine=all.filter(function(o){return o.shift_id===sh.id}),stt=sum(mine),ca=pay(mine,'cash'),vf=pay(mine,'vodafone'),vi=pay(mine,'visa'),pc=function(x){return stt?Math.round(x/stt*100):0};
+ h+='<div class="card"><h3>الوردية الحالية <em>مفتوحة منذ '+hhmm(sh.opened_at)+'</em></h3><div style="font-size:30px;font-weight:900;color:#0b1f4a">'+fmt(stt)+' <small style="font-size:13px;color:#6b7691">ج.م</small></div><div style="font-size:12px;color:#6b7691;font-weight:700;margin-top:2px">'+mine.length+' فاتورة</div><div class="split"><i style="width:'+pc(ca)+'%;background:#12a150"></i><i style="width:'+pc(vf)+'%;background:#e5484d"></i><i style="width:'+pc(vi)+'%;background:#2563eb"></i></div><div class="sp3"><div class="sp c"><span>نقدي</span><b>'+fmt(ca)+'</b></div><div class="sp v"><span>فودافون</span><b>'+fmt(vf)+'</b></div><div class="sp z"><span>فيزا</span><b>'+fmt(vi)+'</b></div></div></div></div>';
+ var wkOrders=all.filter(function(o){return days.some(function(d){return d.k===dkey(new Date(o.created_at))})}),top=topItems(wkOrders,5),tm=top.length?top[0].q:1;
+ h+='<div class="two"><div class="card"><h3>الأكثر مبيعًا هذا الأسبوع <em>بالقطعة</em></h3>'+top.map(function(x,i){var p=pid(x.id);return '<div class="bs"><span class="rk">'+(i+1)+'</span>'+thumb(p)+'<div class="i"><b>'+p.n+'</b><div class="tr"><i style="width:'+Math.max(8,Math.round(x.q/tm*100))+'%"></i></div></div><div class="q">'+x.q+' قطعة<small>'+fmt(x.rev)+' ج.م</small></div></div>'}).join('')+'</div>';
+ var rec=all.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)}).slice(0,6);
+ h+='<div class="card"><h3>آخر الفواتير <em>مباشر</em></h3>'+rec.map(function(o){var n=o.lines.reduce(function(s,l){return s+l.qty},0);return '<div class="fd"><div><b>#'+o.no+' · '+n+' قطعة</b><span>'+hhmm(o.created_at)+'</span></div><div><b>'+fmt(o.total)+' ج.م</b>'+ptag(o.payment)+'</div></div>'}).join('')+'</div></div>';
+ document.getElementById('pg').innerHTML=h}
+build();setInterval(build,10000);
+</script></body></html>
