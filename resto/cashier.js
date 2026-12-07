@@ -30,94 +30,129 @@
     document.documentElement.setAttribute('data-theme', s.theme || 'emerald');
     $('#brandName').textContent = brandName();
     $('#brandLogo').src = s.logo || 'icons/icon-192.png';
+    if ($('#loginLogo')) $('#loginLogo').src = s.logo || 'icons/icon-192.png';
+    if ($('#loginShop')) $('#loginShop').textContent = brandName();
     document.title = brandName() + ' — كاشير';
   }
 
   var cart = [];
   var discount = 0;
   var payment = 'cash';
-  var pinSet = false, pinCb = null;
-  var role = 'cashier', roleUser = '';
+  /* ===== الجلسة: تسجيل دخول أولاً، وبعدها كل الشاشات متاحة للي داخل ===== */
+  var SESSION_KEY = 'resto.session.v1';
+  var CRED_KEY = 'resto.cred.v1';
+  var session = null;
 
-  function loadRole() {
+  function saveSession(s) {
+    session = s || null;
     try {
-      var a = JSON.parse(localStorage.getItem('resto.auth.v1') || 'null');
-      if (a && a.role === 'admin') { role = 'admin'; roleUser = a.username || ''; }
-      else if (a && a.username) { role = 'cashier'; roleUser = a.username; }
+      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(SESSION_KEY);
     } catch (e) {}
   }
 
-  function saveRole() {
-    try {
-      if (role === 'admin' && roleUser) localStorage.setItem('resto.auth.v1', JSON.stringify({ role: role, username: roleUser }));
-      else localStorage.removeItem('resto.auth.v1');
-    } catch (e) {}
+  function loadCreds() {
+    try { return JSON.parse(localStorage.getItem(CRED_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
 
-  function applyRole() {
-    document.body.classList.toggle('is-admin', role === 'admin');
-    var b = $('#roleBtn');
-    if (b) {
-      b.textContent = role === 'admin' ? ('مدير' + (roleUser ? ': ' + roleUser : '') + ' · خروج') : (roleUser ? ('كاشير: ' + roleUser) : 'دخول');
-      b.classList.toggle('isadmin', role === 'admin');
+  function hashPass(salt, pass) {
+    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve('');
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pass)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }).catch(function () { return ''; });
+  }
+
+  function saveCred(user, pass) {
+    var salt = uid();
+    return hashPass(salt, pass).then(function (h) {
+      if (!h) return;
+      try {
+        var creds = loadCreds();
+        creds[String(user).toLowerCase()] = { salt: salt, hash: h };
+        localStorage.setItem(CRED_KEY, JSON.stringify(creds));
+      } catch (e) {}
+    }).catch(function () {});
+  }
+
+  function offlineCredFor(user) {
+    var seed = window.RESTO_OFFLINE_CRED;
+    if (seed && seed.user && seed.hash && String(seed.user).toLowerCase() === String(user).toLowerCase()) {
+      return { salt: seed.salt || '', hash: seed.hash };
     }
+    return loadCreds()[String(user).toLowerCase()] || null;
   }
 
-  function becomeAdmin(name) {
-    role = 'admin'; roleUser = name || ''; saveRole(); applyRole();
-    toast('وضع المدير مفتوح');
+  function checkCredOffline(user, pass) {
+    var c = offlineCredFor(user);
+    if (!c || !c.hash) return Promise.resolve(false);
+    return hashPass(c.salt || '', pass).then(function (h) { return !!h && h === c.hash; });
   }
 
-  function becomeCashier(name) {
-    role = 'cashier'; roleUser = name || ''; saveRole(); applyRole();
-    ['#invOverlay', '#menuOverlay', '#refundOverlay', '#loginOverlay'].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+  function showGate(msg) {
+    saveSession(null);
+    document.body.classList.add('locked');
+    if ($('#loginPassT')) $('#loginPassT').value = '';
+    if ($('#loginErr')) {
+      $('#loginErr').hidden = !msg;
+      if (msg) $('#loginErr').textContent = msg;
+    }
+    $('#loginOverlay').hidden = false;
+    setTimeout(function () { if ($('#loginUserT')) $('#loginUserT').focus(); }, 150);
   }
 
-  function doLoginUser() {
+  function applySession() {
+    var b = $('#roleBtn');
+    if (!b) return;
+    b.hidden = false;
+    b.textContent = session ? (session.username + ' · خروج') : 'دخول';
+  }
+
+  function enterApp(name, offline) {
+    saveSession({ username: name, at: Date.now() });
+    document.body.classList.remove('locked');
+    $('#loginOverlay').hidden = true;
+    $('#loginErr').hidden = true;
+    $('#loginPassT').value = '';
+    applySession();
+    toast((offline ? 'دخلت بدون نت · ' : 'أهلاً ') + name);
+    setTimeout(function () { $('#search').focus(); }, 200);
+  }
+
+  function doSignIn() {
     var u = ($('#loginUserT').value || '').trim();
     var p = $('#loginPassT').value || '';
     if (!u || !p) { $('#loginErr').textContent = 'اكتب اسم المستخدم وكلمة المرور'; $('#loginErr').hidden = false; return; }
-    $('#loginOk').disabled = true;
+    var btn = $('#loginOk');
+    btn.disabled = true;
+    $('#loginErr').hidden = true;
     Store.rpc('resto_login_user', { p_user: u, p_pass: p }).then(function (res) {
-      if (!res || !res.ok) {
-        $('#loginErr').textContent = 'اسم المستخدم أو كلمة المرور غلط';
-        $('#loginErr').hidden = false; return;
+      if (res && res.ok) {
+        saveCred(u, p);
+        enterApp(res.username || u, false);
+        return;
       }
-      $('#loginOverlay').hidden = true;
-      if (res.role === 'admin') { becomeAdmin(res.username || u); }
-      else { becomeCashier(res.username || u); toast('أهلاً ' + (res.username || u)); }
-    }).catch(function () {
-      $('#loginErr').textContent = 'مش قادر أدخل دلوقتي، جرّب تاني';
+      $('#loginErr').textContent = 'اسم المستخدم أو كلمة المرور غلط';
       $('#loginErr').hidden = false;
-    }).then(function () { $('#loginOk').disabled = false; });
+    }).catch(function () {
+      /* مفيش نت: نقبل الحساب المحفوظ على الجهاز ده */
+      checkCredOffline(u, p).then(function (ok) {
+        if (ok) { enterApp(u, true); return; }
+        $('#loginErr').textContent = navigator.onLine
+          ? 'مش قادر أدخل دلوقتي، جرّب تاني'
+          : 'مفيش نت ومفيش حساب محفوظ على الجهاز ده — أول دخول محتاج نت';
+        $('#loginErr').hidden = false;
+      });
+    }).then(function () { btn.disabled = false; });
   }
 
-  function loadPinState() {
-    return Store.rpc('resto_owner_pin_state')
-      .then(function (r) { pinSet = !!(r && r.set); })
-      .catch(function () { pinSet = false; });
+  function signOut() {
+    saveSession(null);
+    applySession();
+    showGate('');
   }
 
-  function showPinErr(msg) { $('#pinErr').textContent = msg; $('#pinErr').hidden = false; }
-
-  function requirePin(reason, cb) {
-    if (!pinSet) { cb(); return; }
-    pinCb = cb;
-    $('#pinReason').textContent = reason;
-    $('#pinInput').value = '';
-    $('#pinErr').hidden = true;
-    $('#pinOverlay').hidden = false;
-    setTimeout(function () { $('#pinInput').focus(); }, 120);
-  }
-
-  function checkPin() {
-    var v = ($('#pinInput').value || '').trim();
-    if (!/^[0-9]{4,6}$/.test(v)) { showPinErr('الرمز 4 أرقام على الأقل'); return; }
-    Store.rpc('resto_check_owner_pin', { p_pin: v }).then(function (ok) {
-      if (ok) { $('#pinOverlay').hidden = true; var f = pinCb; pinCb = null; if (f) f(v); }
-      else { showPinErr('الرمز غلط'); }
-    }).catch(function () { showPinErr('مش قادر أتحقق دلوقتي — جرّب تاني'); });
-  }
   function payLabel(p) { return p === 'wallet' ? 'فودافون كاش' : (p === 'card' ? 'فيزا' : 'كاش'); }
   var activeCat = 'all';
   var term = '';
@@ -232,7 +267,7 @@
         var id = b.getAttribute('data-refund');
         var o = Store.orders().filter(function (x) { return String(x.id) === id; })[0];
         if (!o) return;
-        requirePin('استرجاع فاتورة #' + o.order_no + ' — اكتب رمز المالك', function (pin) { openRefund(o, pin); });
+        openRefund(o);
       });
     });
     Array.prototype.forEach.call(el.querySelectorAll('.crow'), function (b) {
@@ -440,10 +475,10 @@
     }).join('');
   }
 
-  var refundOrderRef = null, refundPin = '';
+  var refundOrderRef = null;
 
-  function openRefund(order, pin) {
-    refundOrderRef = order; refundPin = pin || '';
+  function openRefund(order) {
+    refundOrderRef = order;
     $('#refundOrderNo').textContent = '#' + order.order_no + ' · ' + money(order.total) + ' ج.م';
     $('#refundAmount').value = money(order.total);
     $('#refundReason').value = '';
@@ -461,7 +496,7 @@
       $('#refundErr').hidden = false; return;
     }
     $('#refundOk').disabled = true;
-    Store.refundOrder(refundOrderRef.id, amt, reason, refundPin).then(function () {
+    Store.refundOrder(refundOrderRef.id, amt, reason, '').then(function () {
       $('#refundOverlay').hidden = true;
       renderInvList(); renderShift();
       toast('تم تسجيل استرجاع ' + money(amt) + ' ج.م');
@@ -585,16 +620,10 @@
     });
 
     $('#custBtn').addEventListener('click', function () { openCustForm(null); });
-    $('#pinOk').addEventListener('click', checkPin);
-    $('#pinCancel').addEventListener('click', function () { pinCb = null; $('#pinOverlay').hidden = true; });
-    $('#pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkPin(); } });
-
     $('#invBtn').addEventListener('click', function () {
-      requirePin('فتح الفواتير والإلغاء', function () {
-        $('#invOverlay').hidden = false; document.body.classList.add('panel-open');
-        $('#invSearch').value = '';
-        renderInvList();
-      });
+      $('#invOverlay').hidden = false; document.body.classList.add('panel-open');
+      $('#invSearch').value = '';
+      renderInvList();
     });
     $('#closeInv').addEventListener('click', function () { $('#invOverlay').hidden = true; document.body.classList.remove('panel-open'); });
     $('#invSearch').addEventListener('input', renderInvList);
@@ -647,20 +676,13 @@
     });
 
     $('#printBtn').addEventListener('click', function () { window.print(); });
-    loadRole(); applyRole();
+    $('#loginOk').addEventListener('click', doSignIn);
+    $('#loginPassT').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doSignIn(); } });
+    $('#loginUserT').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#loginPassT').focus(); } });
     if ($('#roleBtn')) {
       $('#roleBtn').addEventListener('click', function () {
-        if (role === 'admin') { becomeCashier(''); toast('خرجت من وضع المدير'); return; }
-        $('#loginErr').hidden = true;
-        $('#loginUserT').value = ''; $('#loginPassT').value = '';
-        $('#loginOverlay').hidden = false;
-        setTimeout(function () { $('#loginUserT').focus(); }, 120);
-      });
-      $('#loginOk').addEventListener('click', doLoginUser);
-      $('#loginCancel').addEventListener('click', function () { $('#loginOverlay').hidden = true; });
-      $('#ownerPinBtn').addEventListener('click', function () {
-        $('#loginOverlay').hidden = true;
-        requirePin('فتح وضع المدير — اكتب رمز المالك', function () { becomeAdmin(''); });
+        if (!session) { showGate(''); return; }
+        signOut();
       });
     }
     if ($('#refundOk')) {
@@ -680,7 +702,7 @@
     });
 
     $('#closeShiftBtn').addEventListener('click', function () {
-      requirePin('قفل الوردية وعدّ الدرج', openCloseSummary);
+      openCloseSummary();
     });
 
     function openCloseSummary() {
@@ -870,6 +892,8 @@
   }
 
   function boot() {
+    document.body.classList.add('locked');
+    $('#loginOverlay').hidden = false;
     renderCats();
     renderGrid();
     renderCart();
@@ -881,13 +905,12 @@
 
     applyBrand();
     Store.loadSettings().then(applyBrand);
-    loadPinState();
     Store.refreshItems().then(function () { renderGrid(); });
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
     }
-    setTimeout(function () { $('#search').focus(); }, 300);
+    setTimeout(function () { if ($('#loginUserT')) $('#loginUserT').focus(); }, 300);
   }
 
   boot();
