@@ -40,10 +40,10 @@
   var SESSION_KEY = 'resto.session.v1';
   var session = readCache(SESSION_KEY, null);
   var THEMES = [
-    { id: 'emerald', name: 'زمردي', desc: 'أخضر غامق وذهبي', c1: '#0b3b2e', c2: '#d6b26e' },
-    { id: 'midnight', name: 'ليلي', desc: 'أسود وفيروزي', c1: '#0f766e', c2: '#e2b04a' },
-    { id: 'navy', name: 'بحري', desc: 'كحلي ونحاسي', c1: '#14335c', c2: '#c98b52' },
-    { id: 'terracotta', name: 'طوبي', desc: 'طوبي وكريمي', c1: '#9c3d2e', c2: '#c1913f' }
+    { id: 'emerald', name: 'زيتوني', desc: 'زيتوني وطيني', c1: '#4e5a3a', c2: '#b98a5e' },
+    { id: 'midnight', name: 'ليلي', desc: 'فحمي وأخضر مغبر', c1: '#3f5a52', c2: '#c2a173' },
+    { id: 'navy', name: 'بحري', desc: 'كحلي مطفي ونحاسي', c1: '#3a4459', c2: '#bd9a6d' },
+    { id: 'terracotta', name: 'طيني', desc: 'طيني محروق وكريمي', c1: '#8a5442', c2: '#b58f5f' }
   ];
 
   function setSession(v) {

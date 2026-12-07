@@ -1,22 +1,22 @@
 /* أشكال النظام (ثيمات) */
 :root,
 [data-theme="emerald"]{
-  --green:#0b3b2e; --green2:#14513c; --gold:#d6b26e; --cream:#faf6ee;
-  --bg:#f2ece1; --white:#ffffff; --surface:#fffdf9; --soft:#f4f7f5;
-  --ink:#14231e; --muted:#6c817a; --line:#e3dccd;
+  --green:#4e5a3a; --green2:#5d6a45; --gold:#b98a5e; --cream:#f8f5ed;
+  --bg:#f0ece2; --white:#ffffff; --surface:#fdfbf6; --soft:#efeee5;
+  --ink:#22261c; --muted:#6f7463; --line:#e0dbcc;
 }
 [data-theme="midnight"]{
-  --green:#0f766e; --green2:#0b5c56; --gold:#e2b04a; --cream:#e9f2ef;
+  --green:#3f5a52; --green2:#334b44; --gold:#c2a173; --cream:#e9f2ef;
   --bg:#0d1114; --white:#161c21; --surface:#1a2127; --soft:#1f272e;
   --ink:#eef3f1; --muted:#94a5a9; --line:#28323a;
 }
 [data-theme="navy"]{
-  --green:#14335c; --green2:#1d4675; --gold:#c98b52; --cream:#f7f9fc;
+  --green:#3a4459; --green2:#2f394c; --gold:#bd9a6d; --cream:#f7f9fc;
   --bg:#eef1f6; --white:#ffffff; --surface:#f9fbff; --soft:#eef3fa;
   --ink:#101a2b; --muted:#5d6c85; --line:#dbe2ee;
 }
 [data-theme="terracotta"]{
-  --green:#9c3d2e; --green2:#b34a37; --gold:#c1913f; --cream:#fff8ee;
+  --green:#8a5442; --green2:#9a604b; --gold:#b58f5f; --cream:#fff8ee;
   --bg:#f7efe4; --white:#fffdf9; --surface:#fff8ef; --soft:#f6ece0;
   --ink:#2a1a15; --muted:#8a7566; --line:#e8dccb;
 }
