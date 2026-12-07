@@ -164,3 +164,13 @@ h1,h2,h3{margin:0}
 .rcode{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;
   font-size:20px;font-weight:900;letter-spacing:2px;margin:12px 0;color:var(--ink);direction:ltr;user-select:all}
 #recoverySheet .btn{width:100%;margin-top:8px}
+
+/* ===== أزرار لوحة المالك ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 16px;
+  border-radius:12px;border:1px solid var(--line);background:var(--white);color:var(--ink);
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:active{opacity:.9}
+.btn.ghost{background:var(--white);color:var(--ink)}
+.btn.small{height:38px;font-size:12.5px;padding:0 12px}
+.gate-card .btn{width:100%;margin-top:6px}
