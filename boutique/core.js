@@ -1,0 +1,78 @@
+/* الكاشير ولوحة المالك: أدوات مشتركة، الاتصال بقاعدة البيانات، تسجيل الدخول، إدارة الأصناف */
+(function(g){'use strict';
+var SB_URL='https://odlxydomlcjihlfxxbzi.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kbHh5ZG9tbGNqaWhsZnh4YnppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTk4OTksImV4cCI6MjExMTczNTg5OX0.p8IPwidCKRWeQwoAwaPp_l9BAIEONR_STMGyt4M7Cls';
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
+function z2(n){return n<10?'0'+n:''+n}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())}
+function hm(iso){var d=new Date(iso),h=d.getHours(),m=h>=12?'م':'ص';h=h%12||12;return h+':'+z2(d.getMinutes())+' '+m}
+function dmy(iso){var d=new Date(iso);return z2(d.getDate())+'/'+z2(d.getMonth()+1)+'/'+d.getFullYear()}
+function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
+function uid(){if(g.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=Array.prototype.map.call(b,function(x){return (x+256).toString(16).slice(1)}).join('');return h.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5')}
+var PAL=['#111111','#b8452c','#2f5d50','#3b4a8c','#8a6d3b','#7a3b5e','#4a4a4a','#0f6b73'];
+function catColor(c){var h=0;String(c).split('').forEach(function(ch){h=(h*31+ch.charCodeAt(0))>>>0});return PAL[h%PAL.length]}
+var ERR={bad_login:'اسم المستخدم أو كلمة السر مش مظبوطين',too_many:'محاولات كتير غلط. جرّب تاني بعد ربع ساعة',unauthorized:'الجلسة خلصت، سجّل دخول تاني',bad_password:'كلمة السر الحالية غلط',bad_code:'كود الاسترجاع غلط',invalid:'في بيانات ناقصة أو غلط',exists:'الكود موجود بالفعل'};
+function errMsg(e){var m=e&&e.code;return ERR[m]||(e&&e.offline?'مفيش اتصال بالإنترنت دلوقتي':'حصلت مشكلة، جرّب تاني')}
+function rpc(name,args,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||8000);
+ return fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{}),cache:'no-store',signal:c.signal})
+ .then(function(r){clearTimeout(t);return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+  if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;e.code=j&&j.message;throw e}return j})},function(e){clearTimeout(t);e.offline=true;throw e})}
+/* مودال */
+function modal(html,cls){var m=document.createElement('div');m.className='mask on';m.innerHTML='<div class="sheet '+(cls||'')+'">'+html+'</div>';document.body.appendChild(m);
+ m.close=function(){m.remove()};return m}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.classList.add('out')},2200);setTimeout(function(){d.remove()},2700)}
+/* تسجيل الدخول */
+var Auth={store:localStorage,key:'trend.tok',
+ get:function(){try{return this.store.getItem(this.key)||''}catch(e){return ''}},
+ set:function(t){try{this.store.setItem(this.key,t)}catch(e){}},
+ clear:function(){try{this.store.removeItem(this.key)}catch(e){}},
+ call:function(name,args,ms){var self=this;args=args||{};args.t=this.get();return rpc(name,args,ms).catch(function(e){if(e.code==='unauthorized')self.clear();throw e})},
+ recoveryModal:function(code,done){var m=modal('<h2>كود الاسترجاع بتاعك</h2><p class="sub">لو نسيت كلمة السر ده الطريقة الوحيدة ترجع بيها للنظام. اكتبه أو صوّره واحتفظ بيه في مكان آمن. مش هيتعرض تاني.</p><div class="codebox" id="rcode" dir="ltr">'+esc(code)+'</div><div class="row2"><button class="btn sec" id="rcopy">نسخ الكود</button><button class="btn sec" id="rprint2">طباعة</button></div><label class="chk"><input type="checkbox" id="rsaved"> حفظت الكود في مكان آمن</label><button class="btn pri block" id="rdone" disabled>تمام، كمّل</button>','narrow');
+  $('#rsaved',m).onchange=function(){$('#rdone',m).disabled=!this.checked};
+  $('#rcopy',m).onclick=function(){try{navigator.clipboard.writeText(code);toast('اتنسخ الكود')}catch(e){toast('انسخه يدوي من الشاشة')}};
+  $('#rprint2',m).onclick=function(){var w=window.open('','_blank','width=420,height=520');if(w){w.document.write('<html dir="rtl"><body style="font-family:sans-serif;padding:30px"><h3>كود الاسترجاع</h3><p style="font-size:30px;letter-spacing:3px;font-family:monospace" dir="ltr">'+esc(code)+'</p><p>احتفظ بالورقة في مكان آمن. الكود بيستخدم مرة واحدة.</p></body></html>');w.document.close();w.print()}};
+  $('#rdone',m).onclick=function(){m.close();done&&done()}},
+ afterLogin:function(tok,done){var self=this;self.set(tok);
+  rpc('boutique_has_recovery',{t:tok}).then(function(has){if(has)return done();return rpc('boutique_new_recovery',{t:tok,force:false}).then(function(code){self.recoveryModal(code,done)})}).catch(function(){done()})},
+ form:function(box,done){var self=this;
+  function login(){box.innerHTML='<form class="lf" autocomplete="on"><label>اسم المستخدم<input id="lu" autocomplete="username" autocapitalize="off" required></label><label>كلمة السر<input id="lp" type="password" autocomplete="current-password" required></label><div class="err" id="le"></div><button class="btn pri block" id="lb">دخول</button><button type="button" class="lnk" id="lforgot">نسيت كلمة السر؟</button></form>';
+   $('#lforgot',box).onclick=reset;
+   $('form',box).onsubmit=function(ev){ev.preventDefault();var b=$('#lb',box);b.disabled=true;b.textContent='ثانية واحدة…';$('#le',box).textContent='';
+    rpc('boutique_login',{u:$('#lu',box).value,p:$('#lp',box).value}).then(function(tok){self.afterLogin(tok,done)},function(e){b.disabled=false;b.textContent='دخول';$('#le',box).textContent=errMsg(e)})}}
+  function reset(){box.innerHTML='<form class="lf"><p class="sub">اكتب كود الاسترجاع اللي خدته أول مرة دخلت فيها، وحط كلمة سر جديدة.</p><label>كود الاسترجاع<input id="rc" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" required></label><label>اسم المستخدم (سيبه فاضي لو مش عايز تغيره)<input id="ru" autocapitalize="off"></label><label>كلمة السر الجديدة<input id="rp" type="password" autocomplete="new-password" required></label><div class="err" id="le"></div><button class="btn pri block" id="lb">تغيير كلمة السر</button><button type="button" class="lnk" id="lback">رجوع لتسجيل الدخول</button></form>';
+   $('#lback',box).onclick=login;
+   $('form',box).onsubmit=function(ev){ev.preventDefault();var b=$('#lb',box);b.disabled=true;$('#le',box).textContent='';
+    rpc('boutique_reset',{code:$('#rc',box).value,new_u:$('#ru',box).value,new_p:$('#rp',box).value}).then(function(r){self.set(r.token);self.recoveryModal(r.code,done)},function(e){b.disabled=false;$('#le',box).textContent=errMsg(e)})}}
+  login()},
+ ensure:function(cb){var self=this;if(this.get())return cb();var m=modal('<h2>دخول المالك</h2><p class="sub">الخطوة دي للمالك بس.</p><div id="lbox"></div><button class="lnk" id="lx">إلغاء</button>','narrow');
+  $('#lx',m).onclick=function(){m.close()};self.form($('#lbox',m),function(){m.close();cb()})}};
+/* صور */
+function pickImage(file,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);cb(c.toDataURL('image/jpeg',0.8))};im.onerror=function(){toast('الصورة مش مقروءة')};im.src=r.result};r.readAsDataURL(file)}
+/* إدارة الأصناف */
+var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],self=this;
+ function load(){return rpc('boutique_get_items',{}).then(function(a){items=a||[];draw();opts.onChange&&opts.onChange(items)},function(){if(!items.length)box.innerHTML='<div class="empty-note">مفيش اتصال دلوقتي</div>'})}
+ function draw(){
+  var head='<div class="ih"><div><b>'+items.length+'</b> صنف</div><button class="btn pri" id="addI">+ صنف جديد</button></div>';
+  if(!items.length){box.innerHTML='<div class="welcome"><div class="wi"><svg viewBox="0 0 64 64"><path d="M32 14a6 6 0 116 6c0 3-6 4-6 9v2M8 46l24-17 24 17a3 3 0 01-2 6H10a3 3 0 01-2-6z"/></svg></div><h3>جاهز لأول صنف</h3><p>ضيف الأصناف بصورها وأسعارها، وتظهر في الكاشير وعلى موبايلك على طول.</p><button class="btn pri big" id="addI">ضيف أول صنف</button></div>'}
+  else box.innerHTML=head+'<div class="ilist">'+items.map(function(it){return '<div class="irow" data-i="'+esc(it.id)+'"><div class="ith">'+(it.img?'<img src="'+it.img+'" alt="">':'<span>'+esc((it.name||'').charAt(0))+'</span>')+'</div><div class="iin"><b>'+esc(it.name)+'</b><span><i class="dot" style="background:'+catColor(it.cat)+'"></i>'+esc(it.cat)+((it.sizes||[]).length?' · '+esc(it.sizes.join(' ')):'')+'</span></div><div class="ipr">'+fmt(it.price)+'<small>ج.م</small></div><div class="iac"><button class="mini" data-e="'+esc(it.id)+'">تعديل</button><button class="mini dng" data-d="'+esc(it.id)+'">حذف</button></div></div>'}).join('')+'</div>';
+  var a=$('#addI',box);if(a)a.onclick=function(){edit(null)};
+  box.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){edit(items.filter(function(i){return i.id===b.dataset.e})[0])}});
+  box.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){del(items.filter(function(i){return i.id===b.dataset.d})[0])}})}
+ function del(it){var m=modal('<h2>حذف الصنف</h2><p class="sub">هيتشال «'+esc(it.name)+'» من الكاشير. الفواتير القديمة مش هتتأثر.</p><div class="row2"><button class="btn sec" id="dn">رجوع</button><button class="btn dng" id="dy">احذف</button></div>','narrow');
+  $('#dn',m).onclick=m.close;$('#dy',m).onclick=function(){Auth.call('boutique_delete_item',{iid:it.id}).then(function(){m.close();load();toast('اتحذف الصنف')},function(e){m.close();fail(e)})}}
+ function fail(e){if(e.code==='unauthorized'){toast(errMsg(e));opts.onAuthLost&&opts.onAuthLost()}else toast(errMsg(e))}
+ function edit(it){var cats=[];items.forEach(function(i){if(cats.indexOf(i.cat)<0)cats.push(i.cat)});var img=it?it.img:'';
+  var m=modal('<h2>'+(it?'تعديل صنف':'صنف جديد')+'</h2><div class="ed"><div class="ph" id="ph">'+(img?'<img src="'+img+'" alt="">':'<span>+<br>صورة الصنف</span>')+'<input type="file" id="pf" accept="image/*"></div><div class="ef"><label>اسم الصنف<input id="in" value="'+esc(it?it.name:'')+'" placeholder="مثلًا: قميص كتان أبيض"></label><div class="two"><label>السعر (ج.م)<input id="ip" type="number" min="0" inputmode="decimal" value="'+(it?it.price:'')+'"></label><label>القسم<input id="ic" list="cl" value="'+esc(it?it.cat:'')+'" placeholder="مثلًا: قمصان"></label></div><datalist id="cl">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist><label>المقاسات (اختياري)<input id="is" dir="ltr" value="'+esc(it?(it.sizes||[]).join(' '):'')+'" placeholder="S M L XL"></label><div class="qs"><button type="button" class="chip" data-s="S M L XL">ملابس</button><button type="button" class="chip" data-s="39 40 41 42 43 44">أحذية</button><button type="button" class="chip" data-s="">من غير مقاسات</button></div></div></div><div class="err" id="ee"></div><div class="row2"><button class="btn sec" id="ec">إلغاء</button><button class="btn pri" id="es">حفظ</button></div>');
+  function rewire(){$('#pf',m).onchange=function(){if(this.files[0])pickImage(this.files[0],480,function(d){img=d;$('#ph',m).innerHTML='<img src="'+d+'" alt=""><input type="file" id="pf" accept="image/*">';rewire()})}}
+  rewire();
+  m.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){$('#is',m).value=b.dataset.s}});
+  $('#ec',m).onclick=m.close;
+  $('#es',m).onclick=function(){var n=$('#in',m).value.trim(),p=parseFloat($('#ip',m).value),c=$('#ic',m).value.trim(),sz=$('#is',m).value.trim().split(/[\s,،]+/).filter(Boolean);
+   if(!n||!(p>=0)||!c){$('#ee',m).textContent='اكتب الاسم والسعر والقسم';return}
+   var b=this;b.disabled=true;b.textContent='بيتحفظ…';
+   Auth.call('boutique_save_item',{it:{id:it?it.id:uid(),name:n,price:p,cat:c,sizes:sz,img:img||''}}).then(function(){m.close();load();toast('اتحفظ الصنف')},function(e){b.disabled=false;b.textContent='حفظ';if(e.code==='unauthorized'){m.close();fail(e)}else $('#ee',m).textContent=errMsg(e)})}}
+ load();return {reload:load,add:function(){edit(null)}}}};
+g.TC={$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL};
+})(window);
