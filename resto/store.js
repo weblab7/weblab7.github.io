@@ -120,7 +120,7 @@
         subtotal: subtotal,
         discount: discount,
         total: round2(subtotal - discount),
-        payment: opts.payment === 'wallet' ? 'wallet' : 'cash',
+        payment: (opts.payment === 'wallet' || opts.payment === 'card') ? opts.payment : 'cash',
         lines: cart.map(function (l) { return { id: l.id, name: l.name, price: +l.price, qty: +l.qty }; }),
         customer_id: (opts.customer && opts.customer.id) || null,
         shift_id: shift ? shift.id : null,
@@ -202,6 +202,7 @@
         total: 0,
         cash_total: 0,
         wallet_total: 0,
+        card_total: 0,
         best_item: '',
         device: 'cashier'
       };
@@ -213,15 +214,15 @@
       var s = read(K.shift, null);
       if (!s) return null;
       var orders = read(K.orders, []).filter(function (o) { return o.shift_id === s.id; });
-      var total = 0, cash = 0, wallet = 0, counts = {};
+      var total = 0, cash = 0, wallet = 0, card = 0, counts = {};
       orders.forEach(function (o) {
         total += +o.total;
-        if (o.payment === 'wallet') wallet += +o.total; else cash += +o.total;
+        if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
         (o.lines || []).forEach(function (l) { counts[l.name] = (counts[l.name] || 0) + (+l.qty); });
       });
       var best = '', bestN = 0;
       Object.keys(counts).forEach(function (n) { if (counts[n] > bestN) { bestN = counts[n]; best = n + ' ×' + counts[n]; } });
-      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), best: best };
+      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), best: best };
     },
 
     closeShift: function () {
@@ -231,7 +232,7 @@
       var closed = {
         id: s.id, opened_at: s.opened_at, closed_at: new Date().toISOString(),
         status: 'closed', orders_count: st.orders, total: st.total,
-        cash_total: st.cash, wallet_total: st.wallet, best_item: st.best, device: 'cashier'
+        cash_total: st.cash, wallet_total: st.wallet, card_total: st.card, best_item: st.best, device: 'cashier'
       };
       var hist = read(K.shifts, []);
       hist.unshift(closed);

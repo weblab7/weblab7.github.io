@@ -155,10 +155,10 @@
   function renderToday() {
     var today = dayKey();
     var todays = allOrders.filter(function (o) { return o.day === today; });
-    var sales = 0, cash = 0, wallet = 0, counts = {};
+    var sales = 0, cash = 0, wallet = 0, card = 0, counts = {};
     todays.forEach(function (o) {
       sales += +o.total;
-      if (o.payment === 'wallet') wallet += +o.total; else cash += +o.total;
+      if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
       (o.lines || []).forEach(function (l) {
         if (!counts[l.name]) counts[l.name] = { qty: 0, total: 0 };
         counts[l.name].qty += +l.qty;
@@ -170,6 +170,7 @@
     $('#avgOrder').textContent = todays.length ? money(sales / todays.length) : '0.00';
     $('#cashTotal').textContent = money(cash) + ' ج.م';
     $('#walletTotal').textContent = money(wallet) + ' ج.م';
+    $('#cardTotal').textContent = money(card) + ' ج.م';
     $('#todayDate').textContent = fmtDay(new Date());
 
     var list = Object.keys(counts).map(function (n) { return { name: n, qty: counts[n].qty, total: counts[n].total }; })
@@ -206,7 +207,9 @@
       }).join('<br>');
       var badge = o.payment === 'wallet'
         ? '<span class="badge wallet">فودافون كاش</span>'
-        : '<span class="badge cash">كاش</span>';
+        : (o.payment === 'card'
+          ? '<span class="badge card">فيزا</span>'
+          : '<span class="badge cash">كاش</span>');
       var disc = (+o.discount > 0) ? '<div class="order-disc">خصم ' + money(o.discount) + ' ج.م</div>' : '';
       return '<div class="order">' +
         '<div class="order-top"><span class="order-no">فاتورة #' + o.order_no + '</span>' +
@@ -255,7 +258,7 @@
     $('#custOrders').innerHTML = mine.length ? mine.map(function (o) {
       return '<div class="order"><div class="o-top"><b>#' + (o.order_no || '') + '</b><span>' + custDate(o.created_at) + '</span></div>' +
         '<div class="o-items">' + (o.lines || []).map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join(' · ') + '</div>' +
-        '<div class="o-bot"><b>' + (+o.total).toFixed(2) + ' ج.م</b><span>' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</span></div></div>';
+        '<div class="o-bot"><b>' + (+o.total).toFixed(2) + ' ج.م</b><span>' + (o.payment === 'wallet' ? 'فودافون كاش' : (o.payment === 'card' ? 'فيزا' : 'كاش')) + '</span></div></div>';
     }).join('') : '<div class="empty">مفيش طلبات مسجلة للعميل ده لسه.</div>';
     $('#custSheet').hidden = false;
   }

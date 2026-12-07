@@ -49,10 +49,10 @@ h1,h2,h3{margin:0}
 .stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:4px}
 .stat b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
 
-.pay-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.pay-split div{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+.pay-split{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pay-split div{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
 .pay-split span{font-size:11.5px;color:var(--muted);font-weight:700}
-.pay-split b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pay-split b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 
 .block{background:var(--white);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 8px 20px rgba(12,40,32,.06)}
 .block-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
@@ -92,8 +92,9 @@ h1,h2,h3{margin:0}
 .order-lines{font-size:12.5px;color:#33463e;line-height:1.75}
 .order-bot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .badge{font-size:10.5px;font-weight:800;border-radius:7px;padding:3px 8px}
-.badge.cash{background:var(--soft);color:#1a6a4f}
-.badge.wallet{background:#fdf1e3;color:#a35d17}
+.badge.cash{background:#eceee5;color:#4e5a3a}
+.badge.wallet{background:#f6e9d6;color:#8a6234}
+.badge.card{background:#e9e9e4;color:#4a5258}
 .order-total{font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums}
 .order-total i{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
 .order-disc{font-size:10.5px;color:#a35d17;font-weight:700;margin-top:2px}

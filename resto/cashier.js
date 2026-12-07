@@ -38,6 +38,7 @@
   var cart = [];
   var discount = 0;
   var payment = 'cash';
+  function payLabel(p) { return p === 'wallet' ? 'فودافون كاش' : (p === 'card' ? 'فيزا' : 'كاش'); }
   var activeCat = 'all';
   var term = '';
   var deferredPrompt = null;
@@ -135,7 +136,7 @@
     }
     el.innerHTML = rows.map(function (o) {
       return '<button class="crow" type="button" data-inv="' + esc(o.id) + '">' +
-        '<span class="cr-main"><b>#' + esc(o.order_no) + ' · ' + money(o.total) + ' ج.م</b><i>' + esc(fmtDate(o.created_at)) + ' · ' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</i></span>' +
+        '<span class="cr-main"><b>#' + esc(o.order_no) + ' · ' + money(o.total) + ' ج.م</b><i>' + esc(fmtDate(o.created_at)) + ' · ' + payLabel(o.payment) + '</i></span>' +
         '<span class="cr-side"><b>' + (o.lines || []).length + ' صنف</b><i>' + esc((o.lines || []).map(function (l) { return l.name; }).slice(0, 2).join(' · ')) + '</i></span>' +
         '</button>';
     }).join('');
@@ -176,7 +177,7 @@
     else html += '<div class="cd-orders">' + mine.map(function (o) {
       return '<div class="cd-order"><div class="co-top"><b>#' + (o.order_no || '') + '</b><span>' + fmtDate(o.created_at) + '</span></div>' +
         '<div class="co-items">' + (o.lines || []).map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join(' · ') + '</div>' +
-        '<div class="co-bot"><b>' + money(o.total) + ' ج.م</b><span>' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</span></div></div>';
+        '<div class="co-bot"><b>' + money(o.total) + ' ج.م</b><span>' + payLabel(o.payment) + '</span></div></div>';
     }).join('') + '</div>';
     var d = $('#custDetail');
     d.innerHTML = html; d.hidden = false;
@@ -298,8 +299,9 @@
       '<div><span>وقت القفل</span><b>' + (closed ? fmtTime(closed) : 'الآن') + '</b></div>' +
       '<div><span>عدد الطلبات</span><b>' + st.orders + '</b></div>' +
       '<div><span>إجمالي المبيعات</span><b>' + money(st.total) + ' ج.م</b></div>' +
-      '<div><span>كاش</span><b>' + money(st.cash) + ' ج.م</b></div>' +
+      '<div><span>نقدي</span><b>' + money(st.cash) + ' ج.م</b></div>' +
       '<div><span>فودافون كاش</span><b>' + money(st.wallet) + ' ج.م</b></div>' +
+      '<div><span>فيزا</span><b>' + money(st.card) + ' ج.م</b></div>' +
       '<div class="wide"><span>الأكثر مبيعًا</span><b>' + (st.best || '—') + '</b></div>';
   }
 
@@ -310,7 +312,7 @@
     }).join('');
     var disc = order.discount > 0
       ? '<div><span>خصم</span><span>-' + money(order.discount) + '</span></div>' : '';
-    var pay = order.payment === 'wallet' ? 'فودافون كاش' : 'كاش';
+    var pay = payLabel(order.payment);
     return '' +
       '<div class="r-head"><strong>' + esc(brandName()) + '</strong><span>فاتورة</span></div>' +
       '<div class="r-meta"><span>فاتورة رقم #' + order.order_no + '</span><span>' + fmtDate(order.created_at) + ' — ' + fmtTime(order.created_at) + '</span></div>' +
