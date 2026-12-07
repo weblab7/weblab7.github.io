@@ -8,6 +8,7 @@
 
   var K = {
     items: 'resto.items.v1',
+    cats: 'resto.cats.v1',
     orders: 'resto.orders.v1',
     queue: 'resto.queue.v1',
     customers: 'resto.customers.v1',
@@ -17,6 +18,16 @@
     settings: 'resto.settings.v1',
     seq: 'resto.seq.v1'
   };
+
+/* الأقسام الافتراضية — تُستخدم لو الجهاز لسه ما نزّلش الأقسام من قاعدة البيانات */
+var DEFAULT_CATS = [
+  { id: 'fatar', name: 'فطار', sort: 10 },
+  { id: 'sand', name: 'ساندويتشات', sort: 20 },
+  { id: 'main', name: 'أطباق رئيسية', sort: 30 },
+  { id: 'grill', name: 'مشويات', sort: 40 },
+  { id: 'sweet', name: 'حلويات', sort: 50 },
+  { id: 'drink', name: 'مشروبات', sort: 60 }
+];
 
 
   function read(k, d) {
@@ -58,6 +69,7 @@
 
   var Store = {
     items: [],
+    cats: [],
     net: 'unknown',
     pending: 0,
     syncing: false,
@@ -76,6 +88,38 @@
     },
 
     cachedItems: function () { return this.items || []; },
+
+    cachedCategories: function () {
+      var list = this.cats || read(K.cats, null);
+      if (list && list.length) return list;
+      return DEFAULT_CATS.slice();
+    },
+
+    refreshCategories: function () {
+      var self = this;
+      return req('resto_categories?select=*&order=sort.asc')
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          if (rows && rows.length) { self.cats = rows; write(K.cats, rows); }
+          return self.cachedCategories();
+        })
+        .catch(function () { return self.cachedCategories(); });
+    },
+
+    upsertCategory: function (cat) {
+      var self = this;
+      return req('resto_categories?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([cat])
+      }).then(function () { return self.refreshCategories(); });
+    },
+
+    deleteCategory: function (id) {
+      var self = this;
+      return req('resto_categories?id=eq.' + encodeURIComponent(id), { method: 'DELETE' })
+        .then(function () { return self.refreshCategories(); });
+    },
 
     refreshItems: function () {
       var self = this;

@@ -182,6 +182,10 @@
       <h3>أصناف المنيو</h3>
       <button class="btn primary small" id="addItemBtn">إضافة صنف</button>
     </div>
+    <div class="cat-manage">
+      <div class="cm-head"><b>الأقسام</b><button class="btn primary small" id="addCatBtn" type="button">قسم جديد</button></div>
+      <div id="catList" class="cm-list"></div>
+    </div>
     <div id="adminList" class="admin-list"></div>
     <div class="modal-actions"><button class="btn ghost" id="closeMenuBtn">إغلاق</button></div>
   </div>
@@ -219,6 +223,19 @@
         <button class="btn ghost" id="custNoneBtn" type="button">بدون عميل</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- إضافة / تعديل قسم -->
+<div class="overlay" id="catOverlay" hidden>
+  <div class="modal small">
+    <h3 id="catTitle">قسم جديد</h3>
+    <label class="rfd-lbl">اسم القسم<input id="catName" maxlength="30" autocomplete="off"></label>
+    <div class="pin-err" id="catErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="catSave" type="button">حفظ القسم</button>
+      <button class="btn ghost" id="catCancel" type="button">إلغاء</button>
+    </div>
   </div>
 </div>
 

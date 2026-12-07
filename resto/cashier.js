@@ -5,13 +5,17 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var CATS = [
-    ['all', 'الكل'], ['fatar', 'فطار'], ['sand', 'ساندويتشات'], ['main', 'أطباق رئيسية'],
-    ['grill', 'مشويات'], ['sweet', 'حلويات'], ['drink', 'مشروبات']
-  ];
-
+  /* الأقسام بقت من قاعدة البيانات: أي قسم يضيفه صاحب المطعم يظهر هنا وفي فورم الصنف */
+  var CATS = [['all', 'الكل']];
   var CAT_NAMES = {};
-  CATS.forEach(function (c) { CAT_NAMES[c[0]] = c[1]; });
+
+  function refreshCats() {
+    var rows = Store.cachedCategories();
+    CATS = [['all', 'الكل']].concat(rows.map(function (c) { return [c.id, c.name]; }));
+    CAT_NAMES = {};
+    rows.forEach(function (c) { CAT_NAMES[c.id] = c.name; });
+    if (activeCat !== 'all' && !CAT_NAMES[activeCat]) activeCat = 'all';
+  }
 
   var currentCustomer = null;
   var editingCustomer = null;
@@ -542,6 +546,12 @@
     $('#menuBtn').addEventListener('click', openMenu);
     $('#closeMenuBtn').addEventListener('click', function () { $('#menuOverlay').hidden = true; });
     $('#addItemBtn').addEventListener('click', function () { openItemForm(null); });
+    if ($('#addCatBtn')) {
+      $('#addCatBtn').addEventListener('click', function () { openCatForm(null); });
+      $('#catSave').addEventListener('click', saveCat);
+      $('#catCancel').addEventListener('click', function () { $('#catOverlay').hidden = true; });
+      $('#catName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveCat(); } });
+    }
     $('#cancelItemBtn').addEventListener('click', function () { $('#itemOverlay').hidden = true; });
     $('#itemForm').addEventListener('submit', saveItem);
     $('#itemPhoto').addEventListener('change', function (e) {
@@ -787,7 +797,73 @@
     else box.textContent = 'من غير صورة — الصنف هيبان باسمه وسعره بس';
   }
 
+  var editingCat = null;
+
+  function renderCatList() {
+    var el = $('#catList'); if (!el) return;
+    var rows = Store.cachedCategories();
+    if (!rows.length) { el.innerHTML = '<div class="admin-empty">لسه مفيش أقسام. اضغط "قسم جديد".</div>'; return; }
+    el.innerHTML = rows.map(function (c) {
+      var n = Store.cachedItems().filter(function (it) { return it.cat === c.id; }).length;
+      return '<div class="cm-row"><b>' + esc(c.name) + '</b><i>' + n + ' صنف</i>' +
+        '<button class="mini" data-cat-edit="' + esc(c.id) + '">تعديل</button>' +
+        '<button class="mini danger" data-cat-del="' + esc(c.id) + '">حذف</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-cat-edit]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-cat-edit');
+        var c = Store.cachedCategories().filter(function (x) { return String(x.id) === id; })[0];
+        openCatForm(c || null);
+      });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-cat-del]'), function (b) {
+      b.addEventListener('click', function () { delCat(b.getAttribute('data-cat-del')); });
+    });
+  }
+
+  function openCatForm(cat) {
+    editingCat = cat || null;
+    $('#catTitle').textContent = cat ? 'تعديل القسم' : 'قسم جديد';
+    $('#catName').value = cat ? cat.name : '';
+    $('#catErr').hidden = true;
+    $('#catOverlay').hidden = false;
+    setTimeout(function () { $('#catName').focus(); }, 120);
+  }
+
+  function saveCat() {
+    var name = ($('#catName').value || '').trim();
+    if (!name) { $('#catErr').textContent = 'اكتب اسم القسم'; $('#catErr').hidden = false; return; }
+    var dupe = Store.cachedCategories().filter(function (c) {
+      return c.name === name && (!editingCat || String(c.id) !== String(editingCat.id));
+    }).length;
+    if (dupe) { $('#catErr').textContent = 'فيه قسم بالاسم ده'; $('#catErr').hidden = false; return; }
+    var sort = editingCat ? (editingCat.sort || 100) : Store.cachedCategories().reduce(function (m, c) { return Math.max(m, c.sort || 0); }, 0) + 10;
+    var cat = { id: editingCat ? editingCat.id : ('c' + Date.now().toString(36)), name: name, sort: sort };
+    $('#catSave').disabled = true;
+    Store.upsertCategory(cat).then(function () {
+      refreshCats(); renderCats(); fillCats(); renderCatList(); renderGrid(); renderAdmin();
+      $('#catOverlay').hidden = true;
+      toast(editingCat ? 'تم تعديل القسم' : 'تمت إضافة القسم');
+    }).catch(function () {
+      $('#catErr').textContent = navigator.onLine ? 'مش قادر أحفظ دلوقتي، جرّب تاني' : 'محتاج نت عشان تضيف قسم';
+      $('#catErr').hidden = false;
+    }).then(function () { $('#catSave').disabled = false; });
+  }
+
+  function delCat(id) {
+    var used = Store.cachedItems().filter(function (it) { return it.cat === id; }).length;
+    if (used) { toast('فيه ' + used + ' صنف في القسم ده — انقلهم لقسم تاني الأول'); return; }
+    var c = Store.cachedCategories().filter(function (x) { return String(x.id) === id; })[0];
+    if (!c) return;
+    if (!window.confirm('تحذف قسم "' + c.name + '"؟')) return;
+    Store.deleteCategory(id).then(function () {
+      refreshCats(); renderCats(); fillCats(); renderCatList(); renderGrid(); renderAdmin();
+      toast('تم حذف القسم');
+    }).catch(function () { toast('مش قادر أحذف دلوقتي، جرّب تاني'); });
+  }
+
   function renderAdmin() {
+    renderCatList();
     var items = Store.cachedItems().slice().sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
     if (!items.length) {
       $('#adminList').innerHTML = '<div class="admin-empty">لسه مفيش أصناف. اضغط "إضافة صنف" وابدأ بأول واحد.</div>';
@@ -894,6 +970,7 @@
   function boot() {
     document.body.classList.add('locked');
     $('#loginOverlay').hidden = false;
+    refreshCats();
     renderCats();
     renderGrid();
     renderCart();
@@ -905,7 +982,10 @@
 
     applyBrand();
     Store.loadSettings().then(applyBrand);
-    Store.refreshItems().then(function () { renderGrid(); });
+    Store.refreshCategories().then(function () {
+      refreshCats(); renderCats(); fillCats(); renderGrid(); renderCatList();
+    });
+    Store.refreshItems().then(function () { renderGrid(); renderCatList(); });
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function () {});
