@@ -88,6 +88,7 @@
 
   function showRecovery(code) {
     if (!code) return;
+    if (localStorage.getItem('resto.recoveryShown') === '1') return;
     $('#rcodeText').textContent = code;
     $('#recoverySheet').hidden = false;
   }
