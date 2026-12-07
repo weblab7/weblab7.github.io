@@ -250,7 +250,7 @@
     if (!c) return;
     $('#custSheetName').textContent = c.name;
     $('#custSheetPhone').textContent = c.phone + ' · ' + c.orders_count + ' طلب · ' + (+c.total_spent).toFixed(2) + ' ج.م';
-    var mine = (orders || []).filter(function (o) { return o.customer_id === id; });
+    var mine = (allOrders || []).filter(function (o) { return o.customer_id === id; });
     $('#custOrders').innerHTML = mine.length ? mine.map(function (o) {
       return '<div class="order"><div class="o-top"><b>#' + (o.order_no || '') + '</b><span>' + custDate(o.created_at) + '</span></div>' +
         '<div class="o-items">' + (o.lines || []).map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join(' · ') + '</div>' +
