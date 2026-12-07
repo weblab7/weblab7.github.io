@@ -94,3 +94,14 @@ body{overflow:hidden}
 .chips{gap:10px;padding-bottom:10px}
 .prod .art{flex:0 0 auto;min-height:0}
 .grid{align-items:start;grid-auto-rows:min-content}
+
+.cwrap{padding:18px 22px;flex:1;overflow:auto;background:var(--bg)}
+.csearch{max-width:520px;margin:0 auto 14px;display:block}
+.clist2{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.crow2{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:start;box-shadow:var(--sh)}
+.crow2:hover{border-color:var(--acc)}
+.crow2 .av{width:40px;height:40px;border-radius:14px;background:var(--deep);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:0 0 auto}
+.cinfo{flex:1;min-width:0}.cinfo b{display:block;font-size:14.5px;font-weight:900}.cinfo small,.cstat small{color:var(--mut);font-weight:700;font-size:11.5px}
+.cstat{text-align:end;flex:0 0 auto}.cstat b{display:block;font-size:14px;font-weight:900;color:var(--deep)}
+.cbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.cbox>div{background:var(--sky);border-radius:16px;padding:12px}.cbox b{display:block;font-size:17px;font-weight:900}.cbox small{color:var(--mut);font-weight:700;font-size:11.5px}
+.cord{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}.orow b{font-size:13px;font-weight:900}.orow small{display:block;color:var(--mut);font-weight:700;font-size:11px}.orow span{font-weight:900;font-size:13.5px;white-space:nowrap}

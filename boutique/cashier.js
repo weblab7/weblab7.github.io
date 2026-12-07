@@ -1,10 +1,12 @@
 (function(){'use strict';
 var T=TC,$=function(s){return document.getElementById(s)},esc=T.esc,fmt=T.fmt;
-T.Auth.store=sessionStorage;
+T.Auth.store=localStorage;
+function saveSharedToken(t){try{localStorage.setItem('trend.otok',t)}catch(e){}}
 var cat='all',q='',cart={},dMode='pct',dVal=0,lastOrder=null,cust=null;
 var HANGER='<svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14a6 6 0 116 6c0 3-6 4-6 9v2M8 46l24-17 24 17a3 3 0 01-2 6H10a3 3 0 01-2-6z"/></svg>';
 function items(){return Store.items()}
-function cats(){var a=[];items().forEach(function(i){if(a.indexOf(i.cat)<0)a.push(i.cat)});return a}
+var catList=[];function loadCats(){T.rpc('boutique_categories_list',{}).then(function(cs){catList=(cs||[]).map(function(c){return c.name});chips()},function(){})}
+function cats(){var a=catList.slice();items().forEach(function(i){if(i.cat&&a.indexOf(i.cat)<0)a.push(i.cat)});return a}
 function cnt(){var n=0;for(var k in cart)n+=cart[k].qty;return n}
 function totals(){var s=0;for(var k in cart)s+=cart[k].price*cart[k].qty;var d=dMode==='pct'?Math.round(s*Math.min(dVal,100)/100):Math.round(dVal);d=Math.max(0,Math.min(d,s));return {s:s,d:d,t:s-d}}
 function brand(){var s=Store.settings();$('shopName').textContent=s.name||'الكاشير';document.title=(s.name?s.name+' · ':'')+'الكاشير';
@@ -55,15 +57,15 @@ function pickCust(){
 function expense(){if(!Store.shift()){T.toast('افتح وردية الأول');return}
  var m=T.modal('<h2>تسجيل مصروف</h2><p class="sub">بيتخصم من النقدي اللي في الدرج.</p><label>المبلغ (ج.م)<input id="xa" type="number" min="1" inputmode="decimal"></label><label>البيان<input id="xn" maxlength="120" placeholder="مثلًا: شنط تغليف"></label><div class="err" id="xe"></div><div class="row2"><button class="btn sec" id="xc">إلغاء</button><button class="btn pri" id="xs">حفظ المصروف</button></div>');
  m.querySelector('#xc').onclick=m.close;m.querySelector('#xs').onclick=function(){var a=parseFloat(m.querySelector('#xa').value);if(!(a>0)){m.querySelector('#xe').textContent='اكتب المبلغ';return}Store.addExpense(a,m.querySelector('#xn').value.trim());m.close();lock();T.toast('اتسجل المصروف')}}
-function records(){T.Auth.ensure(function(){
+function records(){signIn(function(){
  var m=document.createElement('div');m.className='recov';m.innerHTML='<div class="rbar"><b>السجلات</b><span>العملاء · الفواتير · التقارير</span><button id="rclose">رجوع للكاشير</button></div><iframe id="rfr" title="السجلات" src="owner/?embed=1"></iframe>';document.body.appendChild(m);
  m.querySelector('#rclose').onclick=function(){m.remove();Store.refreshCatalog().then(function(){onCat()})}})}
-function manage(addNow){T.Auth.ensure(function(){
+function manage(addNow){signIn(function(){
  var m=T.modal('<h2>إدارة الأصناف</h2><p class="sub">اللي بتضيفه أو بتعدله هنا بيظهر في الكاشير وعلى موبايل المالك.</p><div id="mbox"></div><button class="btn sec block" id="mclose" style="margin-top:14px">تمام</button>');
  $('mclose').onclick=function(){m.close();Store.refreshCatalog().then(function(){onCat()})};
  var h=T.ItemsUI.mount(m.querySelector('#mbox'),{onChange:function(){Store.refreshCatalog().then(function(){onCat()})},onAuthLost:function(){m.close();manage(false)}});
  if(addNow)h.add()})}
-function onCat(){brand();chips();render();lock()}
+function onCat(){brand();chips();render();lock();loadCats()}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('[data-c]')){cat=t.dataset.c;chips();grid();return}
  if(t=e.target.closest('[data-p]')){pick(t.dataset.p);return}
@@ -81,18 +83,18 @@ document.addEventListener('click',function(e){var t;
  if(e.target.closest('#cuBtn')){pickCust();return}
  if(e.target.closest('[data-cx]')){cust=null;render();return}
  if(e.target.closest('#firstItem')){manage(true);return}
- if(e.target.closest('#expBtn')){expense();return}if(e.target.closest('#recBtn')){records();return}if(e.target.closest('#mgBtn')){manage(false);return}});
+ if(e.target.closest('#cusBtn')){custPanel();return}if(e.target.closest('#expBtn')){expense();return}if(e.target.closest('#recBtn')){records();return}if(e.target.closest('#mgBtn')){manage(false);return}if(e.target.closest('#setBtn')){TC.Settings.open();return}});
 document.addEventListener('input',function(e){if(e.target.id==='dAmt'){dMode='amt';dVal=Math.max(0,+e.target.value||0);render()}});
 $('q').oninput=function(){q=this.value.trim();grid()};
 $('q').onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var v=this.value.trim();if(!v)return;var m=items().filter(function(p){return p.barcode&&p.barcode===v});if(!m.length){var f=items().filter(function(p){return p.name.indexOf(v)>-1});if(f.length===1)m=f}if(m.length){this.value='';q='';pick(m[0].id);grid();return}T.toast('مفيش صنف بالباركود ده')};
 var lk=document.createElement('div');lk.id='lockbox';lk.className='lock';lk.innerHTML='<div><h3>الوردية مقفولة</h3><p>افتح وردية جديدة عشان تبدأ تسجّل الفواتير</p><label class="ocl">النقدي اللي في الدرج دلوقتي (ج.م)<input id="openCash" type="number" min="0" inputmode="decimal" placeholder="0"></label><button class="btn pri big" id="openSh">فتح الوردية</button></div>';document.body.appendChild(lk);
-function applyUser(){var u=Store.user(),adm=!!(u&&u.role==='admin');if($('whoBtn'))$('whoBtn').textContent=u?u.username:'دخول';var r=$('recBtn'),m=$('mgBtn');if(r)r.style.display=adm?'':'none';if(m)m.style.display=adm?'':'none'}
-function userGate(){if(Store.user()){applyUser();return}applyUser();
- var g=document.createElement('div');g.id='userbox';g.className='lock on';g.innerHTML='<div><h3>مين اللي على الكاشير؟</h3><p>سجّل دخولك عشان تبدأ البيع.</p><label class="ocl">اسم المستخدم<input id="uu" autocapitalize="off" autocomplete="username"></label><label class="ocl">كلمة السر<input id="up" type="password" autocomplete="current-password"></label><div class="err" id="ue"></div><button class="btn pri big" id="ulogin">دخول</button></div>';document.body.appendChild(g);
+function signIn(done){if(T.Auth.get()){done&&done();return}
+ var g=document.createElement('div');g.id='userbox';g.className='lock on';g.innerHTML='<div><h3>تسجيل الدخول</h3><p>سجّل دخولك عشان تبدأ الشغل.</p><label class="ocl">اسم المستخدم<input id="uu" autocapitalize="off" autocomplete="username"></label><label class="ocl">كلمة السر<input id="up" type="password" autocomplete="current-password"></label><div class="err" id="ue"></div><button class="btn pri big" id="ulogin">دخول</button></div>';document.body.appendChild(g);
  function go(){var u=g.querySelector('#uu').value.trim(),p=g.querySelector('#up').value,er=g.querySelector('#ue');if(!u||!p){er.textContent='اكتب الاسم وكلمة السر';return}
-  er.textContent='';var b=g.querySelector('#ulogin');b.disabled=true;
-  T.rpc('boutique_staff_login',{u:u,p:p}).then(function(r){Store.setUser(r);g.remove();applyUser();lock();render()},function(e){b.disabled=false;er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
+  er.textContent='';var b=g.querySelector('#ulogin');b.disabled=true;b.textContent='ثانية واحدة…';
+  T.rpc('boutique_login',{u:u,p:p}).then(function(tok){T.Auth.afterLogin(tok,function(){saveSharedToken(tok);g.remove();lock();render();done&&done()})},function(e){b.disabled=false;b.textContent='دخول';er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
  g.querySelector('#ulogin').onclick=go;g.querySelector('#up').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}}}
+
 function tick(){$('clk').textContent=T.hm(new Date().toISOString())}setInterval(tick,15000);tick();
 Store.onStatus(function(s){var p=$('net'),sp=p.querySelector('span');p.className='pill';
  if(s.net==='down'){p.classList.add('off');sp.textContent='بدون إنترنت'+(s.pending?' · '+s.pending+' فاتورة مستنية الرفع':'')}
@@ -103,9 +105,39 @@ var dip=null;window.addEventListener('beforeinstallprompt',function(e){e.prevent
 $('instBtn').onclick=function(){if(!dip)return;dip.prompt();dip.userChoice.finally(function(){dip=null;$('instBtn').hidden=true})};
 window.addEventListener('appinstalled',function(){$('instBtn').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
-var wb=document.createElement('button');wb.className='mg';wb.id='whoBtn';wb.title='تبديل المستخدم';var tr=document.querySelector('.tr');if(tr)tr.insertBefore(wb,tr.firstChild);
-wb.onclick=function(){var u=Store.user();if(!u){userGate();return}if(!confirm('تسجيل خروج '+u.username+' من الكاشير؟'))return;Store.setUser(null);applyUser();userGate()};
-Store.init();onCat();userGate();
+var wb=document.createElement('button');wb.className='mg';wb.id='whoBtn';wb.title='تسجيل خروج';wb.textContent='خروج';var tr=document.querySelector('.tr');if(tr)tr.insertBefore(wb,tr.firstChild);
+wb.onclick=function(){if(!confirm('تسجيل خروج من الكاشير؟'))return;T.Auth.clear();try{localStorage.removeItem('trend.otok')}catch(e){};location.reload()};
+function custPanel(){
+ var m=document.createElement('div');m.className='recov';m.id='cpanel';
+ m.innerHTML='<div class="rbar"><b>العملاء</b><span id="csum"></span><button id="cnew">عميل جديد</button><button id="cclose">رجوع للكاشير</button></div><div class="cwrap"><input id="cq" class="csearch" placeholder="ابحث بالاسم أو رقم الموبايل" autocomplete="off"><div id="clist" class="clist2"></div></div>';
+ document.body.appendChild(m);
+ var all=[],qq='';
+ m.querySelector('#cclose').onclick=function(){m.remove();render()};
+ m.querySelector('#cq').oninput=function(){qq=this.value.trim();draw()};
+ m.querySelector('#cnew').onclick=function(){form(null)};
+ m.querySelector('#clist').onclick=function(e){var b=e.target.closest('[data-ph]');if(b)detail(b.dataset.ph)};
+ function load(){T.rpc('boutique_customers_list',{}).then(function(a){all=a||[];draw()},function(){m.querySelector('#clist').innerHTML='<div class="empty-note">مش قادر أجيب العملاء دلوقتي</div>'})}
+ function draw(){var t=m.querySelector('#clist');
+  m.querySelector('#csum').textContent=all.length?all.length+' عميل':'';
+  if(!all.length){t.innerHTML='<div class="empty-note">لسه مفيش عملاء. اضغط «عميل جديد» وسجّل أول واحد.</div>';return}
+  var list=all.filter(function(c){var s=(c.name||'')+' '+(c.phone||'');return !qq||s.indexOf(qq)>-1});
+  if(!list.length){t.innerHTML='<div class="empty-note">مفيش عميل بالاسم ده</div>';return}
+  t.innerHTML=list.map(function(c){return '<button class="crow2" data-ph="'+esc(c.phone)+'"><span class="av">'+esc((c.name||'؟').charAt(0))+'</span><div class="cinfo"><b>'+esc(c.name||'بدون اسم')+'</b><small dir="ltr">'+esc(c.phone)+'</small></div><div class="cstat"><b>'+fmt(c.spent)+' ج.م</b><small>'+(c.n||0)+' فاتورة</small></div></button>'}).join('')}
+ function form(c){
+  var f=T.modal('<h2>'+(c?'تعديل العميل':'عميل جديد')+'</h2><label>الاسم<input id="cn2" value="'+esc(c?(c.name||''):'')+'"></label><label>رقم الموبايل<input id="cp2" type="tel" dir="ltr" inputmode="tel" value="'+esc(c?c.phone:'')+'"></label><div class="err" id="ce2"></div><div class="row2"><button class="btn sec" id="cc2">إلغاء</button><button class="btn pri" id="cs2">حفظ</button></div>','narrow');
+  f.querySelector('#cc2').onclick=f.close;
+  f.querySelector('#cs2').onclick=function(){var nm=f.querySelector('#cn2').value.trim(),ph=T.normPhone(f.querySelector('#cp2').value),er=f.querySelector('#ce2');if(!nm){er.textContent='اكتب اسم العميل';return}if(ph.length<7||ph.length>15){er.textContent='رقم الموبايل مش مظبوط';return}
+   T.rpc('boutique_customer_save',{p_old:c?c.phone:'',p_phone:ph,p_name:nm}).then(function(){f.close();T.toast('اتحفظ العميل');load()},function(e){er.textContent=T.errMsg(e)})}}
+ function detail(ph){
+  var c=all.filter(function(x){return x.phone===ph})[0]||{phone:ph,name:'',n:0,spent:0};
+  var d=T.modal('<h2>'+esc(c.name||'بدون اسم')+'</h2><p class="sub" dir="ltr">'+esc(c.phone)+'</p><div class="cbox"><div><b>'+fmt(c.spent)+' ج.م</b><small>إجمالي المشتريات</small></div><div><b>'+(c.n||0)+'</b><small>عدد الفواتير</small></div></div><div id="corders" class="cord"><div class="empty-note">بيتحمّل…</div></div><div class="row2"><button class="btn sec" id="ced">تعديل البيانات</button><button class="btn pri" id="cback">تمام</button></div>','narrow');
+  d.querySelector('#cback').onclick=d.close;
+  d.querySelector('#ced').onclick=function(){d.close();form(c)};
+  T.rpc('boutique_customer_orders',{p_phone:c.phone}).then(function(list){var box=d.querySelector('#corders');
+   if(!list||!list.length){box.innerHTML='<div class="empty-note">لسه مفيش مشتريات للعميل ده</div>';return}
+   box.innerHTML=list.map(function(o){return '<div class="orow"><div><b>فاتورة #'+o.order_no+'</b><small>'+T.dmy(o.created_at)+' · '+T.hm(o.created_at)+' · '+T.pname(o.payment)+'</small></div><span>'+fmt(o.total)+' ج.م</span></div>'}).join('')},function(){d.querySelector('#corders').innerHTML='<div class="empty-note">مش قادر أجيب المشتريات</div>'})}
+ load()}
+Store.init();onCat();signIn();
 })();
 
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('owner/sw.js',{scope:'owner/'}).catch(function(){})}catch(e){}

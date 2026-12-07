@@ -7,7 +7,7 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  onStatus:function(cb){this._subs.push(cb)},onCatalog:function(cb){this._cat.push(cb)},
  _emit:function(){var s={net:this.net,pending:this.pending,syncing:this.syncing};this._subs.forEach(function(cb){try{cb(s)}catch(e){}})},
  items:function(){return rd(K.items,[])},settings:function(){var s=rd(K.settings,{name:'',logo:'',phone:'',addr:'',tax_no:'',tax_rate:0,footer:''});s.name=T.shopName;return s},
- init:function(){this.pending=rd(K.queue,[]).length;var self=this;
+ init:function(){var sd=g.BOUTIQUE_SEED;if(sd&&sd.items&&sd.items.length&&!rd(K.items,[]).length){wr(K.items,sd.items);if(sd.settings)wr(K.settings,sd.settings)}this.pending=rd(K.queue,[]).length;var self=this;
   g.addEventListener('online',function(){self.heartbeat()});g.addEventListener('offline',function(){self.net='down';self._emit()});
   setInterval(function(){self.heartbeat()},4000);this.heartbeat();return this},
  refreshCatalog:function(){var self=this;return Promise.all([T.rpc('boutique_get_items',{}),T.rpc('boutique_get_settings',{})]).then(function(r){wr(K.items,r[0]||[]);wr(K.settings,r[1]||{name:'',logo:''});self._cat.forEach(function(cb){try{cb()}catch(e){}})})},
