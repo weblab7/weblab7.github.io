@@ -369,6 +369,15 @@
       $('#recoverySheet').hidden = true;
     });
     on('#newRecovery', 'click', function () { maybeShowRecovery(true); });
+    on('#wipeItems', 'click', function () {
+      if (!confirm('هتمسح كل أصناف المنيو من الكاشير ومن اللوحة. الطلبات والمبيعات مش هتتأثر. تكمل؟')) return;
+      Store.fetchItems().then(function (rows) {
+        rows = rows || [];
+        if (!rows.length) { toast('المنيو فاضي أصلاً'); return; }
+        return rows.reduce(function (p, r) { return p.then(function () { return Store.deleteItem(r.id); }); }, Promise.resolve())
+          .then(function () { toast('تم مسح ' + rows.length + ' صنف'); setTimeout(function () { location.reload(); }, 900); });
+      }).catch(function () { toast('مش قادر أمسح دلوقتي'); });
+    });
 
     $('#closeCustSheet') && $('#closeCustSheet').addEventListener('click', function () { $('#custSheet').hidden = true; });
     Array.prototype.forEach.call(document.querySelectorAll('#segTabs .seg-btn'), function (b) {
