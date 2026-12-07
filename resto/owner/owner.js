@@ -526,6 +526,8 @@
   function openSettings() {
     var s = Store.cachedSettings() || {};
     $('#logoPrev').src = s.logo || '../icons/icon-192.png';
+    if ($('#setTax')) $('#setTax').value = (s.tax_rate ? s.tax_rate : '');
+    if ($('#setLines')) $('#setLines').value = s.receipt_lines || '';
     $('#setUser').value = session ? session.username : '';
     renderThemes();
     refreshPinState();
@@ -539,6 +541,20 @@
       'padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 14px 30px rgba(0,0,0,.3)';
     document.body.appendChild(el);
     setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  function bindSettingsTax() {
+    var b = $('#saveTaxLines');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var rate = Math.max(0, Math.min(100, parseFloat($('#setTax').value) || 0));
+      var lines = String($('#setLines').value || '');
+      b.disabled = true;
+      Store.saveSettings({ tax_rate: rate, receipt_lines: lines }).then(function () {
+        toast('تم حفظ الضريبة وسطور الفاتورة');
+      }).catch(function () { toast('مش قادر أحفظ دلوقتي، جرّب تاني'); })
+        .then(function () { b.disabled = false; });
+    });
   }
 
   function bind() {
@@ -580,6 +596,7 @@
   function boot() {
     bindAuth();
     bind();
+    bindSettingsTax();
     document.addEventListener('visibilitychange', function () { if (!document.hidden && session) load(); });
     if (session && session.token) {
       Store.rpc('resto_check', { p_token: session.token }).then(function (name) {

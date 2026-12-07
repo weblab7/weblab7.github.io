@@ -84,7 +84,7 @@
         .then(function (rows) {
           if (rows && rows.length) {
             self.items = rows.map(function (r) {
-              return { id: r.id, name: r.name, price: +r.price, cost: +(r.cost || 0), cat: r.cat, img: r.img || '', sort: r.sort || 0 };
+              return { id: r.id, name: r.name, price: +r.price, cost: +(r.cost || 0), cat: r.cat, img: r.img || '', sort: r.sort || 0, barcode: r.barcode || '' };
             });
             write(K.items, self.items);
           }
@@ -112,6 +112,9 @@
       cart.forEach(function (l) { subtotal += (+l.price) * (+l.qty); });
       subtotal = round2(subtotal);
       var discount = Math.max(0, Math.min(round2(opts.discount || 0), subtotal));
+      var st = this.cachedSettings() || {};
+      var rate = Math.max(0, +st.tax_rate || 0);
+      var tax = round2((subtotal - discount) * rate / 100);
       var shift = read(K.shift, null);
       var order = {
         id: uid(),
@@ -120,7 +123,9 @@
         created_at: new Date().toISOString(),
         subtotal: subtotal,
         discount: discount,
-        total: round2(subtotal - discount),
+        tax: tax,
+        tax_rate: rate,
+        total: round2(subtotal - discount + tax),
         payment: (opts.payment === 'wallet' || opts.payment === 'card') ? opts.payment : 'cash',
         lines: cart.map(function (l) { return { id: l.id, name: l.name, price: +l.price, cost: +(l.cost || 0), qty: +l.qty }; }),
         customer_id: (opts.customer && opts.customer.id) || null,

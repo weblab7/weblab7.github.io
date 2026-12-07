@@ -90,7 +90,10 @@
   Store.onStatus(renderStatus);
 
   function subtotal() { return cart.reduce(function (a, l) { return a + l.price * l.qty; }, 0); }
-  function total() { return Math.max(0, subtotal() - discount); }
+  function netTotal() { return Math.max(0, subtotal() - discount); }
+  function taxRate() { var s = Store.cachedSettings() || {}; var r = +s.tax_rate || 0; return r > 0 ? r : 0; }
+  function taxAmount() { return Math.round(netTotal() * taxRate()) / 100; }
+  function total() { return Math.round((netTotal() + taxAmount()) * 100) / 100; }
 
   function peekNo() {
     try {
@@ -281,6 +284,12 @@
     if (discount > sub) { discount = sub; $('#discount').value = money(discount); }
     $('#subtotal').textContent = money(sub) + ' ج.م';
     $('#total').innerHTML = money(total()) + ' <i>ج.م</i>';
+    var tr = $('#taxRow');
+    if (tr) {
+      var r0 = taxRate();
+      tr.hidden = !(r0 > 0);
+      if (r0 > 0) { $('#taxRateLbl').textContent = 'ضريبة ' + r0 + '%'; $('#taxVal').textContent = money(taxAmount()) + ' ج.م'; }
+    }
     $('#orderNoPreview').textContent = '#' + peekNo();
     $('#confirmBtn').disabled = !cart.length;
     if ($('#custBtn')) $('#custBtn').textContent = currentCustomer ? currentCustomer.name : 'بدون عميل';
@@ -349,10 +358,20 @@
       '<div class="r-tot">' +
       '<div><span>الإجمالي الفرعي</span><span>' + money(order.subtotal) + '</span></div>' +
       disc +
+      (order.tax > 0 ? '<div><span>ضريبة ' + (order.tax_rate || 0) + '%</span><span>' + money(order.tax) + '</span></div>' : '') +
       '<div class="grand"><span>الإجمالي</span><span>' + money(order.total) + ' ج.م</span></div>' +
       '<div><span>طريقة الدفع</span><span>' + pay + '</span></div>' +
       '</div>' +
-      '<div class="r-foot">شكرًا لزيارتكم — نورتونا</div>';
+      '<div class="r-foot">' + extraLinesHTML() + 'شكرًا لزيارتكم — نورتونا</div>';
+  }
+
+  function extraLinesHTML() {
+    var s = Store.cachedSettings() || {};
+    var txt = String(s.receipt_lines || '').trim();
+    if (!txt) return '';
+    return txt.split('\n').filter(function (l) { return l.trim(); }).map(function (l) {
+      return '<div>' + esc(l.trim()) + '</div>';
+    }).join('');
   }
 
   function showReceipt(order) {
@@ -424,6 +443,9 @@
 
     $('#search').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
+        var code = e.target.value.trim();
+        var byCode = code ? items.filter(function (it) { return it.barcode && String(it.barcode) === code; })[0] : null;
+        if (byCode) { addItem(byCode.id); e.target.value = ''; term = ''; renderGrid(); e.target.select(); return; }
         var first = visibleItems()[0];
         if (first) { addItem(first.id); e.target.select(); }
       }
@@ -654,6 +676,7 @@
     $('#itemName').value = item ? item.name : '';
     $('#itemPrice').value = item ? item.price : '';
     $('#itemCost').value = item && item.cost ? item.cost : '';
+    if ($('#itemBarcode')) $('#itemBarcode').value = item ? (item.barcode || '') : '';
     $('#itemCat').value = item ? item.cat : 'main';
     $('#itemPhoto').value = '';
     setPhotoPreview(editingImg);
@@ -691,6 +714,7 @@
       name: name,
       price: Math.round(price * 100) / 100,
       cost: Math.round((parseFloat($('#itemCost').value) || 0) * 100) / 100,
+      barcode: $('#itemBarcode') ? $('#itemBarcode').value.trim() : '',
       cat: cat,
       img: pendingPhoto !== null ? pendingPhoto : editingImg,
       active: true,

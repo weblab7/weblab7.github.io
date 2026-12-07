@@ -1,5 +1,5 @@
 /* عامل الخدمة: تشغيل بدون إنترنت */
-const CACHE = 'resto-v31';
+const CACHE = 'resto-v32';
 const SHELL = [
   './', './index.html', './cashier.css', './cashier.js', './store.js', './themes.css', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png',
