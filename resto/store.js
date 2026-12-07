@@ -154,22 +154,25 @@
       q.forEach(function (o) {
         chain = chain.then(function () {
           if (dead) { remaining.push(o); return; }
-          return req('resto_orders?on_conflict=id', {
+          return req('resto_orders', {
             method: 'POST',
-            headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+            headers: { Prefer: 'return=minimal' },
             body: JSON.stringify([o])
-          }).then(function () { pushed++; }).catch(function () { remaining.push(o); dead = true; });
+          }).then(function () { pushed++; }).catch(function (e) {
+            if (e && e.status === 409) { pushed++; return; }
+            remaining.push(o); dead = true;
+          });
         });
       });
 
       var shiftLeft = [];
       sq.forEach(function (s) {
         chain = chain.then(function () {
-          return req('resto_shifts?on_conflict=id', {
+          return req('resto_shifts', {
             method: 'POST',
-            headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+            headers: { Prefer: 'return=minimal' },
             body: JSON.stringify([s])
-          }).catch(function () { shiftLeft.push(s); });
+          }).catch(function (e) { if (!(e && e.status === 409)) shiftLeft.push(s); });
         });
       });
 
