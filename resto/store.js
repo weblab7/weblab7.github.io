@@ -83,6 +83,10 @@ var DEFAULT_CATS = [
 
     init: function () {
       this.items = read(K.items, null) || [];
+      if (!this.items.length && window.RESTO_SEED && window.RESTO_SEED.items && window.RESTO_SEED.items.length) {
+        this.items = window.RESTO_SEED.items;
+        write(K.items, this.items);
+      }
       this.pending = read(K.queue, []).length;
       return this;
     },
