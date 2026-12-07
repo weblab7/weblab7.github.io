@@ -536,5 +536,18 @@
     }
   }
 
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'doneCode') {
+      localStorage.setItem('resto.recoveryShown', '1');
+      var s = document.getElementById('recoverySheet'); if (s) s.hidden = true;
+    }
+    if (t.id === 'copyCode') {
+      var c = document.getElementById('rcodeText');
+      if (c && navigator.clipboard) navigator.clipboard.writeText(c.textContent || '');
+    }
+  });
+
   boot();
 })();
