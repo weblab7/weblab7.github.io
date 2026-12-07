@@ -176,7 +176,7 @@
     $('#shiftTotal').textContent = st ? money(st.total) : '0.00';
     $('#closeShiftBtn').style.opacity = s ? '1' : '.45';
     $('#closeShiftBtn').disabled = !s;
-    $('#startShiftOverlay').hidden = !!s;
+    $('#startShiftOverlay').hidden = !!s || !Store.cachedItems().length;
   }
 
   function summaryHTML(st, opened, closed) {
@@ -262,7 +262,7 @@
       if (!navigator.onLine) { toast('محتاج نت عشان تحذف صنف'); return; }
       Store.deleteItem(id)
         .then(function () { return Store.refreshItems(); })
-        .then(function () { renderGrid(); renderAdmin(); toast('تم حذف الصنف'); })
+        .then(function () { renderGrid(); renderAdmin(); renderShift(); toast('تم حذف الصنف'); })
         .catch(function () { toast('مش عارف أحذف دلوقتي، جرّب تاني'); });
     });
 
@@ -492,7 +492,7 @@
     Store.upsertItem(item)
       .then(function () { return Store.refreshItems(); })
       .then(function () {
-        renderGrid(); renderAdmin(); $('#itemOverlay').hidden = true;
+        renderGrid(); renderAdmin(); renderShift(); $('#itemOverlay').hidden = true;
         toast(wasEdit ? 'تم تعديل الصنف' : 'تمت إضافة الصنف');
       })
       .catch(function () { toast('مش عارف أحفظ دلوقتي، جرّب تاني'); })
