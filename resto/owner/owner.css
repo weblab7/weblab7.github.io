@@ -156,3 +156,5 @@ h1,h2,h3{margin:0}
 .theme b{font-size:12.5px;font-weight:800;color:var(--ink)}
 .theme .td{font-size:10.5px;color:var(--muted)}
 .logout{margin-top:14px;width:100%;height:46px;background:var(--white);border:1px solid var(--line);color:#b3402f}
+
+.gate-card form[hidden],#app[hidden],.sheet[hidden]{display:none!important}

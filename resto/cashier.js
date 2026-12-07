@@ -1,4 +1,4 @@
-/* چوو سيستم — شاشة الكاشير */
+/* شاشة الكاشير */
 (function () {
   'use strict';
 
@@ -208,7 +208,7 @@
       '<div class="grand"><span>الإجمالي</span><span>' + money(order.total) + ' ج.م</span></div>' +
       '<div><span>طريقة الدفع</span><span>' + pay + '</span></div>' +
       '</div>' +
-      '<div class="r-foot">شكرًا لزيارتكم — نورتونا<br>چوو سيستم لإدارة المطاعم</div>';
+      '<div class="r-foot">شكرًا لزيارتكم — نورتونا</div>';
   }
 
   function showReceipt(order) {
