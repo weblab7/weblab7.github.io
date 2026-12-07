@@ -62,6 +62,11 @@
 
     <div class="lines" id="lines"></div>
 
+    <div class="cust-row">
+      <span class="lbl">العميل</span>
+      <button class="btn ghost small" id="custBtn" type="button">بدون عميل</button>
+    </div>
+
     <div class="totals">
       <div class="row"><span>الإجمالي الفرعي</span><b id="subtotal">0.00</b></div>
       <div class="row discount">
@@ -133,6 +138,22 @@
     </div>
     <div id="adminList" class="admin-list"></div>
     <div class="modal-actions"><button class="btn ghost" id="closeMenuBtn">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- عميل الطلب -->
+<div class="overlay" id="custOverlay" hidden>
+  <div class="modal">
+    <h3>عميل الطلب</h3>
+    <form id="custForm" class="item-form">
+      <label>اسم العميل<input id="custNameInput" maxlength="40" autocomplete="off" required></label>
+      <label>رقم الموبايل<input id="custPhoneInput" inputmode="tel" maxlength="20" autocomplete="off" required></label>
+      <div class="full cust-suggest" id="custSuggest"></div>
+      <div class="modal-actions">
+        <button class="btn primary" id="custSaveBtn" type="submit">حفظ العميل</button>
+        <button class="btn ghost" id="custNoneBtn" type="button">بدون عميل</button>
+      </div>
+    </form>
   </div>
 </div>
 

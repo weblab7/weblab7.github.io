@@ -14,6 +14,7 @@
   var term = '';
   var allOrders = [];
   var items = [];
+  var customers = [];
   var timer = null;
 
   function money(n) { return (Math.round((+n || 0) * 100) / 100).toFixed(2); }
@@ -216,6 +217,48 @@
     }).join('');
   }
 
+  function custDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso), now = new Date();
+    var same = d.toDateString() === now.toDateString();
+    return same ? ('النهاردة ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }))
+                : d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+  }
+
+  function renderCustomers() {
+    var el = $('#custList');
+    if (!el) return;
+    $('#custCount').textContent = customers.length ? (customers.length + ' عميل') : '';
+    if (!customers.length) {
+      el.innerHTML = '<div class="empty">لسه مفيش عملاء محفوظين.<br>أول ما تسجل عميل على الكاشير باسمه ورقمه، هيظهر هنا بإجمالي مشترياته وعدد طلباته وآخر زيارة.</div>';
+      return;
+    }
+    el.innerHTML = customers.map(function (c) {
+      return '<button class="cust" data-cust="' + c.id + '">' +
+        '<span class="c-top"><b>' + esc(c.name) + '</b><i>' + esc(c.phone) + '</i></span>' +
+        '<span class="c-bot"><b>' + (+c.total_spent).toFixed(2) + ' ج.م</b>' +
+        '<i>' + c.orders_count + ' طلب · آخر زيارة ' + custDate(c.last_visit) + '</i></span>' +
+        '</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.cust'), function (b) {
+      b.addEventListener('click', function () { openCustomer(b.getAttribute('data-cust')); });
+    });
+  }
+
+  function openCustomer(id) {
+    var c = customers.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    $('#custSheetName').textContent = c.name;
+    $('#custSheetPhone').textContent = c.phone + ' · ' + c.orders_count + ' طلب · ' + (+c.total_spent).toFixed(2) + ' ج.م';
+    var mine = (orders || []).filter(function (o) { return o.customer_id === id; });
+    $('#custOrders').innerHTML = mine.length ? mine.map(function (o) {
+      return '<div class="order"><div class="o-top"><b>#' + (o.order_no || '') + '</b><span>' + custDate(o.created_at) + '</span></div>' +
+        '<div class="o-items">' + (o.lines || []).map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join(' · ') + '</div>' +
+        '<div class="o-bot"><b>' + (+o.total).toFixed(2) + ' ج.م</b><span>' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</span></div></div>';
+    }).join('') : '<div class="empty">مفيش طلبات مسجلة للعميل ده لسه.</div>';
+    $('#custSheet').hidden = false;
+  }
+
   function renderItems() {
     $('#itemsCount').textContent = items.length ? (items.length + ' صنف') : '';
     if (!items.length) {
@@ -263,8 +306,12 @@
       })
       .catch(function () { items = readCache(CACHE_ITEMS, []); });
 
-    return Promise.all([p1, p2i]).then(function () {
-      renderToday(); renderOrders(); renderItems();
+    var p3 = Store.rpc('resto_customers_feed', { p_token: session.token })
+      .then(function (rows) { customers = rows || []; })
+      .catch(function () { customers = []; });
+
+    return Promise.all([p1, p2i, p3]).then(function () {
+      renderToday(); renderOrders(); renderItems(); renderCustomers();
     });
   }
 
@@ -321,6 +368,19 @@
       $('#recoverySheet').hidden = true;
     });
     on('#newRecovery', 'click', function () { maybeShowRecovery(true); });
+
+    $('#closeCustSheet') && $('#closeCustSheet').addEventListener('click', function () { $('#custSheet').hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('#segTabs .seg-btn'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('#segTabs .seg-btn'), function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        var tab = b.getAttribute('data-tab');
+        $('#tabOverview').hidden = tab !== 'overview';
+        $('#tabCustomers').hidden = tab !== 'customers';
+        if (tab === 'customers') renderCustomers();
+        window.scrollTo(0, 0);
+      });
+    });
 
     $('#settingsBtn').addEventListener('click', openSettings);
     $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });

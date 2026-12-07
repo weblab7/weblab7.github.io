@@ -13,6 +13,8 @@
   var CAT_NAMES = {};
   CATS.forEach(function (c) { CAT_NAMES[c[0]] = c[1]; });
 
+  var currentCustomer = null;
+
   function uid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 'i-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -97,6 +99,21 @@
       '</div>';
   }
 
+  function renderCustSuggest() {
+    var el = $('#custSuggest'); if (!el) return;
+    var list = Store.customers();
+    if (!list.length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<span class="s-lbl">عملاء محفوظين</span>' + list.slice(0, 6).map(function (c) {
+      return '<button class="s-chip" type="button" data-cu="' + c.id + '" data-nm="' + esc(c.name) + '" data-ph="' + esc(c.phone) + '">' + esc(c.name) + ' · ' + esc(c.phone) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.s-chip'), function (b) {
+      b.addEventListener('click', function () {
+        currentCustomer = { id: b.getAttribute('data-cu'), name: b.getAttribute('data-nm'), phone: b.getAttribute('data-ph') };
+        renderCart(); $('#custOverlay').hidden = true; toast('العميل اتحفظ على الطلب');
+      });
+    });
+  }
+
   function renderGrid() {
     if (!Store.cachedItems().length) { $('#grid').innerHTML = welcomeHTML(); return; }
     var items = visibleItems();
@@ -144,6 +161,7 @@
     $('#total').innerHTML = money(total()) + ' <i>ج.م</i>';
     $('#orderNoPreview').textContent = '#' + peekNo();
     $('#confirmBtn').disabled = !cart.length;
+    if ($('#custBtn')) $('#custBtn').textContent = currentCustomer ? currentCustomer.name : 'بدون عميل';
   }
 
   /* ===== الحالة والشبكة ===== */
@@ -320,10 +338,33 @@
       });
     });
 
+    $('#custBtn').addEventListener('click', function () {
+      $('#custOverlay').hidden = false;
+      renderCustSuggest();
+      setTimeout(function () { $('#custNameInput').focus(); }, 120);
+    });
+    $('#custNoneBtn').addEventListener('click', function () {
+      currentCustomer = null; renderCart(); $('#custOverlay').hidden = true; toast('الطلب من غير عميل');
+    });
+    $('#custForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nm = $('#custNameInput').value.trim(), ph = $('#custPhoneInput').value.trim();
+      if (!nm || ph.replace(/\D/g, '').length < 7) { toast('اكتب اسم العميل ورقم موبايل صحيح'); return; }
+      $('#custSaveBtn').disabled = true;
+      Store.saveCustomer(nm, ph).then(function (cu) {
+        currentCustomer = cu; renderCart();
+        $('#custOverlay').hidden = true;
+        $('#custNameInput').value = ''; $('#custPhoneInput').value = '';
+        toast('تم حفظ العميل على الطلب');
+      }).catch(function () { toast('مش قادر أحفظ العميل دلوقتي'); })
+        .then(function () { $('#custSaveBtn').disabled = false; });
+    });
+
     $('#confirmBtn').addEventListener('click', function () {
       if (!cart.length) return;
       if (!Store.shift()) { renderShift(); return; }
       var order = Store.placeOrder(cart, { discount: discount, payment: payment });
+      currentCustomer = null;
       cart = []; discount = 0; payment = 'cash';
       $('#discount').value = 0;
       $$('.pay-opt').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-pay') === 'cash'); });

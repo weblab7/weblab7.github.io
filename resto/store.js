@@ -9,6 +9,7 @@
     items: 'resto.items.v1',
     orders: 'resto.orders.v1',
     queue: 'resto.queue.v1',
+    customers: 'resto.customers.v1',
     shift: 'resto.shift.v1',
     shifts: 'resto.shifts.v1',
     shiftQueue: 'resto.shiftqueue.v1',
@@ -286,6 +287,21 @@
       });
     },
 
+    saveCustomer: function (name, phone) {
+      return this.rpc('resto_save_customer', { p_id: uid(), p_name: name, p_phone: phone })
+        .then(function (cid) {
+          if (!cid) throw new Error('bad customer');
+          var list = read(K.customers, []);
+          var found = false;
+          for (var i = 0; i < list.length; i++) { if (list[i].id === cid) { list[i].name = name; found = true; } }
+          if (!found) list.unshift({ id: cid, name: name, phone: phone });
+          write(K.customers, list.slice(0, 300));
+          return { id: cid, name: name, phone: phone };
+        });
+    },
+
+    customers: function () { return read(K.customers, []); },
+
     deleteItem: function (id) {
       return req('resto_items?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
     },
@@ -306,4 +322,9 @@
   };
 
   global.Store = Store;
+
+  setInterval(function () { try { Store.sync(); } catch (e) {} }, 45000);
+  window.addEventListener('online', function () { try { Store.sync(); } catch (e) {} });
+  window.addEventListener('focus', function () { try { Store.sync(); } catch (e) {} });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { Store.sync(); } catch (e) {} } });
 })(window);

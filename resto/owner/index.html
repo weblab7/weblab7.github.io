@@ -70,6 +70,13 @@
 
 <main>
 
+  <div class="seg" id="segTabs">
+    <button class="seg-btn active" data-tab="overview">نظرة عامة</button>
+    <button class="seg-btn" data-tab="customers">العملاء</button>
+  </div>
+
+  <div id="tabOverview">
+
   <section class="hero">
     <span class="hero-lbl">مبيعات النهاردة</span>
     <div class="hero-val"><b id="todaySales">0.00</b><i>ج.م</i></div>
@@ -112,6 +119,15 @@
     <div class="block-head"><h2>المنيو والأسعار</h2><span id="itemsCount">—</span></div>
     <div class="items" id="itemsList"></div>
   </section>
+
+  </div>
+
+  <div id="tabCustomers" hidden>
+    <section class="block">
+      <div class="block-head"><h2>العملاء</h2><span id="custCount">—</span></div>
+      <div class="custs" id="custList"></div>
+    </section>
+  </div>
 
   <footer class="foot">لوحة مالك المطعم</footer>
 </main>
@@ -174,6 +190,16 @@
     <div class="rcode" id="rcodeText">—</div>
     <button class="btn primary" id="copyCode" type="button">انسخ الكود</button>
     <button class="btn ghost" id="doneCode" type="button">حفظته، تمام</button>
+  </div>
+</div>
+<div class="sheet" id="custSheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="custSheetName">—</h2>
+      <button class="xbtn" id="closeCustSheet">×</button>
+    </div>
+    <p class="set-hint" id="custSheetPhone">—</p>
+    <div class="orders" id="custOrders"></div>
   </div>
 </div>
 </body>

@@ -180,3 +180,25 @@ h1,h2,h3{margin:0}
   border-radius:11px;border:1px solid var(--line);background:var(--white);color:var(--ink);
   font-size:13px;font-weight:800;cursor:pointer}
 .file-name{display:block;margin-top:7px;font-size:11.5px;color:var(--muted)}
+
+/* ===== تبويبات + العملاء ===== */
+.seg{display:flex;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:5px;margin:14px 0 4px}
+.seg-btn{flex:1;height:40px;border:none;background:none;border-radius:10px;font-family:inherit;font-size:13.5px;
+  font-weight:800;color:var(--muted);cursor:pointer}
+.seg-btn.active{background:var(--green);color:#fff}
+.custs{display:flex;flex-direction:column;gap:8px}
+.cust{display:flex;flex-direction:column;gap:6px;text-align:right;background:var(--white);border:1px solid var(--line);
+  border-radius:16px;padding:13px 14px;font-family:inherit;cursor:pointer;width:100%}
+.cust:active{background:var(--soft)}
+.cust .c-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cust .c-top b{font-size:15px;font-weight:900;color:var(--ink)}
+.cust .c-top i{font-size:12px;color:var(--muted);font-style:normal;direction:ltr}
+.cust .c-bot{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cust .c-bot b{font-size:14px;font-weight:900;color:var(--green)}
+.cust .c-bot i{font-size:11.5px;color:var(--muted);font-style:normal}
+.cust-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 0}
+.cust-row .lbl{font-size:12px;font-weight:800;color:var(--muted)}
+.cust-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cust-suggest .s-lbl{width:100%;font-size:11.5px;color:var(--muted);font-weight:800}
+.s-chip{border:1px dashed #bfd6cc;background:var(--soft);color:var(--green);border-radius:9px;padding:7px 10px;
+  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
