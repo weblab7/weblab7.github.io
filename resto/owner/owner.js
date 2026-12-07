@@ -525,6 +525,7 @@
 
   function openSettings() {
     var s = Store.cachedSettings() || {};
+    loadUsers();
     $('#logoPrev').src = s.logo || '../icons/icon-192.png';
     if ($('#setTax')) $('#setTax').value = (s.tax_rate ? s.tax_rate : '');
     if ($('#setLines')) $('#setLines').value = s.receipt_lines || '';
@@ -541,6 +542,46 @@
       'padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 14px 30px rgba(0,0,0,.3)';
     document.body.appendChild(el);
     setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  function renderUsers(list) {
+    var el = $('#userList');
+    if (!el) return;
+    if (!list || !list.length) { el.innerHTML = '<p class="set-hint">مفيش مستخدمين زيادة. المدير الحالي هو حسابك، وأي كاشير تضيفه هيبان هنا.</p>'; return; }
+    el.innerHTML = list.map(function (u) {
+      return '<div class="user-row"><b>' + esc(u.username) + '</b><span>' + (u.role === 'admin' ? 'مدير' : 'كاشير') + '</span>' +
+        '<button class="btn ghost small" type="button" data-deluser="' + esc(u.username) + '">حذف</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-deluser]'), function (b) {
+      b.addEventListener('click', function () {
+        var u = b.getAttribute('data-deluser');
+        Store.rpc('resto_user_del', { p_token: session.token, p_user: u }).then(function (ok) {
+          toast(ok ? 'اتحذف ' + u : 'مش قادر أحذف المستخدم');
+          loadUsers();
+        }).catch(function () { toast('مش قادر أحذف دلوقتي'); });
+      });
+    });
+  }
+
+  function loadUsers() {
+    if (!session || !session.token) return;
+    Store.rpc('resto_users_list', { p_token: session.token }).then(renderUsers).catch(function () {});
+  }
+
+  function bindUsers() {
+    var b = $('#addUserBtn');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var u = ($('#newUserName').value || '').trim();
+      var p = $('#newUserPass').value || '';
+      var r = $('#newUserRole').value;
+      if (u.length < 3 || p.length < 4) { toast('اسم المستخدم 3 حروف على الأقل وكلمة المرور 4 على الأقل'); return; }
+      b.disabled = true;
+      Store.rpc('resto_user_add', { p_token: session.token, p_user: u, p_pass: p, p_role: r }).then(function (ok) {
+        if (ok) { toast('تمت إضافة ' + u); $('#newUserName').value = ''; $('#newUserPass').value = ''; loadUsers(); }
+        else toast('مش قادر أضيف المستخدم');
+      }).catch(function () { toast('مش قادر أضيف دلوقتي'); }).then(function () { b.disabled = false; });
+    });
   }
 
   function bindSettingsTax() {
@@ -597,6 +638,7 @@
     bindAuth();
     bind();
     bindSettingsTax();
+    bindUsers();
     document.addEventListener('visibilitychange', function () { if (!document.hidden && session) load(); });
     if (session && session.token) {
       Store.rpc('resto_check', { p_token: session.token }).then(function (name) {

@@ -220,10 +220,15 @@
       var s = read(K.shift, null);
       if (!s) return null;
       var orders = read(K.orders, []).filter(function (o) { return o.shift_id === s.id; });
-      var total = 0, cash = 0, wallet = 0, card = 0, profit = 0, counts = {};
+      var total = 0, cash = 0, wallet = 0, card = 0, profit = 0, refunds = 0, counts = {};
       orders.forEach(function (o) {
         total += +o.total;
         if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
+        if (o.refunded_at) {
+          var rf = +o.refund_total || 0;
+          refunds += rf;
+          if (o.payment === 'wallet') wallet -= rf; else if (o.payment === 'card') card -= rf; else cash -= rf;
+        }
         (o.lines || []).forEach(function (l) {
           counts[l.name] = (counts[l.name] || 0) + (+l.qty);
           profit += ((+l.price) - (+l.cost || 0)) * (+l.qty);
@@ -231,7 +236,7 @@
       });
       var best = '', bestN = 0;
       Object.keys(counts).forEach(function (n) { if (counts[n] > bestN) { bestN = counts[n]; best = n + ' ×' + counts[n]; } });
-      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), profit: round2(profit), best: best };
+      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), profit: round2(profit), refunds: round2(refunds), best: best };
     },
 
     closeShift: function (opts) {
@@ -317,6 +322,26 @@
     customers: function () { return read(K.customers, []); },
 
     orders: function () { return read(K.orders, []); },
+
+    refundOrder: function (orderId, amount, reason, pin) {
+      return this.rpc('resto_refund_order_pin', { p_pin: pin || '', p_order: orderId, p_amount: amount, p_reason: reason || '' })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            var e = new Error((res && res.err) || 'refund');
+            e.code = res && res.err;
+            throw e;
+          }
+          var list = read(K.orders, []).map(function (o) {
+            if (String(o.id) !== String(orderId)) return o;
+            o.refunded_at = new Date().toISOString();
+            o.refund_total = amount;
+            o.refund_reason = reason || '';
+            return o;
+          });
+          write(K.orders, list);
+          return res;
+        });
+    },
 
     updateCustomer: function (id, name, phone) {
       return this.rpc('resto_update_customer', { p_id: id, p_name: name, p_phone: phone }).then(function (ok) {

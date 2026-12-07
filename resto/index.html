@@ -134,6 +134,20 @@
 </div>
 
 <!-- رمز المالك -->
+<div class="overlay" id="refundOverlay" hidden>
+  <div class="modal small">
+    <h3>استرجاع فاتورة</h3>
+    <p id="refundOrderNo" class="rfd-line">—</p>
+    <label class="rfd-lbl">المبلغ المُرجع (ج.م)<input id="refundAmount" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    <label class="rfd-lbl">السبب (اختياري)<input id="refundReason" maxlength="80" autocomplete="off"></label>
+    <div class="pin-err" id="refundErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="refundOk" type="button">تأكيد الاسترجاع</button>
+      <button class="btn ghost" id="refundCancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="pinOverlay" hidden>
   <div class="modal small">
     <h3>رمز المالك</h3>

@@ -216,3 +216,8 @@ h1,h2,h3{margin:0}
 .cust-suggest .s-lbl{width:100%;font-size:11.5px;color:var(--muted);font-weight:800}
 .s-chip{border:1px dashed #bfd6cc;background:var(--soft);color:var(--green);border-radius:9px;padding:7px 10px;
   font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+
+.user-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.user-row{display:flex;align-items:center;gap:10px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.user-row b{flex:1;font-size:13.5px}
+.user-row span{font-size:11.5px;font-weight:800;color:var(--muted)}

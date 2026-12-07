@@ -180,6 +180,18 @@
     </section>
 
     <section class="set-sec">
+      <h3>المستخدمون والصلاحيات</h3>
+      <p class="set-hint">المدير بيشوف كل حاجة. الكاشير بيبيع ويشوف ورديته بس، ومش قادر يفتح التقارير ولا الأرباح ولا الاسترجاع ولا الإعدادات ولا درج النقدية.</p>
+      <div id="userList" class="user-list"><p class="set-hint">—</p></div>
+      <div class="set-row" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+        <input id="newUserName" placeholder="اسم المستخدم" autocomplete="off">
+        <input id="newUserPass" type="password" placeholder="كلمة المرور" autocomplete="new-password">
+        <select id="newUserRole"><option value="cashier">كاشير</option><option value="admin">مدير</option></select>
+        <button class="btn primary small" id="addUserBtn" type="button">إضافة مستخدم</button>
+      </div>
+    </section>
+
+    <section class="set-sec">
       <h3>الضريبة والفاتورة</h3>
       <p class="set-hint">نسبة الضريبة بتتضاف على إجمالي الطلب بعد الخصم، وبتظهر سطر لوحدها على الفاتورة.</p>
       <label class="set-lbl">نسبة الضريبة %<input id="setTax" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="0"></label>

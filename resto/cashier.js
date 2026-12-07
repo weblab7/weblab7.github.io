@@ -60,7 +60,7 @@
     var v = ($('#pinInput').value || '').trim();
     if (!/^[0-9]{4,6}$/.test(v)) { showPinErr('الرمز 4 أرقام على الأقل'); return; }
     Store.rpc('resto_check_owner_pin', { p_pin: v }).then(function (ok) {
-      if (ok) { $('#pinOverlay').hidden = true; var f = pinCb; pinCb = null; if (f) f(); }
+      if (ok) { $('#pinOverlay').hidden = true; var f = pinCb; pinCb = null; if (f) f(v); }
       else { showPinErr('الرمز غلط'); }
     }).catch(function () { showPinErr('مش قادر أتحقق دلوقتي — جرّب تاني'); });
   }
@@ -164,11 +164,23 @@
       return;
     }
     el.innerHTML = rows.map(function (o) {
-      return '<button class="crow" type="button" data-inv="' + esc(o.id) + '">' +
+      var rf = o.refunded_at
+        ? '<span class="rfd-badge">مسترجعة ' + money(o.refund_total) + '</span>'
+        : '<button class="rfd-btn" type="button" data-refund="' + esc(o.id) + '">استرجاع</button>';
+      return '<div class="invrow">' +
+        '<button class="crow" type="button" data-inv="' + esc(o.id) + '">' +
         '<span class="cr-main"><b>#' + esc(o.order_no) + ' · ' + money(o.total) + ' ج.م</b><i>' + esc(fmtDate(o.created_at)) + ' · ' + payLabel(o.payment) + '</i></span>' +
         '<span class="cr-side"><b>' + (o.lines || []).length + ' صنف</b><i>' + esc((o.lines || []).map(function (l) { return l.name; }).slice(0, 2).join(' · ')) + '</i></span>' +
-        '</button>';
+        '</button>' + rf + '</div>';
     }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-refund]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-refund');
+        var o = Store.orders().filter(function (x) { return String(x.id) === id; })[0];
+        if (!o) return;
+        requirePin('استرجاع فاتورة #' + o.order_no + ' — اكتب رمز المالك', function (pin) { openRefund(o, pin); });
+      });
+    });
     Array.prototype.forEach.call(el.querySelectorAll('.crow'), function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-inv');
@@ -374,6 +386,38 @@
     }).join('');
   }
 
+  var refundOrderRef = null, refundPin = '';
+
+  function openRefund(order, pin) {
+    refundOrderRef = order; refundPin = pin || '';
+    $('#refundOrderNo').textContent = '#' + order.order_no + ' · ' + money(order.total) + ' ج.م';
+    $('#refundAmount').value = money(order.total);
+    $('#refundReason').value = '';
+    $('#refundErr').hidden = true;
+    $('#refundOverlay').hidden = false;
+    setTimeout(function () { $('#refundAmount').focus(); }, 120);
+  }
+
+  function submitRefund() {
+    if (!refundOrderRef) return;
+    var amt = Math.round((parseFloat($('#refundAmount').value) || 0) * 100) / 100;
+    var reason = ($('#refundReason').value || '').trim();
+    if (!(amt > 0) || amt > (+refundOrderRef.total + 0.001)) {
+      $('#refundErr').textContent = 'المبلغ لازم يكون أكبر من صفر ومش أكتر من إجمالي الفاتورة';
+      $('#refundErr').hidden = false; return;
+    }
+    $('#refundOk').disabled = true;
+    Store.refundOrder(refundOrderRef.id, amt, reason, refundPin).then(function () {
+      $('#refundOverlay').hidden = true;
+      renderInvList(); renderShift();
+      toast('تم تسجيل استرجاع ' + money(amt) + ' ج.م');
+    }).catch(function (e) {
+      var map = { pin: 'رمز المالك غلط', already: 'الفاتورة دي مسترجعة قبل كده', amount: 'المبلغ مش مظبوط', not_found: 'الفواتير مش موجودة' };
+      $('#refundErr').textContent = map[e.code] || 'مش قادر أسجل الاسترجاع دلوقتي، جرّب تاني';
+      $('#refundErr').hidden = false;
+    }).then(function () { $('#refundOk').disabled = false; });
+  }
+
   function showReceipt(order) {
     $('#receipt').innerHTML = receiptHTML(order);
     $('#receiptOverlay').hidden = false;
@@ -549,6 +593,10 @@
     });
 
     $('#printBtn').addEventListener('click', function () { window.print(); });
+    if ($('#refundOk')) {
+      $('#refundOk').addEventListener('click', submitRefund);
+      $('#refundCancel').addEventListener('click', function () { $('#refundOverlay').hidden = true; });
+    }
     $('#newOrderBtn').addEventListener('click', function () {
       $('#receiptOverlay').hidden = true;
       $('#search').focus();
