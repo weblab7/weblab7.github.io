@@ -13,7 +13,7 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  refreshCatalog:function(){var self=this;return Promise.all([T.rpc('boutique_get_items',{}),T.rpc('boutique_get_settings',{})]).then(function(r){wr(K.items,r[0]||[]);wr(K.settings,r[1]||{name:'',logo:''});self._cat.forEach(function(cb){try{cb()}catch(e){}})})},
  heartbeat:function(){var self=this;if(self.syncing)return;
   if(rd(K.queue,[]).length||rd(K.shiftQueue,[]).length||rd(K.custq,[]).length)self.sync();
-  return T.rpc('boutique_version',{},4000).then(function(v){self.net='ok';self._emit();if(v!==rd(K.ver,null))return self.refreshCatalog().then(function(){wr(K.ver,v)})},function(){self.net='down';self._emit()})},
+  return T.rpc('boutique_version',{},4000).then(function(v){self.net='ok';self._emit();if(v!==rd(K.ver,null)||!rd(K.items,[]).length)return self.refreshCatalog().then(function(){wr(K.ver,v)})},function(){self.net='down';self._emit()})},
  nextNo:function(){var s=rd(K.seq,{day:'',n:0}),d=dkey();if(s.day!==d)s={day:d,n:0};return s.n+1},
  commitNo:function(){var s=rd(K.seq,{day:'',n:0}),d=dkey();if(s.day!==d)s={day:d,n:0};s.n++;wr(K.seq,s);return s.n},
  customers:function(){return rd(K.cust,[])},

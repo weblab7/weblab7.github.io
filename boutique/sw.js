@@ -1,6 +1,6 @@
 /* الكاشير: تشغيل من غير إنترنت */
-var CACHE='trend-cashier-v9';
-var SHELL=['./','./index.html','./ui.css?v=7','./cashier.css?v=7','./config.js?v=7','./core.js?v=7','./store.js?v=7','./cashier.js?v=7','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/favicon-32.png','./fonts/fonts.css','./fonts/cairo-0.ttf','./fonts/cairo-1.ttf','./fonts/cairo-2.ttf','./fonts/cairo-3.ttf','./fonts/cairo-4.ttf','./fonts/cairo-5.ttf'];
+var CACHE='trend-cashier-v10';
+var SHELL=['./','./index.html','./ui.css?v=10','./cashier.css?v=10','./config.js?v=10','./core.js?v=10','./store.js?v=10','./cashier.js?v=10','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/favicon-32.png','./fonts/fonts.css','./fonts/cairo-0.ttf','./fonts/cairo-1.ttf','./fonts/cairo-2.ttf','./fonts/cairo-3.ttf','./fonts/cairo-4.ttf','./fonts/cairo-5.ttf'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.origin!==location.origin)return;
