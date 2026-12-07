@@ -435,19 +435,19 @@
 
     $('#custBtn').addEventListener('click', function () { openCustForm(null); });
     $('#invBtn').addEventListener('click', function () {
-      $('#invOverlay').hidden = false;
+      $('#invOverlay').hidden = false; document.body.classList.add('panel-open');
       $('#invSearch').value = '';
       renderInvList();
     });
-    $('#closeInv').addEventListener('click', function () { $('#invOverlay').hidden = true; });
+    $('#closeInv').addEventListener('click', function () { $('#invOverlay').hidden = true; document.body.classList.remove('panel-open'); });
     $('#invSearch').addEventListener('input', renderInvList);
     $('#custListBtn').addEventListener('click', function () {
-      $('#custListOverlay').hidden = false;
+      $('#custListOverlay').hidden = false; document.body.classList.add('panel-open');
       $('#custDetail').hidden = true; $('#custRows').hidden = false; $('#custSearch').hidden = false;
       $('#custSearch').value = '';
       renderCustList();
     });
-    $('#closeCustList').addEventListener('click', function () { $('#custListOverlay').hidden = true; });
+    $('#closeCustList').addEventListener('click', function () { $('#custListOverlay').hidden = true; document.body.classList.remove('panel-open'); });
     $('#newCustBtn').addEventListener('click', function () { openCustForm(null); });
     $('#custSearch').addEventListener('input', renderCustList);
     $('#custNoneBtn').addEventListener('click', function () {

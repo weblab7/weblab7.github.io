@@ -1,9 +1,9 @@
 :root{
-  --green:#0b3b2e;
-  --green2:#14513c;
+  --green:#4e5a3a;
+  --green2:#5d6a45;
   --cream:#faf6ee;
   --bg:#f2ece1;
-  --gold:#d6b26e;
+  --gold:#b98a5e;
   --ink:#14231e;
   --muted:#6c817a;
   --line:#e3dccd;
@@ -64,7 +64,7 @@ button,input{font-family:inherit}
   transition:transform .08s ease,filter .15s ease,background .15s ease;white-space:nowrap;
 }
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(180deg,#1a6a4f,#124f3b);color:#fff;box-shadow:0 8px 18px rgba(18,79,59,.28)}
+.btn.primary{background:linear-gradient(180deg,var(--green2),var(--green));color:#fff;box-shadow:0 8px 18px rgba(18,79,59,.28)}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn.primary:disabled{background:#cfd8d2;color:#8fa197;box-shadow:none;cursor:not-allowed}
 .btn.ghost{background:rgba(255,255,255,.1);color:inherit;border:1px solid rgba(255,255,255,.2)}
@@ -276,3 +276,6 @@ button,input{font-family:inherit}
 .overlay.dock{background:transparent;justify-content:flex-start;align-items:stretch;padding:0;backdrop-filter:none}
 .overlay.dock .modal.wide{width:min(520px,44vw);height:100vh;max-height:100vh;border-radius:0;margin:0;
   box-shadow:-10px 0 34px rgba(30,25,18,.14);display:flex;flex-direction:column;overflow:auto}
+
+/* لما لوحة العملاء أو الفواتير تتفتح، الشبكة والطلب يعيدوا التوزيع في المساحة الباقية */
+body.panel-open main.layout{padding-inline-end:min(520px,44vw)}
