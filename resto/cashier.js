@@ -258,7 +258,7 @@
     if (!item) return;
     var line = cart.filter(function (l) { return l.id === id; })[0];
     if (line) line.qty += 1;
-    else cart.push({ id: item.id, name: item.name, price: +item.price, qty: 1 });
+    else cart.push({ id: item.id, name: item.name, price: +item.price, cost: +(item.cost || 0), qty: 1 });
     renderCart();
   }
 
@@ -330,6 +330,7 @@
       '<div><span>فودافون كاش</span><b>' + money(st.wallet) + ' ج.م</b></div>' +
       '<div><span>فيزا</span><b>' + money(st.card) + ' ج.م</b></div>' +
       '</div>' +
+      '<div><span>ربح الوردية</span><b>' + money(st.profit) + ' ج.م</b></div>' +
       '<div class="wide"><span>الأكثر مبيعًا</span><b>' + (st.best || '—') + '</b></div>';
   }
 
@@ -652,6 +653,7 @@
     $('#itemTitle').textContent = item ? 'تعديل الصنف' : 'إضافة صنف جديد';
     $('#itemName').value = item ? item.name : '';
     $('#itemPrice').value = item ? item.price : '';
+    $('#itemCost').value = item && item.cost ? item.cost : '';
     $('#itemCat').value = item ? item.cat : 'main';
     $('#itemPhoto').value = '';
     setPhotoPreview(editingImg);
@@ -688,6 +690,7 @@
       id: editingId || uid(),
       name: name,
       price: Math.round(price * 100) / 100,
+      cost: Math.round((parseFloat($('#itemCost').value) || 0) * 100) / 100,
       cat: cat,
       img: pendingPhoto !== null ? pendingPhoto : editingImg,
       active: true,

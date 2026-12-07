@@ -84,7 +84,7 @@
         .then(function (rows) {
           if (rows && rows.length) {
             self.items = rows.map(function (r) {
-              return { id: r.id, name: r.name, price: +r.price, cat: r.cat, img: r.img || '', sort: r.sort || 0 };
+              return { id: r.id, name: r.name, price: +r.price, cost: +(r.cost || 0), cat: r.cat, img: r.img || '', sort: r.sort || 0 };
             });
             write(K.items, self.items);
           }
@@ -122,7 +122,7 @@
         discount: discount,
         total: round2(subtotal - discount),
         payment: (opts.payment === 'wallet' || opts.payment === 'card') ? opts.payment : 'cash',
-        lines: cart.map(function (l) { return { id: l.id, name: l.name, price: +l.price, qty: +l.qty }; }),
+        lines: cart.map(function (l) { return { id: l.id, name: l.name, price: +l.price, cost: +(l.cost || 0), qty: +l.qty }; }),
         customer_id: (opts.customer && opts.customer.id) || null,
         shift_id: shift ? shift.id : null,
         device: 'cashier'
@@ -215,15 +215,18 @@
       var s = read(K.shift, null);
       if (!s) return null;
       var orders = read(K.orders, []).filter(function (o) { return o.shift_id === s.id; });
-      var total = 0, cash = 0, wallet = 0, card = 0, counts = {};
+      var total = 0, cash = 0, wallet = 0, card = 0, profit = 0, counts = {};
       orders.forEach(function (o) {
         total += +o.total;
         if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
-        (o.lines || []).forEach(function (l) { counts[l.name] = (counts[l.name] || 0) + (+l.qty); });
+        (o.lines || []).forEach(function (l) {
+          counts[l.name] = (counts[l.name] || 0) + (+l.qty);
+          profit += ((+l.price) - (+l.cost || 0)) * (+l.qty);
+        });
       });
       var best = '', bestN = 0;
       Object.keys(counts).forEach(function (n) { if (counts[n] > bestN) { bestN = counts[n]; best = n + ' ×' + counts[n]; } });
-      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), best: best };
+      return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), profit: round2(profit), best: best };
     },
 
     closeShift: function (opts) {

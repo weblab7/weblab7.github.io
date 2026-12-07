@@ -155,11 +155,12 @@
   function renderToday() {
     var today = dayKey();
     var todays = allOrders.filter(function (o) { return o.day === today; });
-    var sales = 0, cash = 0, wallet = 0, card = 0, counts = {};
+    var sales = 0, cash = 0, wallet = 0, card = 0, profit = 0, counts = {};
     todays.forEach(function (o) {
       sales += +o.total;
       if (o.payment === 'wallet') wallet += +o.total; else if (o.payment === 'card') card += +o.total; else cash += +o.total;
       (o.lines || []).forEach(function (l) {
+        profit += ((+l.price) - (+l.cost || 0)) * (+l.qty);
         if (!counts[l.name]) counts[l.name] = { qty: 0, total: 0 };
         counts[l.name].qty += +l.qty;
         counts[l.name].total += (+l.price) * (+l.qty);
@@ -171,6 +172,7 @@
     $('#cashTotal').textContent = money(cash) + ' ج.م';
     $('#walletTotal').textContent = money(wallet) + ' ج.م';
     $('#cardTotal').textContent = money(card) + ' ج.م';
+    $('#todayProfit').textContent = money(profit) + ' ج.م';
     $('#todayDate').textContent = fmtDay(new Date());
 
     var list = Object.keys(counts).map(function (n) { return { name: n, qty: counts[n].qty, total: counts[n].total }; })
