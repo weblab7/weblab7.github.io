@@ -1,24 +1,24 @@
 /* WebLab clothing-shop POS demo: till, shift, owner dashboard. Local data only. */
-var CATS=[['all','الكل','#0b1f4a'],['tee','تيشيرتات','#2563eb'],['hood','هوديز وجاكيتات','#7c3aed'],['pants','بناطيل','#0d9488'],['dress','فساتين','#db2777'],['shoe','أحذية','#ea580c'],['acc','إكسسوار','#d97706']];
+var CATS=[['all','الكل','#0b1f4a'],['tee','تيشيرتات','#2563eb'],['hood','هوديز وجاكيتات','#7c3aed'],['pants','بناطيل','#0d9488'],['knit','تريكو','#0f766e'],['dress','فساتين','#db2777'],['shoe','أحذية','#ea580c'],['acc','إكسسوار','#d97706']];
 var CC={};CATS.forEach(function(c){CC[c[0]]=c[2]});
 var BG={tee:'#e3ecff',hood:'#efe7ff',pants:'#dcf5f1',dress:'#fde4f0',shoe:'#ffe9d9',acc:'#fff1d0'};
 var P=[
 {id:'p1',n:'تيشيرت قطن أبيض',p:350,c:'tee',img:'tee-white'},
-{id:'p2',n:'بولو أبيض',p:480,c:'tee',img:'polo-white'},
+{id:'p2',n:'تيشيرت وردي',p:480,c:'tee',img:'polo-white'},
 {id:'p3',n:'تيشيرت أخضر',p:390,c:'tee',img:'tee-green'},
 {id:'p4',n:'هودي أبيض',p:950,c:'hood',img:'hoodie-white'},
-{id:'p5',n:'جاكيت أسود',p:980,c:'hood',img:'hoodie-black'},
+{id:'p5',n:'تيشيرت أسود',p:980,c:'tee',img:'hoodie-black'},
 {id:'p6',n:'جاكيت جينز',p:1250,c:'hood',img:'jacket-denim'},
 {id:'p7',n:'جينز أزرق',p:899,c:'pants',img:'jeans-blue'},
-{id:'p8',n:'بنطلون بيج',p:750,c:'pants',img:'pants-beige'},
-{id:'p9',n:'فستان أسود',p:1100,c:'dress',img:'dress-black'},
+{id:'p8',n:'بلوفر رمادي',p:750,c:'knit',img:'pants-beige'},
+{id:'p9',n:'بلوفر بيج',p:1100,c:'knit',img:'dress-black'},
 {id:'p10',n:'فستان أحمر',p:980,c:'dress',img:'dress-red'},
 {id:'p11',n:'سنيكرز أبيض',p:1450,c:'shoe',img:'sneaker-white'},
 {id:'p12',n:'سنيكرز أزرق',p:1350,c:'shoe',img:'sneaker-blue'},
 {id:'p13',n:'كابات',p:250,c:'acc',img:'caps'},
 {id:'p14',n:'شنطة جلد',p:780,c:'acc',img:'bag-leather'}];
 function pid(id){return P.filter(function(x){return x.id===id})[0]}
-function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg?v=11" alt="" loading="lazy">'}
+function thumb(p){return '<img class="thumb" src="img/'+p.img+'.jpg?v=12" alt="" loading="lazy">'}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
