@@ -10,6 +10,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+'-'+z2(d.getMonth()+1)+'
 function hm(iso){var d=new Date(iso),h=d.getHours(),m=h>=12?'م':'ص';h=h%12||12;return h+':'+z2(d.getMinutes())+' '+m}
 function dmy(iso){var d=new Date(iso);return z2(d.getDate())+'/'+z2(d.getMonth()+1)+'/'+d.getFullYear()}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
+function normPhone(p){var n=String(p||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^0-9]/g,'');if(n.length===12&&n.indexOf('20')===0)n='0'+n.slice(2);return n}
 function uid(){if(g.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=Array.prototype.map.call(b,function(x){return (x+256).toString(16).slice(1)}).join('');return h.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5')}
 var PAL=['#111111','#b8452c','#2f5d50','#3b4a8c','#8a6d3b','#7a3b5e','#4a4a4a','#0f6b73'];
 function catColor(c){var h=0;String(c).split('').forEach(function(ch){h=(h*31+ch.charCodeAt(0))>>>0});return PAL[h%PAL.length]}
@@ -74,5 +75,5 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],self=this;
    var b=this;b.disabled=true;b.textContent='بيتحفظ…';
    Auth.call('boutique_save_item',{it:{id:it?it.id:uid(),name:n,price:p,cat:c,sizes:sz,img:img||''}}).then(function(){m.close();load();toast('اتحفظ الصنف')},function(e){b.disabled=false;b.textContent='حفظ';if(e.code==='unauthorized'){m.close();fail(e)}else $('#ee',m).textContent=errMsg(e)})}}
  load();return {reload:load,add:function(){edit(null)}}}};
-g.TC={$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL};
+g.TC={normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL};
 })(window);

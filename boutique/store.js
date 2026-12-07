@@ -1,7 +1,7 @@
 /* الكاشير: تخزين محلي أولاً، ثم رفع الفواتير تلقائيًا */
 (function(g){'use strict';
 var T=g.TC,rd=function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},wr=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-var K={orders:'trend.orders.v2',queue:'trend.queue.v2',shift:'trend.shift.v2',shifts:'trend.shifts.v2',shiftQueue:'trend.shiftq.v2',seq:'trend.seq.v2',items:'trend.items.v2',settings:'trend.settings.v2',ver:'trend.ver.v2'};
+var K={orders:'trend.orders.v2',queue:'trend.queue.v2',shift:'trend.shift.v2',shifts:'trend.shifts.v2',shiftQueue:'trend.shiftq.v2',seq:'trend.seq.v2',items:'trend.items.v2',settings:'trend.settings.v2',ver:'trend.ver.v2',cust:'trend.cust.v3',custq:'trend.custq.v3'};
 var dkey=T.dkey;
 var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  onStatus:function(cb){this._subs.push(cb)},onCatalog:function(cb){this._cat.push(cb)},
@@ -12,19 +12,25 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
   setInterval(function(){self.heartbeat()},4000);this.heartbeat();return this},
  refreshCatalog:function(){var self=this;return Promise.all([T.rpc('boutique_get_items',{}),T.rpc('boutique_get_settings',{})]).then(function(r){wr(K.items,r[0]||[]);wr(K.settings,r[1]||{name:'',logo:''});self._cat.forEach(function(cb){try{cb()}catch(e){}})})},
  heartbeat:function(){var self=this;if(self.syncing)return;
-  if(rd(K.queue,[]).length||rd(K.shiftQueue,[]).length)self.sync();
+  if(rd(K.queue,[]).length||rd(K.shiftQueue,[]).length||rd(K.custq,[]).length)self.sync();
   return T.rpc('boutique_version',{},4000).then(function(v){self.net='ok';self._emit();if(v!==rd(K.ver,null))return self.refreshCatalog().then(function(){wr(K.ver,v)})},function(){self.net='down';self._emit()})},
  nextNo:function(){var s=rd(K.seq,{day:'',n:0}),d=dkey();if(s.day!==d)s={day:d,n:0};return s.n+1},
  commitNo:function(){var s=rd(K.seq,{day:'',n:0}),d=dkey();if(s.day!==d)s={day:d,n:0};s.n++;wr(K.seq,s);return s.n},
+ customers:function(){return rd(K.cust,[])},
+ _saveCust:function(c){var a=rd(K.cust,[]),i=a.findIndex(function(x){return x.phone===c.phone});if(i>-1)a[i]=c;else a.unshift(c);wr(K.cust,a)},
+ findLocal:function(q){q=String(q||'').trim();if(!q)return this.customers().slice(0,8);var n=T.normPhone(q);return this.customers().filter(function(c){return c.name.indexOf(q)>-1||(n.length>2&&c.phone.indexOf(n)>-1)}).slice(0,8)},
+ addCustomer:function(name,phone){var c={phone:T.normPhone(phone),name:String(name||'').trim()};this._saveCust(c);var q=rd(K.custq,[]);q.push(c);wr(K.custq,q);this.sync();return c},
+ lookupRemote:function(phone){var self=this,n=T.normPhone(phone);return T.rpc('boutique_find_customer',{ph:n},5000).then(function(r){if(r&&r.phone){self._saveCust({phone:r.phone,name:r.name||''});return r}return null})},
  placeOrder:function(lines,o){var sub=0;lines.forEach(function(l){sub+=l.price*l.qty});var disc=Math.max(0,Math.min(Math.round(o.discount||0),sub));var sh=rd(K.shift,null);
   var ord={id:T.uid(),order_no:this.commitNo(),day:dkey(),created_at:new Date().toISOString(),subtotal:sub,discount:disc,total:sub-disc,payment:o.payment,
-   lines:lines.map(function(l){return {id:l.id,name:l.name,size:l.size||'',price:l.price,qty:l.qty}}),shift_id:sh?sh.id:null,device:'cashier'};
+   lines:lines.map(function(l){return {id:l.id,name:l.name,size:l.size||'',price:l.price,qty:l.qty}}),shift_id:sh?sh.id:null,device:'cashier',customer_phone:o.customer?o.customer.phone:null,customer_name:o.customer?o.customer.name:null};
   var l=rd(K.orders,[]);l.unshift(ord);wr(K.orders,l.slice(0,3000));
   var q=rd(K.queue,[]);q.push(ord);wr(K.queue,q);this.pending=q.length;this._emit();this.sync();return ord},
  sync:function(){var self=this;if(self.syncing)return Promise.resolve();
-  var q=rd(K.queue,[]),sq=rd(K.shiftQueue,[]);self.pending=q.length;
-  if(!q.length&&!sq.length){self._emit();return Promise.resolve()}
+  var q=rd(K.queue,[]),sq=rd(K.shiftQueue,[]),cq=rd(K.custq,[]);self.pending=q.length;
+  if(!q.length&&!sq.length&&!cq.length){self._emit();return Promise.resolve()}
   self.syncing=true;self._emit();var ok=true,p=Promise.resolve();
+  if(cq.length)p=p.then(function(){return T.rpc('boutique_add_customers',{p:cq},15000)}).then(function(){var ph={};cq.forEach(function(c){ph[c.phone]=1});wr(K.custq,rd(K.custq,[]).filter(function(c){return !ph[c.phone]}))});
   if(q.length)p=p.then(function(){return T.rpc('boutique_add_orders',{p:q},15000)}).then(function(){var ids={};q.forEach(function(o){ids[o.id]=1});wr(K.queue,rd(K.queue,[]).filter(function(o){return !ids[o.id]}))});
   p=p.then(function(){if(!sq.length)return;return T.rpc('boutique_add_shifts',{p:sq},15000).then(function(){var ids={};sq.forEach(function(s){ids[s.id]=1});wr(K.shiftQueue,rd(K.shiftQueue,[]).filter(function(s){return !ids[s.id]}))})});
   return p.then(function(){},function(){ok=false}).then(function(){self.pending=rd(K.queue,[]).length;self.net=ok?'ok':'down';self.syncing=false;self._emit()})},
