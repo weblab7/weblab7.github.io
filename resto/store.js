@@ -2,8 +2,9 @@
 (function (global) {
   'use strict';
 
-  var SB_URL = 'https://odlxydomlcjihlfxxbzi.supabase.co';
-  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kbHh5ZG9tbGNqaWhsZnh4YnppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTk4OTksImV4cCI6MjExMTczNTg5OX0.p8IPwidCKRWeQwoAwaPp_l9BAIEONR_STMGyt4M7Cls';
+  var CFG = global.RESTO_CONFIG || {};
+  var SB_URL = CFG.supabaseUrl || 'https://odlxydomlcjihlfxxbzi.supabase.co';
+  var SB_KEY = CFG.supabaseKey || '';
 
   var K = {
     items: 'resto.items.v1',

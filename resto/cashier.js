@@ -22,7 +22,7 @@
   }
 
   function brandName() {
-    return (window.RESTO_BRAND && window.RESTO_BRAND.name) || '';
+    return (window.RESTO_CONFIG && window.RESTO_CONFIG.shopName) || '';
   }
 
   function applyBrand() {
