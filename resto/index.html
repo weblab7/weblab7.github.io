@@ -45,6 +45,7 @@
     <button class="btn ghost small" id="invBtn">الفواتير</button>
     <button class="btn ghost small" id="custListBtn">العملاء</button>
     <button class="btn ghost small" id="menuBtn">المنيو</button>
+    <button class="btn ghost small" id="setBtn">الإعدادات</button>
     <button class="btn ghost small" id="roleBtn" hidden>دخول</button>
     <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
     <div class="pill" id="netPill"><i></i><span>متصل</span></div>
@@ -248,6 +249,52 @@
         <button class="btn ghost" id="custNoneBtn" type="button">بدون عميل</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- الإعدادات -->
+<div class="overlay dock" id="setOverlay" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h3>الإعدادات</h3><button class="xbtn" id="closeSet" type="button">×</button></div>
+
+    <section class="set-sec">
+      <h3>تغيير كلمة المرور</h3>
+      <p class="set-hint" id="setWho">—</p>
+      <label class="rfd-lbl">كلمة المرور الحالية<input id="setCur" type="password" autocomplete="current-password"></label>
+      <label class="rfd-lbl">كلمة المرور الجديدة<input id="setNew" type="password" autocomplete="new-password"></label>
+      <label class="rfd-lbl">تأكيد كلمة المرور الجديدة<input id="setNew2" type="password" autocomplete="new-password"></label>
+      <button class="btn primary small" id="savePassBtn" type="button">حفظ كلمة المرور</button>
+    </section>
+
+    <section class="set-sec">
+      <h3>اسم المحل والإيصال</h3>
+      <p class="set-hint">اسم المحل: <b id="setShopName">—</b> — الاسم ثابت في نسخة المطعم ومش بيتغير من هنا.</p>
+      <label class="rfd-lbl">سطور زيادة على الفاتورة (سطر في كل خانة)<textarea id="setReceipt" rows="3" placeholder="مثال: مواعيد العمل ١٠ ص — ٢ ص&#10;شكراً لزيارتكم"></textarea></label>
+      <label class="rfd-lbl">نسبة الضريبة %<input id="setTax" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="0 = مفيش ضريبة"></label>
+      <button class="btn primary small" id="saveSetBtn" type="button">حفظ بيانات الإيصال</button>
+    </section>
+
+    <section class="set-sec">
+      <h3>المستخدمون</h3>
+      <p class="set-hint">أي مستخدم بيدخل الكاشير بيبيع ويفتح الفواتير والتقارير. الأسماء هنا للدخول بس.</p>
+      <div id="userList" class="user-list"><p class="set-hint">—</p></div>
+      <div class="set-row" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+        <input id="newUserName" placeholder="اسم المستخدم" autocomplete="off">
+        <input id="newUserPass" type="password" placeholder="كلمة المرور" autocomplete="new-password">
+        <button class="btn primary small" id="addUserBtn" type="button">إضافة مستخدم</button>
+      </div>
+    </section>
+
+    <section class="set-sec">
+      <h3>نسخة احتياطية</h3>
+      <p class="set-hint">بتنزّل ملف فيه المنيو والأقسام والإعدادات وكل الفواتير المسجلة على الجهاز. الاسترجاع بيرجّع المنيو والأقسام والإعدادات.</p>
+      <div class="set-row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn primary small" id="backupBtn" type="button">تنزيل نسخة احتياطية</button>
+        <button class="btn ghost small" id="restoreBtn" type="button">استرجاع من ملف</button>
+        <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="set-hint" id="backupState"></p>
+    </section>
   </div>
 </div>
 

@@ -113,8 +113,8 @@
     b.textContent = session ? (session.username + ' · خروج') : 'دخول';
   }
 
-  function enterApp(name, offline) {
-    saveSession({ username: name, at: Date.now() });
+  function enterApp(name, offline, token) {
+    saveSession({ username: name, token: token || '', at: Date.now() });
     document.body.classList.remove('locked');
     $('#loginOverlay').hidden = true;
     $('#loginErr').hidden = true;
@@ -206,7 +206,7 @@
     Store.rpc('resto_login_user', { p_user: u, p_pass: p }).then(function (res) {
       if (res && res.ok) {
         saveCred(u, p);
-        enterApp(res.username || u, false);
+        enterApp(res.username || u, false, res.token);
         return;
       }
       $('#loginErr').textContent = 'اسم المستخدم أو كلمة المرور غلط';
@@ -624,7 +624,15 @@
     $('#closeMenuBtn').addEventListener('click', function () { $('#menuOverlay').hidden = true; });
     $('#addItemBtn').addEventListener('click', function () { openItemForm(null); });
     if ($('#addCatBtn')) {
-      $('#addCatBtn').addEventListener('click', function () { openCatForm(null); });
+      $('#setBtn').addEventListener('click', openSettings);
+    $('#closeSet').addEventListener('click', function () { $('#setOverlay').hidden = true; document.body.classList.remove('panel-open'); });
+    $('#savePassBtn').addEventListener('click', saveOwnPassword);
+    $('#saveSetBtn').addEventListener('click', saveShopSettings);
+    $('#addUserBtn').addEventListener('click', addUser);
+    $('#backupBtn').addEventListener('click', backupNow);
+    $('#restoreBtn').addEventListener('click', function () { $('#restoreFile').click(); });
+    $('#restoreFile').addEventListener('change', function (e) { restoreFromFile(e.target.files && e.target.files[0]); e.target.value = ''; });
+    $('#addCatBtn').addEventListener('click', function () { openCatForm(null); });
       $('#catSave').addEventListener('click', saveCat);
       $('#catCancel').addEventListener('click', function () { $('#catOverlay').hidden = true; });
       $('#catName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveCat(); } });
@@ -881,6 +889,146 @@
     if (src) box.innerHTML = '<img src="' + src + '" alt="">';
     else box.textContent = 'من غير صورة — الصنف هيبان باسمه وسعره بس';
   }
+
+  /* ===== الإعدادات ===== */
+  function openSettings() {
+    var st = Store.cachedSettings() || {};
+    if ($('#setWho')) $('#setWho').textContent = 'انت داخل بحساب: ' + (session ? session.username : '—');
+    if ($('#setShopName')) $('#setShopName').textContent = brandName();
+    if ($('#setTax')) $('#setTax').value = (st.tax_rate ? st.tax_rate : '');
+    if ($('#setReceipt')) $('#setReceipt').value = (st.receipt_lines || []).join('\n');
+    if ($('#setCur')) $('#setCur').value = '';
+    if ($('#setNew')) $('#setNew').value = '';
+    if ($('#setNew2')) $('#setNew2').value = '';
+    if ($('#backupState')) $('#backupState').textContent = '';
+    loadUsers();
+    $('#setOverlay').hidden = false;
+    document.body.classList.add('panel-open');
+  }
+
+  function saveOwnPassword() {
+    var cur = $('#setCur').value || '', np = $('#setNew').value || '', np2 = $('#setNew2').value || '';
+    if (!cur) { toast('اكتب كلمة المرور الحالية'); return; }
+    if (np.length < 4) { toast('كلمة المرور الجديدة 4 حروف أو أرقام على الأقل'); return; }
+    if (np !== np2) { toast('كلمتا المرور الجديدتين مش زي بعض'); return; }
+    if (!navigator.onLine) { toast('محتاج نت عشان تغير كلمة المرور'); return; }
+    $('#savePassBtn').disabled = true;
+    Store.rpc('resto_login', { p_user: session.username, p_pass: cur }).then(function (res) {
+      if (!res || !res.token) { toast('كلمة المرور الحالية غلط'); return; }
+      return Store.rpc('resto_set_credentials', { p_token: session.token || res.token, p_user: session.username, p_pass: np }).then(function (ok) {
+        if (!ok) { toast('مش قادر أغير دلوقتي، جرّب تاني'); return; }
+        saveCred(session.username, np);
+        $('#setCur').value = ''; $('#setNew').value = ''; $('#setNew2').value = '';
+        toast('تم تغيير كلمة المرور');
+      });
+    }).catch(function () { toast('مش قادر أغير دلوقتي، جرّب تاني'); })
+      .then(function () { $('#savePassBtn').disabled = false; });
+  }
+
+  function saveShopSettings() {
+    var lines = ($('#setReceipt').value || '').split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x; }).slice(0, 6);
+    var tax = Math.round((parseFloat($('#setTax').value) || 0) * 100) / 100;
+    if (tax < 0 || tax > 100) { toast('نسبة الضريبة من 0 لـ 100'); return; }
+    if (!navigator.onLine) { toast('محتاج نت عشان تحفظ الإعدادات'); return; }
+    $('#saveSetBtn').disabled = true;
+    Store.saveSettings({ receipt_lines: lines, tax_rate: tax }).then(function () {
+      return Store.loadSettings().then(function () { applyBrand(); renderCart(); });
+    }).then(function () { toast('تم حفظ بيانات الإيصال'); })
+      .catch(function () { toast('مش قادر أحفظ دلوقتي، جرّب تاني'); })
+      .then(function () { $('#saveSetBtn').disabled = false; });
+  }
+
+  function loadUsers() {
+    var el = $('#userList');
+    if (!el) return;
+    if (!session || !session.token || !navigator.onLine) {
+      el.innerHTML = '<p class="set-hint">قائمة المستخدمين بتحتاج نت.</p>';
+      return;
+    }
+    Store.rpc('resto_users_list', { p_token: session.token }).then(function (rows) {
+      var list = rows || [];
+      if (!list.length) { el.innerHTML = '<p class="set-hint">مفيش مستخدمين غير حسابك.</p>'; return; }
+      el.innerHTML = list.map(function (u) {
+        var name = u.username || u.user || '';
+        return '<div class="user-row"><b>' + esc(name) + '</b>' +
+          '<button class="mini danger" data-user-del="' + esc(name) + '">حذف</button></div>';
+      }).join('');
+      Array.prototype.forEach.call(el.querySelectorAll('[data-user-del]'), function (b) {
+        b.addEventListener('click', function () { delUser(b.getAttribute('data-user-del')); });
+      });
+    }).catch(function () { el.innerHTML = '<p class="set-hint">مش قادر أجيب المستخدمين دلوقتي.</p>'; });
+  }
+
+  function addUser() {
+    var u = ($('#newUserName').value || '').trim();
+    var p = $('#newUserPass').value || '';
+    if (!u || p.length < 4) { toast('اكتب اسم المستخدم وكلمة مرور 4 حروف على الأقل'); return; }
+    if (!session || !session.token) { toast('محتاج نت عشان تضيف مستخدم'); return; }
+    $('#addUserBtn').disabled = true;
+    Store.rpc('resto_user_add', { p_token: session.token, p_user: u, p_pass: p, p_role: 'cashier' }).then(function (ok) {
+      if (!ok) { toast('الاسم ده موجود بالفعل'); return; }
+      $('#newUserName').value = ''; $('#newUserPass').value = '';
+      loadUsers(); toast('تمت إضافة المستخدم');
+    }).catch(function () { toast('مش قادر أضيف دلوقتي، جرّب تاني'); })
+      .then(function () { $('#addUserBtn').disabled = false; });
+  }
+
+  function delUser(name) {
+    if (!session || !session.token) { toast('محتاج نت عشان تحذف مستخدم'); return; }
+    if (!window.confirm('تحذف المستخدم "' + name + '"؟')) return;
+    Store.rpc('resto_user_del', { p_token: session.token, p_user: name }).then(function (ok) {
+      if (!ok) { toast('مش قادر أحذف المستخدم ده'); return; }
+      loadUsers(); toast('تم حذف المستخدم');
+    }).catch(function () { toast('مش قادر أحذف دلوقتي، جرّب تاني'); });
+  }
+
+  function backupNow() {
+    var st = Store.cachedSettings() || {};
+    var orders = [];
+    try { orders = Store.orders(); } catch (e) {}
+    var data = {
+      app: 'choo-resto', version: 1, at: new Date().toISOString(),
+      shop: brandName(),
+      settings: { tax_rate: st.tax_rate || 0, receipt_lines: st.receipt_lines || [], theme: st.theme || 'emerald' },
+      categories: Store.cachedCategories(),
+      items: Store.cachedItems(),
+      orders: orders
+    };
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'choo-resto-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    if ($('#backupState')) $('#backupState').textContent = 'اتنزلت نسخة فيها ' + data.items.length + ' صنف و' + orders.length + ' فاتورة.';
+  }
+
+  function restoreFromFile(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var d;
+      try { d = JSON.parse(fr.result); } catch (e) { toast('الملف مش نسخة صالحة'); return; }
+      if (!d || d.app !== 'choo-resto') { toast('الملف مش نسخة من البرنامج ده'); return; }
+      if (!navigator.onLine) { toast('الاسترجاع محتاج نت عشان يرفع البيانات'); return; }
+      if (!window.confirm('هيتم استرجاع المنيو والأقسام والإعدادات من الملف. نكمل؟')) return;
+      var cats = d.categories || [], items = d.items || [], st = d.settings || {};
+      var chain = Promise.resolve();
+      cats.forEach(function (c) { chain = chain.then(function () { return Store.upsertCategory({ id: c.id, name: c.name, sort: c.sort || 100 }); }); });
+      items.forEach(function (it) { chain = chain.then(function () { return Store.upsertItem(it); }); });
+      chain.then(function () { return Store.saveSettings({ tax_rate: st.tax_rate || 0, receipt_lines: st.receipt_lines || [] }); })
+        .then(function () { return Store.refreshCategories(); })
+        .then(function () { return Store.refreshItems(); })
+        .then(function () {
+          refreshCats(); renderCats(); fillCats(); renderGrid(); renderAdmin(); applyBrand(); renderCart();
+          if ($('#backupState')) $('#backupState').textContent = 'تم الاسترجاع: ' + items.length + ' صنف و' + cats.length + ' قسم.';
+          toast('تم الاسترجاع من الملف');
+        })
+        .catch(function () { toast('مش قادر أستورد دلوقتي، جرّب تاني'); });
+    };
+    fr.readAsText(file);
+  }
+
 
   var editingCat = null;
 
