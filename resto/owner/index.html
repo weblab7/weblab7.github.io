@@ -10,23 +10,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../themes.css">
 <link rel="stylesheet" href="owner.css">
 </head>
 <body>
 
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <img src="../icons/icon-192.png" alt="" class="gate-logo">
+    <h1 id="gateTitle">لوحة المالك</h1>
+    <p class="gate-sub" id="gateSub">ادخل باسم المستخدم وكلمة المرور عشان تشوف مبيعاتك</p>
+
+    <form id="loginForm" autocomplete="on">
+      <label>اسم المستخدم<input id="loginUser" autocomplete="username" required></label>
+      <label>كلمة المرور<input id="loginPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" id="loginBtn" type="submit">دخول</button>
+    </form>
+
+    <form id="setupForm" hidden>
+      <p class="gate-sub">أول مرة تفتح النظام: اختار اسم مستخدم وكلمة مرور لحسابك.</p>
+      <label>اسم المستخدم<input id="setupUser" autocomplete="username" required></label>
+      <label>كلمة المرور<input id="setupPass" type="password" autocomplete="new-password" required></label>
+      <button class="btn primary" type="submit">إنشاء الحساب</button>
+    </form>
+
+    <div class="gate-err" id="gateErr" hidden></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+
 <header class="head">
   <div class="head-row">
     <div class="brand">
-      <img src="../icons/icon-192.png" alt="">
+      <img src="../icons/icon-192.png" alt="" id="brandLogo">
       <div>
-        <strong>مطعم چوو</strong>
+        <strong id="brandName">مطعمك</strong>
         <span>لوحة المالك</span>
       </div>
     </div>
-    <button class="refresh" id="refreshBtn" title="تحديث">
-      <span class="dot" id="liveDot"></span>
-      <span id="updatedAt">—</span>
-    </button>
+    <div class="head-actions">
+      <button class="refresh" id="refreshBtn" title="تحديث">
+        <span class="dot" id="liveDot"></span>
+        <span id="updatedAt">—</span>
+      </button>
+      <button class="gear" id="settingsBtn" title="الإعدادات">⚙︎</button>
+    </div>
   </div>
 </header>
 
@@ -77,6 +106,52 @@
 
   <footer class="foot">چوو سيستم لإدارة المطاعم</footer>
 </main>
+
+</div>
+
+<!-- الإعدادات -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2>إعدادات المطعم</h2>
+      <button class="xbtn" id="closeSettings">×</button>
+    </div>
+
+    <section class="set-sec">
+      <h3>اسم المطعم</h3>
+      <p class="set-hint">الاسم اللي يبان على الكاشير وعلى الفاتورة.</p>
+      <div class="set-row">
+        <input id="setName" placeholder="اسم مطعمك" maxlength="40">
+        <button class="btn primary small" id="saveName">حفظ</button>
+      </div>
+    </section>
+
+    <section class="set-sec">
+      <h3>شعار المطعم</h3>
+      <p class="set-hint">صورة مربعة تبان جنب الاسم وعلى الفاتورة.</p>
+      <div class="set-row">
+        <img id="logoPrev" class="logo-prev" alt="">
+        <input type="file" id="setLogo" accept="image/*" class="file">
+      </div>
+    </section>
+
+    <section class="set-sec">
+      <h3>شكل النظام</h3>
+      <p class="set-hint">بيتطبق على الكاشير واللوحة والفاتورة مع بعض.</p>
+      <div class="themes" id="themeList"></div>
+    </section>
+
+    <section class="set-sec">
+      <h3>بيانات الدخول</h3>
+      <label class="set-lbl">اسم المستخدم الجديد<input id="setUser" autocomplete="username"></label>
+      <label class="set-lbl">كلمة المرور الجديدة<input id="setPass" type="password" autocomplete="new-password"></label>
+      <label class="set-lbl">كلمة المرور الحالية<input id="setCur" type="password" autocomplete="current-password"></label>
+      <button class="btn primary" id="saveCreds">حفظ بيانات الدخول</button>
+    </section>
+
+    <button class="btn ghost logout" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</div>
 
 <script src="../store.js"></script>
 <script src="owner.js"></script>

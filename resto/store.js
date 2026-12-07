@@ -12,13 +12,10 @@
     shift: 'resto.shift.v1',
     shifts: 'resto.shifts.v1',
     shiftQueue: 'resto.shiftqueue.v1',
+    settings: 'resto.settings.v1',
     seq: 'resto.seq.v1'
   };
 
-  var FALLBACK_ITEMS = [
-    { id: 'f1', name: 'فول وطعمية', price: 35, cat: 'fatar', img: 'img/r-foul.jpg', sort: 1 },
-    { id: 'f2', name: 'فطير مشلتت', price: 90, cat: 'fatar', img: 'img/r-fateer.jpg', sort: 2 }
-  ];
 
   function read(k, d) {
     try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
@@ -71,12 +68,12 @@
     },
 
     init: function () {
-      this.items = read(K.items, null) || FALLBACK_ITEMS.slice();
+      this.items = read(K.items, null) || [];
       this.pending = read(K.queue, []).length;
       return this;
     },
 
-    cachedItems: function () { return this.items.length ? this.items : FALLBACK_ITEMS; },
+    cachedItems: function () { return this.items || []; },
 
     refreshItems: function () {
       var self = this;
@@ -240,6 +237,54 @@
       write(K.shiftQueue, sq);
       this.sync();
       return closed;
+    },
+
+
+    rpc: function (name, body) {
+      return req('rpc/' + name, { method: 'POST', body: JSON.stringify(body || {}) })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { return t ? JSON.parse(t) : null; });
+    },
+
+    loadSettings: function () {
+      var self = this;
+      return req('resto_settings?select=*&id=eq.1')
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          var s = (rows && rows[0]) || { restaurant_name: '', logo: '', theme: 'emerald' };
+          write(K.settings, s);
+          self.settings = s;
+          return s;
+        })
+        .catch(function () { self.settings = read(K.settings, { restaurant_name: '', logo: '', theme: 'emerald' }); return self.settings; });
+    },
+
+    cachedSettings: function () {
+      return this.settings || read(K.settings, { restaurant_name: '', logo: '', theme: 'emerald' });
+    },
+
+    saveSettings: function (patch) {
+      var self = this;
+      return req('resto_settings?id=eq.1', { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(patch) })
+        .then(function () {
+          var cur = self.cachedSettings();
+          for (var k in patch) cur[k] = patch[k];
+          write(K.settings, cur);
+          self.settings = cur;
+          return cur;
+        });
+    },
+
+    upsertItem: function (item) {
+      return req('resto_items?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([item])
+      });
+    },
+
+    deleteItem: function (id) {
+      return req('resto_items?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
     },
 
     fetchOrders: function (opts) {

@@ -10,6 +10,28 @@
     ['grill', 'مشويات'], ['sweet', 'حلويات'], ['drink', 'مشروبات']
   ];
 
+  var CAT_NAMES = {};
+  CATS.forEach(function (c) { CAT_NAMES[c[0]] = c[1]; });
+
+  function uid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'i-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function brandName() {
+    var s = Store.cachedSettings() || {};
+    var n = (s.restaurant_name || '').trim();
+    return n || 'مطعمك';
+  }
+
+  function applyBrand() {
+    var s = Store.cachedSettings() || {};
+    document.documentElement.setAttribute('data-theme', s.theme || 'emerald');
+    $('#brandName').textContent = brandName();
+    $('#brandLogo').src = s.logo || 'icons/icon-192.png';
+    document.title = brandName() + ' — كاشير';
+  }
+
   var cart = [];
   var discount = 0;
   var payment = 'cash';
@@ -65,7 +87,18 @@
     }).sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
   }
 
+  function welcomeHTML() {
+    return '<div class="welcome">' +
+      '<div class="wicon">🍽️</div>' +
+      '<h3>منيو مطعمك لسه فاضي</h3>' +
+      '<p>ضيف أول صنف بالاسم والسعر والصورة، وهيظهر على طول هنا وعلى فونك في لوحة المالك.</p>' +
+      '<p class="hint">بعد ما تضيف أصنافك، افتح وردية وابدأ تسجل طلبات.</p>' +
+      '<button class="btn primary" data-open-add>إضافة أول صنف</button>' +
+      '</div>';
+  }
+
   function renderGrid() {
+    if (!Store.cachedItems().length) { $('#grid').innerHTML = welcomeHTML(); return; }
     var items = visibleItems();
     if (!items.length) {
       $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><b>مفيش صنف بالاسم ده</b>جرّب كلمة تانية أو اختار قسم مختلف.</div>';
@@ -166,7 +199,7 @@
       ? '<div><span>خصم</span><span>-' + money(order.discount) + '</span></div>' : '';
     var pay = order.payment === 'wallet' ? 'فودافون كاش' : 'كاش';
     return '' +
-      '<div class="r-head"><strong>مطعم چوو</strong><span>CHOO SYSTEM</span></div>' +
+      '<div class="r-head"><strong>' + esc(brandName()) + '</strong><span>CHOO SYSTEM</span></div>' +
       '<div class="r-meta"><span>فاتورة رقم #' + order.order_no + '</span><span>' + fmtDate(order.created_at) + ' — ' + fmtTime(order.created_at) + '</span></div>' +
       '<table><thead><tr><th>الصنف</th><th class="n">عدد</th><th class="n">الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="r-tot">' +
@@ -205,8 +238,32 @@
     });
 
     $('#grid').addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-add]')) { openItemForm(null); return; }
       var b = e.target.closest('[data-add]'); if (!b) return;
       addItem(b.getAttribute('data-add'));
+    });
+
+    $('#menuBtn').addEventListener('click', openMenu);
+    $('#closeMenuBtn').addEventListener('click', function () { $('#menuOverlay').hidden = true; });
+    $('#addItemBtn').addEventListener('click', function () { openItemForm(null); });
+    $('#cancelItemBtn').addEventListener('click', function () { $('#itemOverlay').hidden = true; });
+    $('#itemForm').addEventListener('submit', saveItem);
+    $('#itemPhoto').addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) pickPhoto(e.target.files[0]);
+    });
+    $('#adminList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-edit],[data-del]');
+      if (!b) return;
+      var id = b.getAttribute('data-edit') || b.getAttribute('data-del');
+      var item = Store.cachedItems().filter(function (i) { return i.id === id; })[0];
+      if (!item) return;
+      if (b.hasAttribute('data-edit')) { openItemForm(item); return; }
+      if (!confirm('تحذف "' + item.name + '" من المنيو؟')) return;
+      if (!navigator.onLine) { toast('محتاج نت عشان تحذف صنف'); return; }
+      Store.deleteItem(id)
+        .then(function () { return Store.refreshItems(); })
+        .then(function () { renderGrid(); renderAdmin(); toast('تم حذف الصنف'); })
+        .catch(function () { toast('مش عارف أحذف دلوقتي، جرّب تاني'); });
     });
 
     $('#grid').addEventListener('keydown', function (e) {
@@ -347,6 +404,101 @@
     });
   }
 
+  /* ===== إدارة المنيو ===== */
+  var editingId = null, editingImg = '', editingSort = 0, pendingPhoto = null;
+
+  function fillCats() {
+    $('#itemCat').innerHTML = CATS.filter(function (c) { return c[0] !== 'all'; })
+      .map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('');
+  }
+
+  function setPhotoPreview(src) {
+    var box = $('#photoPrev');
+    if (src) box.innerHTML = '<img src="' + src + '" alt="">';
+    else box.textContent = 'من غير صورة — الصنف هيبان باسمه وسعره بس';
+  }
+
+  function renderAdmin() {
+    var items = Store.cachedItems().slice().sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+    if (!items.length) {
+      $('#adminList').innerHTML = '<div class="admin-empty">لسه مفيش أصناف. اضغط "إضافة صنف" وابدأ بأول واحد.</div>';
+      return;
+    }
+    $('#adminList').innerHTML = items.map(function (it) {
+      return '<div class="admin-row">' +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '<div class="noimg">لا صورة</div>') +
+        '<div class="ai"><b>' + esc(it.name) + '</b><span>' + (CAT_NAMES[it.cat] || '') + '</span></div>' +
+        '<div class="ap">' + money(it.price) + ' ج.م</div>' +
+        '<button class="mini" data-edit="' + it.id + '">تعديل</button>' +
+        '<button class="mini danger" data-del="' + it.id + '">حذف</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function openMenu() { renderAdmin(); $('#menuOverlay').hidden = false; }
+
+  function openItemForm(item) {
+    fillCats();
+    editingId = item ? item.id : null;
+    editingImg = item ? (item.img || '') : '';
+    editingSort = item ? (item.sort || 0) : Store.cachedItems().reduce(function (m, i) { return Math.max(m, i.sort || 0); }, 0) + 1;
+    pendingPhoto = null;
+    $('#itemTitle').textContent = item ? 'تعديل الصنف' : 'إضافة صنف جديد';
+    $('#itemName').value = item ? item.name : '';
+    $('#itemPrice').value = item ? item.price : '';
+    $('#itemCat').value = item ? item.cat : 'main';
+    $('#itemPhoto').value = '';
+    setPhotoPreview(editingImg);
+    $('#itemOverlay').hidden = false;
+    setTimeout(function () { $('#itemName').focus(); }, 120);
+  }
+
+  function pickPhoto(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, 700 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        pendingPhoto = c.toDataURL('image/jpeg', 0.72);
+        setPhotoPreview(pendingPhoto);
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  function saveItem(e) {
+    e.preventDefault();
+    var name = $('#itemName').value.trim();
+    var price = parseFloat($('#itemPrice').value);
+    var cat = $('#itemCat').value;
+    if (!name || isNaN(price) || price < 0) { toast('اكتب اسم الصنف وسعر صحيح'); return; }
+    if (!navigator.onLine) { toast('محتاج نت عشان تحفظ تعديل في المنيو'); return; }
+    var item = {
+      id: editingId || uid(),
+      name: name,
+      price: Math.round(price * 100) / 100,
+      cat: cat,
+      img: pendingPhoto !== null ? pendingPhoto : editingImg,
+      active: true,
+      sort: editingSort
+    };
+    var wasEdit = !!editingId;
+    $('#saveItemBtn').disabled = true;
+    Store.upsertItem(item)
+      .then(function () { return Store.refreshItems(); })
+      .then(function () {
+        renderGrid(); renderAdmin(); $('#itemOverlay').hidden = true;
+        toast(wasEdit ? 'تم تعديل الصنف' : 'تمت إضافة الصنف');
+      })
+      .catch(function () { toast('مش عارف أحفظ دلوقتي، جرّب تاني'); })
+      .then(function () { $('#saveItemBtn').disabled = false; });
+  }
+
   /* ===== التشغيل ===== */
   function startClock() {
     function tick() {
@@ -376,6 +528,8 @@
     startClock();
     startSync();
 
+    applyBrand();
+    Store.loadSettings().then(applyBrand);
     Store.refreshItems().then(function () { renderGrid(); });
 
     if ('serviceWorker' in navigator) {

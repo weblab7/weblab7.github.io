@@ -1,0 +1,22 @@
+/* چوو سيستم — أشكال النظام (ثيمات) */
+:root,
+[data-theme="emerald"]{
+  --green:#0b3b2e; --green2:#14513c; --gold:#d6b26e; --cream:#faf6ee;
+  --bg:#f2ece1; --white:#ffffff; --surface:#fffdf9; --soft:#f4f7f5;
+  --ink:#14231e; --muted:#6c817a; --line:#e3dccd;
+}
+[data-theme="midnight"]{
+  --green:#0f766e; --green2:#0b5c56; --gold:#e2b04a; --cream:#e9f2ef;
+  --bg:#0d1114; --white:#161c21; --surface:#1a2127; --soft:#1f272e;
+  --ink:#eef3f1; --muted:#94a5a9; --line:#28323a;
+}
+[data-theme="navy"]{
+  --green:#14335c; --green2:#1d4675; --gold:#c98b52; --cream:#f7f9fc;
+  --bg:#eef1f6; --white:#ffffff; --surface:#f9fbff; --soft:#eef3fa;
+  --ink:#101a2b; --muted:#5d6c85; --line:#dbe2ee;
+}
+[data-theme="terracotta"]{
+  --green:#9c3d2e; --green2:#b34a37; --gold:#c1913f; --cream:#fff8ee;
+  --bg:#f7efe4; --white:#fffdf9; --surface:#fff8ef; --soft:#f6ece0;
+  --ink:#2a1a15; --muted:#8a7566; --line:#e8dccb;
+}

@@ -1,7 +1,7 @@
 /* چوو سيستم — عامل الخدمة: تشغيل بدون إنترنت */
-const CACHE = 'resto-v3';
+const CACHE = 'resto-v6';
 const SHELL = [
-  './', './index.html', './cashier.css', './cashier.js', './store.js', './manifest.json',
+  './', './index.html', './cashier.css', './cashier.js', './store.js', './themes.css', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png',
   './owner/', './owner/index.html', './owner/owner.css', './owner/owner.js'
 ];

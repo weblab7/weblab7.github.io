@@ -11,15 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="cashier.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
-    <img src="icons/icon-192.png" alt="" class="brand-logo">
+    <img src="icons/icon-192.png" alt="" class="brand-logo" id="brandLogo">
     <div class="brand-text">
-      <strong>مطعم چوو</strong>
+      <strong id="brandName">مطعمك</strong>
       <span>چوو سيستم</span>
     </div>
   </div>
@@ -37,6 +38,7 @@
   </div>
 
   <div class="topright">
+    <button class="btn ghost small" id="menuBtn">المنيو</button>
     <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
     <div class="pill" id="netPill"><i></i><span>متصل</span></div>
     <div class="clock" id="clock">--:--</div>
@@ -119,6 +121,36 @@
       <button class="btn primary" id="printBtn">طباعة الفاتورة</button>
       <button class="btn ghost" id="newOrderBtn">طلب جديد</button>
     </div>
+  </div>
+</div>
+
+<!-- إدارة المنيو -->
+<div class="overlay" id="menuOverlay" hidden>
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3>أصناف المنيو</h3>
+      <button class="btn primary small" id="addItemBtn">إضافة صنف</button>
+    </div>
+    <div id="adminList" class="admin-list"></div>
+    <div class="modal-actions"><button class="btn ghost" id="closeMenuBtn">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- إضافة / تعديل صنف -->
+<div class="overlay" id="itemOverlay" hidden>
+  <div class="modal">
+    <h3 id="itemTitle">إضافة صنف جديد</h3>
+    <form id="itemForm" class="item-form">
+      <label>اسم الصنف<input id="itemName" maxlength="60" required autocomplete="off"></label>
+      <label>السعر (ج.م)<input id="itemPrice" type="number" min="0" step="0.5" required inputmode="decimal"></label>
+      <label class="full">القسم<select id="itemCat"></select></label>
+      <label class="full">صورة الصنف<input id="itemPhoto" type="file" accept="image/*"></label>
+      <div class="photo-prev" id="photoPrev">من غير صورة — الصنف هيبان باسمه وسعره بس</div>
+      <div class="modal-actions">
+        <button class="btn primary" id="saveItemBtn" type="submit">حفظ الصنف</button>
+        <button class="btn ghost" id="cancelItemBtn" type="button">إلغاء</button>
+      </div>
+    </form>
   </div>
 </div>
 

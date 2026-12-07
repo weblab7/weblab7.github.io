@@ -35,6 +35,79 @@
   function readCache(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function writeCache(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
+  /* ===== الدخول والجلسة ===== */
+  var SESSION_KEY = 'resto.session.v1';
+  var session = readCache(SESSION_KEY, null);
+  var THEMES = [
+    { id: 'emerald', name: 'زمردي', desc: 'أخضر غامق وذهبي', c1: '#0b3b2e', c2: '#d6b26e' },
+    { id: 'midnight', name: 'ليلي', desc: 'أسود وفيروزي', c1: '#0f766e', c2: '#e2b04a' },
+    { id: 'navy', name: 'بحري', desc: 'كحلي ونحاسي', c1: '#14335c', c2: '#c98b52' },
+    { id: 'terracotta', name: 'طوبي', desc: 'طوبي وكريمي', c1: '#9c3d2e', c2: '#c1913f' }
+  ];
+
+  function setSession(v) {
+    session = v;
+    if (v) writeCache(SESSION_KEY, v); else localStorage.removeItem(SESSION_KEY);
+  }
+
+  function brandName() {
+    var s = Store.cachedSettings() || {};
+    return (s.restaurant_name || '').trim() || 'مطعمك';
+  }
+
+  function applyBrand() {
+    var s = Store.cachedSettings() || {};
+    document.documentElement.setAttribute('data-theme', s.theme || 'emerald');
+    $('#brandName').textContent = brandName();
+    $('#brandLogo').src = s.logo || '../icons/icon-192.png';
+    document.title = brandName() + ' — لوحة المالك';
+  }
+
+  function showErr(msg) {
+    var el = $('#gateErr');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function gate() {
+    $('#app').hidden = true;
+    $('#gate').hidden = false;
+    Store.rpc('resto_has_account').then(function (has) {
+      $('#loginForm').hidden = has === true;
+      $('#setupForm').hidden = has !== true;
+      $('#gateSub').hidden = has !== true;
+      if (has !== true) $('#gateSub').textContent = 'أول مرة تفتح النظام: اختار اسم مستخدم وكلمة مرور لحسابك.';
+      setTimeout(function () { (has === true ? $('#loginUser') : $('#setupUser')).focus(); }, 200);
+    }).catch(function () {
+      $('#loginForm').hidden = false;
+      $('#setupForm').hidden = true;
+    });
+  }
+
+  function enterApp() {
+    $('#gate').hidden = true;
+    $('#app').hidden = false;
+    applyBrand();
+    Store.loadSettings().then(applyBrand);
+    startDashboard();
+  }
+
+  function doLogin(user, pass, btn) {
+    $('#gateErr').hidden = true;
+    if (btn) btn.disabled = true;
+    return Store.rpc('resto_login', { p_user: user, p_pass: pass }).then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res || !res.token) { showErr('اسم المستخدم أو كلمة المرور غلط'); return false; }
+      setSession({ token: res.token, username: res.username });
+      enterApp();
+      return true;
+    }).catch(function () {
+      if (btn) btn.disabled = false;
+      showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني');
+      return false;
+    });
+  }
+
   /* ===== فلترة ===== */
   function inRange(o) {
     if (pickedDay) return o.day === pickedDay;
@@ -84,7 +157,7 @@
       .sort(function (a, b) { return b.qty - a.qty; }).slice(0, 5);
 
     if (!list.length) {
-      $('#bestList').innerHTML = '<div class="best-empty">مفيش مبيعات النهاردة لسه</div>';
+      $('#bestList').innerHTML = '<div class="best-empty">لسه مفيش مبيعات النهاردة.<br>أول طلب يتعمل على الكاشير هيظهر هنا على طول.</div>';
     } else {
       var max = list[0].qty || 1;
       $('#bestList').innerHTML = list.map(function (it, i) {
@@ -105,7 +178,7 @@
     $('#ordersCount').textContent = rows.length ? (rows.length + ' طلب · ' + money(sum) + ' ج.م') : 'مفيش طلبات';
 
     if (!rows.length) {
-      $('#ordersList').innerHTML = '<div class="empty">مفيش طلبات في الفترة دي</div>';
+      $('#ordersList').innerHTML = '<div class="empty">مفيش طلبات في الفترة دي.<br>أي طلب يتسجل على الكاشير بيوصل هنا لوحده.</div>';
       return;
     }
     $('#ordersList').innerHTML = rows.map(function (o) {
@@ -128,6 +201,10 @@
 
   function renderItems() {
     $('#itemsCount').textContent = items.length ? (items.length + ' صنف') : '';
+    if (!items.length) {
+      $('#itemsList').innerHTML = '<div class="empty">لسه مفيش أصناف في المنيو.<br>ضيف أصنافك من شاشة الكاشير على الكمبيوتر، وهتظهر هنا بأسعارها.</div>';
+      return;
+    }
     $('#itemsList').innerHTML = items.map(function (it) {
       return '<div class="item-row">' +
         '<span class="item-name">' + esc(it.name) + '<span class="item-cat">' + (CAT_NAMES[it.cat] || '') + '</span></span>' +
@@ -145,13 +222,19 @@
 
   /* ===== جلب ===== */
   function load() {
-    var p1 = Store.fetchOrders({ limit: 500 })
+    if (!session) return;
+    var p1 = Store.rpc('resto_orders_feed', { p_token: session.token, p_limit: 500 })
       .then(function (rows) {
         allOrders = rows || [];
         writeCache(CACHE_ORDERS, allOrders);
         setUpdated(true);
       })
-      .catch(function () {
+      .catch(function (e) {
+        if (e && (e.status === 400 || e.status === 401 || e.status === 403)) {
+          setSession(null);
+          gate();
+          return;
+        }
         allOrders = readCache(CACHE_ORDERS, []);
         setUpdated(false);
       });
@@ -159,12 +242,122 @@
     var p2i = Store.fetchItems()
       .then(function (rows) {
         if (rows && rows.length) { items = rows; writeCache(CACHE_ITEMS, items); }
+        else { items = []; writeCache(CACHE_ITEMS, []); }
       })
       .catch(function () { items = readCache(CACHE_ITEMS, []); });
 
     return Promise.all([p1, p2i]).then(function () {
       renderToday(); renderOrders(); renderItems();
     });
+  }
+
+  function bindAuth() {
+    $('#loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      doLogin($('#loginUser').value.trim(), $('#loginPass').value, $('#loginBtn'));
+    });
+
+    $('#setupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var u = $('#setupUser').value.trim(), p = $('#setupPass').value;
+      $('#gateErr').hidden = true;
+      Store.rpc('resto_setup', { p_user: u, p_pass: p }).then(function (ok) {
+        if (!ok) { showErr('الاسم لازم ٣ حروف على الأقل وكلمة المرور ٦ على الأقل'); return; }
+        return doLogin(u, p, null);
+      }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
+    });
+
+    $('#settingsBtn').addEventListener('click', openSettings);
+    $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });
+
+    $('#saveName').addEventListener('click', function () {
+      Store.saveSettings({ restaurant_name: $('#setName').value.trim() })
+        .then(function () { applyBrand(); toast('تم حفظ اسم المطعم'); })
+        .catch(function () { toast('مش قادر أحفظ دلوقتي'); });
+    });
+
+    $('#setLogo').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 400 / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var data = c.toDataURL('image/png');
+          Store.saveSettings({ logo: data }).then(function () {
+            applyBrand();
+            $('#logoPrev').src = data;
+            toast('تم حفظ الشعار');
+          }).catch(function () { toast('مش قادر أحفظ الشعار دلوقتي'); });
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+
+    $('#saveCreds').addEventListener('click', function () {
+      var cur = $('#setCur').value, u = $('#setUser').value.trim(), p = $('#setPass').value;
+      if (!cur) { toast('اكتب كلمة المرور الحالية'); return; }
+      if (u.length < 1 || p.length < 1) { toast('اكتب اسم المستخدم وكلمة المرور الجديدة'); return; }
+      Store.rpc('resto_login', { p_user: session.username, p_pass: cur }).then(function (res) {
+        if (!res || !res.token) { toast('كلمة المرور الحالية غلط'); return; }
+        return Store.rpc('resto_set_credentials', { p_token: session.token, p_user: u, p_pass: p }).then(function (ok) {
+          if (!ok) { toast('مش قادر أغير البيانات، جرّب تاني'); return; }
+          setSession({ token: session.token, username: u });
+          $('#setCur').value = ''; $('#setPass').value = '';
+          toast('تم تغيير بيانات الدخول');
+        });
+      }).catch(function () { toast('مش قادر أوصل للسيرفر دلوقتي'); });
+    });
+
+    $('#logoutBtn').addEventListener('click', function () {
+      var t = session && session.token;
+      setSession(null);
+      $('#settingsSheet').hidden = true;
+      if (t) Store.rpc('resto_logout', { p_token: t }).catch(function () {});
+      gate();
+    });
+
+    $('#themeList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-theme]');
+      if (!b) return;
+      Store.saveSettings({ theme: b.getAttribute('data-theme') }).then(function () {
+        applyBrand();
+        renderThemes();
+        toast('تم تغيير شكل النظام');
+      }).catch(function () { toast('مش قادر أحفظ الشكل دلوقتي'); });
+    });
+  }
+
+  function renderThemes() {
+    var cur = (Store.cachedSettings() || {}).theme || 'emerald';
+    $('#themeList').innerHTML = THEMES.map(function (t) {
+      return '<button class="theme' + (t.id === cur ? ' active' : '') + '" data-theme="' + t.id + '">' +
+        '<span class="sw" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"></span>' +
+        '<b>' + t.name + '</b><span class="td">' + t.desc + '</span></button>';
+    }).join('');
+  }
+
+  function openSettings() {
+    var s = Store.cachedSettings() || {};
+    $('#setName').value = s.restaurant_name || '';
+    $('#logoPrev').src = s.logo || '../icons/icon-192.png';
+    $('#setUser').value = session ? session.username : '';
+    renderThemes();
+    $('#settingsSheet').hidden = false;
+  }
+
+  function toast(msg) {
+    var el = document.createElement('div');
+    el.textContent = msg;
+    el.style.cssText = 'position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#14231e;color:#f7f3ea;' +
+      'padding:11px 18px;border-radius:12px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 14px 30px rgba(0,0,0,.3)';
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2600);
   }
 
   function bind() {
@@ -190,18 +383,30 @@
     });
 
     $('#refreshBtn').addEventListener('click', function () { load(); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
   }
 
-  function boot() {
+  function startDashboard() {
     allOrders = readCache(CACHE_ORDERS, []);
     items = readCache(CACHE_ITEMS, []);
     renderToday(); renderOrders(); renderItems();
-    bind();
     load();
-    timer = setInterval(load, 10000);
+    if (!timer) timer = setInterval(load, 10000);
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('../sw.js').catch(function () {});
+    }
+  }
+
+  function boot() {
+    bindAuth();
+    bind();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && session) load(); });
+    if (session && session.token) {
+      Store.rpc('resto_check', { p_token: session.token }).then(function (name) {
+        if (name) enterApp();
+        else { setSession(null); gate(); }
+      }).catch(function () { enterApp(); });
+    } else {
+      gate();
     }
   }
 
