@@ -75,5 +75,5 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],self=this;
    var b=this;b.disabled=true;b.textContent='بيتحفظ…';
    Auth.call('boutique_save_item',{it:{id:it?it.id:uid(),name:n,price:p,cat:c,sizes:sz,img:img||''}}).then(function(){m.close();load();toast('اتحفظ الصنف')},function(e){b.disabled=false;b.textContent='حفظ';if(e.code==='unauthorized'){m.close();fail(e)}else $('#ee',m).textContent=errMsg(e)})}}
  load();return {reload:load,add:function(){edit(null)}}}};
-g.TC={normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL};
+g.TC={normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL,shopName:String((g.BOUTIQUE_CONFIG&&g.BOUTIQUE_CONFIG.name)||'')};
 })(window);

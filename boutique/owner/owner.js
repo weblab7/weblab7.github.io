@@ -3,7 +3,7 @@ var T=TC,$=function(s){return document.querySelector(s)},esc=T.esc,fmt=T.fmt,A=T
 var EMB=/[?&]embed=1/.test(location.search);
 if(EMB){A.store=sessionStorage;document.body.classList.add('emb')}else{A.store=localStorage;A.key='trend.otok'}
 var DK='trend.dash.v2';
-var orders=[],custs=[],items=[],ver='',settings={name:'',logo:''},cq='',csort='recent',poll=null,itemsH=null,rng='today',day='',hq='',okNet=true;
+var orders=[],custs=[],items=[],ver='',settings={name:T.shopName,logo:''},cq='',csort='recent',poll=null,itemsH=null,rng='today',day='',hq='',okNet=true;
 function rd(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var HANGER='<svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14a6 6 0 116 6c0 3-6 4-6 9v2M8 46l24-17 24 17a3 3 0 01-2 6H10a3 3 0 01-2-6z"/></svg>';
 function show(login){$('#login').hidden=!login;$('#app').hidden=login}
@@ -11,7 +11,7 @@ function showLogin(){stop();show(true);A.form($('#lbox'),start)}
 function stop(){if(poll){clearInterval(poll);poll=null}}
 function start(){show(false);loadSettings();itemsH=null;mountItems();load();stop();poll=setInterval(load,4000);drawAll()}
 function brand(){$('#oname').textContent=settings.name||'لوحة المالك';$('#omk').innerHTML=settings.logo?'<img src="'+settings.logo+'" alt="">':(settings.name?esc(settings.name.charAt(0)):HANGER)}
-function loadSettings(){T.rpc('boutique_get_settings',{}).then(function(s){settings=s||settings;brand();if(curTab==='acct'&&!document.querySelector('#tab-acct #cf'))drawAcct(true)},function(){})}
+function loadSettings(){T.rpc('boutique_get_settings',{}).then(function(s){settings=s||settings;settings.name=T.shopName;brand();if(curTab==='acct'&&!document.querySelector('#tab-acct #cf'))drawAcct(true)},function(){})}
 function mergeLocal(){if(!EMB)return;var lo=rd('trend.orders.v2',[]),ids={};orders.forEach(function(o){ids[o.id]=1});var add=lo.filter(function(o){return o&&o.id&&!ids[o.id]});if(add.length){orders=add.concat(orders).sort(function(a,b){return a.created_at<b.created_at?1:-1})}
  var cp={};custs.forEach(function(c){cp[c.phone]=1});rd('trend.cust.v3',[]).concat(rd('trend.custq.v3',[])).forEach(function(c){if(c&&c.phone&&!cp[c.phone]){cp[c.phone]=1;custs.push({phone:c.phone,name:c.name,created_at:c.created_at||''})}})}
 function setLive(ok){okNet=ok;$('#live').className='live'+(ok?'':' off');$('#liveT').textContent=ok?'مباشر':'بدون إنترنت · آخر بيانات محفوظة'}
@@ -32,7 +32,7 @@ function drawToday(){var a=dayOrders(T.dkey()),s=sum(a),n=a.length,y=sum(dayOrde
  var pay={cash:0,vodafone:0,visa:0};a.forEach(function(o){pay[o.payment]=(pay[o.payment]||0)+Number(o.total)});
  var C={cash:'#3b2d28',vodafone:'#a8794a',visa:'#dcc39a'};
  var bs=best(a),bm=bs.length?bs[0].q:1;
- var h='<div class="hero"><span>مبيعات النهاردة</span><div class="hv"><b>'+fmt(s)+'</b><i>ج.م</i></div><div class="hs">'+dl+'</div><div class="hours">'+hrs.map(function(v){return '<i class="'+(v?'on':'')+'" style="height:'+Math.max(4,Math.round(v/mx*100))+'%"></i>'}).join('')+'</div><div class="hl"><span>12ص</span><span>6ص</span><span>12م</span><span>6م</span><span>11م</span></div></div>'+
+ var h='<div class="hero"><span>إيراد النهاردة</span><div class="hm">'+['cash','vodafone','visa'].map(function(k){return '<div class="hr '+k+'"><em>'+T.pname(k)+'</em><b>'+fmt(pay[k]||0)+'</b><i>ج.م</i></div>'}).join('')+'</div><div class="hs">'+dl+'</div><div class="hours">'+hrs.map(function(v){return '<i class="'+(v?'on':'')+'" style="height:'+Math.max(4,Math.round(v/mx*100))+'%"></i>'}).join('')+'</div><div class="hl"><span>12ص</span><span>6ص</span><span>12م</span><span>6م</span><span>11م</span></div></div>'+
  '<div class="stats"><div class="st"><span>عدد الفواتير</span><b>'+n+'</b></div><div class="st"><span>متوسط الفاتورة</span><b>'+fmt(n?s/n:0)+'</b> <small>ج.م</small></div></div>';
  if(!n)h+='<div class="sec"><div class="emptyc"><b>لسه مفيش مبيعات النهاردة</b>أول فاتورة هتتسجل في الكاشير هتظهر هنا لوحدها، من غير ما تحدّث الصفحة.</div></div>';
  else h+='<div class="sec"><div class="bh"><h2>طرق الدفع</h2><span>النهاردة</span></div><div class="pbar">'+['cash','vodafone','visa'].map(function(k){return '<i style="width:'+(pay[k]/s*100)+'%;background:'+C[k]+'"></i>'}).join('')+'</div><div class="pleg">'+['cash','vodafone','visa'].map(function(k){return '<div><span><i style="background:'+C[k]+'"></i>'+T.pname(k)+'</span><b>'+fmt(pay[k])+'</b></div>'}).join('')+'</div></div>'+
@@ -51,14 +51,14 @@ function drawHist(keep){var t=$('#tab-hist');
  $('#hist').innerHTML=histHtml();$('#hc').textContent=orders.filter(inRange).length+' فاتورة'}
 var curTab='today';
 function drawAcct(force){var t=$('#tab-acct');if(t.querySelector('#cf')&&!force)return;
- t.innerHTML='<div class="sec ac" style="margin-top:0"><h3>بيانات المحل</h3><div class="lg"><div class="lgp" id="lgp">'+(settings.logo?'<img src="'+settings.logo+'" alt="">':'لوجو')+'<input type="file" id="lgf" accept="image/*"></div><label style="flex:1;margin:0">اسم المحل<input id="sn" value="'+esc(settings.name)+'" placeholder="اكتب اسم المحل"></label></div><button class="btn pri block" id="ssave">حفظ</button><div class="ok" id="sok"></div></div>'+
+ t.innerHTML='<div class="sec ac" style="margin-top:0"><h3>لوجو المحل</h3><div class="lg"><div class="lgp" id="lgp">'+(settings.logo?'<img src="'+settings.logo+'" alt="">':'لوجو')+'<input type="file" id="lgf" accept="image/*"></div><div style="flex:1;font-size:13px;color:var(--mut);font-weight:700">لوجو المحل بيظهر على الفاتورة وفي الكاشير.</div></div><button class="btn pri block" id="ssave">حفظ</button><div class="ok" id="sok"></div></div>'+
  '<div class="sec ac"><h3>تغيير اسم المستخدم وكلمة السر</h3><form id="cf"><label>كلمة السر الحالية<input id="cp" type="password" autocomplete="current-password" required></label><label>اسم مستخدم جديد (اختياري)<input id="cu" autocapitalize="off"></label><label>كلمة سر جديدة (اختياري)<input id="np" type="password" autocomplete="new-password"></label><div class="err" id="ce"></div><button class="btn pri block">حفظ التغيير</button></form></div>'+
  '<div class="sec ac"><h3>كود الاسترجاع</h3><p class="sub">لو نسيت كلمة السر بتدخل بالكود. عمل كود جديد بيلغي القديم.</p><button class="btn sec block" id="newrc">عمل كود استرجاع جديد</button></div>'+
  '<div class="sec ac"><h3>تسليم المحل لعميل جديد</h3><p class="sub">بيمسح كل الأصناف اللي في المحل مرة واحدة عشان تبدأ بأصنافك. الفواتير والعملاء مش بيتأثروا.</p><button class="btn sec block" id="clritems" style="color:var(--bad)">مسح كل الأصناف</button></div>'+
  '<div class="sec ac"><button class="btn sec block" id="logout">تسجيل الخروج</button></div>';
  var logo=settings.logo;
  $('#lgf').onchange=function(){if(this.files[0])T.pickImage(this.files[0],240,function(d){logo=d;$('#lgp').innerHTML='<img src="'+d+'" alt="">'})};
- $('#ssave').onclick=function(){A.call('boutique_set_settings',{nm:$('#sn').value,lg:logo||''}).then(function(){settings={name:$('#sn').value.trim(),logo:logo||''};brand();$('#sok').textContent='اتحفظ';ver=''},function(e){$('#sok').textContent=T.errMsg(e);if(e.code==='unauthorized')showLogin()})};
+ $('#ssave').onclick=function(){A.call('boutique_set_settings',{nm:T.shopName,lg:logo||''}).then(function(){settings={name:T.shopName,logo:logo||''};brand();$('#sok').textContent='اتحفظ';ver=''},function(e){$('#sok').textContent=T.errMsg(e);if(e.code==='unauthorized')showLogin()})};
  $('#cf').onsubmit=function(ev){ev.preventDefault();var np=$('#np').value,nu=$('#cu').value;if(!np&&!nu.trim()){$('#ce').textContent='اكتب اسم مستخدم أو كلمة سر جديدة';return}
   A.call('boutique_change',{cur_p:$('#cp').value,new_u:nu,new_p:np}).then(function(code){$('#cf').reset();$('#ce').textContent='';T.toast('اتغيرت بيانات الدخول');if(code)A.recoveryModal(code)},function(e){$('#ce').textContent=T.errMsg(e);if(e.code==='unauthorized')showLogin()})};
  $('#clritems').onclick=function(){if(!confirm('تمسح كل الأصناف من المحل؟ الحركة دي مش بترجع.'))return;A.call('boutique_clear_items',{}).then(function(n){T.toast('اتمسحت الأصناف ('+n+')');ver='';items=[];mountItems();load()},function(e){T.toast(T.errMsg(e));if(e.code==='unauthorized')showLogin()})};
