@@ -95,7 +95,8 @@ button,input{font-family:inherit}
 
 .grid{
   flex:1;overflow-y:auto;padding:14px;display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;align-content:start;
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;
+  grid-auto-rows:max-content;align-content:start;
 }
 .card{
   border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;
