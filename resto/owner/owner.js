@@ -52,8 +52,7 @@
   }
 
   function brandName() {
-    var s = Store.cachedSettings() || {};
-    return (s.restaurant_name || '').trim() || 'مطعمك';
+    return (window.RESTO_BRAND && window.RESTO_BRAND.name) || '';
   }
 
   function applyBrand() {
@@ -398,12 +397,6 @@
     $('#settingsBtn').addEventListener('click', openSettings);
     $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });
 
-    $('#saveName').addEventListener('click', function () {
-      Store.saveSettings({ restaurant_name: $('#setName').value.trim() })
-        .then(function () { applyBrand(); toast('تم حفظ اسم المطعم'); })
-        .catch(function () { toast('مش قادر أحفظ دلوقتي'); });
-    });
-
     $('#setLogo').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0];
       if (!f) return;
@@ -473,7 +466,6 @@
 
   function openSettings() {
     var s = Store.cachedSettings() || {};
-    $('#setName').value = s.restaurant_name || '';
     $('#logoPrev').src = s.logo || '../icons/icon-192.png';
     $('#setUser').value = session ? session.username : '';
     renderThemes();

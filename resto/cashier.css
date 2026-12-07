@@ -74,7 +74,13 @@ button,input{font-family:inherit}
 .btn.install:hover{filter:brightness(1.05)}
 
 /* ===== التخطيط ===== */
+body.panel-open .topbar{padding-inline-start:min(520px,44vw)}
 body.panel-open main.layout{padding-inline-start:min(520px,44vw)}
+@media (max-width:1100px){
+  body.panel-open .topbar{padding-inline-start:340px;flex-wrap:wrap;height:auto;min-height:66px;gap:8px 12px;padding-block:8px}
+  body.panel-open main.layout{padding-inline-start:340px;grid-template-columns:1fr 320px}
+  body.panel-open .overlay.dock .modal.wide{width:340px}
+}
 .layout{
   display:grid;grid-template-columns:1fr 428px;gap:14px;
   height:calc(100vh - 66px);padding:14px;

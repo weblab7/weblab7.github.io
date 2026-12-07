@@ -22,9 +22,7 @@
   }
 
   function brandName() {
-    var s = Store.cachedSettings() || {};
-    var n = (s.restaurant_name || '').trim();
-    return n || 'مطعمك';
+    return (window.RESTO_BRAND && window.RESTO_BRAND.name) || '';
   }
 
   function applyBrand() {
