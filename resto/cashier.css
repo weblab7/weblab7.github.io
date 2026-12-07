@@ -74,7 +74,8 @@ button,input{font-family:inherit}
 .btn.install:hover{filter:brightness(1.05)}
 
 /* ===== التخطيط ===== */
-body.panel-open .topbar{padding-inline-start:min(520px,44vw)}
+body.panel-open .topbar{padding-inline-start:min(520px,44vw);gap:12px;padding-inline-end:14px}
+body.panel-open #installBtn,body.panel-open .shift-info{display:none}
 body.panel-open main.layout{padding-inline-start:min(520px,44vw)}
 @media (max-width:1100px){
   body.panel-open .topbar{padding-inline-start:340px;flex-wrap:wrap;height:auto;min-height:66px;gap:8px 12px;padding-block:8px}
