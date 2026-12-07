@@ -6,7 +6,7 @@ var dkey=T.dkey;
 var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  onStatus:function(cb){this._subs.push(cb)},onCatalog:function(cb){this._cat.push(cb)},
  _emit:function(){var s={net:this.net,pending:this.pending,syncing:this.syncing};this._subs.forEach(function(cb){try{cb(s)}catch(e){}})},
- items:function(){return rd(K.items,[])},settings:function(){var s=rd(K.settings,{name:'',logo:''});s.name=T.shopName;return s},
+ items:function(){return rd(K.items,[])},settings:function(){var s=rd(K.settings,{name:'',logo:'',phone:'',addr:'',tax_no:'',tax_rate:0,footer:''});s.name=T.shopName;return s},
  init:function(){this.pending=rd(K.queue,[]).length;var self=this;
   g.addEventListener('online',function(){self.heartbeat()});g.addEventListener('offline',function(){self.net='down';self._emit()});
   setInterval(function(){self.heartbeat()},4000);this.heartbeat();return this},
@@ -27,20 +27,27 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
   var l=rd(K.orders,[]);l.unshift(ord);wr(K.orders,l.slice(0,3000));
   var q=rd(K.queue,[]);q.push(ord);wr(K.queue,q);this.pending=q.length;this._emit();this.sync();return ord},
  sync:function(){var self=this;if(self.syncing)return Promise.resolve();
-  var q=rd(K.queue,[]),sq=rd(K.shiftQueue,[]),cq=rd(K.custq,[]);self.pending=q.length;
-  if(!q.length&&!sq.length&&!cq.length){self._emit();return Promise.resolve()}
+  var q=rd(K.queue,[]),sq=rd(K.shiftQueue,[]),cq=rd(K.custq,[]),rq=rd('trend.refq.v1',[]),eq=rd('trend.expq.v1',[]);self.pending=q.length;
+  if(!q.length&&!sq.length&&!cq.length&&!rq.length&&!eq.length){self._emit();return Promise.resolve()}
   self.syncing=true;self._emit();var ok=true,p=Promise.resolve();
   if(cq.length)p=p.then(function(){return T.rpc('boutique_add_customers',{p:cq},15000)}).then(function(){var ph={};cq.forEach(function(c){ph[c.phone]=1});wr(K.custq,rd(K.custq,[]).filter(function(c){return !ph[c.phone]}))});
   if(q.length)p=p.then(function(){return T.rpc('boutique_add_orders',{p:q},15000)}).then(function(){var ids={};q.forEach(function(o){ids[o.id]=1});wr(K.queue,rd(K.queue,[]).filter(function(o){return !ids[o.id]}))});
+  if(eq.length)p=p.then(function(){return T.rpc('boutique_add_expenses',{p:eq},15000)}).then(function(){var ids={};eq.forEach(function(o){ids[o.id]=1});try{localStorage.setItem('trend.expq.v1',JSON.stringify(rd('trend.expq.v1',[]).filter(function(o){return !ids[o.id]})))}catch(e){}});
+  if(rq.length)p=p.then(function(){return T.rpc('boutique_add_refunds',{p:rq},15000)}).then(function(){var ids={};rq.forEach(function(o){ids[o.id]=1});try{localStorage.setItem('trend.refq.v1',JSON.stringify(rd('trend.refq.v1',[]).filter(function(o){return !ids[o.id]})))}catch(e){}});
   p=p.then(function(){if(!sq.length)return;return T.rpc('boutique_add_shifts',{p:sq},15000).then(function(){var ids={};sq.forEach(function(s){ids[s.id]=1});wr(K.shiftQueue,rd(K.shiftQueue,[]).filter(function(s){return !ids[s.id]}))})});
   return p.then(function(){},function(){ok=false}).then(function(){self.pending=rd(K.queue,[]).length;self.net=ok?'ok':'down';self.syncing=false;self._emit()})},
  shift:function(){return rd(K.shift,null)},
- openShift:function(){var s={id:T.uid(),opened_at:new Date().toISOString(),closed_at:null,status:'open',orders_count:0,total:0,cash_total:0,vodafone_total:0,visa_total:0,best_item:'',device:'cashier'};wr(K.shift,s);return s},
- stats:function(){var s=rd(K.shift,null);if(!s)return {orders:0,total:0,cash:0,vodafone:0,visa:0,best:''};
+ user:function(){return rd('trend.user.v1',null)},
+ setUser:function(u){if(u)wr('trend.user.v1',u);else try{localStorage.removeItem('trend.user.v1')}catch(e){}},
+ openShift:function(opening){var u=rd('trend.user.v1',null)||{};var s={id:T.uid(),cashier:u.username||'',opening_cash:Math.max(0,Number(opening)||0),opened_at:new Date().toISOString(),closed_at:null,status:'open',orders_count:0,total:0,cash_total:0,vodafone_total:0,visa_total:0,best_item:'',device:'cashier'};wr(K.shift,s);return s},
+ stats:function(){var s=rd(K.shift,null);if(!s)return {orders:0,total:0,cash:0,vodafone:0,visa:0,best:'',expenses:0,opening:0,expected:0,refunds:0};
   var os=rd(K.orders,[]).filter(function(o){return o.shift_id===s.id}),r={orders:os.length,total:0,cash:0,vodafone:0,visa:0,best:''},m={};
   os.forEach(function(o){r.total+=o.total;r[o.payment]=(r[o.payment]||0)+o.total;o.lines.forEach(function(l){m[l.name]=(m[l.name]||0)+l.qty})});
+  r.refunds=0;rd('trend.refunds.v1',[]).filter(function(f){return f.shift_id===s.id}).forEach(function(f){r.total-=f.amount;r[f.payment]=(r[f.payment]||0)-f.amount;r.refunds+=f.amount});
+  r.expenses=0;rd('trend.exp.v1',[]).filter(function(x){return x.shift_id===s.id}).forEach(function(x){r.expenses+=x.amount});r.opening=s.opening_cash||0;r.expected=r.opening+r.cash-r.expenses;
   var bn=0;Object.keys(m).forEach(function(n){if(m[n]>bn){bn=m[n];r.best=n}});return r},
- closeShift:function(){var s=rd(K.shift,null);if(!s)return null;var st=this.stats();
-  var c={id:s.id,opened_at:s.opened_at,closed_at:new Date().toISOString(),status:'closed',orders_count:st.orders,total:st.total,cash_total:st.cash,vodafone_total:st.vodafone,visa_total:st.visa,best_item:st.best,device:'cashier'};
+ addExpense:function(a,note){var s=rd(K.shift,null);var x={id:T.uid(),shift_id:s?s.id:null,created_at:new Date().toISOString(),day:dkey(),amount:a,note:note||'',device:'cashier'};var l=rd('trend.exp.v1',[]);l.unshift(x);wr('trend.exp.v1',l.slice(0,3000));var q=rd('trend.expq.v1',[]);q.push(x);wr('trend.expq.v1',q);this.sync();return x},
+ closeShift:function(counted){var s=rd(K.shift,null);if(!s)return null;var st=this.stats();
+  var c={id:s.id,opened_at:s.opened_at,closed_at:new Date().toISOString(),status:'closed',orders_count:st.orders,total:st.total,cash_total:st.cash,vodafone_total:st.vodafone,visa_total:st.visa,cashier:(s.cashier||''),best_item:st.best,device:'cashier',opening_cash:st.opening,expenses_total:st.expenses,refunds_total:st.refunds,counted_cash:(counted==null?null:counted),cash_diff:(counted==null?null:counted-st.expected)};
   var h=rd(K.shifts,[]);h.unshift(c);wr(K.shifts,h.slice(0,200));wr(K.shift,null);var sq=rd(K.shiftQueue,[]);sq.push(c);wr(K.shiftQueue,sq);this.sync();return c}};
 g.Store=Store})(window);

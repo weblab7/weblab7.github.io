@@ -32,3 +32,4 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(185,138,78,.18)}
 .ph{position:relative;aspect-ratio:4/5;background:var(--sky);border:2px dashed #d9c7b8;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-weight:800;font-size:13px;overflow:hidden;cursor:pointer}.ph img{width:100%;height:100%;object-fit:cover}.ph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .ef .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qs{display:flex;gap:6px;flex-wrap:wrap}.qs .chip{background:var(--sky);box-shadow:none}
 @media(max-width:520px){.ed{grid-template-columns:1fr}.ph{max-width:150px}}
+.two3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}@media(max-width:520px){.two3{grid-template-columns:1fr 1fr}.two3 label:last-child{grid-column:1/3}}
