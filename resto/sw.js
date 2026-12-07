@@ -1,5 +1,5 @@
 /* عامل الخدمة: تشغيل بدون إنترنت */
-const CACHE = 'resto-v8';
+const CACHE = 'resto-v9';
 const SHELL = [
   './', './index.html', './cashier.css', './cashier.js', './store.js', './themes.css', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png',
@@ -38,15 +38,12 @@ self.addEventListener('fetch', function (e) {
   }
 
   e.respondWith(
-    caches.match(req).then(function (m) {
-      if (m) return m;
-      return fetch(req).then(function (r) {
-        if (r && r.ok) {
-          const copy = r.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return r;
-      });
-    })
+    fetch(req).then(function (r) {
+      if (r && r.ok) {
+        const copy = r.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return r;
+    }).catch(function () { return caches.match(req); })
   );
 });
