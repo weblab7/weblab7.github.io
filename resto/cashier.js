@@ -412,6 +412,7 @@
       renderCustList();
     });
     $('#closeCustList').addEventListener('click', function () { $('#custListOverlay').hidden = true; });
+    $('#newCustBtn').addEventListener('click', function () { openCustForm(null); });
     $('#custSearch').addEventListener('input', renderCustList);
     $('#custNoneBtn').addEventListener('click', function () {
       currentCustomer = null; renderCart(); $('#custOverlay').hidden = true; toast('الطلب من غير عميل');
