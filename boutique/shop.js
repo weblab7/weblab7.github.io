@@ -7,7 +7,7 @@ var P=[
 {id:'p2',n:'بولو أبيض',p:480,c:'tee',img:'polo-white'},
 {id:'p3',n:'قميص أخضر',p:390,c:'tee',img:'tee-green'},
 {id:'p4',n:'هودي أبيض',p:950,c:'hood',img:'hoodie-white'},
-{id:'p5',n:'هودي أسود',p:980,c:'hood',img:'hoodie-black'},
+{id:'p5',n:'جاكيت أسود',p:980,c:'hood',img:'hoodie-black'},
 {id:'p6',n:'جاكيت جينز',p:1250,c:'hood',img:'jacket-denim'},
 {id:'p7',n:'جينز أزرق',p:899,c:'pants',img:'jeans-blue'},
 {id:'p8',n:'بنطلون بيج',p:750,c:'pants',img:'pants-beige'},
