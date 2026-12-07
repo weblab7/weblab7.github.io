@@ -103,3 +103,4 @@ button{font-family:inherit;cursor:pointer}
 .till>div{min-width:0}.till{grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.till{grid-template-columns:minmax(0,1fr) 400px}}
 .pg{overflow-x:hidden}
+@media(min-width:900px){.lines{max-height:calc(100vh - 470px);min-height:150px}.cart .hd{padding:11px 16px}.pay{padding:10px 14px 12px}.cartwrap{top:72px}.ln{padding:8px 0}.thumb{width:40px;height:40px}}
