@@ -84,12 +84,28 @@
     });
   }
 
+  function showRecovery(code) {
+    if (!code) return;
+    $('#rcodeText').textContent = code;
+    $('#recoverySheet').hidden = false;
+  }
+
+  function maybeShowRecovery(force) {
+    if (!force && localStorage.getItem('resto.recoveryShown') === '1') return;
+    if (!session || !session.token) return;
+    Store.rpc('resto_issue_recovery', { p_token: session.token }).then(function (code) {
+      if (!code) return;
+      showRecovery(code);
+    }).catch(function () {});
+  }
+
   function enterApp() {
     $('#gate').hidden = true;
     $('#app').hidden = false;
     applyBrand();
     Store.loadSettings().then(applyBrand);
     startDashboard();
+    maybeShowRecovery(false);
   }
 
   function doLogin(user, pass, btn) {
@@ -266,6 +282,42 @@
         return doLogin(u, p, null);
       }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
     });
+
+    $('#forgotBtn').addEventListener('click', function () {
+      $('#loginForm').hidden = true; $('#setupForm').hidden = true;
+      $('#forgotBtn').hidden = true; $('#gateErr').hidden = true;
+      $('#resetForm').hidden = false;
+      $('#resetUser').focus();
+    });
+    $('#resetBack').addEventListener('click', function () {
+      $('#resetForm').hidden = true; $('#forgotBtn').hidden = false;
+      $('#loginForm').hidden = false; $('#gateErr').hidden = true;
+    });
+    $('#resetForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      $('#gateErr').hidden = true;
+      Store.rpc('resto_recovery_reset', {
+        p_user: $('#resetUser').value.trim(),
+        p_code: $('#resetCode').value.trim(),
+        p_pass: $('#resetPass').value
+      }).then(function (ok) {
+        if (!ok) { showErr('الكود غلط أو كلمة المرور قصيرة (٦ حروف على الأقل)'); return; }
+        $('#resetForm').hidden = true; $('#forgotBtn').hidden = false; $('#loginForm').hidden = false;
+        $('#loginPass').value = '';
+        $('#loginUser').value = $('#resetUser').value.trim();
+        toast('تم تغيير كلمة المرور، ادخل بيها دلوقتي');
+      }).catch(function () { showErr('مش قادر أوصل للسيرفر دلوقتي، جرّب تاني'); });
+    });
+    $('#copyCode').addEventListener('click', function () {
+      var t = $('#rcodeText').textContent || '';
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      toast('تم نسخ الكود');
+    });
+    $('#doneCode').addEventListener('click', function () {
+      localStorage.setItem('resto.recoveryShown', '1');
+      $('#recoverySheet').hidden = true;
+    });
+    $('#newRecovery').addEventListener('click', function () { maybeShowRecovery(true); });
 
     $('#settingsBtn').addEventListener('click', openSettings);
     $('#closeSettings').addEventListener('click', function () { $('#settingsSheet').hidden = true; });

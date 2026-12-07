@@ -35,6 +35,15 @@
     </form>
 
     <div class="gate-err" id="gateErr" hidden></div>
+      <button class="gate-link" id="forgotBtn" type="button">نسيت كلمة المرور؟</button>
+      <form id="resetForm" hidden>
+        <p class="gate-sub">اكتب اسم المستخدم، وكود الاستعادة اللي حفظته، وكلمة مرور جديدة.</p>
+        <label>اسم المستخدم<input id="resetUser" autocomplete="username" required></label>
+        <label>كود الاستعادة<input id="resetCode" autocomplete="one-time-code" placeholder="XXXX-XXXX-XXXX" required></label>
+        <label>كلمة المرور الجديدة<input id="resetPass" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="btn primary" type="submit">تعيين كلمة المرور</button>
+        <button class="btn ghost" id="resetBack" type="button">رجوع للدخول</button>
+      </form>
   </div>
 </div>
 
@@ -139,6 +148,7 @@
       <h3>شكل النظام</h3>
       <p class="set-hint">بيتطبق على الكاشير واللوحة والفاتورة مع بعض.</p>
       <div class="themes" id="themeList"></div>
+        <button class="btn small ghost" id="newRecovery" type="button" style="margin-top:10px">كود استعادة جديد</button>
     </section>
 
     <section class="set-sec">
@@ -155,5 +165,14 @@
 
 <script src="../store.js"></script>
 <script src="owner.js"></script>
+<div class="sheet" id="recoverySheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>كود الاستعادة</h2></div>
+    <p class="set-hint">ده الكود اللي يرجّعك لحسابك لو نسيت كلمة المرور. اكتبه في مكان آمن دلوقتي، مش هيتعرض تاني. الكود بيشتغل مرة واحدة، وأي كلمة مرور جديدة بتعمل كود جديد.</p>
+    <div class="rcode" id="rcodeText">—</div>
+    <button class="btn primary" id="copyCode" type="button">انسخ الكود</button>
+    <button class="btn ghost" id="doneCode" type="button">حفظته، تمام</button>
+  </div>
+</div>
 </body>
 </html>

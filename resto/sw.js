@@ -1,4 +1,4 @@
-/* چوو سيستم — عامل الخدمة: تشغيل بدون إنترنت */
+/* عامل الخدمة: تشغيل بدون إنترنت */
 const CACHE = 'resto-v6';
 const SHELL = [
   './', './index.html', './cashier.css', './cashier.js', './store.js', './themes.css', './manifest.json',
