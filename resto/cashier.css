@@ -74,6 +74,7 @@ button,input{font-family:inherit}
 .btn.install:hover{filter:brightness(1.05)}
 
 /* ===== التخطيط ===== */
+body.panel-open main.layout{padding-inline-start:min(520px,44vw)}
 .layout{
   display:grid;grid-template-columns:1fr 428px;gap:14px;
   height:calc(100vh - 66px);padding:14px;
