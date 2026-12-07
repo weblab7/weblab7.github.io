@@ -187,9 +187,9 @@
       $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><b>مفيش صنف بالاسم ده</b>جرّب كلمة تانية أو اختار قسم مختلف.</div>';
       return;
     }
-    $('#grid').innerHTML = items.map(function (it) {
+    $('#grid').innerHTML = items.map(function (it, idx) {
       return '<div class="card" role="button" tabindex="0" data-add="' + it.id + '">' +
-        (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="lazy">' : '') +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="" loading="' + (idx < 8 ? 'eager' : 'lazy') + '">' : '') +
         '<span class="cname">' + esc(it.name) + '</span>' +
         '<span class="cprice">' + money(it.price) + ' <i>ج.م</i></span>' +
         '<span class="add">إضافة للطلب</span>' +
