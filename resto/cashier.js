@@ -26,6 +26,12 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function ordersWord(n) {
+    if (n === 1) return 'طلب واحد';
+    if (n === 2) return 'طلبان';
+    if (n >= 3 && n <= 10) return n + ' طلبات';
+    return n + ' طلب';
+  }
 
   /* ===== الحالة ===== */
   Store.init();
@@ -115,10 +121,10 @@
     var offline = (typeof navigator !== 'undefined' && !navigator.onLine) || s.net === 'down';
     if (s.pending > 0 && s.syncing) {
       pill.classList.add('sync');
-      span.textContent = 'جاري إرسال ' + s.pending + ' طلب...';
+      span.textContent = 'جاري إرسال ' + ordersWord(s.pending) + '...';
     } else if (s.pending > 0) {
       pill.classList.add('warn');
-      span.textContent = (offline ? 'غير متصل' : 'في الانتظار') + ' — ' + s.pending + ' طلب محفوظ';
+      span.textContent = (offline ? 'غير متصل' : 'في الانتظار') + ' — ' + ordersWord(s.pending) + ' في الانتظار';
     } else if (offline) {
       pill.classList.add('down');
       span.textContent = 'غير متصل — الطلبات بتتحفظ';
