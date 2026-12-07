@@ -225,14 +225,17 @@
       return { orders: orders.length, total: round2(total), cash: round2(cash), wallet: round2(wallet), card: round2(card), best: best };
     },
 
-    closeShift: function () {
+    closeShift: function (opts) {
       var s = read(K.shift, null);
       if (!s) return null;
       var st = this.shiftStats();
+      var counted = (opts && typeof opts.counted_cash === 'number') ? opts.counted_cash : -1;
       var closed = {
         id: s.id, opened_at: s.opened_at, closed_at: new Date().toISOString(),
         status: 'closed', orders_count: st.orders, total: st.total,
-        cash_total: st.cash, wallet_total: st.wallet, card_total: st.card, best_item: st.best, device: 'cashier'
+        cash_total: st.cash, wallet_total: st.wallet, card_total: st.card,
+        counted_cash: counted, cash_diff: counted < 0 ? 0 : round2(counted - st.cash),
+        best_item: st.best, device: 'cashier'
       };
       var hist = read(K.shifts, []);
       hist.unshift(closed);

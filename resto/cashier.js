@@ -297,9 +297,11 @@
       '<div><span>وقت القفل</span><b>' + (closed ? fmtTime(closed) : 'الآن') + '</b></div>' +
       '<div><span>عدد الطلبات</span><b>' + st.orders + '</b></div>' +
       '<div><span>إجمالي المبيعات</span><b>' + money(st.total) + ' ج.م</b></div>' +
+      '<div class="wide pay3">' +
       '<div><span>نقدي</span><b>' + money(st.cash) + ' ج.م</b></div>' +
       '<div><span>فودافون كاش</span><b>' + money(st.wallet) + ' ج.م</b></div>' +
       '<div><span>فيزا</span><b>' + money(st.card) + ' ج.م</b></div>' +
+      '</div>' +
       '<div class="wide"><span>الأكثر مبيعًا</span><b>' + (st.best || '—') + '</b></div>';
   }
 
@@ -506,16 +508,31 @@
       var s = Store.shift(); if (!s) return;
       var st = Store.shiftStats();
       $('#shiftSummary').innerHTML = summaryHTML(st, s.opened_at, null);
+      $('#countedCash').value = '';
+      $('#cashDiff').textContent = 'اكتب المبلغ اللي عدته';
+      $('#cashDiff').className = 'cash-diff';
       $('#closeShiftOverlay').hidden = false;
+      setTimeout(function () { $('#countedCash').focus(); }, 100);
     });
 
     $('#cancelCloseBtn').addEventListener('click', function () { $('#closeShiftOverlay').hidden = true; });
 
     $('#confirmCloseBtn').addEventListener('click', function () {
-      var closed = Store.closeShift();
+      var counted = parseFloat($('#countedCash').value);
+      var closed = Store.closeShift({ counted_cash: isNaN(counted) ? -1 : counted });
       $('#closeShiftOverlay').hidden = true;
       renderShift(); renderCart();
       if (closed) toast('تم قفل الوردية — إجمالي ' + money(closed.total) + ' ج.م في ' + closed.orders_count + ' طلب');
+    });
+
+    $('#countedCash').addEventListener('input', function () {
+      var st = Store.shiftStats(); if (!st) return;
+      var v = parseFloat(this.value); var el = $('#cashDiff');
+      if (isNaN(v)) { el.textContent = 'اكتب المبلغ اللي عدته'; el.className = 'cash-diff'; return; }
+      var d = Math.round((v - st.cash) * 100) / 100;
+      if (Math.abs(d) < 0.005) { el.textContent = 'مطابق للنقدي'; el.className = 'cash-diff'; }
+      else if (d > 0) { el.textContent = 'زيادة ' + money(d) + ' ج.م'; el.className = 'cash-diff up'; }
+      else { el.textContent = 'عجز ' + money(-d) + ' ج.م'; el.className = 'cash-diff down'; }
     });
 
     $('#netPill').addEventListener('click', function () {

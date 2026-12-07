@@ -114,6 +114,13 @@
   <div class="modal">
     <h3>ملخص الوردية</h3>
     <div class="summary" id="shiftSummary"></div>
+    <div class="cash-count">
+      <label for="countedCash">النقدية المعدودة في الدرج (نقدي فقط)</label>
+      <div class="cash-row">
+        <input id="countedCash" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0.00">
+        <div class="cash-diff" id="cashDiff">اكتب المبلغ اللي عدته</div>
+      </div>
+    </div>
     <div class="modal-actions">
       <button class="btn primary" id="confirmCloseBtn">تأكيد قفل الوردية</button>
       <button class="btn ghost" id="cancelCloseBtn">رجوع</button>
