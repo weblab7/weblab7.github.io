@@ -244,3 +244,30 @@ button,input{font-family:inherit}
 }
 .photo-prev img{width:100%;height:100%;object-fit:cover}
 .item-form .modal-actions{grid-column:1/-1;margin-top:4px}
+
+/* ===== قائمة العملاء على الكاشير ===== */
+.modal.wide{width:min(900px,94vw);max-height:86vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.csearch{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14px;margin-bottom:10px;background:var(--white);color:var(--ink)}
+.clist{display:flex;flex-direction:column;gap:8px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--white);border:1px solid var(--line);
+  border-radius:13px;padding:12px 14px;font-family:inherit;cursor:pointer;text-align:right}
+.crow:hover{background:var(--soft)}
+.cr-main{display:flex;flex-direction:column;gap:3px}
+.cr-main b{font-size:14.5px;font-weight:900}
+.cr-main i{font-size:12px;color:var(--muted);font-style:normal;direction:ltr}
+.cr-side{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.cr-side b{font-size:14px;font-weight:900;color:var(--green)}
+.cr-side i{font-size:11.5px;color:var(--muted);font-style:normal}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cd-head b{display:block;font-size:17px;font-weight:900}
+.cd-head span{font-size:12.5px;color:var(--muted);direction:ltr}
+.cd-actions{display:flex;gap:6px}
+.cd-sum{display:flex;gap:14px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.cd-sum b{color:var(--green);font-size:14px}
+.cd-orders{display:flex;flex-direction:column;gap:8px}
+.cd-order{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.co-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.co-items{font-size:13px;margin:5px 0}
+.co-bot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.co-bot b{color:var(--green);font-size:14px}

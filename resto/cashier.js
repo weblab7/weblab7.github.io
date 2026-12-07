@@ -14,6 +14,7 @@
   CATS.forEach(function (c) { CAT_NAMES[c[0]] = c[1]; });
 
   var currentCustomer = null;
+  var editingCustomer = null;
 
   function uid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -97,6 +98,71 @@
       '<p class="hint">بعد ما تضيف أصنافك، افتح وردية وابدأ تسجل طلبات.</p>' +
       '<button class="btn primary" data-open-add>إضافة أول صنف</button>' +
       '</div>';
+  }
+
+  function custStats() {
+    var map = {};
+    Store.customers().forEach(function (c) { map[c.id] = { id: c.id, name: c.name, phone: c.phone, count: 0, total: 0, last: null }; });
+    Store.orders().forEach(function (o) {
+      var m = o && o.customer_id ? map[o.customer_id] : null;
+      if (!m) return;
+      m.count++; m.total += Number(o.total || 0);
+      if (!m.last || String(o.created_at) > String(m.last)) m.last = o.created_at;
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+
+  function custRowHTML(c) {
+    return '<button class="crow" type="button" data-cust="' + c.id + '">' +
+      '<span class="cr-main"><b>' + esc(c.name) + '</b><i>' + esc(c.phone) + '</i></span>' +
+      '<span class="cr-side"><b>' + money(c.total) + ' ج.م</b><i>' + c.count + ' طلب</i></span>' +
+      '</button>';
+  }
+
+  function renderCustList() {
+    var q = ($('#custSearch').value || '').trim().toLowerCase();
+    var rows = custStats().filter(function (c) {
+      return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.phone.indexOf(q) >= 0;
+    }).sort(function (a, b) { return (String(b.last || '') > String(a.last || '')) ? 1 : -1; });
+    var el = $('#custRows');
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty">' + (q ? 'مفيش عميل بالاسم أو الرقم ده.' : 'لسه مفيش عملاء محفوظين.<br>اضغط "عميل جديد" أو احفظ عميل من شاشة الطلب.') + '</div>';
+      return;
+    }
+    el.innerHTML = rows.map(custRowHTML).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.crow'), function (b) {
+      b.addEventListener('click', function () { openCustDetail(b.getAttribute('data-cust')); });
+    });
+  }
+
+  function openCustDetail(id) {
+    var c = custStats().filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var mine = Store.orders().filter(function (o) { return o.customer_id === id; });
+    var html = '<div class="cd-head"><div><b>' + esc(c.name) + '</b><span>' + esc(c.phone) + '</span></div>' +
+      '<div class="cd-actions"><button class="btn ghost small" type="button" id="editCustBtn">تعديل</button>' +
+      '<button class="btn ghost small" type="button" id="closeCustDetail">رجوع</button></div></div>' +
+      '<div class="cd-sum"><span>إجمالي المشتريات <b>' + money(c.total) + ' ج.م</b></span><span>عدد الطلبات <b>' + c.count + '</b></span></div>';
+    if (!mine.length) html += '<div class="empty">مفيش طلبات مسجلة للعميل ده على الجهاز.</div>';
+    else html += '<div class="cd-orders">' + mine.map(function (o) {
+      return '<div class="cd-order"><div class="co-top"><b>#' + (o.order_no || '') + '</b><span>' + fmtDate(o.created_at) + '</span></div>' +
+        '<div class="co-items">' + (o.lines || []).map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join(' · ') + '</div>' +
+        '<div class="co-bot"><b>' + money(o.total) + ' ج.م</b><span>' + (o.payment === 'wallet' ? 'فودافون كاش' : 'كاش') + '</span></div></div>';
+    }).join('') + '</div>';
+    var d = $('#custDetail');
+    d.innerHTML = html; d.hidden = false;
+    $('#custRows').hidden = true; $('#custSearch').hidden = true;
+    $('#closeCustDetail').addEventListener('click', function () { d.hidden = true; $('#custRows').hidden = false; $('#custSearch').hidden = false; });
+    $('#editCustBtn').addEventListener('click', function () { openCustForm(c); });
+  }
+
+  function openCustForm(c) {
+    editingCustomer = c || null;
+    $('#custOverlay').hidden = false;
+    $('#custNameInput').value = c ? c.name : '';
+    $('#custPhoneInput').value = c ? c.phone : '';
+    renderCustSuggest();
+    setTimeout(function () { $('#custNameInput').focus(); }, 120);
   }
 
   function renderCustSuggest() {
@@ -338,11 +404,15 @@
       });
     });
 
-    $('#custBtn').addEventListener('click', function () {
-      $('#custOverlay').hidden = false;
-      renderCustSuggest();
-      setTimeout(function () { $('#custNameInput').focus(); }, 120);
+    $('#custBtn').addEventListener('click', function () { openCustForm(null); });
+    $('#custListBtn').addEventListener('click', function () {
+      $('#custListOverlay').hidden = false;
+      $('#custDetail').hidden = true; $('#custRows').hidden = false; $('#custSearch').hidden = false;
+      $('#custSearch').value = '';
+      renderCustList();
     });
+    $('#closeCustList').addEventListener('click', function () { $('#custListOverlay').hidden = true; });
+    $('#custSearch').addEventListener('input', renderCustList);
     $('#custNoneBtn').addEventListener('click', function () {
       currentCustomer = null; renderCart(); $('#custOverlay').hidden = true; toast('الطلب من غير عميل');
     });
@@ -351,11 +421,14 @@
       var nm = $('#custNameInput').value.trim(), ph = $('#custPhoneInput').value.trim();
       if (!nm || ph.replace(/\D/g, '').length < 7) { toast('اكتب اسم العميل ورقم موبايل صحيح'); return; }
       $('#custSaveBtn').disabled = true;
-      Store.saveCustomer(nm, ph).then(function (cu) {
+      var job = editingCustomer ? Store.updateCustomer(editingCustomer.id, nm, ph).then(function () { return { id: editingCustomer.id, name: nm, phone: ph }; }) : Store.saveCustomer(nm, ph);
+      job.then(function (cu) {
         currentCustomer = cu; renderCart();
         $('#custOverlay').hidden = true;
         $('#custNameInput').value = ''; $('#custPhoneInput').value = '';
-        toast('تم حفظ العميل على الطلب');
+        editingCustomer = null;
+        renderCustList();
+        toast('تم حفظ العميل');
       }).catch(function () { toast('مش قادر أحفظ العميل دلوقتي'); })
         .then(function () { $('#custSaveBtn').disabled = false; });
     });

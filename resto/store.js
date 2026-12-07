@@ -303,6 +303,18 @@
 
     customers: function () { return read(K.customers, []); },
 
+    orders: function () { return read(K.orders, []); },
+
+    updateCustomer: function (id, name, phone) {
+      return this.rpc('resto_update_customer', { p_id: id, p_name: name, p_phone: phone }).then(function (ok) {
+        if (!ok) throw new Error('dup');
+        var list = read(K.customers, []);
+        for (var i = 0; i < list.length; i++) { if (list[i].id === id) { list[i].name = name; list[i].phone = phone; } }
+        write(K.customers, list);
+        return true;
+      });
+    },
+
     deleteItem: function (id) {
       return req('resto_items?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
     },

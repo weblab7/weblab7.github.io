@@ -38,6 +38,7 @@
   </div>
 
   <div class="topright">
+    <button class="btn ghost small" id="custListBtn">العملاء</button>
     <button class="btn ghost small" id="menuBtn">المنيو</button>
     <button class="btn install" id="installBtn" hidden>تثبيت على الكمبيوتر</button>
     <div class="pill" id="netPill"><i></i><span>متصل</span></div>
@@ -138,6 +139,16 @@
     </div>
     <div id="adminList" class="admin-list"></div>
     <div class="modal-actions"><button class="btn ghost" id="closeMenuBtn">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- قائمة العملاء -->
+<div class="overlay" id="custListOverlay" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h3>العملاء</h3><button class="xbtn" id="closeCustList" type="button">×</button></div>
+    <input id="custSearch" class="csearch" type="search" placeholder="ابحث بالاسم أو رقم الموبايل" autocomplete="off">
+    <div class="clist" id="custRows"></div>
+    <div class="cdetail" id="custDetail" hidden></div>
   </div>
 </div>
 
