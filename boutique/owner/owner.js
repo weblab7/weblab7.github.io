@@ -161,7 +161,7 @@ function openRefund(o){var done=refunded(o),ls=(o.lines||[]).map(function(l){var
   var sh=rd('trend.shift.v2',null);var f={id:T.uid(),order_id:o.id,order_no:o.order_no,created_at:new Date().toISOString(),day:T.dkey(),amount:a,payment:o.payment,lines:ls.map(function(x,i){return q[i]?{id:x.l.id,name:x.l.name,size:x.l.size||'',price:x.l.price,qty:q[i]}:null}).filter(Boolean),reason:m.querySelector('#rrs').value.trim(),shift_id:sh&&sh.status==='open'?sh.id:null,device:'cashier'};
   var rl=rd('trend.refunds.v1',[]);rl.unshift(f);localStorage.setItem('trend.refunds.v1',JSON.stringify(rl));var rq=rd('trend.refq.v1',[]);rq.push(f);localStorage.setItem('trend.refq.v1',JSON.stringify(rq));
   refunds.push(f);m.close();T.toast('اتسجل المرتجع');syncRef();drawAll();if(curTab==='hist')drawHist(true)}}
-function fitNav(){try{var n=document.querySelector('.tabs');if(!n||EMB){document.body.style.paddingBottom='';return}document.body.style.paddingBottom=(n.getBoundingClientRect().height+26)+'px'}catch(e){}}
+function fitNav(){try{var n=document.querySelector('.tabs'),m=document.getElementById('main');if(!n||!m||EMB)return;m.style.paddingBottom=(n.getBoundingClientRect().height+34)+'px'}catch(e){}}
 window.addEventListener('resize',function(){fitNav()});
 window.addEventListener('orientationchange',function(){setTimeout(fitNav,150)});
 function drawAll(){brand();drawToday();if(curTab==='shift')drawShifts();if(curTab==='hist')drawHist(true);if(curTab==='cust')drawCust();fitNav()}
