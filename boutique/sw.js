@@ -1,5 +1,5 @@
 /* الكاشير: تشغيل من غير إنترنت */
-var CACHE='trend-cashier-v17';
+var CACHE='trend-cashier-v18';
 var SHELL=['./','./index.html','./ui.css?v=15','./cashier.css?v=15','./config.js?v=15','./core.js?v=15','./seed.js?v=15','./store.js?v=15','./cashier.js?v=15','./settings.js?v=15','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/favicon-32.png','./fonts/fonts.css','./fonts/cairo-0.ttf','./fonts/cairo-1.ttf','./fonts/cairo-2.ttf','./fonts/cairo-3.ttf','./fonts/cairo-4.ttf','./fonts/cairo-5.ttf'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('trend-cashier-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});

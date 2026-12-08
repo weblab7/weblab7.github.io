@@ -111,3 +111,20 @@ body{overflow:hidden}
 .hdact .lnk{font-size:12px;padding:2px 4px}
 .hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .hrow .sub{font-size:12px}
+
+/* responsive: tablets and small laptops (the cashier is desktop-only, phones go to the owner dashboard) */
+@media(max-width:1180px){
+ .top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px}
+ .brand{min-width:0}
+ .shiftbar .si{display:none}
+ body{overflow:auto}
+ .pg{height:auto;min-height:calc(100vh - 66px)}
+ .till{grid-template-columns:minmax(0,1fr) 340px;gap:16px;height:auto}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:900px){
+ .till{grid-template-columns:1fr}
+ .cartwrap{order:-1}
+ .tr{gap:6px}
+ .mg{padding:8px 10px;font-size:12px}
+}
