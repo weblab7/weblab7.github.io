@@ -172,6 +172,7 @@ function repMoney(n){return fmt(Math.round(Number(n)||0))}
 function repCard(rows){return '<div class="rpc2">'+rows.map(function(r){return '<div class="rpr"><span>'+esc(r[0])+'</span><b>'+repMoney(r[1])+' <small>ج.م</small></b></div>'}).join('')+'</div>'}
 function drawRep(){
  var t=$('#tab-rep');if(!t)return;
+ if(t.dataset.built==='1'&&t.querySelector('#rp'))return;
  t.innerHTML='<div class="sec" style="margin-top:0"><div class="bh"><h2>التقارير</h2></div>'+
   '<div class="rqrow"><button class="btn sec rq" data-r="today">النهاردة</button><button class="btn sec rq" data-r="week">آخر ٧ أيام</button><button class="btn sec rq" data-r="month">الشهر</button></div>'+
   '<div class="two"><label>من<input id="rfrom" type="date" value="'+esc(repRange.from)+'"></label><label>إلى<input id="rto" type="date" value="'+esc(repRange.to)+'"></label></div>'+
@@ -188,6 +189,7 @@ function drawRep(){
   repRange={from:f,to:to};repLoad()};
  $('#rcsv',t).onclick=function(){repCsv()};
  $('#rprn',t).onclick=function(){repPrint()};
+ t.dataset.built='1';
  repLoad();
 }
 function repLoad(){
