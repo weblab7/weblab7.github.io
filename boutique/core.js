@@ -10,6 +10,25 @@ function dkey(d){d=d||new Date();return d.getFullYear()+'-'+z2(d.getMonth()+1)+'
 function hm(iso){var d=new Date(iso),h=d.getHours(),m=h>=12?'م':'ص';h=h%12||12;return h+':'+z2(d.getMinutes())+' '+m}
 function dmy(iso){var d=new Date(iso);return z2(d.getDate())+'/'+z2(d.getMonth()+1)+'/'+d.getFullYear()}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
+function paySplit(o){var p=(o&&o.payment)||'cash',t=Number(o&&o.total)||0,m={cash:0,vodafone:0,visa:0};
+ if(p==='split'){m.cash=Number(o.cash_amount)||0;m.visa=Number(o.visa_amount)||0;return m}
+ if(p==='cash'){var ca=(o.cash_amount==null?t:Number(o.cash_amount)||0),ch=Number(o.change_amount)||0;m.cash=Math.max(0,ca-ch);return m}
+ m[p]=t;return m}
+function payRefund(f,byId){var a=Number(f&&f.amount)||0,p=(f&&f.payment)||'cash',m={cash:0,vodafone:0,visa:0};
+ if(p!=='split'){m[p]=(m[p]||0)+a;return m}
+ var o=byId&&f.order_id?byId[f.order_id]:null,sp=o?paySplit(o):null,tot=sp?(sp.cash+sp.vodafone+sp.visa):0;
+ if(!sp||!(tot>0)){m.cash=a;return m}
+ var used=0;['cash','vodafone','visa'].forEach(function(k){var v=Math.round(a*sp[k]/tot);m[k]=v;used+=v});
+ var d=a-used;if(d)m[['cash','vodafone','visa'].sort(function(x,y){return sp[y]-sp[x]})[0]]+=d;return m}
+var C39={'0':'101001101101','1':'110100101011','2':'101100101011','3':'110110010101','4':'101001101011','5':'110100110101','6':'101100110101','7':'101001011011','8':'110100101101','9':'101100101101','A':'110101001011','B':'101101001011','C':'110110100101','D':'101011001011','E':'110101100101','F':'101101100101','G':'101010011011','H':'110101001101','I':'101101001101','J':'101011001101','K':'110101010011','L':'101101010011','M':'110110101001','N':'101011010011','O':'110101101001','P':'101101101001','Q':'101010110011','R':'110101011001','S':'101101011001','T':'101011011001','U':'110010101011','V':'100110101011','W':'110011010101','X':'100101101011','Y':'110010110101','Z':'100110110101','-':'100101011011','.':'110010101101',' ':'100110101101','$':'100100100101','/':'100100101001','+':'100101001001','%':'101001001001','*':'100101101101'};
+function c39(v){var s='*'+String(v==null?'':v).replace(/[^0-9A-Za-z\-. $/+%]/g,'').toUpperCase()+'*',bits='',i;
+ for(i=0;i<s.length;i++){bits+=(C39[s.charAt(i)]||C39['-'])+'0'}
+ var x='';for(i=0;i<bits.length;i++){if(bits.charAt(i)==='1')x+='<rect x="'+i+'" y="0" width="1" height="40"/>'}
+ return '<div class="bc"><svg viewBox="0 0 '+bits.length+' 40" preserveAspectRatio="none" role="img" aria-label="'+esc(v)+'">'+x+'</svg><span>'+esc(v)+'</span></div>'}
+function ddmy(day){var p=String(day||'').split('-');return p.length===3&&p[0].length===4?z2(+p[2])+'/'+z2(+p[1])+'/'+p[0]:''}
+function dparse(v){var m=String(v||'').trim().match(/^(\d{1,2})\s*[\/\-.\s]\s*(\d{1,2})\s*[\/\-.\s]\s*(\d{4})$/);if(!m)return '';var d=+m[1],mo=+m[2],y=+m[3],t;
+ if(mo>12&&d<=12){t=d;d=mo;mo=t}
+ if(d<1||d>31||mo<1||mo>12)return '';return y+'-'+z2(mo)+'-'+z2(d)}
 function normPhone(p){var n=String(p||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^0-9]/g,'');if(n.length===12&&n.indexOf('20')===0)n='0'+n.slice(2);return n}
 function uid(){if(g.crypto&&crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=Array.prototype.map.call(b,function(x){return (x+256).toString(16).slice(1)}).join('');return h.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5')}
 var PAL=['#111111','#b8452c','#2f5d50','#3b4a8c','#8a6d3b','#7a3b5e','#4a4a4a','#0f6b73'];
@@ -117,5 +136,5 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variant
    rpc('boutique_category_save',{p_id:'',p_name:v}).then(function(){toast('اتضاف القسم');$('#cnw',m).value='';load().then(drawList)},function(e){toast(errMsg(e))})};
   drawList()}
  load();return {reload:load,add:function(){edit(null)}}}};
-g.TC={normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL,shopName:String((g.BOUTIQUE_CONFIG&&g.BOUTIQUE_CONFIG.name)||'')};
+g.TC={ddmy:ddmy,dparse:dparse,c39:c39,paySplit:paySplit,payRefund:payRefund,normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL,shopName:String((g.BOUTIQUE_CONFIG&&g.BOUTIQUE_CONFIG.name)||'')};
 })(window);

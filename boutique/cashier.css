@@ -131,3 +131,22 @@ body{overflow:hidden}
  .tr{gap:6px}
  .mg{padding:8px 10px;font-size:12px}
 }
+
+/* صف المقاسات: مقاس | لون | مخزون | سعر | حذف في سطر واحد */
+.vrow{display:grid;grid-template-columns:1fr 1fr 84px 92px 34px;gap:6px;margin-top:6px;align-items:center}
+.vrow input{width:100%;padding:8px;border:1px solid rgba(36,27,25,.16);border-radius:10px;font:inherit;font-size:13px;background:#fff;box-sizing:border-box}
+.vrow .mini{padding:6px 0;text-align:center}
+@media(max-width:520px){.vrow{grid-template-columns:1fr 1fr 72px 82px 30px;gap:4px}.vrow input{padding:7px;font-size:12px}}
+/* شرائح الإعدادات: تلتف بدل ما تقطع الكلام */
+#stnav{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-bottom:0}
+/* قفل الوردية: الأكثر مبيعًا مش يلزق في الأزرار */
+.shgrp .rw.best{margin-top:6px;padding-top:8px;border-top:1px dashed #cfc2b4;margin-bottom:14px;font-weight:900}
+#shbody .row2{margin-top:14px}
+/* بوابة الموبايل */
+.phgate{position:fixed;inset:0;z-index:200;background:rgba(36,27,25,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.phgate[hidden]{display:none}
+.phg{background:#fff;border-radius:26px;padding:22px 20px;max-width:340px;text-align:center;box-shadow:0 24px 60px rgba(36,27,25,.35)}
+.phgmk{width:54px;height:54px;margin:0 auto 10px;border-radius:18px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.phg h2{font-size:16px;font-weight:900;margin-bottom:6px;color:var(--ink)}
+.phg p{font-size:13px;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.phg .btn{margin-top:8px}

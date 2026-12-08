@@ -33,3 +33,11 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(185,138,78,.18)}
 .ef .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qs{display:flex;gap:6px;flex-wrap:wrap}.qs .chip{background:var(--sky);box-shadow:none}
 @media(max-width:520px){.ed{grid-template-columns:1fr}.ph{max-width:150px}}
 .two3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}@media(max-width:520px){.two3{grid-template-columns:1fr 1fr}.two3 label:last-child{grid-column:1/3}}
+
+/* باركود الفاتورة */
+.bc{text-align:center;margin:8px 0 4px}
+.bc svg{width:100%;height:34px;display:block}
+.bc rect{fill:#241b19}
+.bc span{font-size:10px;letter-spacing:2px;color:#3b2d28;font-weight:800}
+/* إجمالي صف في التقارير */
+.rtr.tot{font-weight:900;border-top:1px dashed #d9c7b8;margin-top:4px;padding-top:8px}

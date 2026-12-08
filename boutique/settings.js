@@ -113,7 +113,7 @@ function backup(box){
   '<h3 style="font-size:15px;font-weight:900;margin:20px 0 4px">استرجاع من ملف</h3>'+
   '<p class="sub">بيرجّع بيانات المحل زي ما كانت في الملف. البيانات الحالية بتتستبدل.</p>'+
   '<input type="file" id="bkin" accept="application/json,.json" hidden><button type="button" class="btn sec block" id="bkpick">اختار ملف النسخة</button><div class="sub" id="bkname" style="margin:8px 0 10px">مفيش ملف مختار</div><button class="btn sec block" id="bkrs" disabled>استرجاع</button>'+
-  '<div class="err" id="bke"></div>';
+  '<div class="ok" id="bkok"></div><div class="err" id="bke"></div>';
  var data=null,inp=box.querySelector('#bkin'),rs=box.querySelector('#bkrs');
  box.querySelector('#bkpick').onclick=function(){inp.click()};
  inp.onchange=function(){var f=this.files&&this.files[0];data=null;rs.disabled=true;box.querySelector('#bke').textContent='';
@@ -129,8 +129,8 @@ function backup(box){
    var s=JSON.stringify(d),bl=new Blob([s],{type:'application/json'}),u=URL.createObjectURL(bl);
    var a=document.createElement('a');a.href=u;a.download='choo-backup-'+T.dkey()+'.json';document.body.appendChild(a);a.click();a.remove();
    setTimeout(function(){URL.revokeObjectURL(u)},5000);
-   b.disabled=false;T.toast('اتنزلت النسخة الاحتياطية');
-  },function(er){b.disabled=false;T.toast(T.errMsg(er))})};
+   b.disabled=false;box.querySelector('#bkok').textContent='اتنزلت النسخة الاحتياطية على جهازك: choo-backup-'+T.dkey()+'.json';box.querySelector('#bke').textContent='';T.toast('اتنزلت النسخة الاحتياطية');
+  },function(er){b.disabled=false;box.querySelector('#bkok').textContent='';box.querySelector('#bke').textContent=T.errMsg(er);T.toast(T.errMsg(er))})};
  rs.onclick=function(){if(!data)return;
   if(!confirm('هيتم استبدال بيانات المحل الحالية باللي في الملف. متأكد؟'))return;
   var b=this;b.disabled=true;
