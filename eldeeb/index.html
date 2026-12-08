@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كافيه الديب — كفر سليمان البحري | قهوة وقعدة هادية</title>
+<meta name="description" content="كافيه الديب، كفر سليمان البحري، كفر سعد، دمياط. قهوة ومشروبات ساقعة وقعدة هادية جوّه. شوف المنيو والأسعار على موبايلك.">
+<meta name="theme-color" content="#262b31">
+<meta property="og:title" content="كافيه الديب — كفر سليمان البحري">
+<meta property="og:description" content="قهوة ومشروبات ساقعة وقعدة هادية في كفر سليمان البحري.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#fff; --ink:#1b1f24; --muted:#7c8189;
+  --slate:#262b31; --slate2:#323941; --tan:#c8955f; --tan2:#a9773f;
+  --line:#e3ded3; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.ribbon{background:var(--slate);color:#e9e3d8;text-align:center;font-size:12.5px;padding:7px 12px}
+.ribbon b{color:var(--tan)}
+
+header{position:relative;color:#fff;overflow:hidden;min-height:320px;display:flex;align-items:flex-end}
+header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+header .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,43,49,.35) 0%,rgba(24,28,33,.82) 60%,rgba(18,21,25,.97) 100%)}
+header .wrap{position:relative;z-index:2;padding:58px 18px 26px;width:100%;text-align:center}
+.mark{width:52px;height:52px;margin:0 auto 10px;border:1.5px solid rgba(200,149,95,.7);border-radius:50%;display:grid;place-items:center;color:var(--tan);font-family:'Amiri',serif;font-size:24px}
+h1{font-family:'Amiri',serif;font-size:38px;line-height:1.25}
+h1 span{color:var(--tan)}
+.tag{color:#cfc7ba;font-size:13.5px;margin-top:3px}
+.intro{color:#eee8de;font-size:13.5px;margin:11px auto 0;max-width:420px;opacity:.95}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(200,149,95,.4);border-radius:999px;font-size:12px;padding:5px 13px;color:#f3ece1}
+.demo-note{display:block;width:fit-content;margin:12px auto 0;font-size:11.5px;color:#cfc7ba;border:1px dashed rgba(200,149,95,.4);padding:4px 13px;border-radius:999px}
+
+.info-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.info-strip span{display:flex;align-items:center;gap:5px}
+.info-strip b{color:var(--slate);font-weight:500}
+
+nav.cats{position:sticky;top:0;z-index:40;background:rgba(244,241,234,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 0}
+nav.cats .row{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px}
+nav.cats a:active{background:#efe4d5;border-color:var(--tan)}
+
+section{padding:27px 0 2px;scroll-margin-top:58px}
+h2{font-family:'Amiri',serif;font-size:27px;text-align:center;color:var(--slate)}
+h2::after{content:"";display:block;width:40px;height:2px;background:var(--tan);margin:7px auto 0;border-radius:2px}
+.sec-sub{text-align:center;color:var(--muted);font-size:13px;margin:5px 0 16px}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item .body{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:15.5px}
+.item .desc{color:var(--muted);font-size:12.5px;line-height:1.65}
+.price{font-family:'Amiri',serif;font-size:19px;color:var(--tan2);white-space:nowrap;font-weight:700}
+.price small{font-size:11.5px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.badge{display:inline-block;background:#f3e7d6;color:#8a5a1e;font-size:10.5px;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.gallery img:first-child{grid-column:1 / -1;height:170px}
+
+.why{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:9px;align-items:flex-start}
+.why .ic{color:var(--tan2);font-size:17px;line-height:1.6}
+.why .t{font-weight:700;font-size:14.5px}
+.why .d{color:var(--muted);font-size:12.5px}
+
+footer{margin-top:30px;background:var(--slate);color:#cfc7ba;padding:26px 0 96px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:19px;color:#fff}
+footer .wl span{color:var(--tan)}
+footer p{font-size:12.5px;margin-top:3px}
+.sample-note{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 10px}
+
+.bar{position:fixed;bottom:16px;inset-inline:16px;z-index:60;display:flex;gap:8px;max-width:640px;margin:0 auto}
+.bar a,.bar button{flex:1;border:none;text-decoration:none;text-align:center;font-family:inherit;font-weight:700;font-size:14px;padding:13px 10px;border-radius:999px;cursor:pointer}
+.bar .go{background:var(--slate2);color:#fff;box-shadow:0 8px 22px rgba(38,43,49,.3)}
+.bar .tel{background:#fff;color:var(--slate);border:1px solid var(--line);flex:0 0 auto;padding:13px 18px}
+
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(27,31,36,.55);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:680px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 18px 26px}
+.sheet h3{font-family:'Amiri',serif;font-size:22px;color:var(--slate);margin-bottom:6px}
+.sheet p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.sheet button{width:100%;background:var(--slate);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:14.5px;padding:13px;border-radius:12px;cursor:pointer}
+@media(min-width:681px){h1{font-size:46px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <img src="img/hero.jpg" alt="قعدة كافيه الديب من جوه" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="mark">د</div>
+    <h1>كافيه <span>الديب</span></h1>
+    <p class="tag">كفر سليمان البحري · كفر سعد · دمياط</p>
+    <p class="intro">قهوة على مزاجك، ومشروب ساقع، وقعدة تاخد وقتك فيها. المنيو والأسعار قدامك قبل ما تدخل.</p>
+    <div class="chips"><span>⭐ 5.0 · تقييم زباين جوجل</span><span>🪑 قعدة جوّه</span><span>📞 01060417512</span></div>
+    <span class="demo-note">صفحة تجريبية صممتها ويب لاب لـ كافيه الديب</span>
+  </div>
+</header>
+
+<div class="info-strip">
+  <span>📍 <b>كفر سليمان البحري، كفر سعد</b></span>
+  <span>☕ <b>قهوة بتتعمل قدامك</b></span>
+  <span>❄️ <b>مشروبات ساقعة</b></span>
+</div>
+
+<nav class="cats">
+  <div class="row">
+    <a href="#hot">القهوة</a>
+    <a href="#cold">الساقع</a>
+    <a href="#juice">العصاير</a>
+    <a href="#sweet">الحلو</a>
+    <a href="#place">المكان</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="hot">
+  <h2>القهوة</h2>
+  <p class="sec-sub">بن محمص، على الطريقة اللي تحبها</p>
+  <div class="item"><div class="body"><div class="name">قهوة تركي<span class="badge">الأكثر طلبًا</span></div><div class="desc">سادة أو مظبوط أو زيادة، على الرملة</div></div><div class="price">20 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">إسبريسو</div><div class="desc">شوت مركّز، سنجل أو دابل</div></div><div class="price">25 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">نسكافيه باللبن</div><div class="desc">كوباية كبيرة، مظبوط الحلاوة</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">قهوة فرنساوي</div><div class="desc">باللبن السخن، طعم هادي</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">شاي</div><div class="desc">فتلة أو كشري، بالنعناع لو تحب</div></div><div class="price">10 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">سحلب</div><div class="desc">بالقشطة والمكسرات (في الشتا)</div></div><div class="price">35 <small>ج.م</small></div></div>
+</section>
+
+<section id="cold">
+  <h2>الساقع</h2>
+  <p class="sec-sub">تلج ومزاج</p>
+  <div class="item"><div class="body"><div class="name">آيس كوفي</div><div class="desc">قهوة ساقعة باللبن والتلج</div></div><div class="price">40 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">موهيتو</div><div class="desc">ليمون ونعناع وسفن، منعش</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">ميلك شيك</div><div class="desc">شوكولاتة أو فراولة</div></div><div class="price">45 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">مياه وبيبسي</div><div class="desc">ساقع من التلاجة</div></div><div class="price">7 <small>ج.م</small></div></div>
+</section>
+
+<section id="juice">
+  <h2>العصاير</h2>
+  <p class="sec-sub">بتتعصر لحظتها</p>
+  <div class="item"><div class="body"><div class="name">عصير برتقال</div><div class="desc">برتقال بلدي بيتعصر قدامك</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">عصير مانجو</div><div class="desc">مانجو طبيعي، تقيل وحلو</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">ليمون بالنعناع</div><div class="desc">نعناع طازة مدقوق على ليمون</div></div><div class="price">30 <small>ج.م</small></div></div>
+</section>
+
+<section id="sweet">
+  <h2>الحلو</h2>
+  <p class="sec-sub">حاجة صغيرة مع القهوة</p>
+  <div class="item"><div class="body"><div class="name">بسبوسة</div><div class="desc">قطعة بالسمنة البلدي</div></div><div class="price">20 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">تورتة اليوم</div><div class="desc">اسأل على النوع المتاح</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بسكوت وبسكويت</div><div class="desc">مع القهوة</div></div><div class="price">15 <small>ج.م</small></div></div>
+</section>
+
+<section id="place">
+  <h2>المكان</h2>
+  <p class="sec-sub">قعدة جوّه، هادية ومكيّفة</p>
+  <div class="gallery">
+    <img src="img/hero.jpg" alt="صالة كافيه الديب" loading="lazy">
+    <img src="img/cafe2.jpg" alt="قعدة الكافيه" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>ليه منيو على الموبايل؟</h2>
+  <div class="why"><div class="ic">✦</div><div><div class="t">الزبون يشوف قبل ما يقعد</div><div class="d">يدخل اللينك من أي مكان، يشوف المشروبات والأسعار، ويقرر.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">السعر يتعدل في ثانية</div><div class="d">بدل ما تطبع منيو جديد كل شتا وكل صيف، تعدّل من موبايلك.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">الطلبات توصلك على واتساب</div><div class="d">الزبون يبعت طلبه مكتوب، تجهزه، من غير مكالمة بتتقطع.</div></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف هنا نموذج للعرض — تتظبط على منيو الكافيه الحقيقي</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>صفحة زي دي لكافيهك؟ كلمنا على واتساب.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <button class="go" type="button" onclick="document.getElementById('sheet').classList.add('open')">اطلب من المنيو</button>
+  <a class="tel" href="tel:01060417512">اتصال</a>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="box">
+    <h3>نسخة تجريبية</h3>
+    <p>في الموقع النهائي الزبون بيختار ويبعت الطلب على واتساب الكافيه على طول. هنا الصفحة للعرض بس ومفيش طلب بيتبعت لحد.</p>
+    <button type="button" onclick="document.getElementById('sheet').classList.remove('open')">تمام</button>
+  </div>
+</div>
+
+<a href="https://wa.me/201008119151" target="_blank" rel="noopener" style="position:fixed;bottom:74px;inset-inline-start:14px;z-index:55;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(31,170,85,.3)">صفحة زي دي لكافيهك؟</a>
+
+</body>
+</html>

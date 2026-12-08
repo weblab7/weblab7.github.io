@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم ابن الأكابر — كفر سليمان البحري | مشويات وأكل بيتي</title>
+<meta name="description" content="مطعم ابن الأكابر، كفر سليمان البحري، كفر سعد، دمياط. مشويات على الفحم وأكل بيتي، أكل في المطعم أو تيك أواي. اطلب من المنيو على موبايلك.">
+<meta name="theme-color" content="#17110d">
+<meta property="og:title" content="مطعم ابن الأكابر — كفر سليمان البحري">
+<meta property="og:description" content="مشويات وأكل بيتي في كفر سليمان البحري. المنيو والأسعار قدامك على الموبايل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fff; --ink:#1d1510; --muted:#8a7a6c;
+  --coal:#17110d; --coal2:#241a13; --brick:#b23a1c; --brick2:#8e2c13;
+  --gold:#d8a251; --line:#eee1d2; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.ribbon{background:var(--coal);color:#f0e2cf;text-align:center;font-size:12.5px;padding:7px 12px}
+.ribbon b{color:var(--gold)}
+
+header{position:relative;background:radial-gradient(120% 90% at 50% 0%,#3a2418 0%,var(--coal) 62%,#0f0a07 100%);color:#fdf3e6;padding:52px 0 30px;text-align:center;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 100% at 50% 0%,rgba(216,162,81,.18),transparent 70%)}
+header .wrap{position:relative;z-index:2}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:10px}
+h1{font-family:'Amiri',serif;font-size:42px;line-height:1.25}
+h1 span{color:var(--gold)}
+.tag{color:#d9c7ae;font-size:14.5px;margin-top:6px}
+.intro{color:#f3e5d3;font-size:14px;margin:12px auto 0;max-width:430px;opacity:.94}
+.rating{display:inline-flex;gap:7px;align-items:center;margin-top:16px;background:rgba(216,162,81,.14);border:1px solid rgba(216,162,81,.4);color:#f7e9d6;font-size:13px;padding:6px 15px;border-radius:999px}
+.rating .st{color:var(--gold)}
+.demo-note{display:block;width:fit-content;margin:11px auto 0;font-size:12px;color:#c9b59b;border:1px dashed rgba(216,162,81,.35);padding:4px 14px;border-radius:999px}
+
+.info-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.info-strip span{display:flex;align-items:center;gap:5px}
+.info-strip b{color:var(--coal2);font-weight:500}
+
+nav.cats{position:sticky;top:0;z-index:40;background:rgba(251,247,241,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 0}
+nav.cats .row{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px}
+nav.cats a:active{background:#f7e9d6;border-color:var(--gold)}
+
+section{padding:28px 0 2px;scroll-margin-top:58px}
+h2{font-family:'Amiri',serif;font-size:28px;text-align:center;color:var(--coal2)}
+h2::after{content:"";display:block;width:42px;height:2px;background:var(--brick);margin:7px auto 0;border-radius:2px}
+.sec-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:5px 0 16px}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item .body{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:15.5px;line-height:1.5}
+.item .desc{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:1px}
+.price{font-family:'Amiri',serif;font-size:19px;color:var(--brick);white-space:nowrap;font-weight:700}
+.price small{font-size:11.5px;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400}
+.badge{display:inline-block;background:#fbeade;color:#9a3412;font-size:10.5px;border-radius:999px;padding:2px 9px;margin-inline-start:7px;vertical-align:middle;font-weight:500}
+
+.why{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:9px;align-items:flex-start}
+.why .ic{color:var(--brick);font-size:17px;line-height:1.6}
+.why .t{font-weight:700;font-size:14.5px}
+.why .d{color:var(--muted);font-size:12.5px}
+
+.orderbar{position:fixed;bottom:16px;inset-inline:16px;z-index:60;display:flex;gap:8px;max-width:640px;margin:0 auto}
+.orderbar a,.orderbar button{flex:1;border:none;text-decoration:none;text-align:center;font-family:inherit;font-weight:700;font-size:14px;padding:13px 10px;border-radius:999px;cursor:pointer}
+.orderbar .go{background:var(--brick);color:#fff;box-shadow:0 8px 22px rgba(178,58,28,.32)}
+.orderbar .tel{background:#fff;color:var(--coal2);border:1px solid var(--line);flex:0 0 auto;padding:13px 18px}
+
+footer{margin-top:34px;background:var(--coal);color:#d6c3ab;padding:28px 0 96px;text-align:center}
+footer .wl{font-family:'Amiri',serif;font-size:19px;color:#fdf3e6}
+footer .wl span{color:var(--gold)}
+footer p{font-size:12.5px;margin-top:3px}
+.sample-note{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 10px}
+
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(23,17,13,.55);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:680px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 18px 26px}
+.sheet h3{font-family:'Amiri',serif;font-size:22px;color:var(--coal2);margin-bottom:6px}
+.sheet p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.sheet button{width:100%;background:var(--coal2);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:14.5px;padding:13px;border-radius:12px;cursor:pointer}
+@media(min-width:681px){h1{font-size:52px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">م ش و ي ا ت · أ ك ل   ب ي ت ي</div>
+    <h1>ابن <span>الأكابر</span></h1>
+    <p class="tag">كفر سليمان البحري · كفر سعد · دمياط</p>
+    <p class="intro">على الفحم وبالسمنة البلدي. تاكل عندنا في المطعم أو تاخد معاك، والمنيو والأسعار قدامك على الموبايل قبل ما تسأل.</p>
+    <span class="rating"><span class="st">★★★★★</span> 5.0 · تقييم زباين جوجل</span>
+    <span class="demo-note">صفحة تجريبية صممتها ويب لاب لـ ابن الأكابر</span>
+  </div>
+</header>
+
+<div class="info-strip">
+  <span>🕐 <b>من 7 الصبح</b></span>
+  <span>📍 <b>كفر سليمان البحري، كفر سعد</b></span>
+  <span>🍽️ <b>أكل في المطعم وتيك أواي</b></span>
+  <span>📞 <b>01023033476</b></span>
+</div>
+
+<nav class="cats">
+  <div class="row">
+    <a href="#grill">المشويات</a>
+    <a href="#chicken">الفراخ</a>
+    <a href="#home">أكل البيت</a>
+    <a href="#side">المقبلات</a>
+    <a href="#drink">المشروبات</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="grill">
+  <h2>المشويات</h2>
+  <p class="sec-sub">بتتشوي على الفحم بعد ما تطلب</p>
+  <div class="item"><div class="body"><div class="name">كفتة مشوية<span class="badge">الأكثر طلبًا</span></div><div class="desc">لحمة مفرومة متتبلة، ٤ أصابع مع عيش بلدي وسلطة</div></div><div class="price">180 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">طرب</div><div class="desc">قطع لحمة صغيرة على الفحم، طعم دخان خفيف</div></div><div class="price">220 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">شيش طاووق</div><div class="desc">فراخ متتبلة بالزبادي والليمون، ٤ أسياخ</div></div><div class="price">190 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">ريش ضاني</div><div class="desc">بالكيلو، تتوزن قدامك وتتشوي على طلبك</div></div><div class="price">420 <small>ج.م / ك</small></div></div>
+  <div class="item"><div class="body"><div class="name">مشكل مشويات</div><div class="desc">كفتة وطرب وشيش طاووق يكفي اتنين، مع رز وسلطتين</div></div><div class="price">380 <small>ج.م</small></div></div>
+</section>
+
+<section id="chicken">
+  <h2>الفراخ</h2>
+  <p class="sec-sub">تتطلب قبلها بنص ساعة</p>
+  <div class="item"><div class="body"><div class="name">فرخة مشوية كاملة</div><div class="desc">متتبلة وبالليمون، مع رز أو بطاطس</div></div><div class="price">260 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">نص فرخة</div><div class="desc">مع عيش وسلطة وطحينة</div></div><div class="price">140 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">فراخ بانيه</div><div class="desc">مقرمشة من بره طرية من جوه، ٤ قطع</div></div><div class="price">170 <small>ج.م</small></div></div>
+</section>
+
+<section id="home">
+  <h2>أكل البيت</h2>
+  <p class="sec-sub">اللي بيطبخ في البيت بيتباع هنا</p>
+  <div class="item"><div class="body"><div class="name">ملوخية بالدجاج</div><div class="desc">ملوخية بلدي مقطعة بالسكينة، مع رز</div></div><div class="price">95 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بامية باللحمة</div><div class="desc">طبيخ بيتي بالطماطم والثوم</div></div><div class="price">120 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">رز معمر</div><div class="desc">في الفرن باللبن والقشطة، طبق يكفي اتنين</div></div><div class="price">70 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">كشري</div><div class="desc">طبق كبير بدقة وشطة على مزاجك</div></div><div class="price">45 <small>ج.م</small></div></div>
+</section>
+
+<section id="side">
+  <h2>المقبلات</h2>
+  <p class="sec-sub">بتتعمل لحظتها</p>
+  <div class="item"><div class="body"><div class="name">طحينة</div><div class="desc">بالليمون والثوم</div></div><div class="price">25 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">سلطة بلدي</div><div class="desc">طماطم وخيار وبصل وجرجير</div></div><div class="price">25 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بابا غنوج</div><div class="desc">باذنجان مشوي على الفحم</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">عيش بلدي</div><div class="desc">٥ أرغفة، سخن</div></div><div class="price">10 <small>ج.م</small></div></div>
+</section>
+
+<section id="drink">
+  <h2>المشروبات</h2>
+  <p class="sec-sub">ساقعة وجاهزة</p>
+  <div class="item"><div class="body"><div class="name">مياه معدنية</div><div class="desc">٦٠٠ مل</div></div><div class="price">7 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بيبسي / سفن</div><div class="desc">كانز ساقع</div></div><div class="price">15 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">عصير مانجو</div><div class="desc">كوباية كبيرة</div></div><div class="price">30 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">شاي</div><div class="desc">على الطريقة البلدي</div></div><div class="price">10 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>ليه منيو على الموبايل؟</h2>
+  <p class="sec-sub">حاجة تفرق مع الزبون ومعاك</p>
+  <div class="why"><div class="ic">✦</div><div><div class="t">الزبون يشوف قبل ما يسأل</div><div class="d">مفيش «عندك إيه؟» كل شوية. يفتح اللينك، يشوف الأصناف والأسعار، ويطلب.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">السعر يتعدل في ثانية</div><div class="d">لحمة غليت؟ صنف خلص؟ تعدّله من موبايلك ويظهر فورًا، من غير مطبعة.</div></div></div>
+  <div class="why"><div class="ic">✦</div><div><div class="t">الطلب يوصلك مرتب</div><div class="d">الطلب بيجيلك على واتساب مكتوب: الأصناف والكميات والإجمالي، بدل مكالمة بتتقطع.</div></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف هنا نموذج للعرض — تتظبط على منيو المطعم الحقيقي</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>صفحة زي دي لمطعمك؟ كلمنا على واتساب.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <button class="go" type="button" onclick="document.getElementById('sheet').classList.add('open')">اطلب من المنيو</button>
+  <a class="tel" href="tel:01023033476">اتصال</a>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="box">
+    <h3>نسخة تجريبية</h3>
+    <p>في الموقع النهائي الزبون بيختار الأصناف ويبعت الطلب على واتساب المطعم على طول، وإنت تشوف الطلب مكتوب بالإجمالي. هنا الصفحة للعرض بس ومفيش طلب بيتبعت لحد.</p>
+    <button type="button" onclick="document.getElementById('sheet').classList.remove('open')">تمام</button>
+  </div>
+</div>
+
+<a href="https://wa.me/201008119151" target="_blank" rel="noopener" style="position:fixed;bottom:74px;inset-inline-start:14px;z-index:55;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(31,170,85,.3)">صفحة زي دي لمطعمك؟</a>
+
+</body>
+</html>
