@@ -11,7 +11,7 @@ function hm(iso){var d=new Date(iso),h=d.getHours(),m=h>=12?'م':'ص';h=h%12||12
 function dmy(iso){var d=new Date(iso);return z2(d.getDate())+'/'+z2(d.getMonth()+1)+'/'+d.getFullYear()}
 function pname(x){return x==='cash'?'نقدي':x==='vodafone'?'فودافون كاش':'فيزا'}
 function paySplit(o){var p=(o&&o.payment)||'cash',t=Number(o&&o.total)||0,m={cash:0,vodafone:0,visa:0};
- if(p==='split'){m.cash=Number(o.cash_amount)||0;m.visa=Number(o.visa_amount)||0;return m}
+ if(p==='split'){m.cash=Number(o.cash_amount)||0;m.visa=Number(o.visa_amount)||0;if(!(m.cash+m.visa)&&t>0)m.cash=t;return m}
  if(p==='cash'){var ca=(o.cash_amount==null?t:Number(o.cash_amount)||0),ch=Number(o.change_amount)||0;m.cash=Math.max(0,ca-ch);return m}
  m[p]=t;return m}
 function payRefund(f,byId){var a=Number(f&&f.amount)||0,p=(f&&f.payment)||'cash',m={cash:0,vodafone:0,visa:0};
