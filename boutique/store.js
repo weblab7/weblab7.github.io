@@ -33,13 +33,13 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  findLocal:function(q){q=String(q||'').trim();if(!q)return this.customers().slice(0,8);var n=T.normPhone(q);return this.customers().filter(function(c){return c.name.indexOf(q)>-1||(n.length>2&&c.phone.indexOf(n)>-1)}).slice(0,8)},
  addCustomer:function(name,phone){var c={phone:T.normPhone(phone),name:String(name||'').trim()};this._saveCust(c);var q=rd(K.custq,[]);q.push(c);wr(K.custq,q);this.sync();return c},
  lookupRemote:function(phone){var self=this,n=T.normPhone(phone);return T.rpc('boutique_find_customer',{ph:n},5000).then(function(r){if(r&&r.phone){self._saveCust({phone:r.phone,name:r.name||''});return r}return null})},
- placeOrder:function(lines,o){var sub=0;lines.forEach(function(l){sub+=l.price*l.qty});var disc=Math.max(0,Math.min(Math.round(o.discount||0),sub));var sh=rd(K.shift,null);
+ placeOrder:function(lines,o){var sub=0,idisc=0;lines.forEach(function(l){sub+=l.price*l.qty;idisc+=Math.max(0,Math.min(l.disc||0,l.price*l.qty))});var disc=Math.max(0,Math.min(Math.round(o.discount||0),sub-idisc));var sh=rd(K.shift,null);
   var u=rd('trend.user.v1',null);
-  var ord={id:T.uid(),order_no:this.commitNo(),day:dkey(),created_at:new Date().toISOString(),subtotal:sub,discount:disc,total:sub-disc,payment:o.payment,
+  var ord={id:T.uid(),order_no:this.commitNo(),day:dkey(),created_at:new Date().toISOString(),subtotal:sub,discount:disc+idisc,total:sub-idisc-disc,payment:o.payment,
    cash_amount:o.cash_amount==null?null:Number(o.cash_amount),visa_amount:o.visa_amount==null?null:Number(o.visa_amount),
    change_amount:o.change_amount==null?null:Number(o.change_amount),
    cashier:o.cashier||(u&&u.username)||'',
-   lines:lines.map(function(l){return {id:l.id,name:l.name,size:l.size||'',color:l.color||'',price:l.price,qty:l.qty,variant_id:l.variant_id||null}}),
+   lines:lines.map(function(l){return {id:l.id,name:l.name,size:l.size||'',color:l.color||'',price:l.price,qty:l.qty,variant_id:l.variant_id||null,disc:Math.round(l.disc||0)}}),
    shift_id:sh?sh.id:null,device:'cashier',customer_phone:o.customer?o.customer.phone:null,customer_name:o.customer?o.customer.name:null,
    points_used:o.points_used||0,points_earned:o.points_earned||0,status:'done'};
   var l=rd(K.orders,[]);l.unshift(ord);wr(K.orders,l.slice(0,3000));
