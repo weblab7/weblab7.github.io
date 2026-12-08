@@ -9,7 +9,7 @@ var HANGER='<svg viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="
 function show(login){$('#login').hidden=!login;$('#app').hidden=login}
 function showLogin(){stop();show(true);A.form($('#lbox'),start)}
 function stop(){if(poll){clearInterval(poll);poll=null}}
-function start(){show(false);loadSettings();loadPerms();itemsH=null;mountItems();load();stop();poll=setInterval(load,4000);drawAll()}
+function start(){show(false);loadSettings();loadPerms();setTimeout(fitNav,300);setTimeout(fitNav,1200);itemsH=null;mountItems();load();stop();poll=setInterval(load,4000);drawAll()}
 function brand(){$('#oname').textContent=settings.name||'لوحة المالك';$('#omk').innerHTML=settings.logo?'<img src="'+settings.logo+'" alt="">':(settings.name?esc(settings.name.charAt(0)):HANGER)}
 function loadSettings(){T.rpc('boutique_get_settings',{}).then(function(s){settings=s||settings;settings.name=T.shopName;brand();if(curTab==='acct'&&!document.querySelector('#tab-acct #cf'))drawAcct(true)},function(){})}
 function mergeLocal(){if(!EMB)return;var rl=rd('trend.refunds.v1',[]),rid={};shifts.forEach(function(x){rid['s'+x.id]=1});rd('trend.shifts.v2',[]).forEach(function(x){if(!rid['s'+x.id]){shifts.unshift(x);rid['s'+x.id]=1}});exps.forEach(function(x){rid['e'+x.id]=1});rd('trend.exp.v1',[]).forEach(function(x){if(!rid['e'+x.id]){exps.unshift(x);rid['e'+x.id]=1}});refunds.forEach(function(f){rid[f.id]=1});rl.forEach(function(f){if(f&&f.id&&!rid[f.id])refunds.push(f)});var lo=rd('trend.orders.v2',[]),ids={};orders.forEach(function(o){ids[o.id]=1});var add=lo.filter(function(o){return o&&o.id&&!ids[o.id]});if(add.length){orders=add.concat(orders).sort(function(a,b){return a.created_at<b.created_at?1:-1})}
@@ -161,7 +161,10 @@ function openRefund(o){var done=refunded(o),ls=(o.lines||[]).map(function(l){var
   var sh=rd('trend.shift.v2',null);var f={id:T.uid(),order_id:o.id,order_no:o.order_no,created_at:new Date().toISOString(),day:T.dkey(),amount:a,payment:o.payment,lines:ls.map(function(x,i){return q[i]?{id:x.l.id,name:x.l.name,size:x.l.size||'',price:x.l.price,qty:q[i]}:null}).filter(Boolean),reason:m.querySelector('#rrs').value.trim(),shift_id:sh&&sh.status==='open'?sh.id:null,device:'cashier'};
   var rl=rd('trend.refunds.v1',[]);rl.unshift(f);localStorage.setItem('trend.refunds.v1',JSON.stringify(rl));var rq=rd('trend.refq.v1',[]);rq.push(f);localStorage.setItem('trend.refq.v1',JSON.stringify(rq));
   refunds.push(f);m.close();T.toast('اتسجل المرتجع');syncRef();drawAll();if(curTab==='hist')drawHist(true)}}
-function drawAll(){brand();drawToday();if(curTab==='shift')drawShifts();if(curTab==='hist')drawHist(true);if(curTab==='cust')drawCust()}
+function fitNav(){try{var n=document.querySelector('.tabs');if(!n||EMB){document.body.style.paddingBottom='';return}document.body.style.paddingBottom=(n.getBoundingClientRect().height+26)+'px'}catch(e){}}
+window.addEventListener('resize',function(){fitNav()});
+window.addEventListener('orientationchange',function(){setTimeout(fitNav,150)});
+function drawAll(){brand();drawToday();if(curTab==='shift')drawShifts();if(curTab==='hist')drawHist(true);if(curTab==='cust')drawCust();fitNav()}
 document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;curTab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.id==='tab-'+curTab)});if(curTab==='hist')drawHist();if(curTab==='shift')drawShifts();if(curTab==='cust')drawCust();if(curTab==='acct')drawAcct();window.scrollTo(0,0)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 if(A.get())start();else showLogin();
