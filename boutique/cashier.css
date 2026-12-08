@@ -105,3 +105,7 @@ body{overflow:hidden}
 .cstat{text-align:end;flex:0 0 auto}.cstat b{display:block;font-size:14px;font-weight:900;color:var(--deep)}
 .cbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.cbox>div{background:var(--sky);border-radius:16px;padding:12px}.cbox b{display:block;font-size:17px;font-weight:900}.cbox small{color:var(--mut);font-weight:700;font-size:11.5px}
 .cord{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px}.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px}.orow b{font-size:13px;font-weight:900}.orow small{display:block;color:var(--mut);font-weight:700;font-size:11px}.orow span{font-weight:900;font-size:13.5px;white-space:nowrap}
+.hdact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hdact .lnk{font-size:12px;padding:2px 4px}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow .sub{font-size:12px}

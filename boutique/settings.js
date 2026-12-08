@@ -4,7 +4,7 @@ var T=g.TC,$=T.$,esc=T.esc,A=T.Auth;
 
 function open(tab){
  var m=T.modal('<h2>الإعدادات</h2><p class="sub">كل حاجة تخص المحل والحساب في مكان واحد.</p>'+
-  '<div class="chips" id="stnav"><button class="chip on" data-s="pw">كلمة السر</button><button class="chip" data-s="shop">المحل والفاتورة</button><button class="chip" data-s="users">المستخدمين</button><button class="chip" data-s="backup">نسخة احتياطية</button></div>'+
+  '<div class="chips" id="stnav"><button class="chip on" data-s="pw">كلمة السر</button><button class="chip" data-s="shop">المحل والفاتورة</button><button class="chip" data-s="users">المستخدمين</button><button class="chip" data-s="perm">الصلاحيات</button><button class="chip" data-s="backup">نسخة احتياطية</button></div>'+
   '<div id="stbody"></div><button class="lnk" id="stx">إغلاق</button>');
  m.querySelector('#stx').onclick=m.close;
  var nav=m.querySelector('#stnav'),box=m.querySelector('#stbody');
@@ -12,8 +12,21 @@ function open(tab){
   [].slice.call(nav.querySelectorAll('.chip')).forEach(function(x){x.classList.toggle('on',x===b)});
   draw(b.dataset.s)};
  function draw(s){box.innerHTML='';
-  if(s==='shop')shop(box);else if(s==='users')users(box);else if(s==='backup')backup(box);else pw(box)}
+  if(s==='shop')shop(box);else if(s==='users')users(box);else if(s==='perm')perm(box);else if(s==='backup')backup(box);else pw(box)}
  draw(tab||'pw');
+}
+
+function perm(box){
+ box.innerHTML='<p class="sub">كل الصلاحيات مفتوحة من الأول. اقفل أي حاجة تحب تمنعها، والتغيير بيتطبق على كل الأجهزة.</p><div id="pmf"><p class="sub">بيتحمّل…</p></div>';
+ T.rpc('boutique_get_perms',{}).then(function(p){p=p||{};
+  var rows=[['profit','يشوف الأرباح والتقارير'],['cancel','يلغي فاتورة بسبب'],['del','يمسح فاتورة (بتتسجل في السجل)'],['price','يغيّر أسعار الأصناف']];
+  box.querySelector('#pmf').innerHTML=rows.map(function(r){var on=p[r[0]]!==false;
+   return '<label style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-weight:700"><span>'+r[1]+'</span><input type="checkbox" data-k="'+r[0]+'"'+(on?' checked':'')+' style="width:22px;height:22px;flex:0 0 auto"></label>'}).join('')+
+   '<button class="btn pri block" id="pmsave" style="margin-top:14px">حفظ الصلاحيات</button><div class="err" id="pmerr"></div>';
+  box.querySelector('#pmsave').onclick=function(){var b=this;b.disabled=true;var o={};
+   [].slice.call(box.querySelectorAll('[data-k]')).forEach(function(i){o[i.dataset.k]=!!i.checked});
+   A.call('boutique_set_perms',{p:o}).then(function(r){try{Store.setPerms(r||o)}catch(e){}b.disabled=false;box.querySelector('#pmerr').textContent='';T.toast('اتحفظت الصلاحيات')},function(er){b.disabled=false;box.querySelector('#pmerr').textContent=T.errMsg(er)})}
+ },function(e){box.querySelector('#pmf').innerHTML='<div class="err">'+esc(T.errMsg(e))+'</div>'});
 }
 
 function pw(box){
@@ -45,6 +58,7 @@ function shop(box){
    '<label>العنوان<input id="sad" value="'+esc(s.addr||'')+'"></label>'+
    '<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>الرقم الضريبي<input id="stn" dir="ltr" value="'+esc(s.tax_no||'')+'"></label>'+
    '<label>نسبة الضريبة ٪<input id="str" type="number" min="0" max="99" step="0.5" dir="ltr" value="'+esc(String(s.tax_rate==null?0:s.tax_rate))+'"></label></div>'+
+   '<label>مقاس ورق الطباعة<select id="stpaper">'+[['80','80 مم (الافتراضي)'],['58','58 مم (صغير)'],['a4','A4']].map(function(o){return '<option value="'+o[0]+'"'+(String(s.paper||'80')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
    '<label>كلمة تحت الفاتورة<input id="sft" value="'+esc(s.footer||'')+'"></label>'+
    '<div style="display:flex;align-items:center;gap:12px;margin:4px 0 16px"><div id="slg" style="width:64px;height:64px;border-radius:16px;overflow:hidden;background:#f3ece4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#8a7a6d;flex:0 0 auto">'+(logo?'<img src="'+logo+'" alt="" style="width:100%;height:100%;object-fit:cover">':'لوجو')+'</div><button type="button" class="btn sec sm" id="slgb">تغيير اللوجو</button><input type="file" id="slgf" accept="image/*" hidden></div>'+
    '<button class="btn pri block" id="spsave">حفظ البيانات</button>';
@@ -56,6 +70,7 @@ function shop(box){
    var d={phone:box.querySelector('#sph').value.trim(),addr:box.querySelector('#sad').value.trim(),
     tax_no:box.querySelector('#stn').value.trim(),
     tax_rate:Math.max(0,Math.min(99,parseFloat(box.querySelector('#str').value)||0)),
+    paper:(box.querySelector('#stpaper')||{value:'80'}).value,
     footer:box.querySelector('#sft').value.trim()};
    A.call('boutique_set_receipt',{d:d}).then(function(){
     return A.call('boutique_set_settings',{nm:T.shopName,lg:logo})}).then(function(){
