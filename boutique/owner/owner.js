@@ -194,7 +194,7 @@ function drawRep(){
 }
 function repLoad(){
  var t=$('#tab-rep');if(!t||!$('#rp',t))return;
- $('#rp',t).innerHTML='<p class="sub">بيتحسب…</p>';
+ if(!$('#rp',t).querySelector('.rcard'))$('#rp',t).innerHTML='<p class="sub">بيتحسب…</p>';
  A.call('boutique_reports2',{p_from:repRange.from,p_to:repRange.to}).then(function(r){repRender(r)},function(e){$('#rp',t).innerHTML='<p class="sub">'+esc(T.errMsg(e))+'</p>'});
 }
 function repRender(r){
@@ -240,7 +240,7 @@ function repPrint(){
  w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير</title><style>body{font-family:system-ui,sans-serif;padding:18px;color:#241b19}h3{margin:14px 0 6px;font-size:15px}.sub{color:#7a6a62;font-size:12px;margin:0 0 6px}.rpr,.rtr{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:5px 0;font-size:13px}.rcard{page-break-inside:avoid;margin-bottom:10px}.rqrow,.two,.btn{display:none!important}</style></head><body>'+body+'</body></html>');
  w.document.close();setTimeout(function(){w.focus();w.print()},400);
 }
-(function(){var o=drawAll;drawAll=function(){o();if(curTab==='rep')drawRep()}})();
+(function(){var o=drawAll;drawAll=function(){var y=window.scrollY;o();if(window.scrollY!==y)window.scrollTo(0,y);if(curTab==='rep')drawRep()}})();
 document.querySelector('.tabs').addEventListener('click',function(){if(curTab==='rep')drawRep()});
 var _drawAcct=drawAcct;
 drawAcct=function(force){_drawAcct(force);var t=$('#tab-acct');if(!t||!t.querySelector('.ac')||t.querySelector('#bkcard'))return;
