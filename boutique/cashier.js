@@ -46,7 +46,7 @@ function shopMeta(s){var l=[];if(s.addr)l.push(esc(s.addr));if(s.phone)l.push('<
 function setPaper(){var p=String((Store.settings()||{}).paper||'80').toLowerCase();
  var sz=p==='58'?'58mm':(p==='a4'||p==='a4mm'?'A4':'80mm');
  var el=document.getElementById('pstyle');if(!el){el=document.createElement('style');el.id='pstyle';document.head.appendChild(el)}
- el.textContent='@media print{@page{size:'+sz+' auto;margin:'+(sz==='A4'?'8mm':'0')+'}'+(sz==='A4'?' .rsheet{width:186mm!important}':'')+'}';
+ el.textContent='@media print{@page{size:'+sz+' auto;margin:'+(sz==='A4'?'8mm':'0')+'}'+(sz==='A4'?' .rsheet{width:186mm!important}':(p==='58'?' .rsheet{width:58mm!important;max-width:58mm!important}.rc{padding:3mm 3mm!important}.rl{font-size:9pt!important}.rlg{width:16mm!important;height:16mm!important}h2{font-size:14pt!important}.rt{font-size:13pt!important}':'') )+'}';
  document.body.className=document.body.className.replace(/\bpaper-\S+/g,'').trim()+' paper-'+p}
 
 function cancelSheet(o){if(!o||!o.id)return;
