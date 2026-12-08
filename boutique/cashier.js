@@ -28,7 +28,7 @@ function cartHtml(){var t=totals(),keys=Object.keys(cart),n=cnt();
 function render(){grid();var keep=document.activeElement&&document.activeElement.id==='dAmt';var ls=$('lines')?$('lines').scrollTop:0;$('cartbox').innerHTML=cartHtml();if($('lines'))$('lines').scrollTop=ls;if(keep){var e=$('dAmt');e.focus();var v=e.value;e.value='';e.value=v}}
 function variantsOf(id){return Store.variants().filter(function(v){return v.item_id===id})}
 function inCart(vid){var n=0;for(var k in cart)if(cart[k].variant_id===vid)n+=cart[k].qty;return n}
-function addItem(it,v){var k=it.id+'|'+(v?v.id:'');if(!cart[k])cart[k]={id:it.id,name:it.name,price:it.price,size:v?v.size:'',color:(v&&v.color)||'',variant_id:v?v.id:null,img:it.img||'',qty:0};
+function addItem(it,v){var k=it.id+'|'+(v?v.id:'');if(!cart[k])cart[k]={id:it.id,name:it.name,price:(v&&Number(v.price)>0)?Number(v.price):it.price,size:v?v.size:'',color:(v&&v.color)||'',variant_id:v?v.id:null,img:it.img||'',qty:0};
  var cap=v?(v.stock||0):999;if(cart[k].qty>=cap){T.toast('المخزون خلص من '+esc(it.name)+(v&&v.size?' مقاس '+esc(v.size):''));return}
  cart[k].qty++;render()}
 function pick(id){var it=items().filter(function(x){return x.id===id})[0];if(!it)return;

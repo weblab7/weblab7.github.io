@@ -1,5 +1,5 @@
-var CACHE='trend-owner-v16';
-var SHELL=['./','./index.html','../ui.css?v=17','./owner.css?v=17','../config.js?v=17','../core.js?v=17','./owner.js?v=17','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','../fonts/fonts.css','../fonts/cairo-0.ttf','../fonts/cairo-1.ttf','../fonts/cairo-2.ttf','../fonts/cairo-3.ttf','../fonts/cairo-4.ttf','../fonts/cairo-5.ttf'];
+var CACHE='trend-owner-v17';
+var SHELL=['./','./index.html','../ui.css?v=18','./owner.css?v=18','../config.js?v=18','../core.js?v=18','./owner.js?v=18','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','../fonts/fonts.css','../fonts/cairo-0.ttf','../fonts/cairo-1.ttf','../fonts/cairo-2.ttf','../fonts/cairo-3.ttf','../fonts/cairo-4.ttf','../fonts/cairo-5.ttf'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('trend-owner-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.origin!==location.origin)return;
