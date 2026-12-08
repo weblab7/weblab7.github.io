@@ -116,7 +116,10 @@ body{overflow:hidden}
 @media(max-width:1180px){
  .top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px}
  .brand{min-width:0}
- .shiftbar .si{display:none}
+ .shiftbar{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px 14px;padding:2px 0 4px}
+ .shiftbar .si{display:flex;align-items:baseline;gap:5px;font-size:11px}
+ .shiftbar .si span{font-size:10px;opacity:.72}
+ .shiftbar .si b{font-size:12px}
  body{overflow:auto}
  .pg{height:auto;min-height:calc(100vh - 66px)}
  .till{grid-template-columns:minmax(0,1fr) 340px;gap:16px;height:auto}
