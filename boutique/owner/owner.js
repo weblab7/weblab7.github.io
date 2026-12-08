@@ -201,7 +201,7 @@ function repLoad(){
 function repRender(r){
  var t=$('#tab-rep');if(!t)return;
  var s=r.sales||{},p=r.profit||{},h='';
- h+='<div class="rcard"><h3>المبيعات</h3><p class="sub">من '+esc(r['from'])+' إلى '+esc(r['to'])+'</p>'+
+ h+='<div class="rcard"><h3>المبيعات</h3><p class="sub">من '+T.ddmy(String(r['from']).slice(0,10))+' إلى '+T.ddmy(String(r['to']).slice(0,10))+'</p>'+
    repCard([['عدد الفواتير',s.count,'n'],['إجمالي المبيعات',s.total],['الخصومات',s.discount],['المرتجعات',s.returns],['الصافي بعد المرتجعات',s.net]])+'</div>';
  h+='<div class="rcard"><h3>حسب طريقة الدفع</h3>'+repCard([['نقدي',s.cash],['فودافون كاش',s.vodafone],['فيزا',s.visa]])+'</div>';
  h+='<div class="rcard"><h3>الربح</h3>'+repCard([['المبيعات',s.total],['تكلفة البضاعة',-p.cogs],['المصروفات',-p.expenses],['المرتجعات',-p.returns],['صافي الربح',p.net]])+'</div>';

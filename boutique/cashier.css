@@ -59,7 +59,7 @@ body{overflow:hidden}
 .rc .rule{border-top:1px solid var(--line);margin:10px 0}.rc .rule.d{border-top:1px dashed #d9c7b8}
 .rw{display:flex;gap:6px;align-items:baseline;font-size:13px;padding:3px 0}.rw .a{font-weight:700}.rw .lead{flex:1;border-bottom:1px dotted #cdbcae;transform:translateY(-3px);min-width:10px}.rw .z{font-weight:800}.rw .sz2{font-size:11.5px;color:var(--mut);margin-inline-start:4px}
 .rt{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;margin-top:4px}.rt span:first-child{font-size:14px}.rt span:last-child{font-size:28px;color:var(--deep);letter-spacing:-.5px}
-.rc .bar{height:26px;margin:14px auto 4px;border-radius:4px;background:repeating-linear-gradient(90deg,#2a2220 0 2px,#fff 2px 4px,#2a2220 4px 5px,#fff 5px 8px,#2a2220 8px 11px,#fff 11px 12px);opacity:.85}
+
 .rc .ty{text-align:center;font-weight:800;margin-top:10px;color:var(--deep)}.rc .ok{background:#e6f4ec;color:var(--ok);border-radius:12px;padding:7px;text-align:center;font-weight:800;font-size:12px;margin-top:10px}
 .rc .btns{display:flex;gap:10px;margin-top:14px}.rc .btns button{flex:1}
 @media print{@page{size:80mm auto;margin:0}body{overflow:visible;background:#fff}body>*:not(#mRc){display:none!important}#mRc{display:block!important;position:static;background:#fff;padding:0}.rsheet{width:80mm;max-height:none;overflow:visible}.rc{box-shadow:none;padding:6mm 5mm;border-radius:0}.btns,.ok{display:none!important}}
