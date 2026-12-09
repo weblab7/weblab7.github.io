@@ -157,3 +157,13 @@ body{overflow:hidden}
  .tr .mg{flex:0 0 auto}
  .pg{padding:10px}
 }
+
+/* ===== الوضع الليلي ===== */
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] .search,html[data-theme="dark"] .prod,html[data-theme="dark"] .cart,html[data-theme="dark"] .orow,html[data-theme="dark"] .lock>div,html[data-theme="dark"] .phg,html[data-theme="dark"] .rc{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .lock{background:rgba(12,9,8,.72)}
+html[data-theme="dark"] .lock h3,html[data-theme="dark"] .phg h2{color:var(--ink)}
+html[data-theme="dark"] .prod .nm,html[data-theme="dark"] .prod b,html[data-theme="dark"] .orow span{color:var(--ink)}
+html[data-theme="dark"] .cuc button{background:#2b2421;color:var(--ink)}
+html[data-theme="dark"] .search,html[data-theme="dark"] .ocl input,html[data-theme="dark"] .vrow input{background:#1c1715;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .cart .ln,html[data-theme="dark"] .lines{background:transparent}
