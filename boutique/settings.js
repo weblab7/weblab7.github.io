@@ -59,6 +59,7 @@ function shop(box){
    '<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>الرقم الضريبي<input id="stn" dir="ltr" value="'+esc(s.tax_no||'')+'"></label>'+
    '<label>نسبة الضريبة ٪<input id="str" type="number" min="0" max="99" step="0.5" dir="ltr" value="'+esc(String(s.tax_rate==null?0:s.tax_rate))+'"></label></div>'+
    '<label>مقاس ورق الطباعة<select id="stpaper">'+[['80','80 مم (الافتراضي)'],['58','58 مم (صغير)'],['a4','A4']].map(function(o){return '<option value="'+o[0]+'"'+(String(s.paper||'80')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
+   '<label>بادئة الباركود (تتكتب تلقائيًا للأصناف الجديدة)<input id="sbc" dir="ltr" maxlength="12" value="'+esc(s.barcode_prefix||'')+'" placeholder="مثلًا: JO-"></label>'+
    '<label>كلمة تحت الفاتورة<input id="sft" value="'+esc(s.footer||'')+'"></label>'+
    '<div style="display:flex;align-items:center;gap:12px;margin:4px 0 16px"><div id="slg" style="width:64px;height:64px;border-radius:16px;overflow:hidden;background:#f3ece4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#8a7a6d;flex:0 0 auto">'+(logo?'<img src="'+logo+'" alt="" style="width:100%;height:100%;object-fit:cover">':'لوجو')+'</div><button type="button" class="btn sec sm" id="slgb">تغيير اللوجو</button><input type="file" id="slgf" accept="image/*" hidden></div>'+
    '<button class="btn pri block" id="spsave">حفظ البيانات</button>';
@@ -71,6 +72,7 @@ function shop(box){
     tax_no:box.querySelector('#stn').value.trim(),
     tax_rate:Math.max(0,Math.min(99,parseFloat(box.querySelector('#str').value)||0)),
     paper:(box.querySelector('#stpaper')||{value:'80'}).value,
+    barcode_prefix:box.querySelector('#sbc').value.trim(),
     footer:box.querySelector('#sft').value.trim()};
    A.call('boutique_set_receipt',{d:d}).then(function(){
     return A.call('boutique_set_settings',{nm:T.shopName,lg:logo})}).then(function(){
