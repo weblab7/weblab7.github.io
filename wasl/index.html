@@ -1144,5 +1144,35 @@ refresh();
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 8000);
 </script>
 <script>if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>
+/* بوابة التحديث الإجباري */
+(function(){
+  var APP_VERSION = "1.0.0";
+  window.CW_APP_VERSION = APP_VERSION;
+  function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
+  function showGate(min){
+    var d = document.createElement('div');
+    d.id = 'cw-gate';
+    d.setAttribute('dir','rtl');
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#f7f4ee;color:#241f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-family:system-ui,-apple-system,Tahoma,sans-serif';
+    d.innerHTML = '<div style="width:64px;height:64px;border-radius:18px;background:#1d6b57;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:26px;font-weight:900">\u0686</span></div>' +
+      '<div style="font-size:22px;font-weight:800;margin-top:6px">\u0641\u064a \u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f</div>' +
+      '<div style="color:#6f675c;font-size:15px;max-width:290px;line-height:1.6">\u0646\u0632\u0651\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0639\u0634\u0627\u0646 \u062a\u0643\u0645\u0644.</div>' +
+      '<button id="cw-upd" style="min-height:50px;padding:12px 26px;border:0;border-radius:12px;background:#1d6b57;color:#fff;font-size:16px;font-weight:800;margin-top:8px">\u062d\u062f\u0651\u062b \u062f\u0644\u0648\u0642\u062a\u064a</button>' +
+      '<div style="color:#8b8377;font-size:12px;margin-top:4px">\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 ' + APP_VERSION + '</div>';
+    document.body.appendChild(d);
+    document.getElementById('cw-upd').onclick = async function(){
+      this.textContent = '\u0628\u064a\u062d\u062f\u0651\u062b...';
+      try { var rs = await navigator.serviceWorker.getRegistrations(); for (var i=0;i<rs.length;i++) await rs[i].unregister(); } catch(e){}
+      try { var ks = await caches.keys(); for (var j=0;j<ks.length;j++) await caches.delete(ks[j]); } catch(e){}
+      location.reload();
+    };
+  }
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(v){ if (v && v.min && cmp(APP_VERSION, v.min) < 0) showGate(v.min); })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
