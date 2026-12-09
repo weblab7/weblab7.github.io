@@ -51,3 +51,20 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(185,138,78,.18)}
 .pline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .pline .pl{flex:1 1 100%;font-size:13px;font-weight:700;min-width:0}
 .pline .pq{width:74px}
+
+/* ===== الوضع الليلي ===== */
+html[data-theme="dark"]{--ink:#f3ece5;--deep:#f8f1ea;--deep2:#d7c7ba;--acc:#d7a464;--acc2:#c2914f;--gold:#e3c48f;--sky:#2b2421;--mut:#a4958a;--line:#3a312c;--bg:#161211;--card:#221b18;--ok:#63c295;--bad:#e3796f;--blue:#96a2d2;--pc:#cbb8a9;--pv:#d7a464;--pz:#e3c48f;--sh:0 10px 28px rgba(0,0,0,.55)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .top,html[data-theme="dark"] .hd{background:#1c1715;border-color:var(--line)}
+html[data-theme="dark"] .sec,html[data-theme="dark"] .rcard,html[data-theme="dark"] .card,html[data-theme="dark"] .oc,html[data-theme="dark"] .crow,html[data-theme="dark"] .lcard,html[data-theme="dark"] .lw{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .btn.sec,html[data-theme="dark"] .chip,html[data-theme="dark"] .mg,html[data-theme="dark"] .rfr .qty button,html[data-theme="dark"] .mini{background:#2b2421;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .btn.pri,html[data-theme="dark"] .chip.on{background:var(--acc);color:#171310}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#1c1715;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .rfr,html[data-theme="dark"] .rtr,html[data-theme="dark"] .rpr,html[data-theme="dark"] .urow{background:transparent;border-color:var(--line)}
+html[data-theme="dark"] .rfr{background:#2b2421}
+html[data-theme="dark"] .mrow,html[data-theme="dark"] .sheet,html[data-theme="dark"] .modal{background:var(--card)}
+html[data-theme="dark"] .rtag{background:#3a2b22;color:var(--gold)}
+.thm{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--mut)}
+
+html[data-theme="dark"] .phg,html[data-theme="dark"] .mask .sheet,html[data-theme="dark"] .modal{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .phg h2,html[data-theme="dark"] .mask .sheet h2{color:var(--ink)}
