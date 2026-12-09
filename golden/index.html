@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Spoon — جولدن سبون راس البر | ساندوتشات ووجبات</title>
+<meta name="description" content="جولدن سبون راس البر. ساندوتشات وبرجر ووجبات، أكل في المكان أو تيك أواي وتوصيل. شوف المنيو والأسعار على موبايلك وابعت طلبك.">
+<meta name="theme-color" content="#2b7f88">
+<meta property="og:title" content="Golden Spoon — جولدن سبون راس البر">
+<meta property="og:description" content="ساندوتشات ووجبات في راس البر. المنيو والأسعار قدامك على الموبايل.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf7f0; --card:#fff; --ink:#20302f; --muted:#7d8b8a;
+  --teal:#2b7f88; --teal2:#1f6169; --orange:#d97a3f; --orange2:#b85f28;
+  --line:#efe2d6; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.ribbon{background:var(--teal2);color:#eaf6f6;text-align:center;font-size:12.5px;padding:7px 12px}
+.ribbon b{color:#ffd9a8}
+
+header{position:relative;overflow:hidden;min-height:330px;display:flex;align-items:flex-end}
+header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,127,136,.35) 0%,rgba(23,58,62,.82) 58%,rgba(15,38,41,.97) 100%)}
+header .wrap{position:relative;z-index:2;padding:56px 18px 26px;width:100%;text-align:center;color:#fff}
+.spoon{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,217,168,.7);display:grid;place-items:center;font-size:24px}
+h1{font-size:30px;line-height:1.3;font-weight:700;letter-spacing:.5px}
+h1 span{color:#ffd9a8}
+.arb{font-size:15px;color:#d8ecec;margin-top:1px}
+.tag{color:#bcd8d8;font-size:13px;margin-top:4px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,217,168,.45);border-radius:999px;font-size:12px;padding:5px 13px;color:#f2fbfb}
+.demo-note{display:block;width:fit-content;margin:12px auto 0;font-size:11.5px;color:#cbe2e2;border:1px dashed rgba(255,217,168,.45);padding:4px 13px;border-radius:999px}
+
+.info-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.info-strip span{display:flex;align-items:center;gap:5px}
+.info-strip b{color:var(--teal2);font-weight:500}
+
+nav.cats{position:sticky;top:0;z-index:40;background:rgba(253,247,240,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 0}
+nav.cats .row{display:flex;gap:7px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px}
+nav.cats a:active{background:#f6e7d8;border-color:var(--orange)}
+
+section{padding:26px 0 2px;scroll-margin-top:58px}
+h2{font-size:23px;text-align:center;color:var(--teal2);font-weight:700}
+h2::after{content:"";display:block;width:42px;height:3px;background:var(--orange);margin:7px auto 0;border-radius:3px}
+.sec-sub{text-align:center;color:var(--muted);font-size:13px;margin:5px 0 16px}
+
+.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item .body{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:15.5px}
+.item .desc{color:var(--muted);font-size:12.5px;line-height:1.65}
+.price{font-size:15.5px;color:var(--orange2);white-space:nowrap;font-weight:700}
+.price small{font-size:11px;color:var(--muted);font-weight:400}
+.badge{display:inline-block;background:#fbe8d9;color:#a9541c;font-size:10.5px;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle;font-weight:500}
+
+.why{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:9px;align-items:flex-start}
+.why .ic{color:var(--orange);font-size:17px;line-height:1.6}
+.why .t{font-weight:700;font-size:14.5px}
+.why .d{color:var(--muted);font-size:12.5px}
+
+footer{margin-top:30px;background:var(--teal2);color:#cbe2e2;padding:26px 0 96px;text-align:center}
+footer .wl{font-size:17px;color:#fff;font-weight:700}
+footer .wl span{color:#ffd9a8}
+footer p{font-size:12.5px;margin-top:3px}
+.sample-note{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 10px}
+
+.bar{position:fixed;bottom:16px;inset-inline:16px;z-index:60;display:flex;gap:8px;max-width:640px;margin:0 auto}
+.bar a,.bar button{flex:1;border:none;text-decoration:none;text-align:center;font-family:inherit;font-weight:700;font-size:14px;padding:13px 10px;border-radius:999px;cursor:pointer}
+.bar .go{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(217,122,63,.35)}
+.bar .tel{background:#fff;color:var(--teal2);border:1px solid var(--line);flex:0 0 auto;padding:13px 18px}
+
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(32,48,47,.55);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .box{background:#fff;width:100%;max-width:680px;margin:0 auto;border-radius:20px 20px 0 0;padding:20px 18px 26px}
+.sheet h3{font-size:19px;color:var(--teal2);margin-bottom:6px}
+.sheet p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.sheet button{width:100%;background:var(--teal);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:14.5px;padding:13px;border-radius:12px;cursor:pointer}
+@media(min-width:681px){h1{font-size:38px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
+
+<header>
+  <img src="img/hero.jpg" alt="قعدة جولدن سبون راس البر" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="spoon">🥄</div>
+    <h1>Golden <span>Spoon</span></h1>
+    <div class="arb">جولدن سبون · ساندوتشات ووجبات</div>
+    <p class="tag">راس البر · دمياط</p>
+    <div class="chips"><span>⭐ 4.2 · 640 تقييم</span><span>🕐 لآخر اليوم</span><span>🛵 تيك أواي وتوصيل</span><span>📞 01140504010</span></div>
+    <span class="demo-note">صفحة تجريبية صممتها ويب لاب لـ جولدن سبون</span>
+  </div>
+</header>
+
+<div class="info-strip">
+  <span>📍 <b>راس البر، دمياط</b></span>
+  <span>🥪 <b>ساندوتشات ووجبات</b></span>
+  <span>💵 <b>من 200 لـ 400 ج.م</b></span>
+</div>
+
+<nav class="cats">
+  <div class="row">
+    <a href="#sand">الساندوتشات</a>
+    <a href="#meal">الوجبات</a>
+    <a href="#pizza">البيتزا</a>
+    <a href="#side">الإضافات</a>
+    <a href="#drink">المشروبات</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="sand">
+  <h2>الساندوتشات</h2>
+  <p class="sec-sub">بتتعمل لحظتها</p>
+  <div class="item"><div class="body"><div class="name">شاورما فراخ<span class="badge">الأكثر طلبًا</span></div><div class="desc">صوص ثوم وبطاطس ومخلل</div></div><div class="price">85 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">شاورما لحمة</div><div class="desc">طحينة وبصل وبقدونس</div></div><div class="price">95 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">فيليه فراخ</div><div class="desc">مقرمش، صوص على مزاجك</div></div><div class="price">90 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">سجق بلدي</div><div class="desc">بالفلفل والطماطم في عيش فينو</div></div><div class="price">75 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">حواوشي</div><div class="desc">لحمة مفرومة في عيش بلدي سخن</div></div><div class="price">70 <small>ج.م</small></div></div>
+</section>
+
+<section id="meal">
+  <h2>الوجبات</h2>
+  <p class="sec-sub">مع بطاطس وسلطة ومشروب</p>
+  <div class="item"><div class="body"><div class="name">وجبة شاورما فراخ</div><div class="desc">ساندوتش + بطاطس + كولا</div></div><div class="price">145 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">وجبة برجر دبل</div><div class="desc">دبل برجر + بطاطس + كولا</div></div><div class="price">185 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">وجبة زنجر</div><div class="desc">ساندوتش فراخ مقرمش + بطاطس + كولا</div></div><div class="price">165 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">وجبة مشكلة للاتنين</div><div class="desc">ساندوتشين + بطاطس كبيرة + مشروبين</div></div><div class="price">290 <small>ج.م</small></div></div>
+</section>
+
+<section id="pizza">
+  <h2>البيتزا</h2>
+  <p class="sec-sub">وسط ٣٠ سم</p>
+  <div class="item"><div class="body"><div class="name">مارجريتا</div><div class="desc">جبنة موتزاريلا وصوص طماطم</div></div><div class="price">150 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بيتزا فراخ باربكيو</div><div class="desc">فراخ وصوص باربكيو وفلفل</div></div><div class="price">210 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">بيتزا مشكل جبن</div><div class="desc">٣ أنواع جبنة</div></div><div class="price">195 <small>ج.م</small></div></div>
+</section>
+
+<section id="side">
+  <h2>الإضافات</h2>
+  <p class="sec-sub">تكمل الوجبة</p>
+  <div class="item"><div class="body"><div class="name">بطاطس</div><div class="desc">حجم وسط</div></div><div class="price">35 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">أصابع موتزاريلا</div><div class="desc">٦ قطع مع صوص</div></div><div class="price">60 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">سلطة كول سلو</div><div class="desc">علبة صغيرة</div></div><div class="price">25 <small>ج.م</small></div></div>
+</section>
+
+<section id="drink">
+  <h2>المشروبات</h2>
+  <p class="sec-sub">ساقع من التلاجة</p>
+  <div class="item"><div class="body"><div class="name">كولا / سفن</div><div class="desc">كانز</div></div><div class="price">18 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">مياه معدنية</div><div class="desc">٦٠٠ مل</div></div><div class="price">10 <small>ج.م</small></div></div>
+  <div class="item"><div class="body"><div class="name">عصير مانجو</div><div class="desc">كوباية كبيرة</div></div><div class="price">35 <small>ج.م</small></div></div>
+</section>
+
+<section>
+  <h2>ليه منيو على الموبايل؟</h2>
+  <div class="why"><div class="ic">🥄</div><div><div class="t">الطلب يوصلك مرتب</div><div class="d">الأصناف والكميات والإجمالي على واتساب، والزبون مش بيسأل بكام في التليفون.</div></div></div>
+  <div class="why"><div class="ic">🥄</div><div><div class="t">السعر يتعدل في ثانية</div><div class="d">سعر الفراخ بيتحرك؟ تعدّله من موبايلك، واللينك بيظهر الجديد فورًا.</div></div></div>
+  <div class="why"><div class="ic">🥄</div><div><div class="t">الزباين بتلاقيك على النت</div><div class="d">اللي بيدور على أكل في راس البر يلاقيك بالمنيو والأسعار والرقم.</div></div></div>
+</section>
+
+<p class="sample-note">الأسعار والأصناف هنا نموذج للعرض — تتظبط على منيو المحل الحقيقي</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wl">ويب <span>لاب</span></div>
+    <p>صفحة زي دي لمحلك؟ كلمنا على واتساب.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <button class="go" type="button" onclick="document.getElementById('sheet').classList.add('open')">اطلب من المنيو</button>
+  <a class="tel" href="tel:01140504010">اتصال</a>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="box">
+    <h3>نسخة تجريبية</h3>
+    <p>في الموقع النهائي الزبون بيختار ويبعت الطلب على واتساب المحل على طول. هنا الصفحة للعرض بس ومفيش طلب بيتبعت لحد.</p>
+    <button type="button" onclick="document.getElementById('sheet').classList.remove('open')">تمام</button>
+  </div>
+</div>
+
+<a href="https://wa.me/201008119151" target="_blank" rel="noopener" style="position:fixed;bottom:74px;inset-inline-start:14px;z-index:55;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(31,170,85,.3)">صفحة زي دي لمحلك؟</a>
+
+</body>
+</html>
