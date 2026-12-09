@@ -49,6 +49,8 @@ function drawToday(){var a=dayOrders(T.dkey()),s=sum(a),n=a.length,y=sum(dayOrde
  if(!n)h+='<div class="sec"><div class="emptyc"><b>لسه مفيش مبيعات النهاردة</b>أول فاتورة هتتسجل في الكاشير هتظهر هنا لوحدها، من غير ما تحدّث الصفحة.</div></div>';
  else h+='<div class="sec"><div class="bh"><h2>طرق الدفع</h2><span>النهاردة</span></div><div class="pbar">'+['cash','vodafone','visa'].map(function(k){return '<i style="width:'+(Math.max(0,pay[k])/Math.max(1,Math.max(0,pay.cash)+Math.max(0,pay.vodafone)+Math.max(0,pay.visa))*100)+'%;background:'+C[k]+'"></i>'}).join('')+'</div><div class="pleg">'+['cash','vodafone','visa'].map(function(k){return '<div><span><i style="background:'+C[k]+'"></i>'+T.pname(k)+'</span><b>'+fmt(pay[k])+'</b></div>'}).join('')+'</div></div>'+
  '<div class="sec"><div class="bh"><h2>الأكثر مبيعًا</h2><span>النهاردة</span></div>'+bs.map(function(b){var it=itemById(b.id);return '<div class="bs"><div class="th">'+(it&&it.img?'<img src="'+it.img+'" alt="">':esc((b.name||'').charAt(0)))+'</div><div><div class="n">'+esc(b.name)+'</div><div class="mb"><i style="width:'+(b.q/bm*100)+'%"></i></div></div><div class="q">'+b.q+'<small>'+fmt(b.r)+' ج.م</small></div></div>'}).join('')+'</div>';
+ var w7=[];for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var k=T.dkey(dd),oo=dayOrders(k);w7.push({day:k,sales:sum(oo),profit:profitOf(oo)})}
+ h+='<div class="sec"><div class="bh"><h2>آخر ٧ أيام</h2><span>مبيعات وأرباح</span></div>'+chartDays(w7)+'</div>';
  h+=monthHtml();$('#tab-today').innerHTML=h}
 function inRange(o){var t=T.dkey();if(day)return o.day===day;if(rng==='today')return o.day===t;if(rng==='yest')return o.day===yKey();if(rng==='7'){var d=new Date();d.setDate(d.getDate()-6);return o.day>=T.dkey(d)}return true}
 function histHtml(){var f=orders.filter(inRange);if(hq){var qq=hq.trim();f=f.filter(function(o){return String(o.order_no)===qq.replace('#','')||(o.lines||[]).some(function(l){return (l.name||'').indexOf(qq)>-1})})}
@@ -203,6 +205,23 @@ document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('[dat
 var repRange={from:T.dkey(),to:T.dkey()};
 function repMoney(n){return fmt(Math.round(Number(n)||0))}
 function repCard(rows){return '<div class="rpc2">'+rows.map(function(r){return '<div class="rpr"><span>'+esc(r[0])+'</span><b>'+repMoney(r[1])+(r[2]==='n'?'':' <small>ج.م</small>')+'</b></div>'}).join('')+'</div>'}
+
+function chartDays(rows,opt){
+ opt=opt||{};
+ var mx=0;rows.forEach(function(x){mx=Math.max(mx,Number(x.sales)||0)});if(!mx)mx=1;
+ var bars=rows.map(function(x){
+  var sh=Math.max(2,Math.round((Number(x.sales)||0)/mx*100)),ph=Math.max(0,Math.round((Number(x.profit)||0)/mx*100));
+  var lab=String(x.day||'');lab=lab.slice(8,10)+'/'+lab.slice(5,7);
+  return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%">'+
+   '<div style="display:flex;align-items:flex-end;gap:2px;width:100%;justify-content:center;height:100%">'+
+    '<i style="display:block;width:44%;max-width:14px;height:'+sh+'%;background:#3b2d28;border-radius:5px 5px 2px 2px"></i>'+
+    '<i style="display:block;width:44%;max-width:14px;height:'+ph+'%;background:#c9a86a;border-radius:5px 5px 2px 2px"></i>'+
+   '</div><span style="font-size:10px;color:#8a7a72;white-space:nowrap">'+esc(lab)+'</span></div>'}).join('');
+ return '<div style="display:flex;align-items:flex-end;gap:5px;height:130px;margin:12px 0 4px">'+bars+'</div>'+
+  '<div style="display:flex;gap:14px;font-size:11px;color:#7a6a62;margin:2px 0 0"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#3b2d28;margin-inline-end:4px"></i>المبيعات</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#c9a86a;margin-inline-end:4px"></i>الأرباح</span></div>'+
+  (opt.note?'<p class="sub" style="margin:6px 0 0">'+esc(opt.note)+'</p>':'');
+}
+
 function drawRep(){
  var t=$('#tab-rep');if(!t)return;
  if(t.dataset.built==='1'&&t.querySelector('#rp'))return;
@@ -238,6 +257,10 @@ function repRender(r){
  h+='<div class="rcard"><h3>حسب طريقة الدفع</h3>'+repCard([['نقدي',s.cash],['فودافون كاش',s.vodafone],['فيزا',s.visa]])+'</div>';
  h+='<div class="rcard"><h3>الربح</h3>'+repCard([['المبيعات',s.total],['تكلفة البضاعة',-p.cogs],['المصروفات',-p.expenses],['المرتجعات',-p.returns],['صافي الربح',p.net]])+'</div>';
  var bd=r.by_day||[];
+ if(bd.length){
+  var crows=bd.slice().sort(function(a,b){return String(a.day)<String(b.day)?-1:1}).map(function(d){return {day:d.day,sales:Number(d.total)||0,profit:profitOf(orders.filter(function(o){return o.day===d.day}))}});
+  h+='<div class="rcard"><h3>المبيعات والأرباح يوم بيوم</h3>'+chartDays(crows)+'</div>';
+ }
  if(bd.length){var dsum=0,dn=0;bd.forEach(function(d){dsum+=Number(d.total)||0;dn+=Number(d.count)||0});h+='<div class="rcard"><h3>يوم بيوم</h3><div class="rtab">'+bd.map(function(d){return '<div class="rtr"><span>'+T.dmy(d.day)+'</span><span>'+d.count+' فاتورة'+(Number(d.returns)?' · مرتجع '+repMoney(d.returns):'')+'</span><b>'+repMoney(d.total)+' ج.م</b></div>'}).join('')+'<div class="rtr tot"><span>الإجمالي</span><span>'+dn+' فاتورة</span><b>'+repMoney(dsum)+' ج.م</b></div></div></div>'}
  var tp=r.top||[];
  if(tp.length)h+='<div class="rcard"><h3>الأصناف الأكثر بيعًا</h3><div class="rtab">'+tp.map(function(x){return '<div class="rtr"><span>'+esc(x.name)+'</span><span>'+x.qty+' قطعة</span><b>'+repMoney(x.total)+' ج.م</b></div>'}).join('')+'</div></div>';
