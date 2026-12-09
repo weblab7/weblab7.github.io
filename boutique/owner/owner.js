@@ -78,12 +78,13 @@ function userModal(u){var m=T.modal('<h2>'+(u?'تعديل '+esc(u.username):'ك�
  m.querySelector('#nuc').onclick=m.close;
  m.querySelector('#nus').onclick=function(){var d={username:m.querySelector('#nu').value.trim(),password:m.querySelector('#npw').value};if(u){d.id=u.id;d.active=!!m.querySelector('#nuact').checked}
   var b=this;b.disabled=true;A.call('boutique_user_save',{d:d}).then(function(){m.close();T.toast(u?'اتعدل':'اتضاف الكاشير');drawAcct(true)},function(e){b.disabled=false;m.querySelector('#nue').textContent=e.code==='taken'?'الاسم ده مستخدم':T.errMsg(e)})}}
-function drawAcct(force){var t=$('#tab-acct');if(t.querySelector('#cf')&&!force)return;
+function drawAcct(force){var t=$('#tab-acct');if(t.querySelector('#cf')&&!force){drawAtt();return}
  t.innerHTML='<div class="sec ac" style="margin-top:0"><h3>بيانات الفاتورة</h3><p class="sub">اسم المحل <b>'+esc(T.shopName)+'</b> ثابت في إعدادات النشر ومش بيتغير من هنا.</p><label>تليفون المحل<input id="rph" dir="ltr" value="'+esc(settings.phone||'')+'" placeholder="01xxxxxxxxx"></label><label>العنوان<input id="rad" value="'+esc(settings.addr||'')+'" placeholder="الشارع · المدينة"></label><label>الرقم الضريبي (لو موجود)<input id="rtn" dir="ltr" value="'+esc(settings.tax_no||'')+'"></label><label>نسبة ضريبة القيمة المضافة ٪ (الأسعار شاملة الضريبة)<input id="rtr" type="number" min="0" max="99" step="0.5" value="'+(Number(settings.tax_rate)||0)+'"></label><label>سطر أسفل الفاتورة<input id="rft2" maxlength="120" value="'+esc(settings.footer||'')+'" placeholder="مثلًا: الاستبدال خلال ١٤ يوم بشرط الفاتورة"></label><button class="btn pri block" id="rsave">حفظ بيانات الفاتورة</button><div class="ok" id="rok"></div></div>'+
  '<div class="sec ac"><h3>لوجو المحل</h3><div class="lg"><div class="lgp" id="lgp">'+(settings.logo?'<img src="'+settings.logo+'" alt="">':'لوجو')+'<input type="file" id="lgf" accept="image/*"></div><div style="flex:1;font-size:13px;color:var(--mut);font-weight:700">لوجو المحل بيظهر على الفاتورة وفي الكاشير.</div></div><button class="btn pri block" id="ssave">حفظ</button><div class="ok" id="sok"></div></div>'+
  '<div class="sec ac"><h3>تغيير اسم المستخدم وكلمة السر</h3><form id="cf"><label>كلمة السر الحالية<input id="cp" type="password" autocomplete="current-password" required></label><label>اسم مستخدم جديد (اختياري)<input id="cu" autocapitalize="off"></label><label>كلمة سر جديدة (اختياري)<input id="np" type="password" autocomplete="new-password"></label><div class="err" id="ce"></div><button class="btn pri block">حفظ التغيير</button></form></div>'+
  '<div class="sec ac"><h3>كود الاسترجاع</h3><p class="sub">لو نسيت كلمة السر بتدخل بالكود. عمل كود جديد بيلغي القديم.</p><button class="btn sec block" id="newrc">عمل كود استرجاع جديد</button></div>'+
  '<div class="sec ac"><h3>المستخدمين</h3><p class="sub">أي حساب بيدخل يقدر يبيع ويفتح السجل والورديات والتقارير ولوحة الموبايل. اللي هنا بيتحكم في مين يدخل النظام.</p><div id="ulist"></div><button class="btn sec block" id="uadd" style="margin-top:10px">+ كاشير جديد</button></div>'+
+'<div class="sec ac"><h3>الموظفين والحضور</h3><p class="sub">سجّل حضور كل موظف من هنا. الانصراف بيقفل السجل ويحسب الساعات، والمجموع الشهري تحت.</p><div id="attBox"><p class="sub">بيحمّل…</p></div></div>'+
 '<div class="sec ac"><h3>تسليم المحل لعميل جديد</h3><p class="sub">بيمسح كل الأصناف اللي في المحل مرة واحدة عشان تبدأ بأصنافك. الفواتير والعملاء مش بيتأثروا.</p><button class="btn sec block" id="clritems" style="color:var(--bad)">مسح كل الأصناف</button></div>'+
  '<div class="sec ac"><h3>تجهيز نسخة لعميل</h3><p class="sub">بيمسح كل الأصناف والفواتير والعملاء والورديات والمصروفات وحسابات الكاشير، ويعمل حساب دخول جديد بكلمة سر مؤقتة لازم تتغير أول دخول. اللوجو وبيانات الفاتورة بيفضلوا زي ما هما.</p><button class="btn sec block" id="handover" style="color:var(--bad)">تجهيز نسخة للعميل</button></div>'+
  '<div class="sec ac"><button class="btn sec block" id="logout">تسجيل الخروج</button></div>';
@@ -105,7 +106,37 @@ function drawAcct(force){var t=$('#tab-acct');if(t.querySelector('#cf')&&!force)
    m.querySelector('#hcopy').onclick=function(){try{navigator.clipboard.writeText('admin / '+r.password);T.toast('اتنسخ')}catch(e){T.toast('انسخه من الشاشة')}};
    m.querySelector('#hok').onclick=function(){m.close();location.reload()}},function(e){T.toast(T.errMsg(e))})};
  $('#newrc').onclick=function(){A.call('boutique_new_recovery',{force:true}).then(function(c){A.recoveryModal(c)},function(e){T.toast(T.errMsg(e))})};
+ drawAtt();
  $('#logout').onclick=function(){var tok=A.get();A.clear();localStorage.removeItem(DK);orders=[];custs=[];items=[];ver='';T.rpc('boutique_logout',{t:tok}).catch(function(){});if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})});showLogin()}}
+
+function attMin(a,b){return Math.max(0,Math.round((new Date(b)-new Date(a))/60000))}
+function attDur(m){var h=Math.floor(m/60),r=m%60;if(!h&&!r)return '0 د';return (h?h+' س':'')+(h&&r?' ':'')+(r?r+' د':'')}
+function drawAtt(){
+ var box=$('#attBox');if(!box)return;
+ var ms=T.dkey().slice(0,8)+'01';
+ Promise.all([A.call('boutique_attendance_list',{p_from:ms}),A.call('boutique_users_list',{})]).then(function(r){
+  var rows=r[0]||[],us=(r[1]||[]).filter(function(u){return u.active!==false});
+  var open={};rows.forEach(function(x){if(!x.clock_out&&!open[x.username])open[x.username]=x});
+  var tdy=T.dkey(),trows=rows.filter(function(x){return T.dkey(new Date(x.clock_in))===tdy});
+  var mon={};rows.forEach(function(x){var k=x.username||'—';if(!mon[k])mon[k]={u:k,d:{},m:0,o:0};var z=mon[k];z.d[T.dkey(new Date(x.clock_in))]=1;if(x.clock_out)z.m+=attMin(x.clock_in,x.clock_out);else z.o++});
+  var monL=Object.keys(mon).map(function(k){return mon[k]}).sort(function(a,b){return b.m-a.m});
+  var h='';
+  h+='<div id="attStaff">'+(us.length?us.map(function(u){var o=open[u.username];
+    return '<div class="urow"><div><b>'+esc(u.username)+'</b><small>'+(o?'موجود من '+T.hm(o.clock_in):'مش موجود')+'</small></div><div class="uact">'+
+     (o?'<button class="mini" data-att-out="'+esc(o.id)+'">انصراف</button>':'<button class="mini" data-att-in="'+esc(u.username)+'">حضور</button>')+
+     '</div></div>'}).join(''):'<p class="sub">مفيش حساب كاشير. ضيف كاشير من فوق الأول عشان تسجل حضوره.</p>')+'</div>';
+  h+='<h3 style="font-size:13px;margin:16px 0 4px;color:var(--mut)">النهاردة</h3>'+
+    (trows.length?trows.map(function(x){return '<div class="urow"><div><b>'+esc(x.username||'—')+'</b><small>'+T.hm(x.clock_in)+(x.clock_out?' → '+T.hm(x.clock_out)+' · '+attDur(attMin(x.clock_in,x.clock_out)):' · لسه موجود')+'</small></div></div>'}).join(''):'<p class="sub">مفيش حضور مسجل النهاردة.</p>');
+  h+='<h3 style="font-size:13px;margin:16px 0 4px;color:var(--mut)">الشهر ده</h3>'+
+    (monL.length?monL.map(function(z){return '<div class="urow"><div><b>'+esc(z.u)+'</b><small>'+Object.keys(z.d).length+' يوم · '+attDur(z.m)+(z.o?' · لسه موجود':'')+'</small></div></div>'}).join(''):'<p class="sub">مفيش سجل الشهر ده.</p>');
+  box.innerHTML=h;
+ },function(e){box.innerHTML='<p class="sub">'+T.errMsg(e)+'</p>'});
+ box.onclick=function(e){var b=e.target.closest('[data-att-in],[data-att-out]');if(!b||b.disabled)return;
+  b.disabled=true;
+  if(b.dataset.attIn){A.call('boutique_attendance_clock',{kind:'in',uname:b.dataset.attIn}).then(function(){T.toast('اتسجل الحضور');drawAtt()},function(er){b.disabled=false;T.toast(T.errMsg(er))})}
+  else{A.call('boutique_attendance_close',{aid:b.dataset.attOut}).then(function(){T.toast('اتسجل الانصراف');drawAtt()},function(er){b.disabled=false;T.toast(T.errMsg(er))})}}
+}
+
 function custStats(){var m={};custs.forEach(function(c){m[c.phone]={phone:c.phone,name:c.name,n:0,spent:0,last:'',orders:[]}});
  orders.forEach(function(o){var p=o.customer_phone;if(!p)return;if(!m[p])m[p]={phone:p,name:o.customer_name||p,n:0,spent:0,last:'',orders:[]};var c=m[p];c.n++;c.spent+=Number(o.total);c.orders.push(o);if(!c.last||o.created_at>c.last)c.last=o.created_at});
  return Object.keys(m).map(function(k){return m[k]})}
