@@ -4,8 +4,8 @@
   "description": "اطلب أي حاجة، وطيار يوصلهالك في كفر سليمان.",
   "lang": "ar",
   "dir": "rtl",
-  "id": "/wasl/",
-  "start_url": "./index.html",
+  "id": "/wasl/beta/app.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [
