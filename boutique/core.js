@@ -119,9 +119,14 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variant
   window.XLSXRead(file).then(function(rows){
    if(!rows||rows.length<2){done('الملف فاضي أو ناقص');return}
    var hdr=(rows[0]||[]).map(function(x){return String(x==null?'':x).trim()});
-   function ix(names){for(var i=0;i<hdr.length;i++){for(var j=0;j<names.length;j++){if(hdr[i]&&hdr[i].indexOf(names[j])>-1)return i}}return -1}
-   var C={name:ix(['اسم الصنف','الاسم','الصنف']),cat:ix(['القسم']),price:ix(['السعر','سعر البيع']),cost:ix(['التكلفة']),bc:ix(['الباركود']),lk:ix(['تنبيه']),sz:ix(['المقاس']),cl:ix(['اللون']),st:ix(['المخزون']),vp:ix(['سعر المقاس','سعر السطر'])};
-   if(C.name<0){done('مفيش عمود «اسم الصنف» في الملف');return}
+   function nrm(x){return String(x==null?'':x).replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+   var KN={'اسم الصنف':'name','القسم':'cat','السعر':'price','التكلفة':'cost','الباركود':'bc','تنبيه المخزون':'lk','المقاس':'sz','اللون':'cl','المخزون':'st','سعر المقاس':'vp'};
+   var C={name:-1,cat:-1,price:-1,cost:-1,bc:-1,lk:-1,sz:-1,cl:-1,st:-1,vp:-1},unknown=[];
+   hdr.forEach(function(h,i){var k=KN[nrm(h)];if(k){if(C[k]<0)C[k]=i}else if(nrm(h))unknown.push(String(h).trim())});
+   if(C.name<0){done('مفيش عمود «اسم الصنف». العناوين لازم تكون زي ملف التصدير بالظبط');return}
+   var bad=unknown.filter(function(h){return /مخزون|كمي|سعر|تكلف/.test(nrm(h))});
+   if(bad.length){done('عمود مش معروف: '+bad.join('، ')+' · استخدم ملف التصدير أو صحّح العنوان');return}
+   var hasStock=C.st>=0,hasLk=C.lk>=0;
    var order=[],byName={};
    for(var r=1;r<rows.length;r++){
     var row=rows[r]||[],nm=String(row[C.name]==null?'':row[C.name]).trim();if(!nm)continue;
@@ -134,13 +139,17 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variant
    order.forEach(function(g){
     chain=chain.then(function(){
      var f=g.rows[0],price=parseFloat(cell(f,'price')),cost=parseFloat(cell(f,'cost')),lk=parseInt(cell(f,'lk')),bc=cell(f,'bc');
-     if(!(price>=0))price=0;if(!(cost>=0))cost=0;if(!(lk>=0))lk=3;
+     var ex0=(bc?items.filter(function(i){return (i.barcode||'')===bc})[0]:null)||items.filter(function(i){return i.name===g.name})[0];
+     if(!(price>=0))price=ex0?Number(ex0.price)||0:0;
+     if(!(cost>=0))cost=ex0?Number(ex0.cost)||0:0;
+     if(!(lk>=0))lk=ex0&&ex0.low_stock!=null?Number(ex0.low_stock)||3:3;
      var cat=cell(f,'cat')||'عام';
      var ex=(bc?items.filter(function(i){return (i.barcode||'')===bc})[0]:null)||items.filter(function(i){return i.name===g.name})[0];
      var rowsV=g.rows.map(function(row){
       var sz=cell(row,'sz'),cl=cell(row,'cl'),st=parseInt(cell(row,'st')),vp=cell(row,'vp'),pp=vp===''?'':parseFloat(vp);
-      if(!(st>=0))st=0;
       var cur=ex?variants.filter(function(x){return x.item_id===ex.id&&(x.size||'')===sz&&(x.color||'')===cl})[0]:null;
+      if(!hasStock)st=cur?Number(cur.stock)||0:0;
+      if(!(st>=0))st=cur?Number(cur.stock)||0:0;
       return {id:cur?cur.id:'',size:sz,color:cl,stock:st,price:(pp===''||isNaN(pp))?'':Math.max(0,pp)};
      });
      var sizes=[];rowsV.forEach(function(r){if(r.size&&sizes.indexOf(r.size)<0)sizes.push(r.size)});
