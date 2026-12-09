@@ -222,5 +222,114 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variant
    rpc('boutique_category_save',{p_id:'',p_name:v}).then(function(){toast('اتضاف القسم');$('#cnw',m).value='';load().then(drawList)},function(e){toast(errMsg(e))})};
   drawList()}
  load();return {reload:load,add:function(){edit(null)}}}};
-g.TC={ddmy:ddmy,dparse:dparse,c39:c39,paySplit:paySplit,payRefund:payRefund,normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL,shopName:String((g.BOUTIQUE_CONFIG&&g.BOUTIQUE_CONFIG.name)||'')};
+/* ===== تنزيل الملفات: Excel حقيقي و PDF ===== */
+var CRCT=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+ var enc=new TextEncoder(),parts=[],central=[],off=0;
+ files.forEach(function(f){
+  var name=enc.encode(f.name),data=f.data,crc=crc32(data),n=data.length;
+  var lh=new Uint8Array(30+name.length),dv=new DataView(lh.buffer);
+  dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0,true);dv.setUint16(8,0,true);
+  dv.setUint16(10,0,true);dv.setUint16(12,0x21,true);
+  dv.setUint32(14,crc,true);dv.setUint32(18,n,true);dv.setUint32(22,n,true);dv.setUint16(26,name.length,true);dv.setUint16(28,0,true);
+  lh.set(name,30);parts.push(lh,data);
+  var ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);
+  cv.setUint16(12,0,true);cv.setUint16(14,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,n,true);cv.setUint32(24,n,true);
+  cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,off,true);
+  ch.set(name,46);central.push(ch);off+=lh.length+n;
+ });
+ var cdStart=off,cdSize=0;central.forEach(function(c){cdSize+=c.length});
+ var eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cdSize,true);ev.setUint32(16,cdStart,true);
+ var all=parts.concat(central,[eocd]),total=all.reduce(function(a,b){return a+b.length},0),out=new Uint8Array(total),p=0;
+ all.forEach(function(b){out.set(b,p);p+=b.length});return out}
+function xmlEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function colName(n){var s='';n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function xlsx(sheets){
+ var enc=new TextEncoder(),files=[];
+ var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+ files.push({name:'[Content_Types].xml',data:enc.encode(ct)});
+ files.push({name:'_rels/.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')});
+ files.push({name:'xl/workbook.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map(function(s,i){return '<sheet name="'+xmlEsc(String(s.name).slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join('')+'</sheets></workbook>')});
+ files.push({name:'xl/_rels/workbook.xml.rels',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map(function(s,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'}).join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')});
+ files.push({name:'xl/styles.xml',data:enc.encode(STY)});
+ sheets.forEach(function(s,i){
+  var rows=(s.rows||[]).map(function(r,ri){
+   return '<row r="'+(ri+1)+'">'+r.map(function(c,ci){var ref=colName(ci)+(ri+1),st=(ri===0&&s.head)?' s="1"':'';
+    if(typeof c==='number'&&isFinite(c))return '<c r="'+ref+'"'+st+'><v>'+c+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"'+st+'><is><t xml:space="preserve">'+xmlEsc(c)+'</t></is></c>'}).join('')+'</row>'}).join('');
+  files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows+'</sheetData></worksheet>')});
+ });
+ return new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+function pdfFromPages(pages){
+ var enc=new TextEncoder(),parts=[],offsets=[],len=0;
+ function add(x){var b=(x instanceof Uint8Array)?x:enc.encode(x);parts.push(b);len+=b.length}
+ add('%PDF-1.4\n');
+ var n=pages.length,kids=[],total=2+n*3+1;
+ for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+ offsets[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+ offsets[2]=len;add('2 0 obj\n<</Type/Pages/Count '+n+'/Kids['+kids.join(' ')+']>>\nendobj\n');
+ for(var j=0;j<n;j++){
+  var pg=3+j*3,im=pg+1,ct=pg+2,p=pages[j];
+  offsets[pg]=len;add(pg+' 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+p.wpt+' '+p.hpt+']/Resources<</XObject<</Im0 '+im+' 0 R>>>>/Contents '+ct+' 0 R>>\nendobj\n');
+  offsets[im]=len;add(im+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.data.length+'>>\nstream\n');
+  add(p.data);add('\nendstream\nendobj\n');
+  var cs='q '+p.wpt+' 0 0 '+p.hpt+' 0 0 cm /Im0 Do Q\n';
+  offsets[ct]=len;add(ct+' 0 obj\n<</Length '+cs.length+'>>\nstream\n'+cs+'endstream\nendobj\n');
+ }
+ var xref=len,x='xref\n0 '+total+'\n0000000000 65535 f \n';
+ for(var k=1;k<total;k++)x+=('0000000000'+offsets[k]).slice(-10)+' 00000 n \n';
+ add(x);add('trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function reportPdf(opt){
+ var W=1240,H=1754,M=90,LH=56;
+ var lines=[];
+ (opt.sections||[]).forEach(function(s){
+  lines.push({t:'head',text:s.title});
+  (s.rows||[]).forEach(function(r){lines.push({t:'row',a:String(r[0]),b:String(r[1])})});
+  lines.push({t:'space'});
+ });
+ var per=Math.max(6,Math.floor((H-M*2-260)/LH)),pages=[];
+ for(var i=0;i<lines.length;i+=per)pages.push(lines.slice(i,i+per));
+ var jobs=pages.map(function(pg,pi){
+  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
+  var y=M+40;
+  x.fillStyle='#241b19';x.font='700 46px Cairo, system-ui, sans-serif';x.fillText(opt.shop||'',W-M,y);y+=64;
+  x.font='700 34px Cairo, system-ui, sans-serif';x.fillStyle='#1f1a18';x.fillText(opt.title||'',W-M,y);y+=44;
+  if(opt.sub){x.fillStyle='#7d7068';x.font='400 26px Cairo, system-ui, sans-serif';x.fillText(opt.sub,W-M,y);y+=40}
+  y+=16;
+  pg.forEach(function(l){
+   if(l.t==='space'){y+=LH*0.6;return}
+   if(l.t==='head'){x.fillStyle='#9a6f38';x.font='700 30px Cairo, system-ui, sans-serif';x.textAlign='right';x.fillText(l.text,W-M,y);
+    x.strokeStyle='#eadfd5';x.lineWidth=2;x.beginPath();x.moveTo(M,y+16);x.lineTo(W-M,y+16);x.stroke();y+=LH;return}
+   x.fillStyle='#1f1a18';x.font='400 28px Cairo, system-ui, sans-serif';x.textAlign='right';x.fillText(l.a,W-M,y);
+   x.font='700 28px Cairo, system-ui, sans-serif';x.textAlign='left';x.fillText(l.b,M,y);x.textAlign='right';y+=LH;
+  });
+  x.fillStyle='#a99a90';x.font='400 22px Cairo, system-ui, sans-serif';x.textAlign='center';x.direction='ltr';x.fillText((pi+1)+' / '+pages.length,W/2,H-50);x.direction='rtl';
+  return c;
+ });
+ return Promise.all(jobs.map(function(c){return new Promise(function(res){c.toBlob(res,'image/jpeg',0.92)})})).then(function(bls){
+  return Promise.all(bls.map(function(b){return b.arrayBuffer()}));
+ }).then(function(bufs){
+  var pg2=bufs.map(function(ab){return {data:new Uint8Array(ab),w:W,h:H,wpt:595.28,hpt:841.89}});
+  saveBlob(pdfFromPages(pg2),opt.file||'report.pdf');
+ });
+}
+
+/* ===== الوضع الليلي ===== */
+function themeNow(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'}
+function applyTheme(v){try{localStorage.setItem('trend.theme',v)}catch(e){}
+ if(v==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');
+ var b=document.querySelectorAll('[data-thm]');for(var i=0;i<b.length;i++)b[i].textContent=(v==='dark'?'الوضع النهاري':'الوضع الليلي')}
+function toggleTheme(){applyTheme(themeNow()==='dark'?'light':'dark')}
+
+g.TC={ddmy:ddmy,theme:themeNow,setTheme:applyTheme,toggleTheme:toggleTheme,xlsx:xlsx,saveBlob:saveBlob,reportPdf:reportPdf,dparse:dparse,c39:c39,paySplit:paySplit,payRefund:payRefund,normPhone:normPhone,$:$,esc:esc,fmt:fmt,z2:z2,dkey:dkey,hm:hm,dmy:dmy,pname:pname,uid:uid,catColor:catColor,rpc:rpc,errMsg:errMsg,modal:modal,toast:toast,Auth:Auth,ItemsUI:ItemsUI,pickImage:pickImage,SB_URL:SB_URL,shopName:String((g.BOUTIQUE_CONFIG&&g.BOUTIQUE_CONFIG.name)||'')};
 })(window);
