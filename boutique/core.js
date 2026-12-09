@@ -79,12 +79,85 @@ function pickImage(file,max,cb){var r=new FileReader();r.onload=function(){var i
 var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variants=[],self=this;
  function load(){return rpc('boutique_get_items',{}).then(function(a){items=a||[];return Auth.call('boutique_get_costs',{}).then(function(c){items.forEach(function(i){i.cost=Number((c||{})[i.id])||0})},function(){}).then(function(){return Promise.all([rpc('boutique_categories_list',{}).catch(function(){return []}),rpc('boutique_variants_list',{}).catch(function(){return []})]).then(function(rr){cats=rr[0]||[];variants=rr[1]||[]})}).then(function(){draw();opts.onChange&&opts.onChange(items)})},function(){if(!items.length)box.innerHTML='<div class="empty-note">مفيش اتصال دلوقتي</div>'})}
  function draw(){
-  var head='<div class="ih"><div><b>'+items.length+'</b> صنف</div><div class="row2" style="gap:8px"><button class="btn sec" id="catsBtn">الأقسام ('+cats.length+')</button><button class="btn pri" id="addI">+ صنف جديد</button></div></div>';
-  if(!items.length){box.innerHTML='<div class="welcome"><div class="wi"><svg viewBox="0 0 64 64"><path d="M32 14a6 6 0 116 6c0 3-6 4-6 9v2M8 46l24-17 24 17a3 3 0 01-2 6H10a3 3 0 01-2-6z"/></svg></div><h3>جاهز لأول صنف</h3><p>ضيف الأصناف بصورها وأسعارها، وتظهر في الكاشير وعلى موبايلك على طول.</p><button class="btn pri big" id="addI">ضيف أول صنف</button></div>'}
+  var head='<div class="ih"><div><b>'+items.length+'</b> صنف</div><div class="row2" style="gap:8px"><button class="btn sec" id="xlsOut">تصدير Excel</button><button class="btn sec" id="xlsIn">استيراد Excel</button><button class="btn sec" id="catsBtn">الأقسام ('+cats.length+')</button><button class="btn pri" id="addI">+ صنف جديد</button><input type="file" id="xlsFile" accept=".xlsx" hidden></div></div>';
+  if(!items.length){box.innerHTML='<div class="welcome"><div class="wi"><svg viewBox="0 0 64 64"><path d="M32 14a6 6 0 116 6c0 3-6 4-6 9v2M8 46l24-17 24 17a3 3 0 01-2 6H10a3 3 0 01-2-6z"/></svg></div><h3>جاهز لأول صنف</h3><p>ضيف الأصناف بصورها وأسعارها، وتظهر في الكاشير وعلى موبايلك على طول.</p><button class="btn pri big" id="addI">ضيف أول صنف</button><button class="btn sec block" id="xlsIn" style="margin-top:10px">استيراد أصناف من Excel</button><input type="file" id="xlsFile" accept=".xlsx" hidden></div>'}
   else box.innerHTML=head+'<div class="ilist">'+items.map(function(it){return '<div class="irow" data-i="'+esc(it.id)+'"><div class="ith">'+(it.img?'<img src="'+it.img+'" alt="">':'<span>'+esc((it.name||'').charAt(0))+'</span>')+'</div><div class="iin"><b>'+esc(it.name)+'</b><span><i class="dot" style="background:'+catColor(it.cat)+'"></i>'+esc(it.cat)+((it.sizes||[]).length?' · '+esc(it.sizes.join(' ')):'')+stockTxt(it)+'</span></div><div class="ipr">'+fmt(it.price)+'<small>ج.م</small></div><div class="iac"><button class="mini" data-e="'+esc(it.id)+'">تعديل</button><button class="mini dng" data-d="'+esc(it.id)+'">حذف</button></div></div>'}).join('')+'</div>';
   var a=$('#addI',box);if(a)a.onclick=function(){edit(null)};var cb=$('#catsBtn',box);if(cb)cb.onclick=function(){catsModal()};
+  var xo=$('#xlsOut',box);if(xo)xo.onclick=expXls;var xi=$('#xlsIn',box),xf=$('#xlsFile',box);
+  if(xi)xi.onclick=function(){if(xf)xf.click()};
+  if(xf)xf.onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;if(!window.XLSXRead){toast('القراءة مش متاحة هنا');return}impXls(f)};
   box.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){edit(items.filter(function(i){return i.id===b.dataset.e})[0])}});
   box.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){del(items.filter(function(i){return i.id===b.dataset.d})[0])}})}
+ function xlRows(){
+  var head=['اسم الصنف','القسم','السعر','التكلفة','الباركود','تنبيه المخزون','المقاس','اللون','المخزون','سعر المقاس'];
+  var rows=[head];
+  items.forEach(function(it){
+   var vs=varsOf(it.id),lk=Number(it.low_stock!=null?it.low_stock:3);
+   if(!vs.length){rows.push([it.name,it.cat||'',Number(it.price)||0,Number(it.cost)||0,it.barcode||'',lk,'','','','']);return}
+   vs.forEach(function(v){rows.push([it.name,it.cat||'',Number(it.price)||0,Number(it.cost)||0,it.barcode||'',lk,v.size||'',v.color||'',Number(v.stock)||0,(v.price==null||v.price==='')?'':Number(v.price)])});
+  });
+  return rows;
+ }
+ function expXls(){
+  if(!items.length){toast('مفيش أصناف تتصدّر');return}
+  if(!window.XLSXBuild){toast('التصدير مش متاح هنا');return}
+  try{
+   var blob=XLSXBuild(xlRows(),'الأصناف');
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='أصناف-'+dkey()+'.xlsx';
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a)},2000);
+   toast('اتنزّل ملف الأصناف ('+items.length+' صنف)');
+  }catch(e){toast('التصدير فشل')}
+ }
+ function impXls(file){
+  var b=box.querySelector('#xlsIn');if(b){b.disabled=true;b.textContent='بيقرأ…'}
+  function done(msg){if(b){b.disabled=false;b.textContent='استيراد Excel'}toast(msg)}
+  window.XLSXRead(file).then(function(rows){
+   if(!rows||rows.length<2){done('الملف فاضي أو ناقص');return}
+   var hdr=(rows[0]||[]).map(function(x){return String(x==null?'':x).trim()});
+   function ix(names){for(var i=0;i<hdr.length;i++){for(var j=0;j<names.length;j++){if(hdr[i]&&hdr[i].indexOf(names[j])>-1)return i}}return -1}
+   var C={name:ix(['اسم الصنف','الاسم','الصنف']),cat:ix(['القسم']),price:ix(['السعر','سعر البيع']),cost:ix(['التكلفة']),bc:ix(['الباركود']),lk:ix(['تنبيه']),sz:ix(['المقاس']),cl:ix(['اللون']),st:ix(['المخزون']),vp:ix(['سعر المقاس','سعر السطر'])};
+   if(C.name<0){done('مفيش عمود «اسم الصنف» في الملف');return}
+   var order=[],byName={};
+   for(var r=1;r<rows.length;r++){
+    var row=rows[r]||[],nm=String(row[C.name]==null?'':row[C.name]).trim();if(!nm)continue;
+    if(!byName[nm]){byName[nm]={name:nm,rows:[]};order.push(byName[nm])}
+    byName[nm].rows.push(row);
+   }
+   if(!order.length){done('مفيش أصناف في الملف');return}
+   var saved=0,failed=0,chain=Promise.resolve();
+   function cell(row,k){return (C[k]>=0&&row[C[k]]!=null)?String(row[C[k]]).trim():''}
+   order.forEach(function(g){
+    chain=chain.then(function(){
+     var f=g.rows[0],price=parseFloat(cell(f,'price')),cost=parseFloat(cell(f,'cost')),lk=parseInt(cell(f,'lk')),bc=cell(f,'bc');
+     if(!(price>=0))price=0;if(!(cost>=0))cost=0;if(!(lk>=0))lk=3;
+     var cat=cell(f,'cat')||'عام';
+     var ex=(bc?items.filter(function(i){return (i.barcode||'')===bc})[0]:null)||items.filter(function(i){return i.name===g.name})[0];
+     var rowsV=g.rows.map(function(row){
+      var sz=cell(row,'sz'),cl=cell(row,'cl'),st=parseInt(cell(row,'st')),vp=cell(row,'vp'),pp=vp===''?'':parseFloat(vp);
+      if(!(st>=0))st=0;
+      var cur=ex?variants.filter(function(x){return x.item_id===ex.id&&(x.size||'')===sz&&(x.color||'')===cl})[0]:null;
+      return {id:cur?cur.id:'',size:sz,color:cl,stock:st,price:(pp===''||isNaN(pp))?'':Math.max(0,pp)};
+     });
+     var sizes=[];rowsV.forEach(function(r){if(r.size&&sizes.indexOf(r.size)<0)sizes.push(r.size)});
+     var iid=ex?ex.id:uid();
+     var payload={id:iid,name:g.name,price:price,cost:cost,cat:cat,sizes:sizes,img:ex?(ex.img||''):'',barcode:bc,low_stock:lk,
+      variants:rowsV.map(function(r){return {id:r.id,size:r.size,color:r.color,stock:r.stock,price:r.price}})};
+     return rpc('boutique_category_save',{p_id:'',p_name:cat}).catch(function(){}).then(function(){
+      return Auth.call('boutique_item_save2',{it:payload});
+     }).then(function(){
+      return rpc('boutique_variants_list',{}).catch(function(){return []}).then(function(all){
+       var jobs=[];
+       rowsV.forEach(function(r){if(!r.id)return;var cur=(all||[]).filter(function(v){return v.id===r.id})[0];if(!cur)return;var d=(Number(r.stock)||0)-(Number(cur.stock)||0);
+        if(d!==0)jobs.push(Auth.call('boutique_stock_move',{p:{variant_id:r.id,delta:d,reason:'استيراد',device:'owner'}}).catch(function(){}))});
+       return Promise.all(jobs);
+      }).catch(function(){});
+     }).then(function(){saved++},function(){failed++});
+    });
+   });
+   chain.then(function(){load();done(failed?('اتحفظ '+saved+' وفشل '+failed+' صنف'):('اتحفظ '+saved+' صنف من الملف'))});
+  },function(e){done('الملف مش مقروء، جرّب ملف Excel تاني')});
+ }
  function del(it){var m=modal('<h2>حذف الصنف</h2><p class="sub">هيتشال «'+esc(it.name)+'» من الكاشير. الفواتير القديمة مش هتتأثر.</p><div class="row2"><button class="btn sec" id="dn">رجوع</button><button class="btn dng" id="dy">احذف</button></div>','narrow');
   $('#dn',m).onclick=m.close;$('#dy',m).onclick=function(){Auth.call('boutique_delete_item',{iid:it.id}).then(function(){m.close();load();toast('اتحذف الصنف')},function(e){m.close();fail(e)})}}
  function fail(e){if(e.code==='unauthorized'){toast(errMsg(e));opts.onAuthLost&&opts.onAuthLost()}else toast(errMsg(e))}
