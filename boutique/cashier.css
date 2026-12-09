@@ -150,3 +150,10 @@ body{overflow:hidden}
 .phg h2{font-size:16px;font-weight:900;margin-bottom:6px;color:var(--ink)}
 .phg p{font-size:13px;color:var(--mut);line-height:1.7;margin-bottom:14px}
 .phg .btn{margin-top:8px}
+/* موبايل: شريط الأزرار العلوي يلتف بدل ما يسحب الصفحة عرضيًا */
+@media(max-width:600px){
+ .tr{flex-wrap:wrap;width:100%;margin-inline-start:0;justify-content:flex-start;gap:6px;row-gap:6px}
+ .tr>*{flex:0 0 auto}
+ .tr .mg{flex:0 0 auto}
+ .pg{padding:10px}
+}
