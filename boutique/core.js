@@ -120,7 +120,7 @@ var ItemsUI={mount:function(box,opts){opts=opts||{};var items=[],cats=[],variant
    if(!rows||rows.length<2){done('الملف فاضي أو ناقص');return}
    var hdr=(rows[0]||[]).map(function(x){return String(x==null?'':x).trim()});
    function nrm(x){return String(x==null?'':x).replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
-   var KN={'اسم الصنف':'name','القسم':'cat','السعر':'price','التكلفة':'cost','الباركود':'bc','تنبيه المخزون':'lk','المقاس':'sz','اللون':'cl','المخزون':'st','سعر المقاس':'vp'};
+   var KN={};[['اسم الصنف','name'],['القسم','cat'],['السعر','price'],['التكلفة','cost'],['الباركود','bc'],['تنبيه المخزون','lk'],['المقاس','sz'],['اللون','cl'],['المخزون','st'],['سعر المقاس','vp']].forEach(function(p){KN[nrm(p[0])]=p[1]});
    var C={name:-1,cat:-1,price:-1,cost:-1,bc:-1,lk:-1,sz:-1,cl:-1,st:-1,vp:-1},unknown=[];
    hdr.forEach(function(h,i){var k=KN[nrm(h)];if(k){if(C[k]<0)C[k]=i}else if(nrm(h))unknown.push(String(h).trim())});
    if(C.name<0){done('مفيش عمود «اسم الصنف». العناوين لازم تكون زي ملف التصدير بالظبط');return}
