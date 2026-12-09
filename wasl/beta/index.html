@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d6b57"><title>چو وصل</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="چو وصل">
+<style>html,body{margin:0;height:100%;background:#f7f4ee;color:#1d6b57;font-family:system-ui,sans-serif}.l{display:flex;height:100%;align-items:center;justify-content:center}</style>
+</head><body><div class="l">بيحمّل…</div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+fetch("../choo-wasl.html").then(function(r){return r.text()}).then(function(t){
+t=t.replace(/BACKEND:\s*\{[^}]*\}/,"BACKEND: { url: \"https://cfrccxlsklblsailktzc.supabase.co\", key: \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU\" }");
+document.open();document.write(t);document.close();
+}).catch(function(){document.body.innerHTML='<div class="l">مش قادر يفتح التطبيق</div>';});
+</script></body></html>
