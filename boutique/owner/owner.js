@@ -1,7 +1,7 @@
 (function(){'use strict';
 var T=TC,$=function(s){return document.querySelector(s)},esc=T.esc,fmt=T.fmt,A=T.Auth;
 var EMB=/[?&]embed=1/.test(location.search);
-if(EMB){A.store=sessionStorage;document.body.classList.add('emb')}else{A.store=localStorage;A.key='trend.otok'}
+if(EMB){A.store=localStorage;A.key='trend.tok';document.body.classList.add('emb')}else{A.store=localStorage;A.key='trend.otok'}
 var DK='trend.dash.v2',exs=[];
 var perms={profit:true,cancel:true,del:true,price:true},costs=rd('trend.costs.v1',{}),orders=[],refunds=[],shifts=[],exps=[],custs=[],items=[],ver='',settings={name:T.shopName,logo:''},cq='',csort='recent',poll=null,itemsH=null,rng='today',day='',hq='',okNet=true;
 function rd(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
