@@ -99,11 +99,14 @@ function holdsSheet(){Store.holds().then(function(list){
  m.querySelector('#hx').onclick=m.close},function(){T.toast('محتاج اتصال')})}
 
 function checkout(py,amt){if(!cnt()||!Store.shift())return;var t=totals();amt=amt||{};
- var o=Store.placeOrder(Object.keys(cart).map(function(k){return cart[k]}),{discount:t.d,payment:py,customer:cust,
+ var lines=Object.keys(cart).map(function(k){return cart[k]});
+ var opts={discount:t.d,payment:py,customer:cust,
    cash_amount:amt.cash==null?null:amt.cash,visa_amount:amt.visa==null?null:amt.visa,change_amount:amt.change==null?null:amt.change,
-   points_used:(usePts?t.pt:0),points_earned:cust?Math.floor(t.t/100):0});
- lastOrder=o;cust=null;pts=0;usePts=false;cart={};dMode='pct';dVal=0;render();lock();
- $('rcbody').innerHTML=receipt(o);$('mRc').classList.add('on')}
+   points_used:(usePts?t.pt:0),points_earned:cust?Math.floor(t.t/100):0};
+ Store.reserveNo().then(function(no){
+  var o=Store.placeOrder(lines,opts,no);
+  lastOrder=o;cust=null;pts=0;usePts=false;cart={};dMode='pct';dVal=0;render();lock();
+  $('rcbody').innerHTML=receipt(o);$('mRc').classList.add('on')})}
 
 function paySheet(kind){if(!cnt()||!Store.shift())return;var t=totals(),s=Store.settings(),credit=!!s.allow_credit,paid=kind==='cash'?t.t:(kind==='split'?0:t.t);
  var m=T.modal('<h2>الدفع</h2><p class="sub">الإجمالي <b style="font-size:19px;color:var(--ink)">'+fmt(t.t)+'</b> ج.م</p>'+
@@ -202,7 +205,7 @@ function signIn(done){if(T.Auth.get()){done&&done();return}
  var g=document.createElement('div');g.id='userbox';g.className='lock on';g.innerHTML='<div><h3>تسجيل الدخول</h3><p>سجّل دخولك عشان تبدأ الشغل.</p><label class="ocl">اسم المستخدم<input id="uu" autocapitalize="off" autocomplete="username"></label><label class="ocl">كلمة السر<input id="up" type="password" autocomplete="current-password"></label><div class="err" id="ue"></div><button class="btn pri big" id="ulogin">دخول</button></div>';document.body.appendChild(g);
  function go(){var u=g.querySelector('#uu').value.trim(),p=g.querySelector('#up').value,er=g.querySelector('#ue');if(!u||!p){er.textContent='اكتب الاسم وكلمة السر';return}
   er.textContent='';var b=g.querySelector('#ulogin');b.disabled=true;b.textContent='ثانية واحدة…';
-  T.rpc('boutique_login',{u:u,p:p}).then(function(tok){try{localStorage.setItem('trend.uname.v1',u)}catch(e){}T.Auth.afterLogin(tok,function(){saveSharedToken(tok);g.remove();lock();render();done&&done()})},function(e){b.disabled=false;b.textContent='دخول';er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
+  T.rpc('boutique_login',{u:u,p:p}).then(function(tok){try{localStorage.setItem('trend.uname.v1',u)}catch(e){}try{Store.setUser({username:u})}catch(e){}T.Auth.afterLogin(tok,function(){saveSharedToken(tok);g.remove();lock();render();done&&done()})},function(e){b.disabled=false;b.textContent='دخول';er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
  g.querySelector('#ulogin').onclick=go;g.querySelector('#up').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}}}
 
 function tick(){$('clk').textContent=T.hm(new Date().toISOString())}setInterval(tick,15000);tick();
@@ -216,7 +219,7 @@ $('instBtn').onclick=function(){if(!dip)return;dip.prompt();dip.userChoice.final
 window.addEventListener('appinstalled',function(){$('instBtn').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 var wb=document.createElement('button');wb.className='mg';wb.id='whoBtn';wb.title='تسجيل خروج';wb.textContent='خروج';var tr=document.querySelector('.tr');if(tr)tr.insertBefore(wb,tr.firstChild);
-wb.onclick=function(){if(!confirm('تسجيل خروج من الكاشير؟'))return;T.Auth.clear();try{localStorage.removeItem('trend.otok')}catch(e){};location.reload()};
+wb.onclick=function(){if(!confirm('تسجيل خروج من الكاشير؟'))return;T.Auth.clear();try{Store.setUser(null);localStorage.removeItem('trend.uname.v1')}catch(e){};try{localStorage.removeItem('trend.otok')}catch(e){};location.reload()};
 /* تسجيل الحضور من شاشة الكاشير */
 function uname(){try{return localStorage.getItem('trend.uname.v1')||''}catch(e){return ''}}
 function setUname(v){try{localStorage.setItem('trend.uname.v1',v)}catch(e){}}
