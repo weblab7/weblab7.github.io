@@ -18,7 +18,7 @@ var Store={net:'unknown',pending:0,syncing:false,_subs:[],_cat:[],
  holdDelete:function(hid){return authed('boutique_hold_delete',{hid:hid})},
  cancelOrder:function(oid,reason){return authed('boutique_cancel_order',{oid:oid,reason:reason||''})},
  deleteOrder:function(oid,reason){return authed('boutique_delete_order',{oid:oid,reason:reason||''})},
- settings:function(){var s=rd(K.settings,{name:'',logo:'',phone:'',addr:'',tax_no:'',tax_rate:0,footer:'',paper:'80'});if(!s.paper)s.paper='80';s.name=T.shopName;return s},
+ settings:function(){var s=rd(K.settings,{name:'',logo:'',phone:'',addr:'',tax_no:'',tax_rate:0,footer:'',paper:'80'});if(!s.paper)s.paper='80';s.name=s.name||T.shopName;s.currency=s.currency||'ج.م';return s},
  init:function(){var sd=g.BOUTIQUE_SEED;if(sd&&sd.items&&sd.items.length&&!rd(K.items,[]).length){wr(K.items,sd.items);if(sd.settings)wr(K.settings,sd.settings)}this.pending=rd(K.queue,[]).length;var self=this;
   g.addEventListener('online',function(){self.heartbeat()});g.addEventListener('offline',function(){self.net='down';self._emit()});
   setInterval(function(){self.heartbeat()},4000);this.heartbeat();return this},
