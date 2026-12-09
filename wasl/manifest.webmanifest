@@ -1,0 +1,43 @@
+{
+  "name": "چو وصل — توصيل كفر سليمان",
+  "short_name": "چو وصل",
+  "description": "اطلب أي حاجة، وطيار يوصلهالك في كفر سليمان.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/wasl/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1d6b57",
+  "categories": [
+    "food",
+    "shopping",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
