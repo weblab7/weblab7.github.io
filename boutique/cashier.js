@@ -202,7 +202,7 @@ function signIn(done){if(T.Auth.get()){done&&done();return}
  var g=document.createElement('div');g.id='userbox';g.className='lock on';g.innerHTML='<div><h3>تسجيل الدخول</h3><p>سجّل دخولك عشان تبدأ الشغل.</p><label class="ocl">اسم المستخدم<input id="uu" autocapitalize="off" autocomplete="username"></label><label class="ocl">كلمة السر<input id="up" type="password" autocomplete="current-password"></label><div class="err" id="ue"></div><button class="btn pri big" id="ulogin">دخول</button></div>';document.body.appendChild(g);
  function go(){var u=g.querySelector('#uu').value.trim(),p=g.querySelector('#up').value,er=g.querySelector('#ue');if(!u||!p){er.textContent='اكتب الاسم وكلمة السر';return}
   er.textContent='';var b=g.querySelector('#ulogin');b.disabled=true;b.textContent='ثانية واحدة…';
-  T.rpc('boutique_login',{u:u,p:p}).then(function(tok){T.Auth.afterLogin(tok,function(){saveSharedToken(tok);g.remove();lock();render();done&&done()})},function(e){b.disabled=false;b.textContent='دخول';er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
+  T.rpc('boutique_login',{u:u,p:p}).then(function(tok){try{localStorage.setItem('trend.uname.v1',u)}catch(e){}T.Auth.afterLogin(tok,function(){saveSharedToken(tok);g.remove();lock();render();done&&done()})},function(e){b.disabled=false;b.textContent='دخول';er.textContent=(e&&e.code==='bad_login')?'الاسم أو كلمة السر غلط':(navigator.onLine?'مش عارف أسجل الدخول دلوقتي':'الدخول محتاج نت أول مرة')})}
  g.querySelector('#ulogin').onclick=go;g.querySelector('#up').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}}}
 
 function tick(){$('clk').textContent=T.hm(new Date().toISOString())}setInterval(tick,15000);tick();
@@ -217,6 +217,23 @@ window.addEventListener('appinstalled',function(){$('instBtn').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
 var wb=document.createElement('button');wb.className='mg';wb.id='whoBtn';wb.title='تسجيل خروج';wb.textContent='خروج';var tr=document.querySelector('.tr');if(tr)tr.insertBefore(wb,tr.firstChild);
 wb.onclick=function(){if(!confirm('تسجيل خروج من الكاشير؟'))return;T.Auth.clear();try{localStorage.removeItem('trend.otok')}catch(e){};location.reload()};
+/* تسجيل الحضور من شاشة الكاشير */
+function uname(){try{return localStorage.getItem('trend.uname.v1')||''}catch(e){return ''}}
+function setUname(v){try{localStorage.setItem('trend.uname.v1',v)}catch(e){}}
+var ckb=document.createElement('button');ckb.className='mg';ckb.id='clockBtn';ckb.textContent='تسجيل حضور';ckb.title='تسجيل الحضور والانصراف';
+if(tr)tr.insertBefore(ckb,tr.firstChild);
+var attOpen=null;
+function paintClock(){if(attOpen){ckb.textContent='انصراف · '+T.hm(attOpen.clock_in);ckb.classList.add('on')}else{ckb.textContent='تسجيل حضور';ckb.classList.remove('on')}}
+function attLoad(){var u=uname();if(!u||!T.Auth.get())return;var d=new Date(),from=new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString();
+ T.Auth.call('boutique_attendance_list',{p_from:from}).then(function(rows){attOpen=(rows||[]).filter(function(r){return r.username===u&&!r.clock_out})[0]||null;paintClock()},function(){})}
+ckb.onclick=function(){
+ var u=uname();
+ if(!u){var n=window.prompt('اكتب اسمك عشان يتسجل في الحضور');if(!n||!n.trim())return;u=n.trim();setUname(u)}
+ ckb.disabled=true;
+ if(attOpen){T.Auth.call('boutique_attendance_close',{aid:attOpen.id}).then(function(){attOpen=null;ckb.disabled=false;paintClock();T.toast('اتسجل الانصراف')},function(e){ckb.disabled=false;T.toast(T.errMsg(e))})}
+ else{T.Auth.call('boutique_attendance_clock',{kind:'in',uname:u}).then(function(){ckb.disabled=false;T.toast('اتسجل الحضور');attLoad()},function(e){ckb.disabled=false;T.toast(T.errMsg(e))})}
+};
+setTimeout(attLoad,1500);
 function custPanel(){
  var m=document.createElement('div');m.className='recov';m.id='cpanel';
  m.innerHTML='<div class="rbar"><b>العملاء</b><span id="csum"></span><button id="cnew">عميل جديد</button><button id="cclose">رجوع للكاشير</button></div><div class="cwrap"><input id="cq" class="csearch" placeholder="ابحث بالاسم أو رقم الموبايل" autocomplete="off"><div id="clist" class="clist2"></div></div>';
