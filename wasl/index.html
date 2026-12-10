@@ -210,8 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.3.1",
-  ADMIN_PIN: "1234",        // رمز شاشة الإدارة
+  VERSION: "1.3.2",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "", key: "" }   // فاضي = الوضع المحلي (البيانات على الجهاز)
 };
@@ -1190,9 +1189,12 @@ function unread(o) {
 /* ==================================================================
    العمليات
    ================================================================== */
-function onPinSubmit(e) {
+async function onPinSubmit(e) {
   e.preventDefault();
-  if ($("#f-pin").value.trim() !== CONFIG.ADMIN_PIN) { $("#pw-pin").classList.add("has-error"); return; }
+  const code = ($("#f-pin").value || "").trim();
+  const st = await loadSettings();
+  const need = (st || {}).owner_code_hash;
+  if (!code || !need || (await hashPw(code)) !== need) { $("#pw-pin").classList.add("has-error"); return; }
   S.adminOK = true; sessionStorage.setItem(K.admin, "1");
   render(true); refresh();
 }
@@ -1398,7 +1400,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* شاشة البداية */
 (function(){
   var el = document.getElementById('spl-ver');
-  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.1';
+  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.2';
   setTimeout(function(){
     var s = document.getElementById('cw-splash');
     if (!s) return;
@@ -1425,7 +1427,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شريط فوق لما فيه نسخة أحدث، وشاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.3.1";
+  var APP_VERSION = "1.3.2";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
