@@ -596,7 +596,7 @@ async function onAuthSubmit(e) {
 }
 
 function signIn(u) {
-  const isOwner = u.role === "owner" || isOwnerPhone(u.phone || "");
+  const isOwner = u.role === "owner";
   S.user = { id: u.id, name: u.name, role: isOwner ? "owner" : u.role, phone: u.phone, owner: isOwner };
   ls.set(K.sess, S.user);
   S.authErr = "";
