@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#f7f4ee",
-  "theme_color": "#1d6b57",
+  "background_color": "#fff8f0",
+  "theme_color": "#c2410c",
   "categories": [
     "food",
     "shopping",
@@ -34,10 +34,22 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512-maskable.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "اطلب حاجتك",
+      "url": "./index.html#/order",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

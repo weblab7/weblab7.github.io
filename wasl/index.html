@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="چو وصل">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>چو وصل</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141110'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d9b25f' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
@@ -12,10 +18,10 @@
    كل الألوان من المتغيرات اللي تحت. غيّر --gold بس وتتغير الشاشات.
    ============================================================ */
 :root{
-  --gold:#1d6b57; --gold-2:#175544; --gold-soft:#e6f1ec; --gold-ink:#14614e;
-  --bg:#f7f4ee; --card:#ffffff; --card-2:#f2eee5;
-  --ink:#241f1a; --muted:#6f675c; --line:#e7e0d3;
-  --ok:#2c7a4b; --ok-soft:#e6f2e9; --warn:#a06b16; --warn-soft:#fbf0da;
+  --gold:#c2410c; --gold-2:#9a3412; --gold-soft:#fde7d9; --gold-ink:#9a3412;
+  --bg:#fff8f0; --card:#ffffff; --card-2:#fdf1e6;
+  --ink:#2b1d14; --muted:#7a6a5b; --line:#f1e1d1;
+  --green:#1d6b57; --ok:#2c7a4b; --ok-soft:#e7f4ec; --warn:#a06b16; --warn-soft:#fbf0da;
   --danger:#b0473c; --danger-soft:#fbeae7;
   --radius:14px; --nav-h:64px;
 }
@@ -36,7 +42,7 @@ input,textarea,select{font:inherit;color:inherit}
 .topbar .brand{font-size:19px;font-weight:800;color:var(--gold)}
 .topbar .spacer{flex:1}
 .rolepill{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);
-  border:1px solid #cfe3da;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+  border:1px solid #f6c8b2;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
   border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:19px;line-height:1}
 .iconbtn:active{background:var(--card-2)}
@@ -72,7 +78,7 @@ input,textarea,select{font:inherit;color:inherit}
 .btn-primary{background:var(--gold);color:#ffffff}
 .btn-primary:disabled{background:#d8d2c6;color:#a8a094}
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn-ok{background:var(--ok-soft);border-color:#cfe6d6;color:var(--ok)}
+.btn-ok{background:var(--ok-soft);border-color:#f6c8b2;color:var(--ok)}
 .btn-danger{background:var(--danger-soft);border-color:#f0d2cd;color:var(--danger)}
 .btn-block{display:flex;width:100%}
 .btn-sm{min-height:40px;padding:8px 14px;font-size:14px;border-radius:10px}
@@ -149,7 +155,7 @@ input,textarea,select{font:inherit;color:inherit}
 .sheet p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
 .sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .code{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;font-weight:800;
-  letter-spacing:2px;background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:7px 13px;direction:ltr;border:1px solid #cfe3da}
+  letter-spacing:2px;background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:7px 13px;direction:ltr;border:1px solid #f6c8b2}
 .linkbox{direction:ltr;text-align:left;font-size:12.5px;word-break:break-all;background:var(--card-2);border:1px dashed var(--line);border-radius:10px;padding:10px;color:#4d463d}
 .loader{width:18px;height:18px;border:2px solid rgba(0,0,0,.25);border-top-color:#ffffff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -174,11 +180,6 @@ input,textarea,select{font:inherit;color:inherit}
 .stars button:active{transform:scale(1.15)}
 @media (min-width:431px){body{background:#ece7dd}#app{box-shadow:0 0 0 1px var(--line)}}
 </style>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="چو وصل">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
 <div id="app"></div>
@@ -193,7 +194,7 @@ const CONFIG = {
   TAGLINE: "توصيل طلبات كفر سليمان",
   ADMIN_PIN: "1234",        // رمز شاشة الإدارة
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
-  BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // فاضي = الوضع المحلي (البيانات على الجهاز)
+  BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }
 };
 const CLOUD = !!(CONFIG.BACKEND.url && CONFIG.BACKEND.key);
 
@@ -264,7 +265,7 @@ async function hashPw(pw) {
 /* ==================================================================
    التخزين
    ================================================================== */
-const K = { orders: "choo_orders", users: "choo_users", msgs: "choo_msgs", sess: "choo_sess", admin: "choo_admin", seen: "choo_seen", area: "choo_area", draft: "choo_draft" };
+const K = { settings: "choo_settings", orders: "choo_orders", users: "choo_users", msgs: "choo_msgs", sess: "choo_sess", admin: "choo_admin", seen: "choo_seen", area: "choo_area", draft: "choo_draft" };
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -316,6 +317,26 @@ const Store = {
     return LU.all().find(u => u.name_key === key) || null;
   },
   async createUser(u) { if (CLOUD) { const r = await sb("users", { method: "POST", body: u }); return r[0]; } return LU.add(u); },
+  async getSettings() {
+    if (CLOUD) { const r = await sb("settings?id=eq.main&select=*"); return r[0] || null; }
+    return ls.get(K.settings, null);
+  },
+  async saveSettings(body) {
+    if (CLOUD) { await sb("settings?id=eq.main", { method: "PATCH", body: body }); return; }
+    ls.set(K.settings, Object.assign({}, ls.get(K.settings, null) || {}, body));
+  },
+  async getUser(id) {
+    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id) + "&select=*"); return r[0] || null; }
+    return LU.all().find(u => u.id === id) || null;
+  },
+  async patchUser(id, body) {
+    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }); return (r && r[0]) || null; }
+    return LU.patch(id, body, null);
+  },
+  async listOwners() {
+    if (CLOUD) return sb("users?role=eq.owner&select=id,phone,name");
+    return LU.all().filter(u => u.role === "owner");
+  },
   async listUsers() { return CLOUD ? sb("users?select=*&order=created_at.asc") : LU.all(); },
   async touchUser(id) { try { if (CLOUD) await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { last_seen: nowISO() } }); else LU.patch(id, { last_seen: nowISO() }, null); } catch (e) {} },
   async listMsgs(orderId) {
@@ -342,6 +363,7 @@ const S = {
   err: "",
   filterArea: ls.get(K.area, ""),
   adminOK: sessionStorage.getItem(K.admin) === "1",
+  settings: ls.get(K.settings, null),
   justCreated: "",
   authTab: "in",
   authRole: "customer",
@@ -351,8 +373,31 @@ const S = {
 };
 const route = () => location.hash.replace(/^#\/?/, "");
 const go = h => { location.hash = h; };
-const homeFor = r => (r === "driver" ? "#/driver" : "#/order");
+const homeFor = r => (r === "owner" ? "#/owner" : r === "driver" ? "#/driver" : "#/order");
 const me = () => S.user || {};
+const DEF_FEES = { fee_in: 10, fee_out: 15, owner_share: 0, commission: 0 };
+const fees = () => Object.assign({}, DEF_FEES, S.settings || {});
+const ownerPhone = () => normPhone((S.settings && S.settings.owner_phone) || "");
+const isOwnerPhone = p => !!ownerPhone() && normPhone(p) === ownerPhone();
+async function loadSettings() { if (!S.settings) { try { S.settings = await Store.getSettings(); } catch (e) {} } return S.settings || {}; }
+function feeFor(a) {
+  const f = fees();
+  const over = (S.settings && S.settings.area_fees) || {};
+  if (a && over[a] != null) return Number(over[a]);
+  return a && CONFIG.AREAS && a === CONFIG.AREAS[0] ? Number(f.fee_in) : Number(f.fee_out);
+}
+
+async function verifyOwner() {
+  if (!S.user || S.user.role !== "owner") return false;
+  try {
+    const row = await Store.getUser(S.user.id);
+    if (!row || row.role !== "owner") {
+      S.user.role = "customer"; S.user.owner = false; ls.set(K.sess, S.user);
+      toast("الدور الإداري مش متأكد منه"); return false;
+    }
+    return true;
+  } catch (e) { return false; }
+}
 
 async function refresh() {
   try {
@@ -372,6 +417,8 @@ async function refresh() {
       const seen = ls.get(K.seen, {}) || {}; seen[id] = nowISO(); ls.set(K.seen, seen);
     } else { S.msgs = []; S.knownMsgs = new Set(); }
     if (h === "admin") S.users = (await Store.listUsers()) || [];
+    S.settings = (await Store.getSettings()) || S.settings;
+    await verifyOwner();
     const openIds = new Set(S.orders.filter(o => o.status === "open").map(o => o.id));
     if (S.seenOpen && h === "driver") {
       const added = [...openIds].filter(x => !S.seenOpen.has(x));
@@ -479,17 +526,28 @@ function authView() {
       <div class="field">
         <label for="a-name">الاسم</label>
         <input class="input" id="a-name" autocomplete="username" placeholder="اسمك">
+        ${up ? `<div class="hint">الاسم هو حسابك — مينفعش يتكرر.</div>` : ""}
       </div>
+      ${up ? `<div class="field" id="aw-phone">
+        <label for="a-phone">رقم الموبايل</label>
+        <input class="input tnum" id="a-phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14">
+        <div class="hint">الطيار هيكلمك عليه.</div>
+        <div class="error">اكتب رقم موبايل مصري صحيح (11 رقم)</div>
+      </div>
+      <div class="field" id="aw-ocode" style="display:none">
+        <label for="a-ocode">كود المالك</label>
+        <input class="input tnum" id="a-ocode" type="password" placeholder="••••••">
+        <div class="hint">الرقم ده رقم المالك — الكود مطلوب عشان الحساب يبقى مالك.</div>
+      </div>` : ""}
       <div class="field">
-        <label for="a-pw">الباسورد</label>
+        <label for="a-pw">كلمة السر</label>
         <input class="input" id="a-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="••••••">
         ${up ? `<div class="hint">4 حروف أو أرقام على الأقل.</div>` : ""}
       </div>
-      ${up && S.authRole === "driver" ? `<div class="field" id="aw-phone">
-        <label for="a-phone">رقم موبايلك</label>
-        <input class="input tnum" id="a-phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14">
-        <div class="hint">العميل هيكلمك عليه.</div>
-        <div class="error">اكتب رقم موبايل مصري صحيح (11 رقم)</div>
+      ${up ? `<div class="field" id="aw-pw2">
+        <label for="a-pw2">كلمة السر تاني</label>
+        <input class="input" id="a-pw2" type="password" autocomplete="new-password" placeholder="••••••">
+        <div class="error">كلمتين السر مش متطابقين</div>
       </div>` : ""}
       <button class="btn btn-primary btn-block" type="submit" id="auth-go">${up ? "اعمل الحساب" : "دخول"}</button>
     </form>
@@ -504,24 +562,47 @@ function authView() {
 
 async function onAuthSubmit(e) {
   e.preventDefault();
-  const name = $("#a-name").value.trim(), pw = $("#a-pw").value;
+  const name = $("#a-name").value.trim();
+  const pw = $("#a-pw").value;
+  const pw2El = $("#a-pw2"), phoneEl = $("#a-phone");
   S.authErr = "";
   if (!name) { S.authErr = "اكتب الاسم"; return render(true); }
-  if (pw.length < 4) { S.authErr = "الباسورد 4 حروف على الأقل"; return render(true); }
+  if (pw.length < 4) { S.authErr = "كلمة السر 4 حروف على الأقل"; return render(true); }
   const key = nameKey(name);
   const btn = $("#auth-go"); btn.disabled = true; btn.innerHTML = '<span class="loader"></span>';
 
   if (S.authTab === "up") {
-    const phoneEl = $("#a-phone");
-    if (S.authRole === "driver" && !(phoneEl && phoneOK(phoneEl.value))) {
+    const phone = normPhone(phoneEl ? phoneEl.value : "");
+    if (!phoneOK(phone)) {
       const w = $("#aw-phone"); if (w) w.classList.add("has-error");
-      btn.disabled = false; btn.textContent = "اعمل الحساب"; return;
+      S.authErr = "اكتب رقم موبايل مصري صحيح (01 + 9 أرقام)";
+      btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
+    }
+    if (pw2El && pw2El.value !== pw) {
+      const w = $("#aw-pw2"); if (w) w.classList.add("has-error");
+      S.authErr = "كلمتين السر مش متطابقين";
+      btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
     }
     try {
-      if (await Store.findUser(key)) { S.authErr = "الاسم ده مستعمل، اختار اسم تاني"; return render(true); }
+      if (await Store.findUser(key)) {
+        S.authErr = "الاسم ده مستعمل، اختار اسم تاني";
+        btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
+      }
+      await loadSettings();
+      let isOwner = false;
+      if (isOwnerPhone(phone)) {
+        const owners = (await Store.listOwners()) || [];
+        if (owners.length) {
+          S.authErr = "الرقم ده متقفل على حساب مالك خلاص — سجّل برقم تاني";
+          btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
+        }
+        const codeEl = $("#a-ocode");
+        const need = (S.settings || {}).owner_code_hash;
+        if (need && codeEl && codeEl.value && (await hashPw(codeEl.value.trim())) === need) isOwner = true;
+      }
       const u = {
-        id: nid(), name: name, name_key: key, pw: await hashPw(pw), role: S.authRole,
-        phone: phoneEl ? normPhone(phoneEl.value) : null, created_at: nowISO(), last_seen: nowISO()
+        id: nid(), name: name, name_key: key, phone: phone, pw: await hashPw(pw),
+        role: isOwner ? "owner" : S.authRole, created_at: nowISO(), last_seen: nowISO()
       };
       await Store.createUser(u);
       signIn(u);
@@ -529,18 +610,19 @@ async function onAuthSubmit(e) {
   } else {
     try {
       const u = await Store.findUser(key);
-      if (!u || u.pw !== await hashPw(pw)) { S.authErr = "الاسم أو الباسورد غلط"; return render(true); }
+      if (!u || u.pw !== await hashPw(pw)) { S.authErr = "الاسم أو كلمة السر غلط"; return render(true); }
       signIn(u);
     } catch (err) { S.authErr = "مش قادر أدخل، جرّب تاني"; render(true); }
   }
 }
 
 function signIn(u) {
-  S.user = { id: u.id, name: u.name, role: u.role, phone: u.phone };
+  const isOwner = u.role === "owner";
+  S.user = { id: u.id, name: u.name, role: isOwner ? "owner" : u.role, phone: u.phone, owner: isOwner };
   ls.set(K.sess, S.user);
   S.authErr = "";
   toast("أهلاً " + u.name);
-  go(homeFor(u.role));
+  go(isOwner ? "#/admin" : homeFor(u.role));
   render(true);
   refresh();
 }
@@ -549,7 +631,12 @@ function accountSheet() {
   const u = me();
   sheet(`<h3>${esc(u.name)}</h3>
     <p>${u.role === "driver" ? "حساب طيار" : "حساب عميل"}${u.phone ? " — " + esc(u.phone) : ""}</p>
+    ${!u.owner && isOwnerPhone(u.phone || "") ? `<div class="field"><label for="ac-ocode">كود المالك</label>
+      <input class="input tnum" id="ac-ocode" type="password" placeholder="••••••">
+      <div class="hint">الرقم ده رقم المالك — اكتب الكود عشان الحساب يبقى مالك.</div></div>
+      <button class="btn btn-primary btn-block" data-act="claim-owner">خلّي الحساب مالك</button>` : ""}
     <div class="acts">
+      ${u.owner ? `<button class="btn btn-ghost" data-act="back-owner">رجوع لحساب المالك</button>` : ""}
       <button class="btn btn-ghost" data-act="close">رجوع</button>
       <button class="btn btn-danger" data-act="logout">خروج</button>
     </div>`);
@@ -581,6 +668,7 @@ function orderView() {
       <div class="field" id="fw-area">
         <label for="f-area">المنطقة</label>
         ${areaField}
+        <div class="hint" id="fee-line">رسوم التوصيل: ${feeFor(d.area || areas[0] || "")} ج</div>
         <div class="error">اكتب المنطقة</div>
       </div>
       <div class="field" id="fw-addr">
@@ -621,7 +709,7 @@ async function onOrderSubmit(e) {
     id: nid(), code: ncode(), created_at: nowISO(),
     customer_id: u.id, customer_name: u.name, phone: normPhone(phone),
     area: area, address_desc: addr, items: items, note: note || null,
-    fee: null, status: "open",
+    fee: feeFor(area), status: "open",
     driver_id: null, driver_name: null, driver_phone: null,
     taken_at: null, picked_at: null, delivered_at: null, canceled_at: null, rating: null
   };
@@ -722,7 +810,7 @@ function trackView(id) {
 
   return `${topbar({ back: true })}
   <div class="page nonav">
-    ${S.justCreated === o.id ? `<div class="card" style="background:var(--gold-soft);border-color:#cfe3da">
+    ${S.justCreated === o.id ? `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
       <div style="font-weight:800;color:var(--gold-ink);margin-bottom:2px">تم استلام طلبك ✓</div>
       <div style="font-size:13.5px;color:#4d463d">الطلب اتبعت للطيارين. سيب الصفحة دي مفتوحة أو احفظ الرابط.</div></div>` : ""}
     <div class="card">
@@ -828,8 +916,7 @@ function driverCard(o) {
       ${pill(o.status)}
     </div>
     <div style="margin-top:10px;font-size:15px;overflow-wrap:anywhere">${esc(o.items)}</div>
-    ${o.address_desc ? `<div class="card-note">${esc(o.address_desc)}</div>` : ""}
-    ${o.note ? `<div class="card-note" style="background:var(--warn-soft);color:#8a5d12">ملاحظة: ${esc(o.note)}</div>` : ""}
+    <div class="card-note" style="font-size:13px">العنوان ورقم العميل بيظهروا بعد ما تاخد الطلب.</div>
     <button class="btn btn-primary btn-block" style="margin-top:12px" data-act="claim" data-id="${o.id}">خد الطلب</button>
   </div>`;
 }
@@ -869,6 +956,14 @@ function driverMineView() {
   <div class="page">
     <h1 class="h1">طلباتي</h1>
     <p class="sub">الطلبات اللي معاك دلوقتي.</p>
+    ${(() => {
+      const done = S.orders.filter(o => o.driver_id === u.id && o.status === "delivered");
+      const earned = done.reduce((t, o) => t + Math.max(0, Number(o.fee == null ? feeFor(o.area) : o.fee) - Number(fees().owner_share)), 0);
+      return `<div class="stats" style="margin-bottom:6px">
+        <div class="stat"><div class="v">${done.length}</div><div class="k">سلّمتها</div></div>
+        <div class="stat"><div class="v">${earned}</div><div class="k">كسبت (ج)</div></div>
+      </div>`;
+    })()}
     ${activeHTML}
     <div class="section-title">اتسلّمت النهاردة (${done.length})</div>
     ${done.length ? done.map(o => `<div class="card"><div class="card-row">
@@ -884,7 +979,7 @@ function driverMineView() {
    الإدارة
    ================================================================== */
 function adminView() {
-  if (!S.adminOK) {
+  if (!S.adminOK && me().role !== "owner") {
     return `${topbar({ admin: true })}
     <div class="page nonav">
       <h1 class="h1">دخول الإدارة</h1>
@@ -943,7 +1038,18 @@ function adminView() {
     }).join("") : `<div style="font-size:13.5px;color:var(--muted)">مفيش حسابات طيارين لسه.</div>`}
     <div class="section-title">طلبات النهاردة</div>
     ${todays.length ? rows : emptyState("list", "مفيش طلبات النهاردة", "")}
+    <div class="section-title">الإعدادات والرسوم</div>
+    <div class="card">
+      <div class="field"><label for="own-code">كود المالك (تغييره)</label><input class="input tnum" id="own-code" type="password" placeholder="سيبه فاضي عشان ميتغيرش"><div class="hint">الكود بيتحفظ مشفّر على السيرفر، ومش موجود في الكود المرفوع.</div></div>
+      <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">أي حساب بيتسجل بالرقم ده بيبقى أونر وتفتحله اللوحة.</div></div>
+      <div class="field"><label for="fee-in">توصيل جوه كفر سليمان (ج)</label><input class="input tnum" id="fee-in" value="${fees().fee_in}"></div>
+      <div class="field"><label for="fee-out">توصيل المناطق الأبعد (ج)</label><input class="input tnum" id="fee-out" value="${fees().fee_out}"></div>
+      <div class="field"><label for="own-share">نصيب المالك من التوصيلة (ج)</label><input class="input tnum" id="own-share" value="${fees().owner_share}"><div class="hint">الباقي كله بيروح للطيار. خليها 0 يعني الطيار بياخد الرسم كله.</div></div>
+      <div class="field"><label for="fee-comm">عمولة المحلات (%)</label><input class="input tnum" id="fee-comm" value="${fees().commission}"></div>
+      <button class="btn btn-primary btn-block" data-act="savefees">حفظ الرسوم</button>
+    </div>
     <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost btn-sm" style="flex:1" data-act="back-owner">تبديل الدور</button>
       <button class="btn btn-ghost btn-sm" style="flex:1" data-act="adminout">خروج</button>
       <button class="btn btn-ghost btn-sm" style="flex:1" data-act="reload">تحديث</button>
     </div>
@@ -961,8 +1067,24 @@ function view(h) {
   if (h === "order") return orderView();
   if (h === "mine") return mineView();
   if (h === "driver") return driverView();
+  if (h === "owner") return ownerView();
   if (h === "driver/mine") return driverMineView();
   return authView();
+}
+
+function ownerView() {
+  const u = me();
+  return `${topbar({ admin: true })}
+  <div class="page nonav">
+    <h1 class="h1">حساب المالك</h1>
+    <p class="sub">${esc(u.phone || "")} — من هنا بتستخدم التطبيق بأي دور من غير حساب تاني.</p>
+    <div class="section-title">تدخل إزاي؟</div>
+    <div class="card" style="padding:8px">
+      <button class="btn btn-ghost" style="width:100%;margin:6px 0" data-act="own-as" data-role="admin">لوحة الإدارة — كل حاجة</button>
+      <button class="btn btn-ghost" style="width:100%;margin:6px 0" data-act="own-as" data-role="driver">استخدم التطبيق كطيار</button>
+      <button class="btn btn-primary" style="width:100%;margin:6px 0" data-act="own-as" data-role="customer">استخدم التطبيق كعميل</button>
+    </div>
+  </div>`;
 }
 
 function render(force) {
@@ -988,6 +1110,13 @@ function bind(h) {
   f("order-form", onOrderSubmit);
   f("pin-form", onPinSubmit);
   f("chat-form", e => { e.preventDefault(); sendChat(h.slice(2)); });
+  const ph = document.getElementById("a-phone");
+  if (ph) {
+    const sync = () => { const w = document.getElementById("aw-ocode"); if (w) w.style.display = isOwnerPhone(ph.value) ? "" : "none"; };
+    ph.addEventListener("input", sync); sync();
+  }
+  const ar = document.getElementById("f-area");
+  if (ar) ar.addEventListener("change", () => { const fl = document.getElementById("fee-line"); if (fl) fl.textContent = "رسوم التوصيل: " + feeFor(ar.value) + " ج"; });
 }
 
 function msgHTML(m) {
@@ -1111,6 +1240,33 @@ document.addEventListener("click", async e => {
   const act = t.dataset.act, id = t.dataset.id;
   if (act === "authtab") { S.authTab = t.dataset.tab; S.authErr = ""; render(true); }
   else if (act === "authrole") { S.authRole = t.dataset.role; render(true); }
+  else if (act === "savefees") {
+    const g = i => Number((document.getElementById(i) || {}).value || 0);
+    const op = normPhone((document.getElementById("own-phone") || {}).value || "");
+    if (op && !phoneOK(op)) { toast("رقم المالك مش صحيح"); return; }
+    const body = { fee_in: g("fee-in"), fee_out: g("fee-out"), owner_share: g("own-share"), commission: g("fee-comm"), owner_phone: op || null };
+    const nc = ((document.getElementById("own-code") || {}).value || "").trim();
+    if (nc) body.owner_code_hash = await hashPw(nc);
+    try { await Store.saveSettings(body); S.settings = Object.assign({}, S.settings || {}, body); toast("الرسوم اتحفظت"); render(true); }
+    catch (err) { toast("مش قادر أحفظ الرسوم"); }
+  }
+  else if (act === "own-as") { const r = t.dataset.role; if (r === "admin") { go("#/admin"); render(true); } else { S.user.role = r; ls.set(K.sess, S.user); go(homeFor(r)); render(true); } }
+  else if (act === "claim-owner") {
+    const code = ((document.getElementById("ac-ocode") || {}).value || "").trim();
+    await loadSettings();
+    let owners = [];
+    try { owners = (await Store.listOwners()) || []; } catch (e) {}
+    const other = owners.filter(o => o.id !== S.user.id);
+    if (other.length) { toast("الرقم ده متقفل على حساب مالك خلاص"); return; }
+    const need = (S.settings || {}).owner_code_hash;
+    if (!code || !need || (await hashPw(code)) !== need) { toast("الكود غلط"); return; }
+    try {
+      await Store.patchUser(S.user.id, { role: "owner" });
+      S.user.role = "owner"; S.user.owner = true; ls.set(K.sess, S.user);
+      closeSheet(); toast("بقيت مالك"); go("#/admin"); render(true);
+    } catch (e) { toast("مش قادر أرقّي الحساب"); }
+  }
+  else if (act === "back-owner") { S.user.role = "owner"; ls.set(K.sess, S.user); closeSheet(); go("#/owner"); render(true); }
   else if (act === "soon") toast("حساب المحل جاي في التحديث اللي بعده");
   else if (act === "account") accountSheet();
   else if (act === "logout") { S.user = null; ls.set(K.sess, null); S.msgs = []; S.knownMsgs = new Set(); S.authTab = "in"; S.authErr = ""; closeSheet(); go("#/auth"); render(true); }
@@ -1143,23 +1299,27 @@ render(true);
 refresh();
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 8000);
 </script>
-<script>if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
 <script>
 /* بوابة التحديث الإجباري */
 (function(){
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.2.0";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function showGate(min){
     var d = document.createElement('div');
     d.id = 'cw-gate';
     d.setAttribute('dir','rtl');
-    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#f7f4ee;color:#241f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-family:system-ui,-apple-system,Tahoma,sans-serif';
-    d.innerHTML = '<div style="width:64px;height:64px;border-radius:18px;background:#1d6b57;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:26px;font-weight:900">\u0686</span></div>' +
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff8f0;color:#2b1d14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-family:system-ui,-apple-system,Tahoma,sans-serif';
+    d.innerHTML = '<div style="width:64px;height:64px;border-radius:18px;background:#c2410c;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:26px;font-weight:900">\u0686</span></div>' +
       '<div style="font-size:22px;font-weight:800;margin-top:6px">\u0641\u064a \u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f</div>' +
-      '<div style="color:#6f675c;font-size:15px;max-width:290px;line-height:1.6">\u0646\u0632\u0651\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0639\u0634\u0627\u0646 \u062a\u0643\u0645\u0644.</div>' +
-      '<button id="cw-upd" style="min-height:50px;padding:12px 26px;border:0;border-radius:12px;background:#1d6b57;color:#fff;font-size:16px;font-weight:800;margin-top:8px">\u062d\u062f\u0651\u062b \u062f\u0644\u0648\u0642\u062a\u064a</button>' +
-      '<div style="color:#8b8377;font-size:12px;margin-top:4px">\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 ' + APP_VERSION + '</div>';
+      '<div style="color:#7a6a5b;font-size:15px;max-width:290px;line-height:1.6">\u0646\u0632\u0651\u0644 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0639\u0634\u0627\u0646 \u062a\u0643\u0645\u0644.</div>' +
+      '<button id="cw-upd" style="min-height:50px;padding:12px 26px;border:0;border-radius:12px;background:#c2410c;color:#fff;font-size:16px;font-weight:800;margin-top:8px">\u062d\u062f\u0651\u062b \u062f\u0644\u0648\u0642\u062a\u064a</button>' +
+      '<div style="color:#a08d7a;font-size:12px;margin-top:4px">\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629 ' + APP_VERSION + '</div>';
     document.body.appendChild(d);
     document.getElementById('cw-upd').onclick = async function(){
       this.textContent = '\u0628\u064a\u062d\u062f\u0651\u062b...';
