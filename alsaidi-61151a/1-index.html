@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مطعم الصعيدي | منيو دمياط الجديدة</title>
+<meta name="theme-color" content="#7d1113">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>:root{
+  --red:#7d1113; --red2:#a3171a; --gold:#d8a24a; --cream:#fdf6ec; --cream2:#f6ead7;
+  --ink:#241a15; --muted:#7b6a5d; --line:#eadbc4;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:var(--cream); color:var(--ink); padding-bottom:96px;
+  max-width:520px; margin:0 auto; box-shadow:0 0 60px rgba(0,0,0,.08);
+}
+img{display:block}
+a{color:inherit}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(120% 80% at 80% 0%, #a3171a 0%, rgba(163,23,26,0) 60%),
+    linear-gradient(160deg,#7d1113 0%,#5c0b0d 100%);
+  color:#fff; padding:26px 20px 22px; position:relative; overflow:hidden;
+}
+.hero:after{
+  content:""; position:absolute; inset:auto 0 0 0; height:8px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 28px);
+  opacity:.55;
+}
+.hero-in{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:8px}
+.brand-mark{
+  font-weight:900; font-size:26px; letter-spacing:.5px;
+  color:var(--gold);
+}
+.brand-sub{font-size:12px;opacity:.8;border-right:1px solid rgba(255,255,255,.3);padding-right:8px}
+.hero h1{font-size:30px;line-height:1.2;margin:14px 0 6px;font-weight:900}
+.tag{margin:0;opacity:.85;font-size:14px}
+.call{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;
+  font-weight:700;font-size:15px;direction:ltr;
+}
+
+/* tabs */
+.tabs{
+  position:sticky; top:0; z-index:20; display:flex; gap:8px; overflow-x:auto;
+  padding:10px 12px; background:rgba(253,246,236,.94); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink);
+  font-family:inherit; font-size:13px; font-weight:700; padding:8px 13px;
+  border-radius:999px; white-space:nowrap; cursor:pointer;
+}
+.tab.on{background:var(--red); border-color:var(--red); color:#fff}
+
+/* sections */
+.sec{padding:20px 14px 6px}
+.sec-head{display:flex;align-items:center;gap:10px;margin:0 2px 12px}
+.sec-head h2{
+  font-size:19px;margin:0;font-weight:900;color:var(--red);
+  position:relative;padding-right:12px;
+}
+.sec-head h2:before{
+  content:"";position:absolute;right:0;top:6px;bottom:6px;width:4px;
+  border-radius:4px;background:var(--gold);
+}
+.sec-head .n{margin-right:auto;font-size:12px;color:var(--muted)}
+.group-title{font-size:13px;font-weight:700;color:var(--muted);margin:16px 4px 8px}
+
+/* items */
+.items{display:flex;flex-direction:column;gap:10px}
+.item{
+  display:flex; gap:12px; background:#fff; border:1px solid var(--line);
+  border-radius:18px; padding:10px; align-items:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.thumb{
+  width:86px;height:86px;border-radius:14px;object-fit:cover;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--cream2),#e6d3b6);
+}
+.thumb-ph{
+  width:86px;height:86px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(135deg,#f3e3cb,#e3caa6);display:flex;align-items:center;
+  justify-content:center;color:#b08d5f;font-weight:900;font-size:12px;text-align:center;padding:6px;
+}
+.item-main{flex:1 1 auto;min-width:0}
+.item-side{flex:0 0 auto;margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.item-side.col{flex-direction:column;align-items:flex-end;gap:6px}
+.item-name{font-weight:700;font-size:15.5px;line-height:1.35;margin:0}
+.item-desc{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.price{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pv{
+  font-weight:900;font-size:15px;color:var(--red);white-space:nowrap;
+}
+.pv small{font-weight:700;font-size:11px;color:var(--muted);margin-left:3px}
+.pv .lbl{font-weight:600;font-size:11px;color:var(--muted);margin-left:2px}
+.add{
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;border:0;
+  background:var(--red);color:#fff;font-size:22px;font-weight:700;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.add:active{transform:scale(.94)}
+.variants{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.variant{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;
+  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;
+}
+.variant b{color:var(--red)}
+.variant small{font-weight:700;font-size:11px;color:var(--muted)}
+
+/* cart bar */
+.cartbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 12px 14px;
+  background:linear-gradient(to top,rgba(253,246,236,1) 60%,rgba(253,246,236,0));
+  display:none;
+}
+.cartbar.on{display:block}
+.cartbar-in{max-width:520px;margin:0 auto}
+.cart-open{
+  width:100%;border:0;border-radius:16px;background:var(--red);color:#fff;
+  font-family:inherit;font-weight:700;font-size:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(125,17,19,.3);
+}
+.cb-count{
+  background:var(--gold);color:#3a2200;width:26px;height:26px;border-radius:9px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;
+}
+.cb-total{margin-right:auto;font-weight:900}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:none}
+.sheet.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(24,14,10,.45);backdrop-filter:blur(2px)}
+.sheet-body{
+  position:absolute;inset:auto 0 0 0;max-width:520px;margin:0 auto;
+  background:var(--cream);border-radius:22px 22px 0 0;max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.sheet-head{display:flex;align-items:center;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.sheet-head h2{margin:0;font-size:18px;font-weight:900;color:var(--red)}
+.x{margin-right:auto;border:0;background:#efe2cc;color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.sheet-list{overflow-y:auto;padding:8px 14px;flex:1 1 auto}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.crow .cn{flex:1 1 auto;font-size:14px;font-weight:700;line-height:1.4}
+.crow .cn span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.qty{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.qty button{width:26px;height:26px;border:0;background:transparent;font-size:17px;font-weight:700;color:var(--red);cursor:pointer}
+.qty b{min-width:16px;text-align:center;font-size:14px}
+.crow .cp{font-weight:900;font-size:14px;color:var(--red);min-width:62px;text-align:left;direction:rtl}
+.sheet-sum{padding:12px 16px 18px;border-top:1px solid var(--line);background:#fff}
+.sheet-sum .row{display:flex;justify-content:space-between;font-size:16px;font-weight:900}
+.hint{font-size:11.5px;color:var(--muted);margin:8px 0 12px}
+.send{
+  width:100%;border:0;border-radius:14px;background:#1faa53;color:#fff;
+  font-family:inherit;font-size:16px;font-weight:900;padding:15px;cursor:pointer;
+}
+.clear{width:100%;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;padding:12px 0 0;cursor:pointer}
+.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px}
+
+.foot{padding:26px 16px 30px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+.foot-name{font-weight:900;color:var(--red);font-size:16px}
+
+.tag2{margin:6px 0 0;font-size:12.5px;opacity:.7}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+.place-grid img{width:100%;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.place-grid img:first-child{grid-column:1/-1;height:180px}
+.place-note{padding:0 16px;color:var(--muted);font-size:12.5px;line-height:1.7;margin:10px 0 0}
+
+.thumb{background-image:url(4-sprite.jpg);background-repeat:no-repeat}
+.ph{width:86px;height:86px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#f3e3cb,#e3caa6);color:#b08d5f;font-weight:900;font-size:11px;text-align:center;padding:6px}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px}
+.pcell{border-radius:14px;background-image:url(4-sprite.jpg);background-repeat:no-repeat;border:1px solid var(--line);aspect-ratio:1/1}
+.pcell.wide{grid-column:1/-1;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <div class="brand-mark">الصعيدي</div>
+      <div class="brand-sub">مطعم · منذ ١٩٩٠</div>
+    </div>
+    <h1>منيو الصعيدي</h1>
+    <p class="tag">الصعيدي.. لمة بتجمعنا من زمان</p>
+    <p class="tag2">صالة · تيك أوي · دليفري · من ١٠ صباحاً لـ ٢ فجراً</p>
+    <a class="call" href="tel:01288884362">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+      01288884362
+    </a>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+<main id="menu"></main>
+
+<section class="sec" id="sec-place">
+  <div class="sec-head"><h2>مطعم الصعيدي</h2><span class="n">من قلب المطبخ</span></div>
+  <div class="place-grid" id="placeGrid"></div>
+  <p class="place-note">شغلنا بيبدأ من الفحم والمطبخ كل يوم، والصنية بتطلع من إيد الشيف على الطاولة. مستنيينك في دمياط الجديدة، شارع الصعيدي القديم.</p>
+</section>
+
+<footer class="foot">
+  <div class="foot-name">مطعم الصعيدي</div>
+  <div>دمياط الجديدة · شارع الصعيدي القديم</div>
+  <div>الرقم الموحد: <a href="tel:01288884362">01288884362</a> · واتساب: <a href="https://wa.me/201002128645">01002128645</a></div>
+  <div>يومياً من ١٠:٠٠ صباحاً حتى ٢:٠٠ بعد منتصف الليل · صالة · تيك أوي · دليفري</div>
+</footer>
+
+<div class="cartbar" id="cartbar"><div class="cartbar-in">
+  <button class="cart-open" id="cartOpen">
+    <span class="cb-count" id="cbCount">0</span>
+    <span class="cb-label">سلة الطلب</span>
+    <span class="cb-total" id="cbTotal">0 ج.م</span>
+  </button>
+</div></div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-body">
+    <div class="sheet-head"><h2>سلة الطلب</h2><button class="x" id="sheetClose" aria-label="إغلاق">×</button></div>
+    <div class="sheet-list" id="sheetList"></div>
+    <div class="sheet-sum">
+      <div class="row"><span>الإجمالي</span><b id="sheetTotal">0 ج.م</b></div>
+      <p class="hint">الطلب يتبعت على واتساب المطعم على الرقم 01288884362</p>
+      <button class="send" id="send">إرسال الطلب على واتساب</button>
+      <button class="clear" id="clear">تفريغ السلة</button>
+    </div>
+  </div>
+</div>
+
+<script>window.MENU=[{"id": "boxes", "name": "العلب والطباق", "items": [{"n": "علبة فول محروس", "p": [15, 20], "img": "foul", "si": 21}, {"n": "علبة فول حار", "p": [15, 25], "img": "foul", "si": 21}, {"n": "علبة فول قدرة", "p": [10, 15], "img": "foul", "si": 21}, {"n": "علبة فول زيت زيتون", "p": [15, 25], "img": "foul", "si": 21}, {"n": "علبة بطاطس بوريه", "p": [15, 25], "img": "potato", "si": 49}, {"n": "علبة فول قشطة", "p": [20, 25], "img": "foul", "si": 21}, {"n": "علبة فول بالصلصة", "p": [15, 20], "img": "foul", "si": 21}, {"n": "علبة فول بالزبدة", "p": [15, 20], "img": "foul", "si": 21}, {"n": "علبة فول اسكندراني", "p": [20, 15], "img": "foul", "si": 21}, {"n": "علبة فول سجق", "p": [40, 25], "img": "foul_sausage", "si": 22}, {"n": "علبة عجينة طعمية", "p": [25, 15], "img": "taameya", "si": 69}, {"n": "علبة مسقعة", "p": [15, 25], "img": "moussaka", "si": 44}, {"n": "علبة بازنجان مقلي", "p": [15], "img": "eggplant", "si": 18}, {"n": "علبة بيض بسطرمة", "p": [25], "img": "egg", "si": 15}, {"n": "علبة بيض بالسجق", "p": [40], "img": "egg_sausage", "si": 17}, {"n": "علبة بيض بالخضار والجبنة", "p": [40], "img": "egg", "si": 15}, {"n": "علبة بيض اسكندراني", "p": [20], "img": "egg", "si": 15}, {"n": "باكت بطاطس صوابع", "p": [15], "img": "fries", "si": 24}, {"n": "قرص طعمية سادة", "p": [4], "img": "taameya", "si": 69}, {"n": "قرص طعمية محشية", "p": [5], "img": "taameya", "si": 69}, {"n": "قرص طعمية جبن", "p": [15], "img": "taameya", "si": 69}, {"n": "قرص طعمية علي الفحم", "p": [6], "img": "taameya", "si": 69}, {"n": "قرص طعمية بسطرمة", "p": [16], "img": "taameya", "si": 69}, {"n": "قرص طعمية كيري", "p": [16], "img": "taameya", "si": 69}, {"n": "٨ حبات طعمية", "p": [10], "img": "taameya", "si": 69}, {"n": "٤ حبات طعمية", "p": [5], "img": "taameya", "si": 69}]}, {"id": "breakfast", "name": "طلبات وبوكسات الفطار", "items": [{"n": "طلب فول", "p": [75], "img": "breakfast", "d": "طبق فول + ٢ طعمية + بيض مسلوق + بطاطس + بازنجان + سلطة", "si": 4}, {"n": "طلب فول سجق", "p": [95], "img": "breakfast", "d": "طبق فول سجق + ٢ طعمية + بطاطس + بازنجان + سلطة", "si": 4}, {"n": "طلب اسكندراني", "p": [95], "img": "breakfast", "d": "طبق فول اسكندراني + ٢ طعمية + بيض بسطرمة + بطاطس + بازنجان + سلطة", "si": 4}, {"n": "طلب اورجانك", "p": [110], "img": "breakfast", "d": "طبق جبن فيتا + طبق مربي قشطة + بطاطس + سلطة", "si": 4}, {"n": "بوكس VB1", "p": [100], "img": "breakfast", "d": "فول قشطة + ٢ طعمية + بيض مسلوق + بطاطس صوابع + بازنجان + سلطة + مخلل", "si": 4}, {"n": "بوكس VB2", "p": [110], "img": "breakfast", "d": "فول زيت حار + ٢ طعمية + بيض مقلي + بطاطس بوريه + مسقعة + سلطة + عيش", "si": 4}]}, {"id": "trays", "name": "صواني العيلة", "items": [{"n": "صينية السعادة", "p": [2100], "img": "tray", "d": "١/٢ ك كفتة + ١/٢ ك كباب + ١/٢ ك طرب + ١/٢ ك ممبار + ٨ ق سمبوسك + ١ ك بسمتي + شوربة لسان", "si": 74}, {"n": "صينية أهل الكرم", "p": [2350], "img": "tray", "d": "١ ك كفتة + ١ بطاطس محمرة + ٢ فرد حمام + ٨ ق سمبوسك + ١/٢ ك محاشي مشكل + ١ ك بسمتي + ٢ طاجن ملوخية", "si": 74}, {"n": "صينية مشاوي العمدة", "p": [3600], "img": "tray", "d": "١ فرخة مشوية + ١ ك كفتة فراخ + ١ ك كباب + ١ ك كفتة لحم + ١/٢ ك محشي ورق عنب + ١/٢ ك ممبار + ١ ك بسمتي + ١ رقاق باللحمة + ٨ ق سمبوسك + ٢ طاجن ملوخية", "si": 74}, {"n": "صينية الصعيدي", "p": [3500], "img": "tray", "d": "٤ فرد حمام + ١/٢ ك كفتة + ١/٢ ك نيفا + ١/٢ ك كبدة بلدي + ١/٢ ك كباب + ٢ رغيف حواوشي + ١ ك بسمتي + ٢ شوربة بهاريز + ٨ ق سمبوسك", "si": 74}, {"n": "صينية ليلة العمر", "p": [2750], "img": "tray", "d": "٢ فرد حمام + ١/٢ ك كفتة + ١/٢ ك ريش + طاجن ورق عنب بالكوارع + ١/٢ ك ممبار + ٨ سمبوسك + ٢ شوربة بهاريز + ١ ك بسمتي", "si": 74}]}, {"id": "saidi", "name": "اطباق الصعيدي", "items": [{"n": "لسان عصفور باللحمة", "p": [310], "img": "pasta_meat", "si": 46}, {"n": "ورق عنب بالكوارع", "p": [310], "img": "waraq_enab", "si": 79}, {"n": "طاجن كوارع بالبصل", "p": [310], "img": "trotters", "si": 75}, {"n": "طاجن عكاوي بالبصل", "p": [310], "img": "trotters", "si": 75}, {"n": "كفتة داوود باشا", "p": [315], "img": "kofta", "si": 32}, {"n": "وجبة ميكس جريل", "p": [365], "img": "grill_platter", "d": "ربع صدر + سيخ كفتة لحمة + كباب + أرز + سلطات", "si": 26}, {"n": "وجبة بطاطس روستو", "p": [900], "img": "roast_potato", "si": 58}, {"n": "نصف وجبة بطاطس روستو", "p": [450], "img": "roast_potato", "si": 58}, {"n": "حمام الصعيدي", "p": [170], "img": "pigeon", "si": 48}, {"n": "حمام محشي أرز / فريك", "p": [199], "img": "pigeon", "si": 48}, {"n": "فتة كوارع", "p": [295], "img": "fateh", "si": 20}, {"n": "فتة سادة", "p": [100], "img": "fateh", "si": 20}, {"n": "فتة لحمة", "p": [290], "img": "fateh", "si": 20}, {"n": "ورقة لحمة", "p": [310], "img": "meat", "si": 41}, {"n": "موزة ضاني / بتلو", "p": [450], "img": "meat", "si": 41}, {"n": "ضلع ضاني", "p": [495], "img": "lamb_chops", "si": 35}, {"n": "كباب حلة", "p": [495], "img": "kebab", "si": 30}, {"n": "زلعة موزة بسمتي", "p": [495], "img": "meat_rice", "si": 42}, {"n": "زلعة موزة بتلو خضار", "p": [495], "img": "meat_rice", "si": 42}, {"n": "زلعة موزة ورق عنب", "p": [495], "img": "waraq_enab", "si": 79}, {"n": "فتة موزة ضاني / بتلو", "p": [485], "img": "fateh", "si": 20}]}, {"id": "grill", "name": "مشويات", "items": [{"n": "ريش ضاني / بتلو", "p": [520, 675, 1250], "pl": ["تلت", "نصف", "كيلو"], "img": "lamb_chops", "si": 35}, {"n": "كباب ضاني / بتلو", "p": [455, 635, 1180], "pl": ["تلت", "نصف", "كيلو"], "img": "kebab", "si": 30}, {"n": "مشكل لحوم", "p": [400, 610, 1090], "pl": ["تلت", "نصف", "كيلو"], "img": "grill_platter", "si": 26}, {"n": "مشكل مشويات", "p": [355, 520, 990], "pl": ["تلت", "نصف", "كيلو"], "img": "grill_platter", "si": 26}, {"n": "نيفا", "p": [380, 610, 1100], "pl": ["تلت", "نصف", "كيلو"], "img": "grill_platter", "si": 26}, {"n": "كفتة", "p": [310, 435, 840], "pl": ["تلت", "نصف", "كيلو"], "img": "kofta", "si": 32}, {"n": "كفتة دجاج", "p": [180, 285, 450], "pl": ["تلت", "نصف", "كيلو"], "img": "kofta_chicken", "si": 33}, {"n": "كبدة بلدي", "p": [420, 620, 1150], "pl": ["تلت", "نصف", "كيلو"], "img": "liver", "si": 37}, {"n": "طرب", "p": [380, 510, 990], "pl": ["تلت", "نصف", "كيلو"], "img": "kebab", "si": 30}, {"n": "سجق", "p": [310, 460, 850], "pl": ["تلت", "نصف", "كيلو"], "img": "sausage_sandwich", "si": 63}, {"n": "صدور مشوية", "p": [295, 390, 660], "pl": ["تلت", "نصف", "كيلو"], "img": "grilled_chicken", "si": 27}, {"n": "شيش طاووق", "p": [255, 320, 620], "pl": ["تلت", "نصف", "كيلو"], "img": "shish", "si": 67}, {"n": "فرخة تدوري — نصف فرخة", "p": [215], "img": "roast_chicken", "si": 57}, {"n": "فرخة تدوري — فرخة", "p": [415], "img": "roast_chicken", "si": 57}, {"n": "فرخة فحم — ورك", "p": [120], "img": "charcoal_chicken", "si": 6}, {"n": "فرخة فحم — صدر", "p": [140], "img": "charcoal_chicken", "si": 6}, {"n": "فرخة فحم — نصف", "p": [195], "img": "charcoal_chicken", "si": 6}, {"n": "فرخة فحم — فرخة", "p": [390], "img": "charcoal_chicken", "si": 6}]}, {"id": "meals", "name": "الوجبات", "items": [{"n": "وجبة كفتة", "p": [245], "img": "kofta", "si": 32}, {"n": "وجبة كباب ضاني / بتلو", "p": [335], "img": "kebab", "si": 30}, {"n": "وجبة ريش ضاني / بتلو", "p": [402], "img": "lamb_chops", "si": 35}, {"n": "وجبة مشكل مشويات", "p": [389], "img": "grill_platter", "si": 26}, {"n": "وجبة مشكل لحوم", "p": [421], "img": "grill_platter", "si": 26}, {"n": "وجبة نيفا", "p": [389], "img": "grill_platter", "si": 26}, {"n": "وجبة كباب وكفتة", "p": [389], "img": "grill_platter", "si": 26}, {"n": "وجبة صدور فحم", "p": [280], "img": "charcoal_chicken", "si": 6}, {"n": "وجبة شيش فحم", "p": [264], "img": "shish", "si": 67}, {"n": "وجبة كبدة اسكندراني", "p": [150], "img": "liver", "si": 37}, {"n": "وجبة نص فراخ روستو", "p": [280], "img": "roast_chicken", "si": 57}, {"n": "وجبة فرخة روستو", "p": [510], "img": "roast_chicken", "si": 57}, {"n": "وجبة صدر وكفتة لحم", "p": [240], "img": "grill_platter", "si": 26}, {"n": "وجبة ميكس فراخ", "p": [259], "img": "fried_chicken", "si": 23}, {"n": "وجبة كفتة دجاج", "p": [205], "img": "kofta_chicken", "si": 33}, {"n": "وجبة خضار باللحمة", "p": [180], "img": null, "si": null}, {"n": "وجبة ورق وكفتة فراخ", "p": [200], "img": "waraq_enab", "si": 79}, {"n": "ربع بطة", "p": [220], "img": "duck", "d": "ربع بطة + أرز بالشعرية + ملوخية", "si": 14}]}, {"id": "soup", "name": "الشوربة والخضار", "items": [{"n": "لسان عصفور", "p": [40], "img": "soup", "si": 68}, {"n": "خضار", "p": [50], "img": "veg_soup", "si": 77}, {"n": "كوارع", "p": [185], "img": "trotters", "si": 75}, {"n": "كوارع مخلية", "p": [245], "img": "trotters", "si": 75}, {"n": "بهاريز", "p": [110], "img": "soup", "si": 68}, {"n": "كريمة فراخ", "p": [100], "img": "cream_soup", "si": 12}, {"n": "كريمة مشروم", "p": [85], "img": "cream_soup", "si": 12}, {"n": "خضار مشكل (سادة / لحم)", "p": [65, 225], "pl": ["سادة", "لحم"], "img": "veg_stew", "si": 78}, {"n": "بطاطس فرن (سادة / لحم)", "p": [65, 225], "pl": ["سادة", "لحم"], "img": "roast_potato", "si": 58}, {"n": "ملوخية (سادة / لحم)", "p": [50, 225], "pl": ["سادة", "لحم"], "img": "molokhia", "si": 43}, {"n": "بامية (سادة / لحم)", "p": [70, 240], "pl": ["سادة", "لحم"], "img": "okra", "si": 45}]}, {"id": "sides", "name": "الاطباق الجانبية", "items": [{"n": "أرز بسمتي", "p": [50], "img": "rice", "si": 51}, {"n": "أرز أبيض - شعرية", "p": [40], "img": "rice", "si": 51}, {"n": "أرز بالكبد والقوانص", "p": [120], "img": "rice_liver", "si": 55}, {"n": "طبق كبدة اسكندراني", "p": [120], "img": "liver", "si": 37}, {"n": "بطاطس بوم فريت", "p": [46], "img": "fries", "si": 24}, {"n": "بطاطس تشيز هالينو", "p": [60], "img": "fries_cheese", "si": 25}, {"n": "سمبوسك جبنة", "p": [59], "img": "sambousek", "si": 61}, {"n": "سمبوسك لحمة", "p": [65], "img": "sambousek", "si": 61}, {"n": "ورق عنب", "p": [69], "img": "waraq_enab", "si": 79}, {"n": "ممبار", "p": [90], "img": "sausage_sandwich", "si": 63}, {"n": "محاشي مشكل", "p": [75], "img": "mahshi", "si": 39}, {"n": "مشكل مقبلات", "p": [105], "img": "mahshi", "si": 39}]}, {"id": "walima", "name": "وليمة الحبايب", "items": [{"n": "شواية الدمياطي", "p": [1350], "img": "grill_platter", "d": "جوز حمام + تلت كفتة + تلت سجق + طاجن مسقعة مفروم", "si": 26}, {"n": "شواية المزاج", "p": [1100], "img": "grill_platter", "d": "تلت نيفا + تلت طرب + تلت شيش + ٤ سمبوسك", "si": 26}, {"n": "شواية العمدة", "p": [1350], "img": "grill_platter", "d": "دجاجة + تلت سجق + تلت كباب + طاجن خضار باللحمة", "si": 26}]}, {"id": "crepes_chicken", "name": "كريبات الفراخ", "items": [{"n": "استريس", "p": [120], "img": "crepe", "si": 13}, {"n": "زنجر", "p": [125], "img": "crepe", "si": 13}, {"n": "بانية", "p": [95], "img": "crepe", "si": 13}, {"n": "شيش طاووق", "p": [130], "img": "crepe", "si": 13}, {"n": "صدور مشوية", "p": [140], "img": "crepe", "si": 13}, {"n": "كوردن بلو", "p": [150], "img": "crepe", "si": 13}, {"n": "شاورما فراخ", "p": [135], "img": "crepe", "si": 13}, {"n": "فاهيتا فراخ", "p": [130], "img": "crepe", "si": 13}, {"n": "تشكن رانش", "p": [145], "img": "crepe", "si": 13}, {"n": "سوبر كرانشي", "p": [135], "img": "crepe", "si": 13}]}, {"id": "crepes_saidi", "name": "كريبات الصعيدي", "items": [{"n": "العمدة", "p": [160], "img": "crepe", "d": "صدور + شيش + استريس + رومي مدخن", "si": 13}, {"n": "الصعيدي", "p": [190], "img": "crepe", "d": "شاورما لحمة + استريس + كفتة + رومي مدخن + سوسيس", "si": 13}, {"n": "مكس لحوم", "p": [160], "img": "crepe", "d": "كفتة + شاورما لحمة + هوت دوج", "si": 13}, {"n": "مكس فراخ", "p": [150], "img": "crepe", "d": "استريس + بانية + شاورما فراخ", "si": 13}, {"n": "رومي مدخن", "p": [150], "img": "crepe", "d": "استريس + شاورما فراخ + بانية", "si": 13}, {"n": "الاسطورة", "p": [150], "img": "crepe", "d": "كريسبي + شاورما فراخ + استريس + رومي مدخن", "si": 13}]}, {"id": "broast", "name": "قسم البروست", "items": [{"n": "وجبة سنجل", "p": [140], "img": "fried_chicken", "si": 23}, {"n": "دينر بوكس", "p": [180], "img": "fried_chicken", "si": 23}, {"n": "بروست الصعيدي", "p": [195], "img": "fried_chicken", "si": 23}, {"n": "سوبر دينر بوكس", "p": [260], "img": "fried_chicken", "si": 23}, {"n": "استريس ٣ قطع", "p": [148], "img": "fried_chicken", "si": 23}, {"n": "سوبر استريس ٥ قطع", "p": [195], "img": "fried_chicken", "si": 23}, {"n": "وجبة ٩ قطع", "p": [490], "img": "fried_chicken", "si": 23}, {"n": "وجبة ١٢ قطعة", "p": [605], "img": "fried_chicken", "si": 23}, {"n": "وجبة ١٠ قطعة", "p": [740], "img": "fried_chicken", "si": 23}, {"n": "وجبة استريس اطفال", "p": [105], "img": "fried_chicken", "si": 23}, {"n": "وجبة ٣ دبوس", "p": [145], "img": "fried_chicken", "si": 23}, {"n": "وجبة ٥ دبوس", "p": [205], "img": "fried_chicken", "si": 23}]}, {"id": "western", "name": "قسم الغربي والبرجر", "items": [{"n": "بانية", "p": [105, 100], "pl": ["فرنساوي", "صاج"], "img": "breaded_chicken", "si": 3}, {"n": "سوبر كرانشي", "p": [125, 120], "pl": ["فرنساوي", "صاج"], "img": "breaded_chicken", "si": 3}, {"n": "فاهيتا", "p": [120, 115], "pl": ["فرنساوي", "صاج"], "img": "fajita", "si": 19}, {"n": "بطاطس", "p": [40], "pl": ["صاج"], "img": "fries", "si": 24}, {"n": "حواوشي س / موتزريلا", "p": [50, 60], "pl": ["س", "موتزريلا"], "img": "hawawshi", "si": 28}, {"n": "كلاسيك برجر", "p": [125], "img": "burger", "si": 5}, {"n": "تشيز برجر", "p": [145], "img": "cheeseburger", "si": 9}, {"n": "برجر مشروم", "p": [140], "img": "burger", "si": 5}, {"n": "كساديا فراخ", "p": [180], "img": "quesadilla", "si": 50}, {"n": "كساديا لحمة", "p": [240], "img": "quesadilla", "si": 50}, {"n": "رول طعمية", "p": [30], "img": "taameya_roll", "si": 70}, {"n": "رول مكس", "p": [35], "img": "shawarma_chicken", "si": 64}]}, {"id": "shawarma", "name": "شاورما", "items": [{"n": "شاورما فراخ", "p": [45, 80, 85], "pl": ["كايزر", "سوري", "فرنساوي"], "img": "shawarma_chicken", "si": 64}, {"n": "شاورما لحم", "p": [55, 115, 115], "pl": ["كايزر", "سوري", "فرنساوي"], "img": "shawarma_meat", "si": 65}]}, {"id": "arabic", "name": "شاورما عربي وفتة", "items": [{"n": "شاورما فراخ عربي", "p": [125, 189], "pl": ["ميديم", "لارج"], "img": "shawarma_chicken", "si": 64}, {"n": "شاورما لحمة عربي", "p": [145, 220], "pl": ["ميديم", "لارج"], "img": "shawarma_meat", "si": 65}, {"n": "شاورما مكس عربي", "p": [205], "pl": ["لارج"], "img": "shawarma_mix", "si": 66}, {"n": "فتة شاورما فراخ", "p": [100, 160], "pl": ["ميديم", "لارج"], "img": "fateh", "si": 20}, {"n": "فتة شاورما لحمة", "p": [120, 190], "pl": ["ميديم", "لارج"], "img": "fateh", "si": 20}, {"n": "فتة مكس", "p": [115, 175], "pl": ["ميديم", "لارج"], "img": "fateh", "si": 20}]}, {"id": "oran", "name": "اوران الشاورما", "items": [{"n": "ربع كيلو", "p": [175, 245], "pl": ["فراخ", "لحمة"], "img": "shawarma_meat", "si": 65}, {"n": "نص كيلو", "p": [380, 450], "pl": ["فراخ", "لحمة"], "img": "shawarma_meat", "si": 65}, {"n": "كيلو", "p": [690, 850], "pl": ["فراخ", "لحمة"], "img": "shawarma_meat", "si": 65}]}, {"id": "grill_sand", "name": "ساندوتشات مشاوي", "items": [{"n": "ساندوتش كباب", "p": [185], "img": "kebab_sandwich", "si": 31}, {"n": "ساندوتش طرب", "p": [155], "img": "kebab", "si": 30}, {"n": "كايزر كبدة", "p": [25], "img": "liver_sandwich", "si": 38}, {"n": "كبدة فرنساوي او ردة", "p": [50], "img": "liver_sandwich", "si": 38}, {"n": "كفتة لحم", "p": [135, 130], "pl": ["فرنساوي", "صاج"], "img": "kofta_sandwich", "si": 34}, {"n": "كفتة فراخ", "p": [125, 120], "pl": ["فرنساوي", "صاج"], "img": "kofta_sandwich", "si": 34}, {"n": "شيش طاووق", "p": [130, 125], "pl": ["فرنساوي", "صاج"], "img": "shish", "si": 67}, {"n": "بوكس مشاوي", "p": [280], "img": "grill_platter", "d": "س كفتة فراخ + س كفتة لحمة + س شيش + ٢ عيش + بطاطس + طحينة", "si": 26}]}, {"id": "fried", "name": "فرايد تشيكن", "items": [{"n": "كلاسيك", "p": [115], "img": "fried_chicken", "si": 23}, {"n": "تشكن رانش", "p": [119], "img": "fried_chicken", "si": 23}, {"n": "تشكن فاير", "p": [135], "img": "fried_chicken", "si": 23}, {"n": "تويستر", "p": [115], "img": "twister", "si": 76}, {"n": "تشكن راب", "p": [109], "img": "wrap", "si": 80}, {"n": "تشيزي تشكن", "p": [145], "img": "fried_chicken", "si": 23}]}, {"id": "pasta", "name": "مكرونات", "items": [{"n": "الفريدو", "p": [140], "img": null, "si": null}, {"n": "نجرسكو", "p": [160], "img": null, "si": null}, {"n": "لزانيا لحم", "p": [199], "img": "lasagna", "si": 36}, {"n": "لزانيا فراخ", "p": [180], "img": "lasagna", "si": 36}, {"n": "أريانا", "p": [55], "img": null, "si": null}, {"n": "اسباجيتي بلونيز", "p": [140], "img": "bolognese", "si": 2}, {"n": "شاميل", "p": [165], "img": "bechamel", "si": 1}, {"n": "باستا الصعيدي", "p": [160], "img": null, "si": null}, {"n": "مكبكة لحم", "p": [210], "img": "makbaka", "si": 40}, {"n": "مكبكة فراخ", "p": [165], "img": "makbaka", "si": 40}, {"n": "مكبكة سجق", "p": [190], "img": "makbaka", "si": 40}]}, {"id": "bram", "name": "برام معمر", "items": [{"n": "أرز معمر سجق", "p": [220], "img": "rice_baked", "si": 52}, {"n": "برام فريك بالحمام", "p": [340], "img": "pigeon", "si": 48}, {"n": "برام فريك باللحمة", "p": [240], "img": "rice_meat", "si": 56}, {"n": "أرز معمر بالقشطة", "p": [115], "img": "rice_cream", "si": 54}, {"n": "أرز معمر لحمة", "p": [220], "img": "rice_meat", "si": 56}, {"n": "أرز معمر حمام", "p": [340], "img": "pigeon", "si": 48}]}, {"id": "light", "name": "في الخفيف", "items": [{"n": "ريزو استريس", "p": [115], "img": "rice_chicken", "si": 53}, {"n": "ريزو شاورما فراخ", "p": [115], "img": "rice_chicken", "si": 53}, {"n": "ريزو شاورما لحمة", "p": [115], "img": "rice_meat", "si": 56}, {"n": "ريزو شيش طاووق", "p": [115], "img": "rice_chicken", "si": 53}]}, {"id": "boxes2", "name": "قسم البوكسات", "items": [{"n": "بوكس شاورما ٣ كايزر", "p": [140, 175], "pl": ["فراخ", "لحمة"], "img": "shawarma_chicken", "si": 64}, {"n": "بوكس شاورما ٤ كايزر", "p": [170, 240, 225], "pl": ["فراخ", "لحمة", "مكس"], "img": "shawarma_chicken", "si": 64}, {"n": "بوكس شاورما ٦ كايزر", "p": [260, 325, 300], "pl": ["فراخ", "لحمة", "مكس"], "img": "shawarma_chicken", "si": 64}]}, {"id": "meat_crepes", "name": "كريبات اللحوم", "items": [{"n": "كفتة", "p": [130], "img": "crepe", "si": 13}, {"n": "سجق", "p": [130], "img": "crepe", "si": 13}, {"n": "هوت دوج", "p": [105], "img": "crepe", "si": 13}, {"n": "شاورما لحمة", "p": [145], "img": "crepe", "si": 13}, {"n": "فاهيتا لحمة", "p": [135], "img": "crepe", "si": 13}, {"n": "برجر", "p": [145], "img": "crepe", "si": 13}]}, {"id": "kids", "name": "وجبات الاطفال", "items": [{"n": "نيمو", "p": [100], "img": "fried_chicken", "d": "بانية + مكرونة", "si": 23}, {"n": "سيمبا", "p": [100], "img": "fried_chicken", "d": "اكفتة + ارز ابيض", "si": 23}, {"n": "هيرو", "p": [100], "img": "fried_chicken", "d": "او كرانشي + اسياجي", "si": 23}, {"n": "سوبر هيرو", "p": [120], "img": "fried_chicken", "d": "ادبوس + الاستريس + بطاطس، تقدم مع عصير", "si": 23}]}, {"id": "salads", "name": "السلطات", "items": [{"n": "طحينة", "p": [30], "img": "tahina", "si": 72}, {"n": "مسقعة", "p": [35], "img": "moussaka", "si": 44}, {"n": "طماطم متبلة", "p": [30], "img": "salad", "si": 59}, {"n": "كول سلو", "p": [35], "img": "coleslaw", "si": 11}, {"n": "طحينة خيار", "p": [30], "img": "tahina", "si": 72}, {"n": "بابا غنوج", "p": [45], "img": "baba", "si": 0}, {"n": "سلطة خضراء", "p": [30], "img": "salad", "si": 59}, {"n": "جرجير", "p": [25], "img": "salad_green", "si": 60}, {"n": "دقوس", "p": [25], "img": "salad", "si": 59}, {"n": "مخلل", "p": [15], "img": "pickles", "si": 47}]}, {"id": "drinks", "name": "المشروبات", "items": [{"n": "مياه ص", "p": [10], "img": "cola", "si": 10}, {"n": "كولا V", "p": [25], "img": "cola", "si": 10}]}, {"id": "toast", "name": "تورتة الصعيدي (توستات)", "items": [{"n": "توست شاورما فراخ رومي", "p": [90], "img": "toast", "si": 73}, {"n": "توست شاورما فراخ رومي شيدر", "p": [100], "img": "toast", "si": 73}, {"n": "توست شاورما لحمة رومي", "p": [100], "img": "toast", "si": 73}, {"n": "توست شاورما لحمة رومي شيدر", "p": [110], "img": "toast", "si": 73}, {"n": "توست سجق رومي", "p": [95], "img": "toast", "si": 73}, {"n": "توست سجق رومي شيدر", "p": [100], "img": "toast", "si": 73}, {"n": "توست هوت دوج رومي", "p": [80], "img": "toast", "si": 73}, {"n": "توست هوت دوج رومي شيدر", "p": [85], "img": "toast", "si": 73}, {"n": "توست كرانشي رومي", "p": [100], "img": "toast", "si": 73}, {"n": "توست كرانشي رومي شيدر", "p": [110], "img": "toast", "si": 73}, {"n": "توست شيش رومي", "p": [100], "img": "toast", "si": 73}, {"n": "توست شيش رومي شيدر", "p": [110], "img": "toast", "si": 73}, {"n": "توست ميكس فراخ رومي شيدر", "p": [109], "img": "toast", "si": 73}, {"n": "توست كفتة رومي", "p": [90], "img": "toast", "si": 73}, {"n": "توست كفتة رومي شيدر", "p": [100], "img": "toast", "si": 73}, {"n": "التوست السادة رومي", "p": [60], "img": "toast", "si": 73}, {"n": "التوست السادة رومي شيدر", "p": [70], "img": "toast", "si": 73}]}, {"id": "sandwiches", "name": "ساندوتشات", "items": [{"n": "س فول محروس", "p": [9], "img": "foul", "si": 21}, {"n": "س فول ليمون معصفر", "p": [12], "img": "foul", "si": 21}, {"n": "س فول حار", "p": [12], "img": "foul", "si": 21}, {"n": "س فول زيت زيتون", "p": [13], "img": "foul", "si": 21}, {"n": "س فول مكس", "p": [12], "img": "foul", "si": 21}, {"n": "س فول قشطة", "p": [15], "img": "foul", "si": 21}, {"n": "س فول بيض مسلوق", "p": [18], "img": "foul", "si": 21}, {"n": "س فول اسكندراني", "p": [12], "img": "foul", "si": 21}, {"n": "س فول سجق", "p": [20], "img": "foul", "si": 21}, {"n": "س فول بالصلصة", "p": [12], "img": "foul", "si": 21}, {"n": "س فول بيض مقلي", "p": [20], "img": "foul", "si": 21}, {"n": "س فول بالزبدة", "p": [12], "img": "foul", "si": 21}, {"n": "س فول بابا غنوج", "p": [15], "img": "foul", "si": 21}, {"n": "ساندوتش ديناميت فول", "p": [25], "img": "foul", "si": 21}, {"n": "س طعمية", "p": [9], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية ليمون معصفر", "p": [12], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية محشية", "p": [12], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية بتنجان", "p": [12], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية علي الفحم", "p": [12], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية تحابيش", "p": [14], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية بيض مسلوق", "p": [20], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية كيري", "p": [20], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية بسطرمة", "p": [25], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية برجر", "p": [20], "img": "taameya_sandwich", "si": 71}, {"n": "س طعمية بابا غنوج", "p": [15], "img": "taameya_sandwich", "si": 71}, {"n": "س بطاطس محمرة", "p": [10], "img": "fries", "si": 24}, {"n": "س بطاطس كاتشب ومايونيز", "p": [12], "img": "fries", "si": 24}, {"n": "س بطاطس سلطة وطحينة", "p": [12], "img": "fries", "si": 24}, {"n": "س بطاطس جبنة مقلية", "p": [25], "img": "fries", "si": 24}, {"n": "س بطاطس جبنة رومي", "p": [20], "img": "fries", "si": 24}, {"n": "س بطاطس بوريه", "p": [10], "img": "fries", "si": 24}, {"n": "س بطاطس بوريه بيض مقلي", "p": [20], "img": "fries", "si": 24}, {"n": "س بطاطس بوريه بيض مسلوق", "p": [20], "img": "fries", "si": 24}, {"n": "س بيض مسلوق", "p": [15], "img": "egg_sandwich", "si": 16}, {"n": "س بيض مقلي", "p": [20], "img": "egg_sandwich", "si": 16}, {"n": "س بيض بسطرمة", "p": [25], "img": "egg_sandwich", "si": 16}, {"n": "س بيض جبنة رومي", "p": [25], "img": "egg_sandwich", "si": 16}, {"n": "س بيض مكس جبن", "p": [25], "img": "egg_sandwich", "si": 16}, {"n": "س بيض اسكندراني", "p": [20], "img": "egg_sandwich", "si": 16}, {"n": "س بيض بالسجق", "p": [25], "img": "egg_sandwich", "si": 16}, {"n": "توستر مكس تشيز", "p": [25], "img": "sandwich", "si": 62}, {"n": "سجق ديناميت", "p": [40], "img": "sausage_sandwich", "si": 63}, {"n": "س مسقعة", "p": [10], "img": "moussaka", "si": 44}, {"n": "س بازنجان مقلي", "p": [10], "img": "eggplant", "si": 18}, {"n": "س جبنة مقلية", "p": [25], "img": "cheese_fried", "si": 8}, {"n": "س سلطة جبنة بيضا", "p": [15], "img": "cheese", "si": 7}, {"n": "س سلطة مش", "p": [15], "img": "cheese", "si": 7}, {"n": "س بابا غنوج", "p": [12], "img": "baba", "si": 0}, {"n": "ساندوتش هوت دوج", "p": [22], "img": "hotdog", "si": 29}, {"n": "ساندوتش حلوة سادة", "p": [15], "img": "toast", "si": 73}, {"n": "ساندوتش حلوة قشطة", "p": [20], "img": "toast", "si": 73}, {"n": "ساندوتش مربي سادة", "p": [15], "img": "toast", "si": 73}, {"n": "ساندوتش مربي قشطة", "p": [20], "img": "toast", "si": 73}]}];</script>
+<script>(function(){
+  var PHONE="201288884362";
+  var MENU=window.MENU||[];
+  var COLS=10, ROWS=9, sprites=[];
+  var cart={}; // key -> {name, price, label, qty}
+  try{ cart=JSON.parse(localStorage.getItem("alsaidi_cart")||"{}"); }catch(e){ cart={}; }
+
+  function money(n){ return n+" ج.م"; }
+  function save(){ try{ localStorage.setItem("alsaidi_cart",JSON.stringify(cart)); }catch(e){} }
+
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+
+  /* ---------- tabs ---------- */
+  var tabsEl=document.getElementById("tabs");
+  MENU.forEach(function(s){
+    var b=el("button","tab",s.name);
+    b.dataset.id=s.id;
+    b.addEventListener("click",function(){
+      var t=document.getElementById("sec-"+s.id);
+      var y=t.getBoundingClientRect().top+window.pageYOffset-(tabsEl.offsetHeight+6);
+      window.scrollTo({top:y,behavior:"smooth"});
+    });
+    tabsEl.appendChild(b);
+  });
+
+  /* ---------- items ---------- */
+  var menuEl=document.getElementById("menu");
+  MENU.forEach(function(s){
+    var sec=el("section","sec");
+    sec.id="sec-"+s.id;
+    var head=el("div","sec-head");
+    head.appendChild(el("h2",null,s.name));
+    head.appendChild(el("span","n",s.items.length+" صنف"));
+    sec.appendChild(head);
+    var list=el("div","items");
+    s.items.forEach(function(it,idx){
+      var row=el("div","item");
+      if(it.si==null){
+        row.appendChild(el("div","ph","الصعيدي"));
+      }else{
+        var th=el("div","thumb");
+        row.appendChild(th);
+        sprites.push([th,it.si,86]);
+      }
+
+      var main=el("div","item-main");
+      main.appendChild(el("p","item-name",it.n));
+      if(it.d) main.appendChild(el("p","item-desc",it.d));
+
+      var prices=it.p.filter(function(v){return v!=null;});
+      var side=el("div","item-side");
+      if(prices.length===1 && !(it.pl&&it.pl.length>1)){
+        var v=el("div","pv");
+        v.innerHTML=prices[0]+' <small>ج.م</small>';
+        side.appendChild(v);
+        row.appendChild(main);
+        row.appendChild(side);
+        var add=el("button","add","+");
+        add.setAttribute("aria-label","أضف "+it.n);
+        add.addEventListener("click",function(){ addTo(it,prices[0],"",add); });
+        side.appendChild(add);
+      }else{
+        side.className="item-side col";
+        it.p.forEach(function(v,i){
+          if(v==null) return;
+          var lbl=(it.pl&&it.pl[i])?it.pl[i]:"";
+          var b=el("button","variant");
+          b.innerHTML=(lbl?lbl+" · ":"")+"<b>"+v+"</b>"+' <small>ج.م</small>';
+          b.addEventListener("click",function(){ addTo(it,v,lbl,b); });
+          side.appendChild(b);
+        });
+        row.appendChild(main);
+        row.appendChild(side);
+      }
+      list.appendChild(row);
+    });
+    sec.appendChild(list);
+    menuEl.appendChild(sec);
+  });
+
+  /* ---------- cart ---------- */
+  function key(it,price,lbl){ return it.n+"|"+price+"|"+lbl; }
+  function addTo(it,price,lbl,btn){
+    var k=key(it,price,lbl);
+    if(cart[k]) cart[k].qty++; else cart[k]={name:it.n,price:price,label:lbl,qty:1};
+    save(); paint();
+    if(btn){ btn.style.transform="scale(.92)"; setTimeout(function(){btn.style.transform="";},120); }
+  }
+  function count(){ var c=0; for(var k in cart) c+=cart[k].qty; return c; }
+  function total(){ var t=0; for(var k in cart) t+=cart[k].qty*cart[k].price; return t; }
+
+  var bar=document.getElementById("cartbar"),
+      cbCount=document.getElementById("cbCount"),
+      cbTotal=document.getElementById("cbTotal"),
+      sheet=document.getElementById("sheet"),
+      sheetList=document.getElementById("sheetList"),
+      sheetTotal=document.getElementById("sheetTotal");
+
+  function paint(){
+    var c=count(), t=total();
+    cbCount.textContent=c; cbTotal.textContent=money(t);
+    bar.classList.toggle("on",c>0);
+    sheetTotal.textContent=money(t);
+    sheetList.innerHTML="";
+    var keys=Object.keys(cart);
+    if(!keys.length){
+      sheetList.appendChild(el("div","empty","السلة فاضية، اختار من المنيو الأول."));
+      return;
+    }
+    keys.forEach(function(k){
+      var r=cart[k];
+      var row=el("div","crow");
+      var cn=el("div","cn",r.name);
+      if(r.label) cn.appendChild(el("span",null,r.label));
+      row.appendChild(cn);
+      var q=el("div","qty");
+      var minus=el("button",null,"−"), num=el("b",null,r.qty), plus=el("button",null,"+");
+      minus.addEventListener("click",function(){ r.qty--; if(r.qty<=0) delete cart[k]; save(); paint(); });
+      plus.addEventListener("click",function(){ r.qty++; save(); paint(); });
+      q.appendChild(plus); q.appendChild(num); q.appendChild(minus);
+      row.appendChild(q);
+      row.appendChild(el("div","cp",money(r.qty*r.price)));
+      sheetList.appendChild(row);
+    });
+  }
+
+  document.getElementById("cartOpen").addEventListener("click",function(){
+    sheet.classList.add("on"); sheet.setAttribute("aria-hidden","false"); paint();
+  });
+  function closeSheet(){ sheet.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); }
+  document.getElementById("sheetClose").addEventListener("click",closeSheet);
+  document.getElementById("sheetBg").addEventListener("click",closeSheet);
+  document.getElementById("clear").addEventListener("click",function(){ cart={}; save(); paint(); });
+
+  document.getElementById("send").addEventListener("click",function(){
+    var lines=["طلب من منيو مطعم الصعيدي:",""];
+    Object.keys(cart).forEach(function(k){
+      var r=cart[k];
+      lines.push("• "+r.name+(r.label?" ("+r.label+")":"")+" × "+r.qty+" = "+money(r.qty*r.price));
+    });
+    lines.push("","الإجمالي: "+money(total()));
+    var url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(lines.join("\n"));
+    window.open(url,"_blank");
+  });
+
+  /* highlight active tab on scroll */
+  var secs=MENU.map(function(s){ return document.getElementById("sec-"+s.id); });
+  var tabBtns=[].slice.call(tabsEl.children);
+  window.addEventListener("scroll",function(){
+    var y=window.pageYOffset+tabsEl.offsetHeight+20, i=0;
+    secs.forEach(function(sec,idx){ if(sec && sec.offsetTop<=y) i=idx; });
+    tabBtns.forEach(function(b,idx){ b.classList.toggle("on",idx===i); });
+    if(tabBtns[i] && tabsEl.scrollWidth>tabsEl.clientWidth){
+      var b=tabBtns[i];
+      var want=b.offsetLeft-(tabsEl.clientWidth-b.offsetWidth)/2;
+      if(Math.abs(tabsEl.scrollLeft-want)>40) tabsEl.scrollTo({left:want,behavior:"smooth"});
+    }
+  },{passive:true});
+
+  function paintSprites(){
+    sprites.forEach(function(t){
+      var el0=t[0], i=t[1], w=t[2];
+      el0.style.backgroundSize=(COLS*w)+"px "+(ROWS*w)+"px";
+      el0.style.backgroundPosition=(-(i%COLS)*w)+"px "+(-Math.floor(i/COLS)*w)+"px";
+    });
+    placeCells.forEach(function(c){
+      var w=c.el.offsetWidth; if(!w) return;
+      c.el.style.backgroundSize=(COLS*w)+"px "+(ROWS*w)+"px";
+      c.el.style.backgroundPosition=(-(c.i%COLS)*w)+"px "+(-Math.floor(c.i/COLS)*w)+"px";
+    });
+  }
+  var placeCells=[];
+  var pg=document.getElementById("placeGrid");
+  if(pg){ [81,82,83,84,85,86].forEach(function(i,ix){
+      var c=el("div","pcell"+(ix===0?" wide":""));
+      pg.appendChild(c); placeCells.push({el:c,i:i});
+  }); }
+  paintSprites();
+  window.addEventListener("resize",paintSprites);
+  paint();
+})();
+</script>
+</body>
+</html>
