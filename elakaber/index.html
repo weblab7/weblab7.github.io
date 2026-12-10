@@ -51,7 +51,12 @@ h2{font-family:'Amiri',serif;font-size:28px;text-align:center;color:var(--coal2)
 h2::after{content:"";display:block;width:42px;height:2px;background:var(--brick);margin:7px auto 0;border-radius:2px}
 .sec-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:5px 0 16px}
 
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:9px;display:flex;gap:12px;align-items:center}
+.item .th{width:92px;height:92px;border-radius:14px;object-fit:cover;flex:none;background:#f2ebe1}
+.item .side{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:76px}
+.add{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--brick);font-size:19px;line-height:1;cursor:pointer;font-family:inherit;font-weight:700;padding:0}
+.add:active{background:#fbeade}
+.add.on{background:var(--brick);color:#fff;border-color:var(--brick)}
 .item .body{flex:1;min-width:0}
 .item .name{font-weight:700;font-size:15.5px;line-height:1.5}
 .item .desc{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:1px}
@@ -81,12 +86,31 @@ footer p{font-size:12.5px;margin-top:3px}
 .sheet h3{font-family:'Amiri',serif;font-size:22px;color:var(--coal2);margin-bottom:6px}
 .sheet p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
 .sheet button{width:100%;background:var(--coal2);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:14.5px;padding:13px;border-radius:12px;cursor:pointer}
+
+.cartbar{position:fixed;bottom:14px;inset-inline:14px;z-index:60;display:flex;gap:8px;max-width:640px;margin:0 auto}
+.cartbar button,.cartbar a{border:none;font-family:inherit;font-weight:700;font-size:14px;padding:14px 12px;border-radius:999px;cursor:pointer;text-decoration:none;text-align:center}
+.cartbar .go{flex:1;background:var(--brick);color:#fff;box-shadow:0 10px 24px rgba(178,58,28,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.cartbar .go.empty{background:var(--coal2);box-shadow:0 10px 24px rgba(23,17,13,.22)}
+.cartbar .go .num{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 9px;font-size:12.5px}
+.cartbar .tel{background:#fff;color:var(--coal2);border:1px solid var(--line);flex:0 0 auto;padding:14px 18px}
+.sheet .box{max-height:88vh;overflow:auto}
+.sheet .lines{margin:10px 0 6px}
+.sheet .ln{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sheet .ln .nm{flex:1;min-width:0;font-size:13.5px;font-weight:500;line-height:1.45}
+.sheet .ln .nm i{display:block;font-style:normal;color:var(--muted);font-size:11.5px;font-weight:400}
+.sheet .qty{display:flex;align-items:center;gap:7px;flex:none}
+.sheet .qty button{width:26px;height:26px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--brick);font-size:15px;line-height:1;padding:0;cursor:pointer;font-family:inherit;font-weight:700}
+.sheet .qty b{font-size:13.5px;min-width:12px;text-align:center}
+.sheet .ln .lt{flex:none;width:70px;text-align:end;font-size:13px;font-weight:700;color:var(--brick)}
+.sheet .tot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;font-size:14px}
+.sheet .tot b{font-family:'Amiri',serif;font-size:24px;color:var(--brick)}
+.sheet .send{display:block;text-align:center;text-decoration:none;background:var(--wa);color:#fff;font-weight:700;font-size:14.5px;padding:14px;border-radius:14px;margin-top:10px;box-shadow:0 8px 20px rgba(31,170,85,.25)}
+.sheet .close{background:none;color:var(--muted);font-weight:500;font-size:13px;margin-top:8px}
+.sheet .empty-note{text-align:center;color:var(--muted);font-size:13px;padding:16px 0}
 @media(min-width:681px){h1{font-size:52px}}
 </style>
 </head>
 <body>
-
-<div class="ribbon">نموذج تجريبي من <b>ويب لاب</b> — صفحة عرض فقط</div>
 
 <header>
   <div class="wrap">
@@ -95,7 +119,6 @@ footer p{font-size:12.5px;margin-top:3px}
     <p class="tag">كفر سليمان البحري · كفر سعد · دمياط</p>
     <p class="intro">على الفحم وبالسمنة البلدي. تاكل عندنا في المطعم أو تاخد معاك، والمنيو والأسعار قدامك على الموبايل قبل ما تسأل.</p>
     <span class="rating"><span class="st">★★★★★</span> 5.0 · تقييم زباين جوجل</span>
-    <span class="demo-note">صفحة تجريبية صممتها ويب لاب لـ ابن الأكابر</span>
   </div>
 </header>
 
@@ -119,48 +142,163 @@ footer p{font-size:12.5px;margin-top:3px}
 <main class="wrap">
 
 <section id="grill">
+
   <h2>المشويات</h2>
+
   <p class="sec-sub">بتتشوي على الفحم بعد ما تطلب</p>
-  <div class="item"><div class="body"><div class="name">كفتة مشوية<span class="badge">الأكثر طلبًا</span></div><div class="desc">لحمة مفرومة متتبلة، ٤ أصابع مع عيش بلدي وسلطة</div></div><div class="price">180 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">طرب</div><div class="desc">قطع لحمة صغيرة على الفحم، طعم دخان خفيف</div></div><div class="price">220 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">شيش طاووق</div><div class="desc">فراخ متتبلة بالزبادي والليمون، ٤ أسياخ</div></div><div class="price">190 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">ريش ضاني</div><div class="desc">بالكيلو، تتوزن قدامك وتتشوي على طلبك</div></div><div class="price">420 <small>ج.م / ك</small></div></div>
-  <div class="item"><div class="body"><div class="name">مشكل مشويات</div><div class="desc">كفتة وطرب وشيش طاووق يكفي اتنين، مع رز وسلطتين</div></div><div class="price">380 <small>ج.م</small></div></div>
+
+  <div class="item" data-id="kofta" data-name="كفتة مشوية" data-price="180">
+    <img class="th" src="img/m/kofta.jpg?v=2" alt="كفتة مشوية" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">كفتة مشوية<span class="badge">الأكثر طلبًا</span></div><div class="desc">لحمة مفرومة متتبلة، ٤ أصابع مع عيش بلدي وسلطة</div></div>
+    <div class="side"><div class="price">180 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف كفتة مشوية">+</button></div>
+  </div>
+
+  <div class="item" data-id="tarab" data-name="طرب" data-price="220">
+    <img class="th" src="img/m/tarab.jpg?v=2" alt="طرب" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">طرب</div><div class="desc">قطع لحمة صغيرة على الفحم، طعم دخان خفيف</div></div>
+    <div class="side"><div class="price">220 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف طرب">+</button></div>
+  </div>
+
+  <div class="item" data-id="shish" data-name="شيش طاووق" data-price="190">
+    <img class="th" src="img/m/shish.jpg?v=2" alt="شيش طاووق" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">شيش طاووق</div><div class="desc">فراخ متتبلة بالزبادي والليمون، ٤ أسياخ</div></div>
+    <div class="side"><div class="price">190 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف شيش طاووق">+</button></div>
+  </div>
+
+  <div class="item" data-id="ribs" data-name="ريش ضاني" data-price="420">
+    <img class="th" src="img/m/ribs.jpg?v=2" alt="ريش ضاني" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">ريش ضاني</div><div class="desc">بالكيلو، تتوزن قدامك وتتشوي على طلبك</div></div>
+    <div class="side"><div class="price">420 <small>ج.م / ك</small></div><button class="add" type="button" aria-label="أضف ريش ضاني">+</button></div>
+  </div>
+
+  <div class="item" data-id="mixed" data-name="مشكل مشويات" data-price="380">
+    <img class="th" src="img/m/mixed.jpg?v=2" alt="مشكل مشويات" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">مشكل مشويات</div><div class="desc">كفتة وطرب وشيش طاووق يكفي اتنين، مع رز وسلطتين</div></div>
+    <div class="side"><div class="price">380 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف مشكل مشويات">+</button></div>
+  </div>
+
 </section>
 
 <section id="chicken">
+
   <h2>الفراخ</h2>
+
   <p class="sec-sub">تتطلب قبلها بنص ساعة</p>
-  <div class="item"><div class="body"><div class="name">فرخة مشوية كاملة</div><div class="desc">متتبلة وبالليمون، مع رز أو بطاطس</div></div><div class="price">260 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">نص فرخة</div><div class="desc">مع عيش وسلطة وطحينة</div></div><div class="price">140 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">فراخ بانيه</div><div class="desc">مقرمشة من بره طرية من جوه، ٤ قطع</div></div><div class="price">170 <small>ج.م</small></div></div>
+
+  <div class="item" data-id="wholechick" data-name="فرخة مشوية كاملة" data-price="260">
+    <img class="th" src="img/m/wholechick.jpg?v=2" alt="فرخة مشوية كاملة" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">فرخة مشوية كاملة</div><div class="desc">متتبلة وبالليمون، مع رز أو بطاطس</div></div>
+    <div class="side"><div class="price">260 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف فرخة مشوية كاملة">+</button></div>
+  </div>
+
+  <div class="item" data-id="halfchick" data-name="نص فرخة" data-price="140">
+    <img class="th" src="img/m/halfchick.jpg?v=2" alt="نص فرخة" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">نص فرخة</div><div class="desc">مع عيش وسلطة وطحينة</div></div>
+    <div class="side"><div class="price">140 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف نص فرخة">+</button></div>
+  </div>
+
+  <div class="item" data-id="banie" data-name="فراخ بانيه" data-price="170">
+    <img class="th" src="img/m/banie.jpg?v=2" alt="فراخ بانيه" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">فراخ بانيه</div><div class="desc">مقرمشة من بره طرية من جوه، ٤ قطع</div></div>
+    <div class="side"><div class="price">170 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف فراخ بانيه">+</button></div>
+  </div>
+
 </section>
 
 <section id="home">
+
   <h2>أكل البيت</h2>
+
   <p class="sec-sub">اللي بيطبخ في البيت بيتباع هنا</p>
-  <div class="item"><div class="body"><div class="name">ملوخية بالدجاج</div><div class="desc">ملوخية بلدي مقطعة بالسكينة، مع رز</div></div><div class="price">95 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">بامية باللحمة</div><div class="desc">طبيخ بيتي بالطماطم والثوم</div></div><div class="price">120 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">رز معمر</div><div class="desc">في الفرن باللبن والقشطة، طبق يكفي اتنين</div></div><div class="price">70 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">كشري</div><div class="desc">طبق كبير بدقة وشطة على مزاجك</div></div><div class="price">45 <small>ج.م</small></div></div>
+
+  <div class="item" data-id="molokhia" data-name="ملوخية بالدجاج" data-price="95">
+    <img class="th" src="img/m/molokhia.jpg?v=2" alt="ملوخية بالدجاج" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">ملوخية بالدجاج</div><div class="desc">ملوخية بلدي مقطعة بالسكينة، مع رز</div></div>
+    <div class="side"><div class="price">95 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف ملوخية بالدجاج">+</button></div>
+  </div>
+
+  <div class="item" data-id="bamia" data-name="بامية باللحمة" data-price="120">
+    <img class="th" src="img/m/bamia.jpg?v=2" alt="بامية باللحمة" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">بامية باللحمة</div><div class="desc">طبيخ بيتي بالطماطم والثوم</div></div>
+    <div class="side"><div class="price">120 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف بامية باللحمة">+</button></div>
+  </div>
+
+  <div class="item" data-id="roz" data-name="رز معمر" data-price="70">
+    <img class="th" src="img/m/roz.jpg?v=2" alt="رز معمر" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">رز معمر</div><div class="desc">في الفرن باللبن والقشطة، طبق يكفي اتنين</div></div>
+    <div class="side"><div class="price">70 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف رز معمر">+</button></div>
+  </div>
+
+  <div class="item" data-id="koshary" data-name="كشري" data-price="45">
+    <img class="th" src="img/m/koshary.jpg?v=2" alt="كشري" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">كشري</div><div class="desc">طبق كبير بدقة وشطة على مزاجك</div></div>
+    <div class="side"><div class="price">45 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف كشري">+</button></div>
+  </div>
+
 </section>
 
 <section id="side">
+
   <h2>المقبلات</h2>
+
   <p class="sec-sub">بتتعمل لحظتها</p>
-  <div class="item"><div class="body"><div class="name">طحينة</div><div class="desc">بالليمون والثوم</div></div><div class="price">25 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">سلطة بلدي</div><div class="desc">طماطم وخيار وبصل وجرجير</div></div><div class="price">25 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">بابا غنوج</div><div class="desc">باذنجان مشوي على الفحم</div></div><div class="price">35 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">عيش بلدي</div><div class="desc">٥ أرغفة، سخن</div></div><div class="price">10 <small>ج.م</small></div></div>
+
+  <div class="item" data-id="tahina" data-name="طحينة" data-price="25">
+    <img class="th" src="img/m/tahina.jpg?v=2" alt="طحينة" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">طحينة</div><div class="desc">بالليمون والثوم</div></div>
+    <div class="side"><div class="price">25 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف طحينة">+</button></div>
+  </div>
+
+  <div class="item" data-id="salad" data-name="سلطة بلدي" data-price="25">
+    <img class="th" src="img/m/salad.jpg?v=2" alt="سلطة بلدي" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">سلطة بلدي</div><div class="desc">طماطم وخيار وبصل وجرجير</div></div>
+    <div class="side"><div class="price">25 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف سلطة بلدي">+</button></div>
+  </div>
+
+  <div class="item" data-id="baba" data-name="بابا غنوج" data-price="35">
+    <img class="th" src="img/m/baba.jpg?v=2" alt="بابا غنوج" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">بابا غنوج</div><div class="desc">باذنجان مشوي على الفحم</div></div>
+    <div class="side"><div class="price">35 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف بابا غنوج">+</button></div>
+  </div>
+
+  <div class="item" data-id="bread" data-name="عيش بلدي" data-price="10">
+    <img class="th" src="img/m/bread.jpg?v=2" alt="عيش بلدي" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">عيش بلدي</div><div class="desc">٥ أرغفة، سخن</div></div>
+    <div class="side"><div class="price">10 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف عيش بلدي">+</button></div>
+  </div>
+
 </section>
 
 <section id="drink">
+
   <h2>المشروبات</h2>
+
   <p class="sec-sub">ساقعة وجاهزة</p>
-  <div class="item"><div class="body"><div class="name">مياه معدنية</div><div class="desc">٦٠٠ مل</div></div><div class="price">7 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">بيبسي / سفن</div><div class="desc">كانز ساقع</div></div><div class="price">15 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">عصير مانجو</div><div class="desc">كوباية كبيرة</div></div><div class="price">30 <small>ج.م</small></div></div>
-  <div class="item"><div class="body"><div class="name">شاي</div><div class="desc">على الطريقة البلدي</div></div><div class="price">10 <small>ج.م</small></div></div>
+
+  <div class="item" data-id="water" data-name="مياه معدنية" data-price="7">
+    <img class="th" src="img/m/water.jpg?v=2" alt="مياه معدنية" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">مياه معدنية</div><div class="desc">٦٠٠ مل</div></div>
+    <div class="side"><div class="price">7 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف مياه معدنية">+</button></div>
+  </div>
+
+  <div class="item" data-id="soda" data-name="بيبسي / سفن" data-price="15">
+    <img class="th" src="img/m/soda.jpg?v=2" alt="بيبسي / سفن" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">بيبسي / سفن</div><div class="desc">كانز ساقع</div></div>
+    <div class="side"><div class="price">15 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف بيبسي / سفن">+</button></div>
+  </div>
+
+  <div class="item" data-id="mango" data-name="عصير مانجو" data-price="30">
+    <img class="th" src="img/m/mango.jpg?v=2" alt="عصير مانجو" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">عصير مانجو</div><div class="desc">كوباية كبيرة</div></div>
+    <div class="side"><div class="price">30 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف عصير مانجو">+</button></div>
+  </div>
+
+  <div class="item" data-id="tea" data-name="شاي" data-price="10">
+    <img class="th" src="img/m/tea.jpg?v=2" alt="شاي" width="92" height="92" loading="lazy">
+    <div class="body"><div class="name">شاي</div><div class="desc">على الطريقة البلدي</div></div>
+    <div class="side"><div class="price">10 <small>ج.م</small></div><button class="add" type="button" aria-label="أضف شاي">+</button></div>
+  </div>
+
 </section>
 
 <section>
@@ -170,31 +308,76 @@ footer p{font-size:12.5px;margin-top:3px}
   <div class="why"><div class="ic">✦</div><div><div class="t">السعر يتعدل في ثانية</div><div class="d">لحمة غليت؟ صنف خلص؟ تعدّله من موبايلك ويظهر فورًا، من غير مطبعة.</div></div></div>
   <div class="why"><div class="ic">✦</div><div><div class="t">الطلب يوصلك مرتب</div><div class="d">الطلب بيجيلك على واتساب مكتوب: الأصناف والكميات والإجمالي، بدل مكالمة بتتقطع.</div></div></div>
 </section>
-
-<p class="sample-note">الأسعار والأصناف هنا نموذج للعرض — تتظبط على منيو المطعم الحقيقي</p>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="wl">ويب <span>لاب</span></div>
-    <p>صفحة زي دي لمطعمك؟ كلمنا على واتساب.</p>
+    <p>صفحة زي دي لمطعمك؟ <a href="https://wa.me/201008119151" style="color:var(--gold)">كلمنا على واتساب</a></p>
   </div>
 </footer>
 
-<div class="orderbar">
-  <button class="go" type="button" onclick="document.getElementById('sheet').classList.add('open')">اطلب من المنيو</button>
+<div class="cartbar">
+  <button class="go empty" id="go" type="button"><span id="goLabel">اطلب من المنيو</span></button>
   <a class="tel" href="tel:01023033476">اتصال</a>
 </div>
 
-<div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('open')">
+<div class="sheet" id="sheet">
   <div class="box">
-    <h3>نسخة تجريبية</h3>
-    <p>في الموقع النهائي الزبون بيختار الأصناف ويبعت الطلب على واتساب المطعم على طول، وإنت تشوف الطلب مكتوب بالإجمالي. هنا الصفحة للعرض بس ومفيش طلب بيتبعت لحد.</p>
-    <button type="button" onclick="document.getElementById('sheet').classList.remove('open')">تمام</button>
+    <h3>طلبك</h3>
+    <p>الطلب بيوصل للمطعم مكتوب على واتساب: الأصناف والكميات والإجمالي.</p>
+    <div class="lines" id="lines"><div class="empty-note">لسه مفيش حاجة في الطلب — اختار من المنيو.</div></div>
+    <div class="tot"><span>الإجمالي</span><b id="total">0 <small style="font-size:12px;font-family:'IBM Plex Sans Arabic'">ج.م</small></b></div>
+    <a class="send" id="send" href="#">أرسل الطلب على واتساب</a>
+    <button class="close" type="button" id="closeSheet">رجع للمنيو</button>
   </div>
 </div>
 
-<a href="https://wa.me/201008119151" target="_blank" rel="noopener" style="position:fixed;bottom:74px;inset-inline-start:14px;z-index:55;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(31,170,85,.3)">صفحة زي دي لمطعمك؟</a>
+<script>
+(function(){
+  var WA='201008119151';
+  var cart={}, items={};
+  document.querySelectorAll('.item').forEach(function(el){
+    var d=el.dataset; items[d.id]={name:d.name,price:+d.price};
+    el.querySelector('.add').addEventListener('click',function(){
+      cart[d.id]=(cart[d.id]||0)+1; this.classList.add('on'); render();
+    });
+  });
+  var go=document.getElementById('go'), sheet=document.getElementById('sheet'),
+      lines=document.getElementById('lines'), totalEl=document.getElementById('total'),
+      send=document.getElementById('send'), goLabel=document.getElementById('goLabel');
+  function fmt(n){return n.toLocaleString('en-US');}
+  function render(){
+    var ids=Object.keys(cart).filter(function(k){return cart[k]>0;});
+    var count=0,total=0,html='';
+    ids.forEach(function(id){
+      var q=cart[id], it=items[id], lt=q*it.price;
+      count+=q; total+=lt;
+      html+='<div class="ln"><div class="nm">'+it.name+'<i>'+fmt(it.price)+' ج.م</i></div>'
+        +'<div class="qty"><button type="button" data-p="'+id+'">+</button><b>'+q+'</b><button type="button" data-m="'+id+'">\u2212</button></div>'
+        +'<div class="lt">'+fmt(lt)+'</div></div>';
+    });
+    lines.innerHTML = html || '<div class="empty-note">لسه مفيش حاجة في الطلب — اختار من المنيو.</div>';
+    totalEl.innerHTML = fmt(total)+' <small style="font-size:12px;font-family:\'IBM Plex Sans Arabic\'">ج.م</small>';
+    if(count>0){ go.classList.remove('empty'); goLabel.innerHTML='اطلب · <span class="num">'+count+'</span> · '+fmt(total)+' ج.م'; }
+    else { go.classList.add('empty'); goLabel.textContent='اطلب من المنيو'; }
+    var msg='طلب من مطعم ابن الأكابر:\n';
+    ids.forEach(function(id){ var it=items[id]; msg+='• '+it.name+' × '+cart[id]+' — '+fmt(cart[id]*it.price)+' ج.م\n'; });
+    msg+='\nالإجمالي: '+fmt(total)+' ج.م';
+    send.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    send.style.display = count>0 ? 'block' : 'none';
+    Array.prototype.forEach.call(lines.querySelectorAll('[data-p]'),function(b){b.onclick=function(){cart[b.getAttribute('data-p')]++;render();};});
+    Array.prototype.forEach.call(lines.querySelectorAll('[data-m]'),function(b){b.onclick=function(){var k=b.getAttribute('data-m');cart[k]=Math.max(0,(cart[k]||0)-1);render();};});
+  }
+  go.addEventListener('click',function(){
+    if(Object.keys(cart).some(function(k){return cart[k]>0;})) sheet.classList.add('open');
+    else document.getElementById('grill').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('closeSheet').addEventListener('click',function(){sheet.classList.remove('open');});
+  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.classList.remove('open');});
+  render();
+})();
+</script>
 
 </body>
 </html>
