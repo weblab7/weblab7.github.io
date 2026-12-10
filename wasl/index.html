@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.0",
+  VERSION: "1.5.1",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -1236,16 +1236,22 @@ function adminView() {
     ${todays.length ? rows : emptyState("list", "مفيش طلبات النهاردة", "")}
     <div class="section-title">المناطق وسعر التوصيل</div>
     <div class="card">
-      ${areasList().map(a => `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
-        <input class="input" id="ar-name-${esc(a.id)}" value="${esc(a.name)}" style="flex:1;min-width:0">
-        <input class="input tnum" id="ar-fee-${esc(a.id)}" value="${Number(a.fee) || 0}" style="width:62px">
-        <button class="btn btn-ghost btn-sm" data-act="areasave" data-id="${esc(a.id)}">حفظ</button>
-        <button class="btn btn-danger btn-sm" data-act="areadel" data-id="${esc(a.id)}">مسح</button>
+      ${areasList().map(a => `<div style="border-bottom:1px dashed #ece1d1;padding-bottom:10px;margin-bottom:10px">
+        <input class="input" id="ar-name-${esc(a.id)}" value="${esc(a.name)}" style="margin-bottom:6px">
+        <div style="display:flex;gap:6px;align-items:center">
+          <div style="flex:1;font-size:12.5px;color:var(--muted)">سعر التوصيل (ج)</div>
+          <input class="input tnum" id="ar-fee-${esc(a.id)}" value="${Number(a.fee) || 0}" style="width:66px">
+          <button class="btn btn-ghost btn-sm" data-act="areasave" data-id="${esc(a.id)}">حفظ</button>
+          <button class="btn btn-danger btn-sm" data-act="areadel" data-id="${esc(a.id)}">مسح</button>
+        </div>
       </div>`).join("")}
-      <div style="display:flex;gap:6px;align-items:center;margin-top:10px;border-top:1px dashed #e7dccb;padding-top:10px">
-        <input class="input" id="ar-new-name" placeholder="اسم منطقة جديدة" style="flex:1;min-width:0">
-        <input class="input tnum" id="ar-new-fee" value="10" style="width:62px">
-        <button class="btn btn-primary btn-sm" data-act="areaadd">زوّد</button>
+      <div style="margin-top:4px">
+        <input class="input" id="ar-new-name" placeholder="اسم منطقة جديدة" style="margin-bottom:6px">
+        <div style="display:flex;gap:6px;align-items:center">
+          <div style="flex:1;font-size:12.5px;color:var(--muted)">سعر التوصيل (ج)</div>
+          <input class="input tnum" id="ar-new-fee" value="10" style="width:66px">
+          <button class="btn btn-primary btn-sm" data-act="areaadd">زوّد المنطقة</button>
+        </div>
       </div>
       <div class="hint" style="margin-top:10px">سعر التوصيل لكل منطقة لوحدها. العميل بيشوف السعر قبل ما يبعت.</div>
       <div class="field" style="margin-top:12px"><label for="fee-rt">مشوار رايح جاي (ج) — لكل المناطق</label><input class="input tnum" id="fee-rt" value="${rtFee()}"></div>
@@ -1688,7 +1694,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.0";
+  var APP_VERSION = "1.5.1";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
