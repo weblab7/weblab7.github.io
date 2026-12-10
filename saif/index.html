@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سيف قهوة مختصة · Saif Coffee — نموذج تصميم من ويب لاب</title>
-<meta name="description" content="سيف قهوة مختصة — جدة، بريمان والصالحية. مفتوح ٢٤ ساعة. نموذج تصميم من ويب لاب.">
+<title>سيف قهوة مختصة · Saif Coffee</title>
+<meta name="description" content="سيف قهوة مختصة — جدة، بريمان والصالحية. مفتوح ٢٤ ساعة. المنيو كامل والأسعار، والطلب على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -81,6 +81,8 @@ h2{margin:0 0 8px;font-family:var(--disp);font-weight:700;font-size:clamp(24px,6
 .menu{display:grid;gap:12px}
 @media(min-width:820px){.menu{grid-template-columns:1fr 1fr;align-items:start}}
 .blk{border-top:2px solid var(--ink);padding-top:10px}
+.bimg{margin:0 0 12px;border-radius:4px;overflow:hidden;aspect-ratio:3/2;background:#E4DFD2}
+.bimg img{width:100%;height:100%;object-fit:cover;display:block}
 .blk h3{margin:0 0 8px;font-family:var(--disp);font-size:20px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .blk h3 small{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--grey);font-weight:400}
 .mi{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted rgba(20,23,29,.18);font-size:13.5px}
@@ -138,8 +140,6 @@ html.js .reveal.in{opacity:1;transform:none}
 </head>
 <body>
 
-<div class="ribbon"><b>ويب لاب</b> · نموذج تصميم تجريبي · الأسعار أمثلة للعرض فقط</div>
-
 <header>
   <div class="wrap head">
     <a class="brand" href="#top">
@@ -186,7 +186,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="wrap row">
       <span><b>٢٤ ساعة</b> مفتوح كل يوم</span>
       <span><b>بريمان</b> · الصالحية · جدة</span>
-      <span><b>QR</b> منيو إلكتروني</span>
+      <span><b>منيو</b> إلكتروني على جوالك</span>
       <span><b>واتساب</b> طلب مباشر</span>
     </div>
   </div>
@@ -196,10 +196,11 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="reveal">
         <div class="kicker">MENU · المنيو</div>
         <h2>المنيو كامل، بالأسعار</h2>
-        <p class="lead">نفس منيو سيف، بس إلكتروني: العميل يفتحه من QR على الطاولة أو من واتساب، ويطلب من جواله.</p>
+        <p class="lead">كل أصناف سيف بأسعارها. اختار اللي يعجبك وأرسل طلبك على واتساب.</p>
       </div>
       <div class="menu">
         <div class="blk reveal">
+          <figure class="bimg"><img src="img/menu/hot.jpg" alt="قهوة ساخنة" loading="lazy" width="1200" height="800"></figure>
           <h3>القهوة الساخنة <small>HOT</small></h3>
           <div class="mi"><span class="n">إسبريسو</span><span class="l"></span><span class="p">5<small>ر.س</small></span></div>
           <div class="mi"><span class="n">كورتادو</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
@@ -214,6 +215,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
 
         <div class="blk reveal">
+          <figure class="bimg"><img src="img/menu/iced.jpg" alt="مشروبات باردة" loading="lazy" width="1200" height="800"></figure>
           <h3>المشروبات الباردة <small>ICE</small></h3>
           <div class="mi"><span class="n">آيس لاتيه</span><span class="l"></span><span class="p">8<small>ر.س</small></span></div>
           <div class="mi"><span class="n">آيس سبانيش لاتيه</span><span class="l"></span><span class="p">9<small>ر.س</small></span></div>
@@ -225,6 +227,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
 
         <div class="blk reveal">
+          <figure class="bimg"><img src="img/menu/v60.jpg" alt="قهوة مقطرة" loading="lazy" width="1200" height="800"></figure>
           <h3>القهوة المقطرة <small>V60</small></h3>
           <div class="mi"><span class="n">V60 إثيوبيا كورما حار</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
           <div class="mi"><span class="n">V60 إثيوبيا كورما بارد</span><span class="l"></span><span class="p">10<small>ر.س</small></span></div>
@@ -238,6 +241,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
 
         <div class="blk reveal">
+          <figure class="bimg"><img src="img/menu/filter.jpg" alt="كولد برو وقهوة اليوم" loading="lazy" width="1200" height="800"></figure>
           <h3>قهوة اليوم <small>COFFEE OF THE DAY</small></h3>
           <div class="mi"><span class="n">أوغندا حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
           <div class="mi"><span class="n">كولومبيا حار / بارد</span><span class="l"></span><span class="p">7<small>ر.س</small></span></div>
@@ -249,6 +253,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
 
         <div class="blk reveal">
+          <figure class="bimg"><img src="img/menu/dessert.jpg" alt="حلويات" loading="lazy" width="1200" height="800"></figure>
           <h3>الحلويات <small>SWEETS</small></h3>
           <div class="mi"><span class="n">كوكيز</span><span class="l"></span><span class="p">6<small>ر.س</small></span></div>
           <div class="mi"><span class="n">إنجلش كيك</span><span class="l"></span><span class="p">9<small>ر.س</small></span></div>
@@ -273,7 +278,6 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="mi"><span class="n">خلية بيكان</span><span class="l"></span><span class="p">22<small>ر.س</small></span></div>
         </div>
       </div>
-      <p class="note reveal">الأسعار والأصناف في هذا النموذج مأخوذة من منيو سيف كعرض للفكرة، والمنيو النهائي يتحدد من الكافيه.</p>
     </div>
   </section>
 
@@ -306,12 +310,12 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
       </div>
       <div class="card dark reveal">
-        <h3>ليش موقع خاص؟</h3>
-        <p>بدل ما الطلب يمر على تطبيقات التوصيل بنسبة، الموقع يخلي العميل يطلب منك مباشرة.</p>
+        <h3>عن سيف</h3>
+        <p>قهوة مختصة في جدة، فرعين مفتوحين ٢٤ ساعة: بريمان والصالحية.</p>
         <div class="why">
-          <div><b>منيو إلكتروني</b><p>تغيّر السعر أو الصنف في دقيقة، والعميل يشوف النسخة الجديدة على طول.</p></div>
-          <div><b>الأوردر على واتساب</b><p>الطلب يوصل على واتساب الفرع مباشرة، بدون عمولة.</p></div>
-          <div><b>QR لكل فرع</b><p>ملصق على الطاولة يفتح منيو الفرع والطلب بضغطة.</p></div>
+          <div><b>قهوة مختصة</b><p>V60 وقهوة اليوم، للساخن والبارد.</p></div>
+          <div><b>مفتوح ٢٤ ساعة</b><p>كل يوم، في الفرعين.</p></div>
+          <div><b>الطلب على واتساب</b><p>اختار من المنيو وأرسل طلبك، ونجهّزه لك.</p></div>
         </div>
       </div>
     </div>
@@ -334,8 +338,8 @@ html.js .reveal.in{opacity:1;transform:none}
       <img src="img/logo-light.png" alt="سيف" width="26" height="26">
       <span><span class="nm">سيف</span><small>SAIF COFFEE</small></span>
     </div>
-    <p>هذا الموقع نموذج تصميم من ويب لاب، وليس الموقع الرسمي للكافيه. الاسم والفروع تعرض الفكرة فقط، والأسعار أمثلة للعرض.</p>
-    <p class="meta">ويب لاب · WEBLAB</p>
+    <p>سيف قهوة مختصة · بريمان والصالحية · جدة · مفتوح ٢٤ ساعة</p>
+    <p class="meta">SAIF COFFEE · JEDDAH</p>
   </div>
 </footer>
 
