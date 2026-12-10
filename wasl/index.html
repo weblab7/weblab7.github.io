@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.11",
+  VERSION: "1.5.12",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -464,8 +464,8 @@ const Store = {
     return await rpc("cw_new_order", { p_token: TOK.get(), p_items: o.items, p_area: o.area,
       p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_type: o.otype || "delivery" });
   },
-  async areaSave(id, name, fee) {
-    return await rpc("cw_area_save", { p_token: TOK.get(), p_id: id || "", p_name: name, p_fee: Number(fee) || 0 });
+  async areaSave(id, name, fee, eta) {
+    return await rpc("cw_area_save", { p_token: TOK.get(), p_id: id || "", p_name: name, p_fee: Number(fee) || 0, p_eta: Number(eta) || 30 });
   },
   async areaDelete(id) { return await rpc("cw_area_delete", { p_token: TOK.get(), p_id: id }); },
   async saveRoundtrip(fee) { return await rpc("cw_save_roundtrip", { p_token: TOK.get(), p_fee: Number(fee) || 0 }); },
@@ -562,9 +562,10 @@ const isOwnerPhone = p => !!ownerPhone() && normPhone(p) === ownerPhone();
 async function loadSettings() { if (!S.settings) { try { S.settings = await Store.getSettings(); } catch (e) {} } return S.settings || {}; }
 function areasList() {
   const s = S.settings && S.settings.areas;
-  if (Array.isArray(s) && s.length) return s.map(a => ({ id: a.id, name: a.name, fee: Number(a.fee) || 0 }));
-  return (CONFIG.AREAS || []).map((n, i) => ({ id: "cfg" + i, name: n, fee: i === 0 ? Number(fees().fee_in) : Number(fees().fee_out) }));
+  if (Array.isArray(s) && s.length) return s.map(a => ({ id: a.id, name: a.name, fee: Number(a.fee) || 0, eta: Number(a.eta) || 30 }));
+  return (CONFIG.AREAS || []).map((n, i) => ({ id: "cfg" + i, name: n, fee: i === 0 ? Number(fees().fee_in) : Number(fees().fee_out), eta: 30 }));
 }
+function areaEta(name) { const a = areasList().find(x => x.name === name); return a ? (Number(a.eta) || 30) : 30; }
 function areaFee(name) { const a = areasList().find(x => x.name === name); return a ? Number(a.fee) || 0 : 0; }
 function rtFee() { const v = fees().fee_roundtrip; return Number(v == null ? 15 : v) || 0; }
 function feeForType(type, area) { return type === "roundtrip" ? rtFee() : areaFee(area); }
@@ -1061,6 +1062,15 @@ function trackView(id) {
         ${o.driver_phone ? `<a class="btn btn-ok btn-sm" href="tel:${esc(o.driver_phone)}">اتصل</a>` : ""}
       </div></div>` : "";
 
+  const etaCard = ((o.status === "taken" || o.status === "picked") && o.taken_at)
+    ? (function () {
+        const total = areaEta(o.area);
+        const mins = Math.floor((Date.now() - new Date(o.taken_at).getTime()) / 60000);
+        const left = total - (isNaN(mins) ? 0 : mins);
+        const txt = left > 0 ? ("متوقع يوصل خلال حوالي " + left + " دقيقة") : "متوقع يوصل في أي لحظة";
+        return `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2"><div style="font-weight:800;color:var(--gold-ink)">${txt}</div><div style="font-size:12.5px;color:#6b5a4a">الوقت المتوقع من لحظة ما الطيار خد الطلب.</div></div>`;
+      })() : "";
+
   const mine = isOwner(o);
   const rating = (mine && o.status === "delivered")
     ? `<div class="card"><div style="text-align:center">
@@ -1088,6 +1098,7 @@ function trackView(id) {
         : timeline}</div>
     </div>
     ${releasedNote}
+    ${etaCard}
     ${driver}
     ${chatBlock(o)}
     ${rating}
@@ -1299,6 +1310,8 @@ function adminView() {
         <div style="display:flex;gap:6px;align-items:center">
           <div style="flex:1;font-size:12.5px;color:var(--muted)">سعر التوصيل (ج)</div>
           <input class="input tnum" id="ar-fee-${esc(a.id)}" value="${Number(a.fee) || 0}" style="width:66px">
+          <div style="font-size:12.5px;color:var(--muted)">الوقت (دقيقة)</div>
+          <input class="input tnum" id="ar-eta-${esc(a.id)}" value="${Number(a.eta) || 30}" style="width:58px">
           <button class="btn btn-ghost btn-sm" data-act="areasave" data-id="${esc(a.id)}">حفظ</button>
           <button class="btn btn-danger btn-sm" data-act="areadel" data-id="${esc(a.id)}">مسح</button>
         </div>
@@ -1308,6 +1321,8 @@ function adminView() {
         <div style="display:flex;gap:6px;align-items:center">
           <div style="flex:1;font-size:12.5px;color:var(--muted)">سعر التوصيل (ج)</div>
           <input class="input tnum" id="ar-new-fee" value="10" style="width:66px">
+          <div style="font-size:12.5px;color:var(--muted)">الوقت (دقيقة)</div>
+          <input class="input tnum" id="ar-new-eta" value="30" style="width:58px">
           <button class="btn btn-primary btn-sm" data-act="areaadd">زوّد المنطقة</button>
         </div>
       </div>
@@ -1545,8 +1560,9 @@ document.addEventListener("click", async e => {
     if (!isOwnUser()) { toast("المناطق بتتعدّل من حساب المالك بس"); return; }
     const nm = act === "areaadd" ? (document.getElementById("ar-new-name") || {}).value : (document.getElementById("ar-name-" + id) || {}).value;
     const fe = act === "areaadd" ? (document.getElementById("ar-new-fee") || {}).value : (document.getElementById("ar-fee-" + id) || {}).value;
+    const et = act === "areaadd" ? (document.getElementById("ar-new-eta") || {}).value : (document.getElementById("ar-eta-" + id) || {}).value;
     try {
-      const areas = await Store.areaSave(act === "areaadd" ? "" : id, String(nm || "").trim(), Number(fe) || 0);
+      const areas = await Store.areaSave(act === "areaadd" ? "" : id, String(nm || "").trim(), Number(fe) || 0, Number(et) || 30);
       S.settings = Object.assign({}, S.settings || {}, { areas: areas });
       toast(act === "areaadd" ? "المنطقة اتزادت" : "المنطقة اتحفظت"); render(true);
     } catch (err) {
@@ -1688,7 +1704,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.11";
+  var APP_VERSION = "1.5.12";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
