@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.8",
+  VERSION: "1.5.9",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -876,7 +876,6 @@ function orderView() {
   <div class="page">
     <h1 class="h1">اطلب حاجتك</h1>
     <p class="sub">أي حاجة — أكل، دوا، مستلزمات. اكتبها وفين، وطيار هيجيبهولك.</p>
-    ${u.role === "owner" ? `<div class="card" style="background:#fde8e8;border-color:#f5b5b5;margin-bottom:10px"><div style="font-weight:800;color:#a11a1a">إنت داخل بحساب المالك</div><div style="font-size:13px;color:#6b2a2a;line-height:1.6">الطلبات بتتعمل من حساب عميل. اقفل الحساب ده واعمل حساب عميل، وبعدها ابعت الطلب عادي.</div></div>` : ""}
     ${S.err ? `<div class="banner"><div>${esc(S.err)}</div></div>` : ""}
     <form id="order-form" novalidate>
       <div class="field" id="fw-items">
@@ -950,7 +949,7 @@ async function onOrderSubmit(e) {
   } catch (err) {
     const raw = String((err && (err.message || err.code)) || "");
     let ar = "مش قادر أبعت الطلب، جرّب تاني";
-    if (raw.indexOf("owner_no_orders") >= 0) ar = "إنت داخل بحساب المالك — الطلبات بتتعمل من حساب عميل. اقفل الحساب واعمل حساب عميل وابعت منه.";
+    if (raw.indexOf("owner_no_orders") >= 0) ar = "مش قادر أبعت الطلب — جرّب تاني.";
     else if (raw.indexOf("no_session") >= 0) ar = "الجلسة انتهت — ادخل بحسابك تاني وابعت الطلب.";
     else if (raw.indexOf("items_short") >= 0) ar = "اكتب تفاصيل الطلب (٣ حروف على الأقل).";
     else if (raw.indexOf("phone_bad") >= 0) ar = "رقم الموبايل مش صح — ١١ رقم ويبدأ بـ 01.";
@@ -1709,7 +1708,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.8";
+  var APP_VERSION = "1.5.9";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
