@@ -325,6 +325,10 @@ const Store = {
     if (CLOUD) { await sb("settings?id=eq.main", { method: "PATCH", body: body }); return; }
     ls.set(K.settings, Object.assign({}, ls.get(K.settings, null) || {}, body));
   },
+  async listOwners() {
+    if (CLOUD) return sb("users?role=eq.owner&select=id,phone,name");
+    return LU.all().filter(u => u.role === "owner");
+  },
   async listUsers() { return CLOUD ? sb("users?select=*&order=created_at.asc") : LU.all(); },
   async touchUser(id) { try { if (CLOUD) await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { last_seen: nowISO() } }); else LU.patch(id, { last_seen: nowISO() }, null); } catch (e) {} },
   async listMsgs(orderId) {
@@ -508,6 +512,11 @@ function authView() {
         <input class="input tnum" id="a-phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14">
         <div class="hint">الطيار هيكلمك عليه.</div>
         <div class="error">اكتب رقم موبايل مصري صحيح (11 رقم)</div>
+      </div>
+      <div class="field" id="aw-ocode" style="display:none">
+        <label for="a-ocode">كود المالك</label>
+        <input class="input tnum" id="a-ocode" type="password" placeholder="••••••">
+        <div class="hint">الرقم ده رقم المالك — الكود مطلوب عشان الحساب يبقى مالك.</div>
       </div>` : ""}
       <div class="field">
         <label for="a-pw">كلمة السر</label>
@@ -559,7 +568,17 @@ async function onAuthSubmit(e) {
         btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
       }
       await loadSettings();
-      const isOwner = isOwnerPhone(phone);
+      let isOwner = false;
+      if (isOwnerPhone(phone)) {
+        const owners = (await Store.listOwners()) || [];
+        if (owners.length) {
+          S.authErr = "الرقم ده متقفل على حساب مالك خلاص — سجّل برقم تاني";
+          btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
+        }
+        const codeEl = $("#a-ocode");
+        const need = (S.settings || {}).owner_code_hash;
+        if (need && codeEl && codeEl.value && (await hashPw(codeEl.value.trim())) === need) isOwner = true;
+      }
       const u = {
         id: nid(), name: name, name_key: key, phone: phone, pw: await hashPw(pw),
         role: isOwner ? "owner" : S.authRole, created_at: nowISO(), last_seen: nowISO()
@@ -582,7 +601,7 @@ function signIn(u) {
   ls.set(K.sess, S.user);
   S.authErr = "";
   toast("أهلاً " + u.name);
-  go(homeFor(u.role));
+  go(isOwner ? "#/admin" : homeFor(u.role));
   render(true);
   refresh();
 }
@@ -997,6 +1016,7 @@ function adminView() {
     ${todays.length ? rows : emptyState("list", "مفيش طلبات النهاردة", "")}
     <div class="section-title">الإعدادات والرسوم</div>
     <div class="card">
+      <div class="field"><label for="own-code">كود المالك (تغييره)</label><input class="input tnum" id="own-code" type="password" placeholder="سيبه فاضي عشان ميتغيرش"><div class="hint">الكود بيتحفظ مشفّر على السيرفر، ومش موجود في الكود المرفوع.</div></div>
       <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">أي حساب بيتسجل بالرقم ده بيبقى أونر وتفتحله اللوحة.</div></div>
       <div class="field"><label for="fee-in">توصيل جوه كفر سليمان (ج)</label><input class="input tnum" id="fee-in" value="${fees().fee_in}"></div>
       <div class="field"><label for="fee-out">توصيل المناطق الأبعد (ج)</label><input class="input tnum" id="fee-out" value="${fees().fee_out}"></div>
@@ -1005,6 +1025,7 @@ function adminView() {
       <button class="btn btn-primary btn-block" data-act="savefees">حفظ الرسوم</button>
     </div>
     <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost btn-sm" style="flex:1" data-act="back-owner">تبديل الدور</button>
       <button class="btn btn-ghost btn-sm" style="flex:1" data-act="adminout">خروج</button>
       <button class="btn btn-ghost btn-sm" style="flex:1" data-act="reload">تحديث</button>
     </div>
@@ -1065,6 +1086,11 @@ function bind(h) {
   f("order-form", onOrderSubmit);
   f("pin-form", onPinSubmit);
   f("chat-form", e => { e.preventDefault(); sendChat(h.slice(2)); });
+  const ph = document.getElementById("a-phone");
+  if (ph) {
+    const sync = () => { const w = document.getElementById("aw-ocode"); if (w) w.style.display = isOwnerPhone(ph.value) ? "" : "none"; };
+    ph.addEventListener("input", sync); sync();
+  }
   const ar = document.getElementById("f-area");
   if (ar) ar.addEventListener("change", () => { const fl = document.getElementById("fee-line"); if (fl) fl.textContent = "رسوم التوصيل: " + feeFor(ar.value) + " ج"; });
 }
@@ -1195,6 +1221,8 @@ document.addEventListener("click", async e => {
     const op = normPhone((document.getElementById("own-phone") || {}).value || "");
     if (op && !phoneOK(op)) { toast("رقم المالك مش صحيح"); return; }
     const body = { fee_in: g("fee-in"), fee_out: g("fee-out"), owner_share: g("own-share"), commission: g("fee-comm"), owner_phone: op || null };
+    const nc = ((document.getElementById("own-code") || {}).value || "").trim();
+    if (nc) body.owner_code_hash = await hashPw(nc);
     try { await Store.saveSettings(body); S.settings = Object.assign({}, S.settings || {}, body); toast("الرسوم اتحفظت"); render(true); }
     catch (err) { toast("مش قادر أحفظ الرسوم"); }
   }
