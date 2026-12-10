@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.9",
+  VERSION: "1.5.10",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -346,7 +346,7 @@ async function enablePush() {
     S.pushErr = "";
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
       S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة في الصفحة"; render(true); refreshAccountSheet();
-      toast("المتصفح ده مش بيدعم الإشعارات"); return;
+      toast("الإشعارات مش متاحة على الجهاز ده"); return;
     }
     var perm = Notification.permission;
     if (perm === "default") {
@@ -446,7 +446,7 @@ function pushBanner() {
       <button class="btn btn-primary btn-block" style="margin-top:8px" data-act="enablepush">جرّب تاني</button>${dbg}
     </div>`;
   if (st === "unsupported") return `<div class="card" style="background:var(--warn-soft);border-color:#f0d9a8">
-      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">المتصفح ده مش بيدعم الإشعارات. افتح التطبيق من كروم أو من الأيقونة المثبتة عشان توصلك.</div>${dbg}
+      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">الإشعارات مش متاحة هنا. افتح التطبيق من الأيقونة على الشاشة الرئيسية عشان توصلك.</div>${dbg}
     </div>`;
   return `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
       <div style="font-weight:800;color:var(--gold-ink)">شغّل الإشعارات</div>
@@ -1007,7 +1007,7 @@ function guestOrder(id) {
   if (!o) {
     return `${topbar({ back: true })}
     <div class="page nonav">${S.loading ? emptyState("clock", "بيحمّل…", "")
-      : emptyState("search", "الطلب مش موجود", "اتأكد إن الرابط صح، أو اطلب من صاحبه يبعتهولك تاني.")}</div>`;
+      : emptyState("search", "الطلب مش موجود", "اتأكد إن الطلب موجود، أو اطلب من صاحبه يبعتهولك تاني.")}</div>`;
   }
   return `${topbar({ back: true })}
   <div class="page nonav">
@@ -1027,11 +1027,10 @@ function guestOrder(id) {
 function trackView(id) {
   if (!S.user) return guestOrder(id);
   const o = S.orders.find(x => x.id === id);
-  const link = location.protocol === "file:" ? "" : location.origin + location.pathname + "#/t/" + id;
   if (!o) {
     return `${topbar({ back: true })}
     <div class="page nonav">${S.loading ? emptyState("clock", "بيحمّل…", "")
-      : emptyState("search", "الطلب مش موجود", "اتأكد إن الرابط صح، أو اطلب من صاحبه يبعتهولك تاني.")}</div>`;
+      : emptyState("search", "الطلب مش موجود", "اتأكد إن الطلب موجود، أو اطلب من صاحبه يبعتهولك تاني.")}</div>`;
   }
 
   const rank = { open: 0, taken: 1, picked: 2, delivered: 3, canceled: -1 };
@@ -1103,11 +1102,6 @@ function trackView(id) {
     ${(mine && (o.status === "open" || o.status === "taken"))
       ? `<button class="btn btn-ghost btn-block" style="color:#b91c1c;margin-bottom:10px" data-act="cancel" data-id="${o.id}">إلغاء الطلب</button>` : ""}
     ${mine ? `<a class="btn btn-ghost btn-block" href="#/order" data-act="reorder" data-id="${o.id}">اطلب نفس الطلب تاني</a>` : ""}
-    ${link ? `<div class="card" style="margin-top:12px">
-      <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:8px">رابط الطلب</div>
-      <div class="linkbox">${esc(link)}</div>
-      <button class="btn btn-ghost btn-sm btn-block" style="margin-top:10px" data-act="copy" data-link="${esc(link)}">انسخ الرابط</button>
-    </div>` : ""}
   </div>`;
 }
 
@@ -1526,19 +1520,6 @@ async function sendChat(orderId) {
   } catch (e) { toast("الرسالة مبعتتش، جرّب تاني"); inp.value = text; }
 }
 
-function copy(text) {
-  const done = () => toast("الرابط اتنسخ");
-  const fb = () => {
-    const t = document.createElement("textarea");
-    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select();
-    try { document.execCommand("copy"); done(); } catch (e) { toast("انسخه بإيدك من فوق"); }
-    document.body.removeChild(t);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb);
-  else fb();
-}
-
 /* ==================================================================
    الأحداث
    ================================================================== */
@@ -1647,7 +1628,6 @@ document.addEventListener("click", async e => {
   else if (act === "release") releaseSheet(id);
   else if (act === "release-yes") await releaseOrder(id);
   else if (act === "rate") await rate(id, Number(t.dataset.n));
-  else if (act === "copy") copy(t.dataset.link);
   else if (act === "enablepush") await enablePush();
   else if (act === "close") closeSheet();
   else if (act === "showchat") { S.showChat = true; render(true); }
@@ -1708,7 +1688,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.9";
+  var APP_VERSION = "1.5.10";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
