@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.18",
+  VERSION: "1.5.19",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -898,12 +898,12 @@ function orderView() {
         <label for="f-addr">وصف المكان</label>
         <textarea class="textarea" id="f-addr" placeholder="مثال: جنب مسجد النور، البيت اللي عليه علم أزرق، الدور التاني">${esc(d.addr || "")}</textarea>
         <div class="hint">كل ما الوصف يبقى أوضح، التوصيل يبقى أسرع.</div>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
-          <button type="button" class="btn btn-ghost btn-sm" style="flex:1" data-act="getloc">حدد موقعي على الخريطة</button>
-          <span id="loc-state" style="font-size:12.5px;color:var(--muted)">${d.lat != null && d.lng != null ? "موقعك اتحدد ✓" : "اختياري"}</span>
-        </div>
-        <button type="button" class="btn btn-ghost btn-sm btn-block" id="loc-retry" style="display:none;margin-top:8px" data-act="getloc">جرّب تاني</button>
         <div class="error">اكتب وصف المكان</div>
+      </div>
+      <div style="margin-top:2px">
+        <div id="loc-state" style="display:block;width:100%;font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px">${d.lat != null && d.lng != null ? "موقعك اتحدد ✓" : "لو حبيت، حدد مكانك على الخريطة."}</div>
+        <button type="button" class="btn btn-ghost btn-block" data-act="getloc">حدد موقعي على الخريطة</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-block" id="loc-retry" style="display:none;margin-top:8px" data-act="getloc">جرّب تاني</button>
       </div>
       <div class="field" id="fw-phone">
         <label for="f-phone">رقم الموبايل</label>
@@ -1777,7 +1777,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.18";
+  var APP_VERSION = "1.5.19";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
