@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.2",
+  VERSION: "1.5.3",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -457,7 +457,7 @@ const S = {
   loading: true,
   err: "",
   filterArea: ls.get(K.area, ""),
-  adminOK: sessionStorage.getItem(K.admin) === "1",
+  adminOK: false,
   pushState: "off",
   pushSynced: false,
   settings: ls.get(K.settings, null),
@@ -703,9 +703,6 @@ function authView() {
       </div>` : ""}
       <button class="btn btn-primary btn-block" type="submit" id="auth-go">${up ? "اعمل الحساب" : "دخول"}</button>
     </form>
-    <div style="text-align:center;margin-top:22px">
-      <a href="#/admin" style="font-size:13px;color:#8b8377">دخول الإدارة</a>
-    </div>
     <div style="text-align:center;margin-top:8px;font-size:12px;color:#8b8377">
       <a href="#/about" style="color:#8b8377">عن التطبيق</a> · إصدار ${CONFIG.VERSION}
     </div>
@@ -1174,20 +1171,12 @@ function driverMineView() {
    الإدارة
    ================================================================== */
 function adminView() {
-  if (!S.adminOK && me().role !== "owner" && !isOwnerPhone(me().phone || "")) {
-    return `${topbar({ admin: true })}
+  if (me().role !== "owner") {
+    return `${topbar({ back: true })}
     <div class="page nonav">
-      <h1 class="h1">دخول الإدارة</h1>
-      <p class="sub">اكتب رمز الإدارة.</p>
-      <form id="pin-form" novalidate>
-        <div class="field" id="pw-pin">
-          <label for="f-pin">الرمز</label>
-          <input class="input tnum" id="f-pin" type="password" inputmode="numeric" placeholder="••••" maxlength="12">
-          <div class="error">الرمز غلط</div>
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">دخول</button>
-      </form>
-      <div style="text-align:center;margin-top:16px"><a href="#/auth" style="font-size:13px;color:#8b8377">رجوع</a></div>
+      <h1 class="h1">الصفحة دي للمالك بس</h1>
+      <p class="sub">لو انت المالك، ادخل بحساب المالك.</p>
+      <a class="btn btn-ghost btn-block" href="${S.user ? homeFor(S.user.role) : "#/auth"}">رجوع</a>
     </div>`;
   }
   const todays = S.orders.filter(o => isToday(o.created_at));
@@ -1361,7 +1350,6 @@ function bind(h) {
   }
   f("auth-form", onAuthSubmit);
   f("order-form", onOrderSubmit);
-  f("pin-form", onPinSubmit);
   f("chat-form", e => { e.preventDefault(); sendChat(h.slice(2)); });
   const ph = document.getElementById("a-phone");
   if (ph) {
@@ -1392,16 +1380,6 @@ function unread(o) {
 /* ==================================================================
    العمليات
    ================================================================== */
-async function onPinSubmit(e) {
-  e.preventDefault();
-  const code = ($("#f-pin").value || "").trim();
-  let ok = false;
-  try { ok = await rpc("cw_check_code", { p_code: code }); } catch (err) { ok = false; }
-  if (!code || !ok) { $("#pw-pin").classList.add("has-error"); return; }
-  S.adminOK = true; sessionStorage.setItem(K.admin, "1");
-  render(true); refresh();
-}
-
 function confirmClaim(o) {
   sheet(`<h3>تاخد الطلب ده؟</h3>
     <p>${esc(o.area)} — ${esc(String(o.items).slice(0, 70))}<br>الطلب يبقى معاك لوحدك، والدفع كاش عند التسليم.</p>
@@ -1641,7 +1619,7 @@ document.addEventListener("click", async e => {
   else if (act === "showchat") { S.showChat = true; render(true); }
   else if (act === "cancel") cancelSheet(id);
   else if (act === "cancel-yes") await doCancel(id);
-  else if (act === "adminout") { S.adminOK = false; sessionStorage.removeItem(K.admin); go("#/auth"); render(true); }
+  else if (act === "adminout") { Store.logout(); S.user = null; ls.set(K.sess, null); S.msgs = []; S.knownMsgs = new Set(); go("#/auth"); render(true); }
   else if (act === "reload") refresh();
   else if (act === "reorder") {
     const o = S.orders.find(x => x.id === id);
@@ -1695,7 +1673,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.2";
+  var APP_VERSION = "1.5.3";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
