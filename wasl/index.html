@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.14",
+  VERSION: "1.5.15",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -468,6 +468,9 @@ const Store = {
     return await rpc("cw_area_save", { p_token: TOK.get(), p_id: id || "", p_name: name, p_fee: Number(fee) || 0, p_eta: Number(eta) || 30 });
   },
   async areaDelete(id) { return await rpc("cw_area_delete", { p_token: TOK.get(), p_id: id }); },
+  async blockedList() { return (await rpc("cw_blocked", { p_token: TOK.get() })) || []; },
+  async blockAdd(phone) { return (await rpc("cw_block_add", { p_token: TOK.get(), p_phone: String(phone || "") })) || []; },
+  async blockDel(phone) { return (await rpc("cw_block_del", { p_token: TOK.get(), p_phone: String(phone || "") })) || []; },
   async saveRoundtrip(fee) { return await rpc("cw_save_roundtrip", { p_token: TOK.get(), p_fee: Number(fee) || 0 }); },
   async patchOrder(id, body, guard) {
     if (!CLOUD) return LO.patch(id, body, guard);
@@ -622,6 +625,7 @@ async function refresh() {
     }
     S.orders = (await Store.listOrders()) || [];
     S.err = "";
+    if (isOwnUser()) { try { S.blocked = await Store.blockedList(); } catch (e) { S.blocked = S.blocked || []; } }
     if (h.indexOf("t/") === 0) {
       const id = h.slice(2);
       const msgs = (await Store.listMsgs(id)) || [];
@@ -954,6 +958,7 @@ async function onOrderSubmit(e) {
     else if (raw.indexOf("no_session") >= 0) ar = "الجلسة انتهت — ادخل بحسابك تاني وابعت الطلب.";
     else if (raw.indexOf("items_short") >= 0) ar = "اكتب تفاصيل الطلب (٣ حروف على الأقل).";
     else if (raw.indexOf("phone_bad") >= 0) ar = "رقم الموبايل مش صح — ١١ رقم ويبدأ بـ 01.";
+    else if (raw.indexOf("phone_blocked") >= 0) ar = "الرقم ده مش مسموح له يطلب دلوقتي. كلم المالك وهو هيظبطهالك.";
     else if (raw.indexOf("area_bad") >= 0) ar = "اختار المنطقة من القائمة.";
     S.err = ar + (raw ? " [" + raw.slice(0, 60) + "]" : "");
     toast(ar);
@@ -1341,6 +1346,18 @@ function adminView() {
       <div class="field" style="margin-top:12px"><label for="fee-rt">مشوار رايح جاي (ج) — لكل المناطق</label><input class="input tnum" id="fee-rt" value="${rtFee()}"></div>
       <button class="btn btn-ghost btn-block" data-act="savert">حفظ سعر المشوار</button>
     </div>
+    <div class="section-title">الأرقام المحظورة</div>
+    <div class="card">
+      <div style="display:flex;gap:6px;align-items:center">
+        <input class="input tnum" id="blk-phone" placeholder="01xxxxxxxxx" maxlength="14" style="flex:1">
+        <button class="btn btn-danger btn-sm" data-act="blockadd">احظر الرقم</button>
+      </div>
+      <div class="hint" style="margin-top:8px">الرقم اللي تحظره مش هيقدر يبعت طلبات من التطبيق.</div>
+      ${(S.blocked || []).length ? (S.blocked).map(b => `<div style="display:flex;gap:8px;align-items:center;border-top:1px dashed #ece1d1;margin-top:8px;padding-top:8px">
+        <span class="tnum" style="flex:1;font-weight:700">${esc(b.phone)}</span>
+        <button class="btn btn-ghost btn-sm" data-act="blockdel" data-phone="${esc(b.phone)}">شيل الحظر</button>
+      </div>`).join("") : `<div style="font-size:13.5px;color:var(--muted);margin-top:8px">مفيش أرقام محظورة.</div>`}
+    </div>
     <div class="section-title">الإعدادات والرسوم</div>
     <div class="card">
       <div class="field"><label for="own-name">اسم المالك</label><input class="input" id="own-name" value="${esc((isOwnUser() ? me().name : ownerName().name) || "")}" placeholder="اسمك"></div>
@@ -1570,6 +1587,20 @@ document.addEventListener("click", async e => {
       toast((err && err.code === "not_owner") ? "الرسوم بتتعدّل من حساب المالك بس" : "مش قادر أحفظ الرسوم");
     }
   }
+  else if (act === "blockadd") {
+    if (!isOwnUser()) { toast("الأرقام بتتحظر من حساب المالك بس"); return; }
+    const v = (document.getElementById("blk-phone") || {}).value || "";
+    try { S.blocked = await Store.blockAdd(v); toast("الرقم اتحظر"); render(true); }
+    catch (e) {
+      const c = String((e && (e.code || e.message)) || "");
+      toast(c.indexOf("phone_bad") >= 0 ? "اكتب رقم مصري صح — ١١ رقم ويبدأ بـ 01" : "مش قادر أحظر الرقم");
+    }
+  }
+  else if (act === "blockdel") {
+    if (!isOwnUser()) { toast("الأرقام بتتحظر من حساب المالك بس"); return; }
+    try { S.blocked = await Store.blockDel(t.dataset.phone); toast("الحظر اتشال"); render(true); }
+    catch (e) { toast("جرّب تاني"); }
+  }
   else if (act === "areasave" || act === "areaadd") {
     if (!isOwnUser()) { toast("المناطق بتتعدّل من حساب المالك بس"); return; }
     const nm = act === "areaadd" ? (document.getElementById("ar-new-name") || {}).value : (document.getElementById("ar-name-" + id) || {}).value;
@@ -1718,7 +1749,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.14";
+  var APP_VERSION = "1.5.15";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
