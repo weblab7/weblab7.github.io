@@ -325,6 +325,14 @@ const Store = {
     if (CLOUD) { await sb("settings?id=eq.main", { method: "PATCH", body: body }); return; }
     ls.set(K.settings, Object.assign({}, ls.get(K.settings, null) || {}, body));
   },
+  async getUser(id) {
+    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id) + "&select=*"); return r[0] || null; }
+    return LU.all().find(u => u.id === id) || null;
+  },
+  async patchUser(id, body) {
+    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }); return (r && r[0]) || null; }
+    return LU.patch(id, body, null);
+  },
   async listOwners() {
     if (CLOUD) return sb("users?role=eq.owner&select=id,phone,name");
     return LU.all().filter(u => u.role === "owner");
@@ -379,6 +387,18 @@ function feeFor(a) {
   return a && CONFIG.AREAS && a === CONFIG.AREAS[0] ? Number(f.fee_in) : Number(f.fee_out);
 }
 
+async function verifyOwner() {
+  if (!S.user || S.user.role !== "owner") return false;
+  try {
+    const row = await Store.getUser(S.user.id);
+    if (!row || row.role !== "owner") {
+      S.user.role = "customer"; S.user.owner = false; ls.set(K.sess, S.user);
+      toast("الدور الإداري مش متأكد منه"); return false;
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
 async function refresh() {
   try {
     S.orders = (await Store.listOrders()) || [];
@@ -398,6 +418,7 @@ async function refresh() {
     } else { S.msgs = []; S.knownMsgs = new Set(); }
     if (h === "admin") S.users = (await Store.listUsers()) || [];
     S.settings = (await Store.getSettings()) || S.settings;
+    await verifyOwner();
     const openIds = new Set(S.orders.filter(o => o.status === "open").map(o => o.id));
     if (S.seenOpen && h === "driver") {
       const added = [...openIds].filter(x => !S.seenOpen.has(x));
@@ -610,6 +631,10 @@ function accountSheet() {
   const u = me();
   sheet(`<h3>${esc(u.name)}</h3>
     <p>${u.role === "driver" ? "حساب طيار" : "حساب عميل"}${u.phone ? " — " + esc(u.phone) : ""}</p>
+    ${!u.owner && isOwnerPhone(u.phone || "") ? `<div class="field"><label for="ac-ocode">كود المالك</label>
+      <input class="input tnum" id="ac-ocode" type="password" placeholder="••••••">
+      <div class="hint">الرقم ده رقم المالك — اكتب الكود عشان الحساب يبقى مالك.</div></div>
+      <button class="btn btn-primary btn-block" data-act="claim-owner">خلّي الحساب مالك</button>` : ""}
     <div class="acts">
       ${u.owner ? `<button class="btn btn-ghost" data-act="back-owner">رجوع لحساب المالك</button>` : ""}
       <button class="btn btn-ghost" data-act="close">رجوع</button>
@@ -891,8 +916,7 @@ function driverCard(o) {
       ${pill(o.status)}
     </div>
     <div style="margin-top:10px;font-size:15px;overflow-wrap:anywhere">${esc(o.items)}</div>
-    ${o.address_desc ? `<div class="card-note">${esc(o.address_desc)}</div>` : ""}
-    ${o.note ? `<div class="card-note" style="background:var(--warn-soft);color:#8a5d12">ملاحظة: ${esc(o.note)}</div>` : ""}
+    <div class="card-note" style="font-size:13px">العنوان ورقم العميل بيظهروا بعد ما تاخد الطلب.</div>
     <button class="btn btn-primary btn-block" style="margin-top:12px" data-act="claim" data-id="${o.id}">خد الطلب</button>
   </div>`;
 }
@@ -1227,6 +1251,21 @@ document.addEventListener("click", async e => {
     catch (err) { toast("مش قادر أحفظ الرسوم"); }
   }
   else if (act === "own-as") { const r = t.dataset.role; if (r === "admin") { go("#/admin"); render(true); } else { S.user.role = r; ls.set(K.sess, S.user); go(homeFor(r)); render(true); } }
+  else if (act === "claim-owner") {
+    const code = ((document.getElementById("ac-ocode") || {}).value || "").trim();
+    await loadSettings();
+    let owners = [];
+    try { owners = (await Store.listOwners()) || []; } catch (e) {}
+    const other = owners.filter(o => o.id !== S.user.id);
+    if (other.length) { toast("الرقم ده متقفل على حساب مالك خلاص"); return; }
+    const need = (S.settings || {}).owner_code_hash;
+    if (!code || !need || (await hashPw(code)) !== need) { toast("الكود غلط"); return; }
+    try {
+      await Store.patchUser(S.user.id, { role: "owner" });
+      S.user.role = "owner"; S.user.owner = true; ls.set(K.sess, S.user);
+      closeSheet(); toast("بقيت مالك"); go("#/admin"); render(true);
+    } catch (e) { toast("مش قادر أرقّي الحساب"); }
+  }
   else if (act === "back-owner") { S.user.role = "owner"; ls.set(K.sess, S.user); closeSheet(); go("#/owner"); render(true); }
   else if (act === "soon") toast("حساب المحل جاي في التحديث اللي بعده");
   else if (act === "account") accountSheet();
