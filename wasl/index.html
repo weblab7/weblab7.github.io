@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.3.14",
+  VERSION: "1.4.0",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -315,6 +315,69 @@ async function rpc(fn, args) {
   if (!r.ok) { let m = "err"; try { m = (JSON.parse(txt) || {}).message || m; } catch (e) {} const er = new Error(m); er.code = m; throw er; }
   return txt ? JSON.parse(txt) : null;
 }
+const VAPID_PUB = "BDtL9Opg6NXlOoA88jDMcA5tRxbIB9UiNRxtRmNbywTGmQWvsilJvI7tWAo16UJTtR1ffH8wadvc0x8E73eXPpc";
+function u8fromB64(b64) {
+  const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+  const s = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const a = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return a;
+}
+async function pushStatus() {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "unsupported";
+    if (Notification.permission === "denied") return "denied";
+    if (Notification.permission === "default") return "off";
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return "off";
+    const sub = await reg.pushManager.getSubscription();
+    return sub ? "on" : "off";
+  } catch (e) { return "off"; }
+}
+async function enablePush() {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { toast("المتصفح ده مش بيدعم الإشعارات"); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { S.pushState = "denied"; render(true); toast("الإشعارات مقفولة — شغّلها من إعدادات الموبايل"); return; }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8fromB64(VAPID_PUB) });
+    const j = sub.toJSON();
+    await Store.pushSubscribe(j.endpoint, j.keys.p256dh, j.keys.auth);
+    S.pushState = "on"; S.pushSynced = true; render(true); toast("الإشعارات شغالة");
+  } catch (e) { toast("مش قادر أشغّل الإشعارات، جرّب تاني"); }
+}
+async function syncPush() {
+  try {
+    if (!S.user || !S.user.id) return;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) return;
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) return;
+    const j = sub.toJSON();
+    await Store.pushSubscribe(j.endpoint, j.keys.p256dh, j.keys.auth);
+    S.pushSynced = true;
+  } catch (e) {}
+}
+function pushBanner() {
+  const st = S.pushState;
+  if (st === "on") return "";
+  if (st === "denied") return `<div class="card" style="background:#fde8e8;border-color:#f5b5b5">
+      <div style="font-weight:800;color:#a11a1a">الإشعارات مقفولة</div>
+      <div style="font-size:13.5px;color:#6b2a2a;line-height:1.6">مش هتعرف بالطلبات الجديدة ولا بتحديث طلبك والتطبيق مقفول. شغّلها من إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح.</div>
+    </div>`;
+  if (st === "unsupported") return `<div class="card" style="background:var(--warn-soft);border-color:#f0d9a8">
+      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">المتصفح ده مش بيدعم الإشعارات. افتح التطبيق من كروم أو من الأيقونة المثبتة عشان توصلك.</div>
+    </div>`;
+  return `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
+      <div style="font-weight:800;color:var(--gold-ink)">شغّل الإشعارات</div>
+      <div style="font-size:13.5px;color:#4d463d;line-height:1.6;margin:4px 0 10px">عشان تعرف بالطلبات الجديدة وبتحديث طلبك حتى لو التطبيق مقفول.</div>
+      <button class="btn btn-primary btn-block" data-act="enablepush">شغّل الإشعارات</button>
+    </div>`;
+}
+
 const TOK = { get() { return ls.get("cw_token", "") || ""; }, set(t) { ls.set("cw_token", t || ""); }, clear() { ls.set("cw_token", ""); } };
 
 const Store = {
@@ -342,6 +405,7 @@ const Store = {
     if (!CLOUD) { const u = LU.all().find(x => x.name_key === key); if (!u || u.pw !== pw) throw new Error("bad_login"); return u; }
     const res = await rpc("cw_login", { p_name: key, p_pw: pw }); TOK.set(res.token); return res.user;
   },
+  async pushSubscribe(endpoint, p256dh, auth) { if (!CLOUD) return null; return await rpc("cw_push_subscribe", { p_token: TOK.get(), p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }); },
   async logout() { try { if (CLOUD) await rpc("cw_logout", { p_token: TOK.get() }); } catch (e) {} TOK.clear(); },
   async getSettings() { if (!CLOUD) return ls.get(K.settings, null); return await rpc("cw_public_settings", {}); },
   async adminSettings() { if (!CLOUD) return ls.get(K.settings, null); return await rpc("cw_admin_settings", { p_token: TOK.get() }); },
@@ -386,6 +450,8 @@ const S = {
   err: "",
   filterArea: ls.get(K.area, ""),
   adminOK: sessionStorage.getItem(K.admin) === "1",
+  pushState: "off",
+  pushSynced: false,
   settings: ls.get(K.settings, null),
   justCreated: "",
   authTab: "in",
@@ -696,6 +762,13 @@ function accountSheet() {
       <input class="input tnum" id="ac-ocode" type="password" placeholder="••••••">
       <div class="hint">الرقم ده رقم المالك — اكتب الكود عشان الحساب يبقى مالك.</div></div>
       <button class="btn btn-primary btn-block" data-act="claim-owner">خلّي الحساب مالك</button>` : ""}
+    <div class="card" style="padding:12px;margin:10px 0;background:var(--card-2)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;font-size:13.5px;font-weight:700">الإشعارات</div>
+        <div style="font-size:13px;color:${S.pushState === "on" ? "#15803d" : "#a11a1a"}">${S.pushState === "on" ? "شغالة" : "مقفولة"}</div>
+      </div>
+      ${S.pushState === "on" ? "" : `<button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" data-act="enablepush">شغّل الإشعارات</button>`}
+    </div>
     <div class="acts">
       ${isOwnUser() ? `<button class="btn btn-ghost" data-act="back-owner">رجوع لحساب المالك</button>`
         : `<button class="btn btn-ghost" data-act="switchrole" data-role="${u.role === "driver" ? "customer" : "driver"}">${u.role === "driver" ? "بدّل لحساب عميل" : "بدّل لحساب طيار"}</button>`}
@@ -993,6 +1066,7 @@ function driverView() {
   <div class="page">
     <h1 class="h1">الطلبات المفتوحة</h1>
     <p class="sub">${open.length ? open.length + " طلب مستني — الأقدم الأول" : "استنى شوية، لسه مفيش طلبات"}</p>
+    ${pushBanner()}
     ${S.err ? `<div class="banner"><div>${esc(S.err)}</div></div>` : ""}
     ${areas.length ? chips : ""}
     ${S.loading ? emptyState("clock", "بيحمّل…", "")
@@ -1472,6 +1546,7 @@ document.addEventListener("click", async e => {
   else if (act === "release-yes") await releaseOrder(id);
   else if (act === "rate") await rate(id, Number(t.dataset.n));
   else if (act === "copy") copy(t.dataset.link);
+  else if (act === "enablepush") await enablePush();
   else if (act === "close") closeSheet();
   else if (act === "showchat") { S.showChat = true; render(true); }
   else if (act === "cancel") cancelSheet(id);
@@ -1489,6 +1564,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 /* بدء التشغيل */
 render(true);
+pushStatus().then(st => { if (S.pushState !== st) { S.pushState = st; render(true); } });
+setTimeout(() => { syncPush(); }, 2500);
 refresh();
 setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 8000);
 </script>
@@ -1501,7 +1578,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* شاشة البداية */
 (function(){
   var el = document.getElementById('spl-ver');
-  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.14';
+  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.4.0';
   setTimeout(function(){
     var s = document.getElementById('cw-splash');
     if (!s) return;
@@ -1528,7 +1605,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.3.14";
+  var APP_VERSION = "1.4.0";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
