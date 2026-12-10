@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.4.1",
+  VERSION: "1.5.0",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -387,9 +387,14 @@ const Store = {
   async listOrders() { if (!CLOUD) return LO.all(); return (await rpc("cw_orders", { p_token: TOK.get() })) || []; },
   async createOrder(o) {
     if (!CLOUD) return LO.add(o);
-    return await rpc("cw_create_order", { p_token: TOK.get(), p_items: o.items, p_area: o.area,
-      p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_fee: Number(o.fee) || 0 });
+    return await rpc("cw_new_order", { p_token: TOK.get(), p_items: o.items, p_area: o.area,
+      p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_type: o.otype || "delivery" });
   },
+  async areaSave(id, name, fee) {
+    return await rpc("cw_area_save", { p_token: TOK.get(), p_id: id || "", p_name: name, p_fee: Number(fee) || 0 });
+  },
+  async areaDelete(id) { return await rpc("cw_area_delete", { p_token: TOK.get(), p_id: id }); },
+  async saveRoundtrip(fee) { return await rpc("cw_save_roundtrip", { p_token: TOK.get(), p_fee: Number(fee) || 0 }); },
   async patchOrder(id, body, guard) {
     if (!CLOUD) return LO.patch(id, body, guard);
     const t = TOK.get();
@@ -468,7 +473,7 @@ const go = h => { location.hash = h; };
 const homeFor = r => (r === "owner" ? "#/owner" : r === "driver" ? "#/driver" : "#/order");
 const me = () => S.user || {};
 const isOwnUser = () => { const u = me(); return u.role === "owner" || u.owner === true; };
-const DEF_FEES = { fee_in: 10, fee_out: 15, owner_share: 0, commission: 0 };
+const DEF_FEES = { fee_in: 10, fee_out: 15, fee_roundtrip: 15, owner_share: 0, commission: 0 };
 const fees = () => Object.assign({}, DEF_FEES, S.settings || {});
 const ownerPhone = () => normPhone((S.settings && S.settings.owner_phone) || "");
 const ownerName = () => {
@@ -481,12 +486,19 @@ const ownerName = () => {
 };
 const isOwnerPhone = p => !!ownerPhone() && normPhone(p) === ownerPhone();
 async function loadSettings() { if (!S.settings) { try { S.settings = await Store.getSettings(); } catch (e) {} } return S.settings || {}; }
-function feeFor(a) {
-  const f = fees();
-  const over = (S.settings && S.settings.area_fees) || {};
-  if (a && over[a] != null) return Number(over[a]);
-  return a && CONFIG.AREAS && a === CONFIG.AREAS[0] ? Number(f.fee_in) : Number(f.fee_out);
+function areasList() {
+  const s = S.settings && S.settings.areas;
+  if (Array.isArray(s) && s.length) return s.map(a => ({ id: a.id, name: a.name, fee: Number(a.fee) || 0 }));
+  return (CONFIG.AREAS || []).map((n, i) => ({ id: "cfg" + i, name: n, fee: i === 0 ? Number(fees().fee_in) : Number(fees().fee_out) }));
 }
+function areaFee(name) { const a = areasList().find(x => x.name === name); return a ? Number(a.fee) || 0 : 0; }
+function rtFee() { const v = fees().fee_roundtrip; return Number(v == null ? 15 : v) || 0; }
+function feeForType(type, area) { return type === "roundtrip" ? rtFee() : areaFee(area); }
+function feeLine(type, area) {
+  return type === "roundtrip" ? ("سعر المشوار رايح جاي: " + rtFee() + " ج") : ("رسوم التوصيل: " + areaFee(area) + " ج");
+}
+function feeFor(a) { return areaFee(a); }
+const typeLabel = t => (t === "roundtrip" ? "مشوار رايح جاي" : "توصيل");
 
 async function verifyOwner() {
   if (!S.user || S.user.role !== "owner") return false;
@@ -788,11 +800,13 @@ function accountSheet() {
 function orderView() {
   const u = me();
   const d = S.draft || ls.get(K.draft, {}) || {};
-  const areas = Array.isArray(CONFIG.AREAS) ? CONFIG.AREAS : [];
-  const areaField = areas.length
-    ? `<select class="select" id="f-area"><option value="">اختار المنطقة</option>
-        ${areas.map(a => `<option ${d.area === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>`
-    : `<input class="input" id="f-area" value="${esc(d.area || "")}" placeholder="مثال: كفر سليمان البلد">`;
+  const areas = areasList();
+  const dType = d.type === "roundtrip" ? "roundtrip" : "delivery";
+  const areaField = `<select class="select" id="f-area"><option value="">اختار المنطقة</option>
+        ${areas.map(a => `<option ${d.area === a.name ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>`;
+  const typeField = `<select class="select" id="f-type">
+      <option value="delivery" ${dType === "delivery" ? "selected" : ""}>توصيل</option>
+      <option value="roundtrip" ${dType === "roundtrip" ? "selected" : ""}>مشوار رايح جاي</option></select>`;
 
   return `${topbar({})}
   <div class="page">
@@ -805,10 +819,14 @@ function orderView() {
         <textarea class="textarea" id="f-items" placeholder="مثال: 2 كيلو طماطم وعلبة جبنة رومي">${esc(d.items || "")}</textarea>
         <div class="error">اكتب الطلب</div>
       </div>
+      <div class="field">
+        <label for="f-type">نوع الطلب</label>
+        ${typeField}
+      </div>
       <div class="field" id="fw-area">
         <label for="f-area">المنطقة</label>
         ${areaField}
-        <div class="hint" id="fee-line">رسوم التوصيل: ${feeFor(d.area || areas[0] || "")} ج</div>
+        <div class="hint" id="fee-line">${feeLine(dType, d.area || (areas[0] || {}).name || "")}</div>
         <div class="error">اكتب المنطقة</div>
       </div>
       <div class="field" id="fw-addr">
@@ -836,6 +854,7 @@ function orderView() {
 async function onOrderSubmit(e) {
   e.preventDefault();
   const items = $("#f-items").value.trim(), area = $("#f-area").value.trim(), addr = $("#f-addr").value.trim();
+  const otype = ($("#f-type") || {}).value === "roundtrip" ? "roundtrip" : "delivery";
   const phone = $("#f-phone").value, note = $("#f-note").value.trim();
   [["fw-items", !items], ["fw-area", !area], ["fw-addr", !addr], ["fw-phone", !phoneOK(phone)]].forEach(([w, bad]) => {
     const el = document.getElementById(w); if (el) el.classList.toggle("has-error", bad);
@@ -850,14 +869,14 @@ async function onOrderSubmit(e) {
     id: nid(), code: ncode(), created_at: nowISO(),
     customer_id: u.id, customer_name: u.name, phone: normPhone(phone),
     area: area, address_desc: addr, items: items, note: note || null,
-    fee: feeFor(area), status: "open",
+    fee: feeForType(otype, area), otype: otype, status: "open",
     driver_id: null, driver_name: null, driver_phone: null,
     taken_at: null, picked_at: null, delivered_at: null, canceled_at: null, rating: null
   };
   try {
     const saved = await Store.createOrder(o);
     if (saved && saved.id) { o.id = saved.id; if (saved.code) o.code = saved.code; }
-    ls.set(K.draft, { items: items, area: area, addr: addr });
+    ls.set(K.draft, { items: items, area: area, addr: addr, type: otype });
     S.draft = null;
     await refresh();
     go("#/t/" + o.id);
@@ -926,7 +945,7 @@ function guestOrder(id) {
         <span class="pill pill-${esc(o.status || 'open')}">${o.status === "open" ? "متاح" : o.status === "taken" ? "مستلم" : o.status === "picked" ? "في الطريق" : o.status === "delivered" ? "اتسلّم" : "ملغي"}</span>
       </div>
       <div style="margin-top:10px;font-size:14px">${esc(o.items || "")}</div>
-      ${o.fee ? `<div style="margin-top:8px;font-size:13px;color:var(--muted)">التوصيل ${esc(String(o.fee))} ج</div>` : ""}
+      ${o.fee ? `<div style="margin-top:8px;font-size:13px;color:var(--muted)">${esc(typeLabel(o.otype))} — ${esc(String(o.fee))} ج</div>` : ""}
     </div>
     <a class="btn btn-primary btn-block" href="#/auth" style="margin-top:14px">سجّل دخول عشان تستلم الطلب</a>
   </div>`;
@@ -1086,6 +1105,7 @@ function driverCard(o) {
         <div class="card-title">${ic("pin",15)} ${esc(o.area)}</div>
         <div class="card-meta"><span>${ic("clock",13)} ${ago(o.created_at)}</span>
           <span class="code" style="font-size:11.5px;padding:2px 7px;letter-spacing:1px">${esc(o.code)}</span></div>
+        <div class="card-meta"><span style="font-weight:700;color:var(--gold-ink)">${typeLabel(o.otype)}</span><span class="tnum">${Number(o.fee) || 0} ج</span></div>
       </div>
       ${pill(o.status)}
     </div>
@@ -1214,13 +1234,28 @@ function adminView() {
     }).join("") : `<div style="font-size:13.5px;color:var(--muted)">مفيش حسابات طيارين لسه.</div>`}
     <div class="section-title">طلبات النهاردة</div>
     ${todays.length ? rows : emptyState("list", "مفيش طلبات النهاردة", "")}
+    <div class="section-title">المناطق وسعر التوصيل</div>
+    <div class="card">
+      ${areasList().map(a => `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+        <input class="input" id="ar-name-${esc(a.id)}" value="${esc(a.name)}" style="flex:1;min-width:0">
+        <input class="input tnum" id="ar-fee-${esc(a.id)}" value="${Number(a.fee) || 0}" style="width:62px">
+        <button class="btn btn-ghost btn-sm" data-act="areasave" data-id="${esc(a.id)}">حفظ</button>
+        <button class="btn btn-danger btn-sm" data-act="areadel" data-id="${esc(a.id)}">مسح</button>
+      </div>`).join("")}
+      <div style="display:flex;gap:6px;align-items:center;margin-top:10px;border-top:1px dashed #e7dccb;padding-top:10px">
+        <input class="input" id="ar-new-name" placeholder="اسم منطقة جديدة" style="flex:1;min-width:0">
+        <input class="input tnum" id="ar-new-fee" value="10" style="width:62px">
+        <button class="btn btn-primary btn-sm" data-act="areaadd">زوّد</button>
+      </div>
+      <div class="hint" style="margin-top:10px">سعر التوصيل لكل منطقة لوحدها. العميل بيشوف السعر قبل ما يبعت.</div>
+      <div class="field" style="margin-top:12px"><label for="fee-rt">مشوار رايح جاي (ج) — لكل المناطق</label><input class="input tnum" id="fee-rt" value="${rtFee()}"></div>
+      <button class="btn btn-ghost btn-block" data-act="savert">حفظ سعر المشوار</button>
+    </div>
     <div class="section-title">الإعدادات والرسوم</div>
     <div class="card">
       <div class="field"><label for="own-name">اسم المالك</label><input class="input" id="own-name" value="${esc((isOwnUser() ? me().name : ownerName().name) || "")}" placeholder="اسمك"></div>
       <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">الرقم ده هو رقم المالك اللي التطبيق بيستخدمه، ومبيظهرش للناس في التطبيق. الملكية بتيجي من حسابك.</div></div>
       <button class="btn btn-ghost btn-block" data-act="saveowner" style="margin-bottom:14px">حفظ بيانات المالك</button>
-      <div class="field"><label for="fee-in">توصيل جوه كفر سليمان (ج)</label><input class="input tnum" id="fee-in" value="${fees().fee_in}"></div>
-      <div class="field"><label for="fee-out">توصيل المناطق الأبعد (ج)</label><input class="input tnum" id="fee-out" value="${fees().fee_out}"></div>
       <div class="field"><label for="own-share">نصيب المالك من التوصيلة (ج)</label><input class="input tnum" id="own-share" value="${fees().owner_share}"><div class="hint">الباقي كله بيروح للطيار. خليها 0 يعني الطيار بياخد الرسم كله.</div></div>
       <div class="field"><label for="fee-comm">عمولة المحلات (%)</label><input class="input tnum" id="fee-comm" value="${fees().commission}"></div>
       <button class="btn btn-primary btn-block" data-act="savefees">حفظ الرسوم</button>
@@ -1326,8 +1361,13 @@ function bind(h) {
     const sync = () => { const w = document.getElementById("aw-ocode"); if (w) w.style.display = isOwnerPhone(ph.value) ? "" : "none"; };
     ph.addEventListener("input", sync); sync();
   }
-  const ar = document.getElementById("f-area");
-  if (ar) ar.addEventListener("change", () => { const fl = document.getElementById("fee-line"); if (fl) fl.textContent = "رسوم التوصيل: " + feeFor(ar.value) + " ج"; });
+  const ar = document.getElementById("f-area"), ty = document.getElementById("f-type");
+  const syncFee = () => {
+    const fl = document.getElementById("fee-line");
+    if (fl) fl.textContent = feeLine((ty && ty.value) || "delivery", (ar && ar.value) || "");
+  };
+  if (ar) ar.addEventListener("change", syncFee);
+  if (ty) ty.addEventListener("change", syncFee);
 }
 
 function msgHTML(m) {
@@ -1463,7 +1503,7 @@ document.addEventListener("click", async e => {
   else if (act === "authrole") { S.authRole = t.dataset.role; render(true); }
   else if (act === "savefees") {
     const g = i => Number((document.getElementById(i) || {}).value || 0);
-    const body = { fee_in: g("fee-in"), fee_out: g("fee-out"), owner_share: g("own-share"), commission: g("fee-comm") };
+    const body = { fee_in: fees().fee_in, fee_out: fees().fee_out, owner_share: g("own-share"), commission: g("fee-comm") };
     if (!isOwnUser()) { toast("الرسوم بتتعدّل من حساب المالك بس"); return; }
     try {
       const saved = await Store.saveSettings(body);
@@ -1472,6 +1512,46 @@ document.addEventListener("click", async e => {
     } catch (err) {
       toast((err && err.code === "not_owner") ? "الرسوم بتتعدّل من حساب المالك بس" : "مش قادر أحفظ الرسوم");
     }
+  }
+  else if (act === "areasave" || act === "areaadd") {
+    if (!isOwnUser()) { toast("المناطق بتتعدّل من حساب المالك بس"); return; }
+    const nm = act === "areaadd" ? (document.getElementById("ar-new-name") || {}).value : (document.getElementById("ar-name-" + id) || {}).value;
+    const fe = act === "areaadd" ? (document.getElementById("ar-new-fee") || {}).value : (document.getElementById("ar-fee-" + id) || {}).value;
+    try {
+      const areas = await Store.areaSave(act === "areaadd" ? "" : id, String(nm || "").trim(), Number(fe) || 0);
+      S.settings = Object.assign({}, S.settings || {}, { areas: areas });
+      toast(act === "areaadd" ? "المنطقة اتزادت" : "المنطقة اتحفظت"); render(true);
+    } catch (err) {
+      const c = (err && (err.code || err.message)) || "";
+      toast(c === "area_exists" ? "فيه منطقة بنفس الاسم" : c === "name_short" ? "اسم المنطقة قصير" : "مش قادر أحفظ المنطقة");
+    }
+  }
+  else if (act === "areadel") {
+    if (!isOwnUser()) { toast("المناطق بتتعدّل من حساب المالك بس"); return; }
+    const a = (areasList().find(x => x.id === id)) || {};
+    sheet(`<h3>تمسح «${esc(a.name || "")}»؟</h3><p>الطلبات القديمة مش هتتأثر، بس المنطقة مش هتظهر تاني للعملاء.</p>
+      <div class="acts"><button class="btn btn-ghost" data-act="close">رجوع</button>
+      <button class="btn btn-danger" data-act="areadel-yes" data-id="${esc(id)}">امسح المنطقة</button></div>`);
+  }
+  else if (act === "areadel-yes") {
+    closeSheet();
+    try {
+      const areas = await Store.areaDelete(id);
+      S.settings = Object.assign({}, S.settings || {}, { areas: areas });
+      toast("المنطقة اتمسحت"); render(true);
+    } catch (err) {
+      const c = (err && (err.code || err.message)) || "";
+      toast(c === "last_area" ? "لازم تفضل منطقة واحدة على الأقل" : "مش قادر أمسح المنطقة");
+    }
+  }
+  else if (act === "savert") {
+    if (!isOwnUser()) { toast("الأسعار بتتعدّل من حساب المالك بس"); return; }
+    const v = Number((document.getElementById("fee-rt") || {}).value || 0);
+    try {
+      const st = await Store.saveRoundtrip(v);
+      S.settings = Object.assign({}, S.settings || {}, st || {}, { fee_roundtrip: v });
+      toast("سعر المشوار اتحفظ"); render(true);
+    } catch (e) { toast("مش قادر أحفظ السعر"); }
   }
   else if (act === "switchrole") {
     const r = t.dataset.role;
@@ -1608,7 +1688,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.4.1";
+  var APP_VERSION = "1.5.0";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
