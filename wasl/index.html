@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.4.0",
+  VERSION: "1.4.1",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -334,17 +334,20 @@ async function pushStatus() {
     return sub ? "on" : "off";
   } catch (e) { return "off"; }
 }
+function refreshAccountSheet() {
+  try { const s = document.getElementById("sheet"); if (s && s.classList.contains("show")) accountSheet(); } catch (e) { }
+}
 async function enablePush() {
   try {
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { toast("المتصفح ده مش بيدعم الإشعارات"); return; }
     const perm = await Notification.requestPermission();
-    if (perm !== "granted") { S.pushState = "denied"; render(true); toast("الإشعارات مقفولة — شغّلها من إعدادات الموبايل"); return; }
+    if (perm !== "granted") { S.pushState = "denied"; render(true); refreshAccountSheet(); toast("الإشعارات مقفولة — شغّلها من إعدادات الموبايل"); return; }
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8fromB64(VAPID_PUB) });
     const j = sub.toJSON();
     await Store.pushSubscribe(j.endpoint, j.keys.p256dh, j.keys.auth);
-    S.pushState = "on"; S.pushSynced = true; render(true); toast("الإشعارات شغالة");
+    S.pushState = "on"; S.pushSynced = true; render(true); refreshAccountSheet(); toast("الإشعارات شغالة");
   } catch (e) { toast("مش قادر أشغّل الإشعارات، جرّب تاني"); }
 }
 async function syncPush() {
@@ -765,7 +768,7 @@ function accountSheet() {
     <div class="card" style="padding:12px;margin:10px 0;background:var(--card-2)">
       <div style="display:flex;align-items:center;gap:8px">
         <div style="flex:1;font-size:13.5px;font-weight:700">الإشعارات</div>
-        <div style="font-size:13px;color:${S.pushState === "on" ? "#15803d" : "#a11a1a"}">${S.pushState === "on" ? "شغالة" : "مقفولة"}</div>
+        <div style="font-size:13px;color:${S.pushState === "on" ? "#15803d" : (S.pushState === "denied" ? "#a11a1a" : "#8b8377")}">${S.pushState === "on" ? "شغالة" : (S.pushState === "denied" ? "مقفولة — شغّلها من إعدادات الموبايل" : "مش شغالة")}</div>
       </div>
       ${S.pushState === "on" ? "" : `<button class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" data-act="enablepush">شغّل الإشعارات</button>`}
     </div>
@@ -1605,7 +1608,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.4.0";
+  var APP_VERSION = "1.4.1";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
