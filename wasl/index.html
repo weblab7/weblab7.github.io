@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.16",
+  VERSION: "1.5.17",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -462,7 +462,8 @@ const Store = {
   async createOrder(o) {
     if (!CLOUD) return LO.add(o);
     return await rpc("cw_new_order", { p_token: TOK.get(), p_items: o.items, p_area: o.area,
-      p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_type: o.otype || "delivery" });
+      p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_type: o.otype || "delivery",
+      p_lat: (o.lat == null ? null : Number(o.lat)), p_lng: (o.lng == null ? null : Number(o.lng)) });
   },
   async areaSave(id, name, fee, eta) {
     return await rpc("cw_area_save", { p_token: TOK.get(), p_id: id || "", p_name: name, p_fee: Number(fee) || 0, p_eta: Number(eta) || 30 });
@@ -902,6 +903,10 @@ function orderView() {
         <label for="f-addr">وصف المكان</label>
         <textarea class="textarea" id="f-addr" placeholder="مثال: جنب مسجد النور، البيت اللي عليه علم أزرق، الدور التاني">${esc(d.addr || "")}</textarea>
         <div class="hint">كل ما الوصف يبقى أوضح، التوصيل يبقى أسرع.</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <button type="button" class="btn btn-ghost btn-sm" style="flex:1" data-act="getloc">حدد موقعي على الخريطة</button>
+          <span id="loc-state" style="font-size:12.5px;color:var(--muted)">${d.lat != null && d.lng != null ? "موقعك اتحدد ✓" : "اختياري"}</span>
+        </div>
         <div class="error">اكتب وصف المكان</div>
       </div>
       <div class="field" id="fw-phone">
@@ -934,11 +939,13 @@ async function onOrderSubmit(e) {
   const btn = $("#submit-order"); btn.disabled = true; btn.innerHTML = '<span class="loader"></span> بيتبعت…';
   const u = me();
   if (!u || !u.id) { btn.disabled = false; btn.textContent = "ابعت الطلب"; toast("ادخل بحسابك الأول عشان تبعت الطلب"); go("#/auth"); return; }
+  const dd = S.draft || ls.get(K.draft, {}) || {};
   const o = {
     id: nid(), code: ncode(), created_at: nowISO(),
     customer_id: u.id, customer_name: u.name, phone: normPhone(phone),
     area: area, address_desc: addr, items: items, note: note || null,
     fee: feeForType(otype, area), otype: otype, status: "open",
+    lat: (dd.lat == null ? null : Number(dd.lat)), lng: (dd.lng == null ? null : Number(dd.lng)),
     driver_id: null, driver_name: null, driver_phone: null,
     taken_at: null, picked_at: null, delivered_at: null, canceled_at: null, rating: null
   };
@@ -1226,6 +1233,7 @@ function driverMineView() {
         <a class="btn btn-ghost btn-sm" style="flex:1" href="tel:${esc(o.phone)}">اتصل بالعميل</a>
         <a class="btn btn-ghost btn-sm" style="flex:1" href="#/t/${o.id}">محادثة وتفاصيل</a>
       </div>
+      ${o.lat != null && o.lng != null ? `<a class="btn btn-ghost btn-sm btn-block" style="margin-top:8px" href="https://maps.google.com/?q=${encodeURIComponent(o.lat + "," + o.lng)}">افتح الموقع على الخريطة</a>` : ""}
       ${next}${back}
     </div>`;
   }).join("") : emptyState("scooter", "مفيش طلب معاك", "روح لشاشة «الطلبات» وخد طلب.");
@@ -1587,6 +1595,20 @@ document.addEventListener("click", async e => {
       toast((err && err.code === "not_owner") ? "الرسوم بتتعدّل من حساب المالك بس" : "مش قادر أحفظ الرسوم");
     }
   }
+  else if (act === "getloc") {
+    const st = txt => { const el = document.getElementById("loc-state"); if (el) el.textContent = txt; };
+    if (!navigator.geolocation) { st("مش متاح"); return; }
+    st("بيحدد موقعك…");
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        S.draft = Object.assign({}, S.draft || {}, { lat: p.coords.latitude, lng: p.coords.longitude });
+        ls.set(K.draft, S.draft);
+        st("موقعك اتحدد ✓");
+      },
+      () => st("مش قادر أحدد موقعك — اكتب الوصف"),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+    );
+  }
   else if (act === "blockadd") {
     if (!isOwnUser()) { toast("الأرقام بتتحظر من حساب المالك بس"); return; }
     const v = (document.getElementById("blk-phone") || {}).value || "";
@@ -1749,7 +1771,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.16";
+  var APP_VERSION = "1.5.17";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
