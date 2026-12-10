@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.3.10",
+  VERSION: "1.3.12",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -431,9 +431,34 @@ async function verifyOwner() {
   } catch (e) { return false; }
 }
 
+/* بيملا خانات المالك بعد ما الإعدادات توصل (الرندر بيحصل قبلها) */
+function fillOwnerFields() {
+  try {
+    const p = document.getElementById("own-phone");
+    if (p && !String(p.value || "").trim() && S.settings && S.settings.owner_phone) p.value = S.settings.owner_phone;
+    const n = document.getElementById("own-name");
+    if (n && !String(n.value || "").trim() && S.user && S.user.name) n.value = S.user.name;
+  } catch (e) {}
+}
+
 async function refresh() {
   try {
     const h = route();
+    /* الجلسة القديمة: بنسأل السيرفر مرة واحدة. لو مفيش جلسة، بنطلّع برة بدل ما التطبيق يفضل نصّه شغال. */
+    if (S.user && S.user.id && !S.sessionChecked) {
+      S.sessionChecked = true;
+      try {
+        const fresh = await Store.getUser();
+        if (fresh && fresh.id) { S.user = Object.assign({}, S.user, fresh); ls.set(K.sess, S.user); }
+      } catch (e) {
+        const c = String((e && (e.code || e.message)) || "");
+        if (c.indexOf("no_session") >= 0 || c.indexOf("bad_login") >= 0) {
+          S.user = null; TOK.clear(); ls.set(K.sess, null); S.orders = []; S.msgs = [];
+          S.authErr = "الجلسة القديمة اتقفلت — ادخل تاني بنفس الاسم وكلمة السر.";
+          go("#/auth");
+        }
+      }
+    }
     if (!S.user) {
       if (h.indexOf("t/") === 0) { S.publicOrder = await Store.publicOrder(h.slice(2)); render(true); }
       S.settings = (await Store.getSettings()) || S.settings;
@@ -456,6 +481,7 @@ async function refresh() {
     if (h === "admin") S.users = (await Store.listUsers()) || [];
     S.settings = (await Store.getSettings()) || S.settings;
     if (S.user && S.user.role === "owner") { try { S.settings = await Store.adminSettings(); } catch (e) {} }
+    if (h === "admin") fillOwnerFields();
     await verifyOwner();
     const openIds = new Set(S.orders.filter(o => o.status === "open").map(o => o.id));
     if (S.seenOpen && h === "driver") {
@@ -736,6 +762,7 @@ async function onOrderSubmit(e) {
 
   const btn = $("#submit-order"); btn.disabled = true; btn.innerHTML = '<span class="loader"></span> بيتبعت…';
   const u = me();
+  if (!u || !u.id) { btn.disabled = false; btn.textContent = "ابعت الطلب"; toast("ادخل بحسابك الأول عشان تبعت الطلب"); go("#/auth"); return; }
   const o = {
     id: nid(), code: ncode(), created_at: nowISO(),
     customer_id: u.id, customer_name: u.name, phone: normPhone(phone),
@@ -1075,7 +1102,8 @@ function adminView() {
     <h1 class="h1">لوحة الإدارة</h1>
     <p class="sub">${new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })}</p>
     ${S.err ? `<div class="banner"><div>${esc(S.err)}</div></div>` : ""}
-    ${isOwnUser() ? "" : `<div class="banner"><div>الحساب اللي داخل بيه مش مالك — الإعدادات والرسوم وكود الإدارة للعرض بس.</div></div>`}
+    ${isOwnUser() ? "" : `<div class="banner"><div>الحساب اللي داخل بيه مش مالك — الإعدادات والرسوم وكود الإدارة للعرض بس.</div>
+      <button class="btn btn-ghost btn-sm" data-act="logout" style="margin-top:8px">ادخل بحساب المالك</button></div>`}
     <div class="stats">
       <div class="stat"><div class="v">${todays.length}</div><div class="k">طلبات النهاردة</div></div>
       <div class="stat"><div class="v">${open.length}</div><div class="k">مفتوحة دلوقتي</div></div>
@@ -1450,7 +1478,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* شاشة البداية */
 (function(){
   var el = document.getElementById('spl-ver');
-  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.10';
+  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.12';
   setTimeout(function(){
     var s = document.getElementById('cw-splash');
     if (!s) return;
@@ -1477,7 +1505,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.3.10";
+  var APP_VERSION = "1.3.12";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
