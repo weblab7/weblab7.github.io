@@ -304,64 +304,68 @@ function localTable(key) {
 }
 const LO = localTable(K.orders), LU = localTable(K.users), LM = localTable(K.msgs);
 
-async function sb(path, opts) {
-  opts = opts || {};
+async function rpc(fn, args) {
   const base = CONFIG.BACKEND.url.replace(/\/+$/, "");
-  const r = await fetch(base + "/rest/v1/" + path, {
-    method: opts.method || "GET",
-    headers: Object.assign({
-      apikey: CONFIG.BACKEND.key, Authorization: "Bearer " + CONFIG.BACKEND.key,
-      "Content-Type": "application/json", Prefer: "return=representation"
-    }, opts.headers || {}),
-    body: opts.body ? JSON.stringify(opts.body) : undefined
+  const r = await fetch(base + "/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: { apikey: CONFIG.BACKEND.key, Authorization: "Bearer " + CONFIG.BACKEND.key, "Content-Type": "application/json" },
+    body: JSON.stringify(args || {})
   });
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  if (r.status === 204) return [];
-  return r.json();
+  const txt = await r.text();
+  if (!r.ok) { let m = "err"; try { m = (JSON.parse(txt) || {}).message || m; } catch (e) {} const er = new Error(m); er.code = m; throw er; }
+  return txt ? JSON.parse(txt) : null;
 }
+const TOK = { get() { return ls.get("cw_token", "") || ""; }, set(t) { ls.set("cw_token", t || ""); }, clear() { ls.set("cw_token", ""); } };
 
 const Store = {
-  async listOrders() { return CLOUD ? sb("orders?select=*&order=created_at.asc") : LO.all(); },
-  async createOrder(o) { if (CLOUD) { const r = await sb("orders", { method: "POST", body: o }); return r[0]; } return LO.add(o); },
+  async listOrders() { if (!CLOUD) return LO.all(); return (await rpc("cw_orders", { p_token: TOK.get() })) || []; },
+  async createOrder(o) {
+    if (!CLOUD) return LO.add(o);
+    return await rpc("cw_create_order", { p_token: TOK.get(), p_items: o.items, p_area: o.area,
+      p_address: o.address_desc, p_phone: o.phone, p_note: o.note || "", p_fee: Number(o.fee) || 0 });
+  },
   async patchOrder(id, body, guard) {
     if (!CLOUD) return LO.patch(id, body, guard);
-    const q = ["id=eq." + encodeURIComponent(id)];
-    if (guard) for (const k in guard) q.push(k + "=eq." + encodeURIComponent(guard[k]));
-    const r = await sb("orders?" + q.join("&"), { method: "PATCH", body: body });
-    return (r && r[0]) || null;
+    const t = TOK.get();
+    if (body && body.status === "taken") return await rpc("cw_claim", { p_token: t, p_id: id });
+    if (body && body.status) return await rpc("cw_status", { p_token: t, p_id: id, p_status: body.status });
+    if (body && body.rating) return await rpc("cw_rate", { p_token: t, p_id: id, p_rating: Number(body.rating) });
+    return null;
   },
-  async findUser(key) {
-    if (CLOUD) { const r = await sb("users?name_key=eq." + encodeURIComponent(key) + "&select=*"); return r[0] || null; }
-    return LU.all().find(u => u.name_key === key) || null;
+  async nameTaken(key) { if (!CLOUD) return !!LU.all().find(u => u.name_key === key); return await rpc("cw_name_taken", { p_name: key }); },
+  async createUser(u) {
+    if (!CLOUD) return LU.add(u);
+    const res = await rpc("cw_signup", { p_name: u.name, p_phone: u.phone, p_pw: u.pw, p_role: u.role });
+    TOK.set(res.token); return res.user;
   },
-  async createUser(u) { if (CLOUD) { const r = await sb("users", { method: "POST", body: u }); return r[0]; } return LU.add(u); },
-  async getSettings() {
-    if (CLOUD) { const r = await sb("settings?id=eq.main&select=*"); return r[0] || null; }
-    return ls.get(K.settings, null);
+  async login(key, pw) {
+    if (!CLOUD) { const u = LU.all().find(x => x.name_key === key); if (!u || u.pw !== pw) throw new Error("bad_login"); return u; }
+    const res = await rpc("cw_login", { p_name: key, p_pw: pw }); TOK.set(res.token); return res.user;
   },
+  async logout() { try { if (CLOUD) await rpc("cw_logout", { p_token: TOK.get() }); } catch (e) {} TOK.clear(); },
+  async getSettings() { if (!CLOUD) return ls.get(K.settings, null); return await rpc("cw_public_settings", {}); },
+  async adminSettings() { if (!CLOUD) return ls.get(K.settings, null); return await rpc("cw_admin_settings", { p_token: TOK.get() }); },
   async saveSettings(body) {
-    if (CLOUD) { await sb("settings?id=eq.main", { method: "PATCH", body: body }); return; }
-    ls.set(K.settings, Object.assign({}, ls.get(K.settings, null) || {}, body));
+    if (!CLOUD) { ls.set(K.settings, Object.assign({}, ls.get(K.settings, null) || {}, body)); return; }
+    const t = TOK.get();
+    if (body && body.code) return await rpc("cw_set_code", { p_token: t, p_code: body.code });
+    if (body && (body.owner_phone || body.owner_name)) return await rpc("cw_save_owner", { p_token: t, p_name: body.owner_name || "", p_phone: body.owner_phone || "" });
+    return await rpc("cw_save_fees", { p_token: t, p_fee_in: Number(body.fee_in) || 0, p_fee_out: Number(body.fee_out) || 0,
+      p_owner_share: Number(body.owner_share) || 0, p_commission: Number(body.commission) || 0 });
   },
-  async getUser(id) {
-    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id) + "&select=*"); return r[0] || null; }
-    return LU.all().find(u => u.id === id) || null;
-  },
+  async getUser() { if (!CLOUD) return null; return await rpc("cw_me", { p_token: TOK.get() }); },
   async patchUser(id, body) {
-    if (CLOUD) { const r = await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: body }); return (r && r[0]) || null; }
-    return LU.patch(id, body, null);
+    if (!CLOUD) return LU.patch(id, body, null);
+    const t = TOK.get();
+    if (body && body.role) return await rpc("cw_switch_role", { p_token: t, p_role: body.role });
+    if (body && (body.name || body.phone)) return await rpc("cw_save_owner", { p_token: t, p_name: body.name || "", p_phone: body.phone || "" });
+    return null;
   },
-  async listOwners() {
-    if (CLOUD) return sb("users?role=eq.owner&select=id,phone,name");
-    return LU.all().filter(u => u.role === "owner");
-  },
-  async listUsers() { return CLOUD ? sb("users?select=*&order=created_at.asc") : LU.all(); },
-  async touchUser(id) { try { if (CLOUD) await sb("users?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { last_seen: nowISO() } }); else LU.patch(id, { last_seen: nowISO() }, null); } catch (e) {} },
-  async listMsgs(orderId) {
-    if (CLOUD) return sb("messages?order_id=eq." + encodeURIComponent(orderId) + "&order=created_at.asc");
-    return LM.all().filter(m => m.order_id === orderId);
-  },
-  async sendMsg(m) { if (CLOUD) { const r = await sb("messages", { method: "POST", body: m }); return r[0]; } return LM.add(m); }
+  async listOwners() { if (!CLOUD) return LU.all().filter(u => u.role === "owner"); return (await rpc("cw_owner_row", {})) || []; },
+  async listUsers() { if (!CLOUD) return LU.all(); return (await rpc("cw_users", { p_token: TOK.get() })) || []; },
+  async touchUser() {},
+  async listMsgs(orderId) { if (!CLOUD) return LM.all().filter(m => m.order_id === orderId); return (await rpc("cw_msgs", { p_token: TOK.get(), p_id: orderId })) || []; },
+  async sendMsg(m) { if (!CLOUD) return LM.add(m); return await rpc("cw_send_msg", { p_token: TOK.get(), p_order: m.order_id, p_text: m.text }); }
 };
 
 let bc = null;
@@ -443,6 +447,7 @@ async function refresh() {
     } else { S.msgs = []; S.knownMsgs = new Set(); }
     if (h === "admin") S.users = (await Store.listUsers()) || [];
     S.settings = (await Store.getSettings()) || S.settings;
+    if (S.user && S.user.role === "owner") { try { S.settings = await Store.adminSettings(); } catch (e) {} }
     await verifyOwner();
     const openIds = new Set(S.orders.filter(o => o.status === "open").map(o => o.id));
     if (S.seenOpen && h === "driver") {
@@ -609,34 +614,20 @@ async function onAuthSubmit(e) {
       btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
     }
     try {
-      if (await Store.findUser(key)) {
+      if (await Store.nameTaken(key)) {
         S.authErr = "الاسم ده مستعمل، اختار اسم تاني";
         btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
       }
+      const created = await Store.createUser({ name: name, phone: phone, pw: await hashPw(pw), role: S.authRole });
       await loadSettings();
-      let isOwner = false;
-      if (isOwnerPhone(phone)) {
-        const owners = (await Store.listOwners()) || [];
-        if (owners.length) {
-          S.authErr = "الرقم ده متقفل على حساب مالك خلاص — سجّل برقم تاني";
-          btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
-        }
-        const codeEl = $("#a-ocode");
-        const need = (S.settings || {}).owner_code_hash;
-        if (need && codeEl && codeEl.value && (await hashPw(codeEl.value.trim())) === need) isOwner = true;
-      }
-      const u = {
-        id: nid(), name: name, name_key: key, phone: phone, pw: await hashPw(pw),
-        role: isOwner ? "owner" : S.authRole, created_at: nowISO(), last_seen: nowISO()
-      };
-      await Store.createUser(u);
-      await loadSettings();
-      signIn(u);
-    } catch (err) { S.authErr = "مش قادر أعمل الحساب، جرّب تاني"; render(true); }
+      signIn(created);
+    } catch (err) {
+      S.authErr = (err && err.code === "name_taken") ? "الاسم ده مستعمل، اختار اسم تاني" : "مش قادر أعمل الحساب، جرّب تاني";
+      render(true);
+    }
   } else {
     try {
-      const u = await Store.findUser(key);
-      if (!u || u.pw !== await hashPw(pw)) { S.authErr = "الاسم أو كلمة السر غلط"; return render(true); }
+      const u = await Store.login(key, await hashPw(pw));
       await loadSettings();
       signIn(u);
     } catch (err) { S.authErr = "مش قادر أدخل، جرّب تاني"; render(true); }
@@ -644,7 +635,7 @@ async function onAuthSubmit(e) {
 }
 
 function signIn(u) {
-  const isOwner = u.role === "owner" || isOwnerPhone(u.phone || "");
+  const isOwner = u.role === "owner";
   S.user = { id: u.id, name: u.name, role: isOwner ? "owner" : u.role, phone: u.phone, owner: isOwner };
   ls.set(K.sess, S.user);
   S.authErr = "";
@@ -1331,9 +1322,8 @@ document.addEventListener("click", async e => {
     if (c1.length < 4) { toast("الكود لازم 4 حروف أو أرقام على الأقل"); return; }
     if (c1 !== c2) { toast("الكودين مش زي بعض"); return; }
     try {
-      const h = await hashPw(c1);
-      await Store.saveSettings({ owner_code_hash: h });
-      S.settings = Object.assign({}, S.settings || {}, { owner_code_hash: h });
+      await Store.saveSettings({ code: c1 });
+      S.settings = Object.assign({}, S.settings || {}, { has_code: true });
       toast("كود الإدارة اتغير");
       render(true);
     } catch (e) { toast("مش قادر أحفظ الكود"); }
@@ -1344,10 +1334,7 @@ document.addEventListener("click", async e => {
     if (nm.length < 2) { toast("اكتب اسم المالك"); return; }
     if (!phoneOK(ph)) { toast("رقم المالك مش صحيح"); return; }
     try {
-      const owners = (await Store.listOwners().catch(() => [])) || [];
-      const o = owners[0];
-      if (o) await Store.patchUser(o.id, { name: nm, phone: ph });
-      await Store.saveSettings({ owner_phone: ph });
+      await Store.saveSettings({ owner_name: nm, owner_phone: ph });
       S.settings = Object.assign({}, S.settings || {}, { owner_phone: ph });
       S.ownerName = nm;
       if (S.user && o && S.user.id === o.id) { S.user.name = nm; S.user.phone = ph; ls.set(K.sess, S.user); }
@@ -1374,7 +1361,7 @@ document.addEventListener("click", async e => {
   else if (act === "back-owner") { S.user.role = "owner"; ls.set(K.sess, S.user); closeSheet(); go("#/owner"); render(true); }
   else if (act === "soon") toast("حساب المحل جاي في التحديث اللي بعده");
   else if (act === "account") accountSheet();
-  else if (act === "logout") { S.user = null; ls.set(K.sess, null); S.msgs = []; S.knownMsgs = new Set(); S.authTab = "in"; S.authErr = ""; closeSheet(); go("#/auth"); render(true); }
+  else if (act === "logout") { Store.logout(); S.user = null; ls.set(K.sess, null); S.msgs = []; S.knownMsgs = new Set(); S.authTab = "in"; S.authErr = ""; closeSheet(); go("#/auth"); render(true); }
   else if (act === "back") { if (history.length > 1) history.back(); else go(S.user ? homeFor(S.user.role) : "#/auth"); }
   else if (act === "area") { S.filterArea = t.dataset.area; ls.set(K.area, S.filterArea); render(true); }
   else if (act === "claim") { const o = S.orders.find(x => x.id === id); if (o) confirmClaim(o); }
@@ -1413,7 +1400,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* شاشة البداية */
 (function(){
   var el = document.getElementById('spl-ver');
-  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.5';
+  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.6';
   setTimeout(function(){
     var s = document.getElementById('cw-splash');
     if (!s) return;
@@ -1440,7 +1427,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شريط فوق لما فيه نسخة أحدث، وشاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.3.5";
+  var APP_VERSION = "1.3.6";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
