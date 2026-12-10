@@ -1417,7 +1417,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     if (!e || !e.data || e.data.type !== 'cw-updated') return;
     if (sessionStorage.getItem('cw-updated-reloaded')) return;
     sessionStorage.setItem('cw-updated-reloaded', '1');
-    location.replace(location.href.split('#')[0].split('?')[0] + '?u=' + Date.now());
+    location.replace(location.href.split('#')[0].split('?')[0] + '?u=' + Date.now() + (location.hash || ''));
   });
   window.addEventListener('load', function(){
     setTimeout(function(){ sessionStorage.removeItem('cw-updated-reloaded'); }, 8000);
@@ -1433,7 +1433,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   function hardReload(btn){
     if (btn) btn.textContent = '\u0628\u064a\u062d\u062f\u0651\u062b...';
     var done = false;
-    function go(){ if (done) return; done = true; location.replace(location.href.split('#')[0].split('?')[0] + '?u=' + Date.now()); }
+    function go(){ if (done) return; done = true; location.replace(location.href.split('#')[0].split('?')[0] + '?u=' + Date.now() + (location.hash || '')); }
     setTimeout(go, 1500);
     (async function(){
       try { var rs = await navigator.serviceWorker.getRegistrations(); for (var i=0;i<rs.length;i++) await rs[i].unregister(); } catch(e){}
