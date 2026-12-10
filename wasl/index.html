@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.4",
+  VERSION: "1.5.5",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -337,18 +337,43 @@ async function pushStatus() {
 function refreshAccountSheet() {
   try { const s = document.getElementById("sheet"); if (s && s.classList.contains("show")) accountSheet(); } catch (e) { }
 }
+function cwIsTWA() { try { return document.referrer.indexOf("android-app://") === 0; } catch (e) { return false; } }
 async function enablePush() {
+  var howto = cwIsTWA()
+    ? "من إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح، وبعدين ارجع هنا واضغط الزرار تاني"
+    : "من إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح، وبعدين افتح التطبيق تاني";
   try {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { toast("المتصفح ده مش بيدعم الإشعارات"); return; }
-    const perm = await Notification.requestPermission();
-    if (perm !== "granted") { S.pushState = "denied"; render(true); refreshAccountSheet(); toast("الإشعارات مقفولة — شغّلها من إعدادات الموبايل"); return; }
-    const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
+    S.pushErr = "";
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة في الصفحة"; render(true); refreshAccountSheet();
+      toast("المتصفح ده مش بيدعم الإشعارات"); return;
+    }
+    var perm = Notification.permission;
+    if (perm === "default") {
+      perm = await Promise.race([
+        Notification.requestPermission().then(function (r) { return r; }).catch(function (e) { S.pushErr = "requestPermission: " + (e && e.message ? e.message : e); return "denied"; }),
+        new Promise(function (r) { setTimeout(function () { r("timeout"); }, 6000); })
+      ]);
+    }
+    if (perm === "timeout") {
+      S.pushState = "blocked"; S.pushErr = "النافذة مجتش في 6 ثواني (TWA=" + cwIsTWA() + ")"; render(true); refreshAccountSheet();
+      toast("مفيش نافذة سماح ظهرت — " + howto); return;
+    }
+    if (perm !== "granted") {
+      S.pushState = "denied"; S.pushErr = "permission=" + perm + " (TWA=" + cwIsTWA() + ")"; render(true); refreshAccountSheet();
+      toast("الإشعارات مقفولة — " + howto); return;
+    }
+    var reg = await navigator.serviceWorker.ready;
+    var sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8fromB64(VAPID_PUB) });
-    const j = sub.toJSON();
+    var j = sub.toJSON();
     await Store.pushSubscribe(j.endpoint, j.keys.p256dh, j.keys.auth);
-    S.pushState = "on"; S.pushSynced = true; render(true); refreshAccountSheet(); toast("الإشعارات شغالة");
-  } catch (e) { toast("مش قادر أشغّل الإشعارات، جرّب تاني"); }
+    S.pushState = "on"; S.pushSynced = true; S.pushErr = ""; render(true); refreshAccountSheet();
+    toast("تم — الإشعارات شغالة على الموبايل ده");
+  } catch (e) {
+    S.pushErr = "خطأ: " + (e && e.message ? e.message : e); render(true); refreshAccountSheet();
+    toast("مش قادر أشغّل الإشعارات — " + howto);
+  }
 }
 async function syncPush() {
   try {
@@ -366,18 +391,28 @@ async function syncPush() {
 }
 function pushBanner() {
   const st = S.pushState;
-  if (st === "on") return "";
+  const dbg = S.pushErr ? `<div style="font-size:11px;color:#9a8f83;margin-top:6px">تفاصيل: ${S.pushErr}</div>` : "";
+  if (st === "on") return `<div class="card" style="background:#e7f6e9;border-color:#b7dfbc">
+      <div style="font-weight:800;color:#1d6b2a">الإشعارات شغالة على الموبايل ده</div>
+      <div style="font-size:13.5px;color:#2f5c35;line-height:1.6">هيجيلك إشعار بالطلبات الجديدة وبتحديث طلبك حتى لو التطبيق مقفول.</div>
+    </div>`;
   if (st === "denied") return `<div class="card" style="background:#fde8e8;border-color:#f5b5b5">
       <div style="font-weight:800;color:#a11a1a">الإشعارات مقفولة</div>
-      <div style="font-size:13.5px;color:#6b2a2a;line-height:1.6">مش هتعرف بالطلبات الجديدة ولا بتحديث طلبك والتطبيق مقفول. شغّلها من إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح.</div>
+      <div style="font-size:13.5px;color:#6b2a2a;line-height:1.6">مش هتعرف بالطلبات الجديدة ولا بتحديث طلبك والتطبيق مقفول. شغّلها من إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح، وبعدين اضغط الزرار تحت تاني.</div>
+      <button class="btn btn-primary btn-block" style="margin-top:8px" data-act="enablepush">جرّب تاني</button>${dbg}
+    </div>`;
+  if (st === "blocked") return `<div class="card" style="background:#fde8e8;border-color:#f5b5b5">
+      <div style="font-weight:800;color:#a11a1a">الموبايل مفتحش نافذة السماح</div>
+      <div style="font-size:13.5px;color:#6b2a2a;line-height:1.6">افتح إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح، وبعدين اضغط الزرار تحت تاني.</div>
+      <button class="btn btn-primary btn-block" style="margin-top:8px" data-act="enablepush">جرّب تاني</button>${dbg}
     </div>`;
   if (st === "unsupported") return `<div class="card" style="background:var(--warn-soft);border-color:#f0d9a8">
-      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">المتصفح ده مش بيدعم الإشعارات. افتح التطبيق من كروم أو من الأيقونة المثبتة عشان توصلك.</div>
+      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">المتصفح ده مش بيدعم الإشعارات. افتح التطبيق من كروم أو من الأيقونة المثبتة عشان توصلك.</div>${dbg}
     </div>`;
   return `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
       <div style="font-weight:800;color:var(--gold-ink)">شغّل الإشعارات</div>
       <div style="font-size:13.5px;color:#4d463d;line-height:1.6;margin:4px 0 10px">عشان تعرف بالطلبات الجديدة وبتحديث طلبك حتى لو التطبيق مقفول.</div>
-      <button class="btn btn-primary btn-block" data-act="enablepush">شغّل الإشعارات</button>
+      <button class="btn btn-primary btn-block" data-act="enablepush">شغّل الإشعارات</button>${dbg}
     </div>`;
 }
 
@@ -1623,7 +1658,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.4";
+  var APP_VERSION = "1.5.5";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
