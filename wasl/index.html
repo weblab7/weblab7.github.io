@@ -154,7 +154,7 @@ input,textarea,select{font:inherit;color:inherit}
 .sheet h3{font-size:17px;font-weight:800;margin-bottom:6px}
 .sheet p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
 .sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.code{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;font-weight:800;
+.code{display:inline-block;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;font-weight:800;
   letter-spacing:2px;background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:7px 13px;direction:ltr;border:1px solid #f6c8b2}
 .linkbox{direction:ltr;text-align:left;font-size:12.5px;word-break:break-all;background:var(--card-2);border:1px dashed var(--line);border-radius:10px;padding:10px;color:#4d463d}
 .loader{width:18px;height:18px;border:2px solid rgba(0,0,0,.25);border-top-color:#ffffff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.3.13",
+  VERSION: "1.3.14",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -846,7 +846,7 @@ function guestOrder(id) {
     <div class="card">
       <div class="card-row" style="align-items:center">
         <div class="card-main"><div style="font-weight:700">طلب توصيل</div>
-          <div class="card-meta"><span>${esc(o.area || "")}</span><span class="tnum">كود ${esc(o.code || "")}</span></div></div>
+          <div class="card-meta"><span>${esc(o.area || "")}</span><span class="tnum">كود <bdi dir="ltr">${esc(o.code || "")}</bdi></span></div></div>
         <span class="pill pill-${esc(o.status || 'open')}">${o.status === "open" ? "متاح" : o.status === "taken" ? "مستلم" : o.status === "picked" ? "في الطريق" : o.status === "delivered" ? "اتسلّم" : "ملغي"}</span>
       </div>
       <div style="margin-top:10px;font-size:14px">${esc(o.items || "")}</div>
@@ -880,6 +880,11 @@ function trackView(id) {
       <div><div class="st-t">${st.t}</div><div class="st-s">${st.s}</div></div></div>`;
   }).join("");
 
+  const releasedNote = (o.status === "open" && o.released_at)
+    ? `<div class="card" style="background:var(--warn-soft);border-color:#f0d9a8">
+        <div style="font-weight:800;color:#8a5d12">الطيار ساب الطلب</div>
+        <div style="font-size:13.5px;color:#4d463d">الطلب رجع للوحة الطيارين تاني ومستني طيار يشيله. مفيش رسوم زيادة.</div>
+      </div>` : "";
   const driver = (o.status === "taken" || o.status === "picked") && o.driver_name
     ? `<div class="card"><div style="display:flex;align-items:center;gap:10px">
         <div style="flex:1">
@@ -915,6 +920,7 @@ function trackView(id) {
         ? `<div class="step done"><div class="bullet">×</div><div><div class="st-t">الطلب اتلغى</div><div class="st-s">${clock(o.canceled_at || o.created_at)}</div></div></div>`
         : timeline}</div>
     </div>
+    ${releasedNote}
     ${driver}
     ${chatBlock(o)}
     ${rating}
@@ -925,6 +931,8 @@ function trackView(id) {
       ${o.address_desc ? `<div class="card-note">${esc(o.address_desc)}</div>` : ""}
       ${o.note ? `<div class="card-note" style="background:var(--warn-soft);color:#8a5d12">ملاحظة: ${esc(o.note)}</div>` : ""}
     </div>
+    ${(mine && (o.status === "open" || o.status === "taken"))
+      ? `<button class="btn btn-ghost btn-block" style="color:#b91c1c;margin-bottom:10px" data-act="cancel" data-id="${o.id}">إلغاء الطلب</button>` : ""}
     ${mine ? `<a class="btn btn-ghost btn-block" href="#/order" data-act="reorder" data-id="${o.id}">اطلب نفس الطلب تاني</a>` : ""}
     ${link ? `<div class="card" style="margin-top:12px">
       <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:8px">رابط الطلب</div>
@@ -1132,7 +1140,7 @@ function adminView() {
     <div class="section-title">الإعدادات والرسوم</div>
     <div class="card">
       <div class="field"><label for="own-name">اسم المالك</label><input class="input" id="own-name" value="${esc((isOwnUser() ? me().name : ownerName().name) || "")}" placeholder="اسمك"></div>
-      <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">ده رقم التواصل اللي بيظهر للناس. الملكية بتيجي من حسابك، مش من الرقم.</div></div>
+      <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">الرقم ده هو رقم المالك اللي التطبيق بيستخدمه، ومبيظهرش للناس في التطبيق. الملكية بتيجي من حسابك.</div></div>
       <button class="btn btn-ghost btn-block" data-act="saveowner" style="margin-bottom:14px">حفظ بيانات المالك</button>
       <div class="field"><label for="fee-in">توصيل جوه كفر سليمان (ج)</label><input class="input tnum" id="fee-in" value="${fees().fee_in}"></div>
       <div class="field"><label for="fee-out">توصيل المناطق الأبعد (ج)</label><input class="input tnum" id="fee-out" value="${fees().fee_out}"></div>
@@ -1303,6 +1311,13 @@ async function advance(id, from, to) {
   } catch (e) { toast("مش عارف أحدّث الطلب، جرّب تاني"); }
 }
 
+function releaseSheet(id) {
+  const o = S.orders.find(x => x.id === id); if (!o) return;
+  sheet(`<h3>تسيب الطلب؟</h3><p>${esc(String(o.items).slice(0, 70))} — ${esc(o.area)}. الطلب هيرجع للوحة الطيارين والعميل هيعرف إنه رجع.</p>
+    <div class="acts"><button class="btn btn-ghost" data-act="close">رجوع</button>
+    <button class="btn btn-danger" data-act="release-yes" data-id="${o.id}">سيب الطلب</button></div>`);
+}
+
 async function releaseOrder(id) {
   try {
     await Store.patchOrder(id, { status: "open", driver_id: null, driver_name: null, driver_phone: null, taken_at: null }, { status: "taken" });
@@ -1453,7 +1468,8 @@ document.addEventListener("click", async e => {
   else if (act === "claim-yes") await doClaim(id);
   else if (act === "pickup") await advance(id, "taken", "picked");
   else if (act === "deliver") await advance(id, "picked", "delivered");
-  else if (act === "release") await releaseOrder(id);
+  else if (act === "release") releaseSheet(id);
+  else if (act === "release-yes") await releaseOrder(id);
   else if (act === "rate") await rate(id, Number(t.dataset.n));
   else if (act === "copy") copy(t.dataset.link);
   else if (act === "close") closeSheet();
@@ -1485,7 +1501,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* شاشة البداية */
 (function(){
   var el = document.getElementById('spl-ver');
-  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.13';
+  if (el) el.textContent = '\u0625\u0635\u062f\u0627\u0631 1.3.14';
   setTimeout(function(){
     var s = document.getElementById('cw-splash');
     if (!s) return;
@@ -1512,7 +1528,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.3.13";
+  var APP_VERSION = "1.3.14";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
