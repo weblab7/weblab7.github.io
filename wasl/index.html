@@ -1196,9 +1196,9 @@ function unread(o) {
 async function onPinSubmit(e) {
   e.preventDefault();
   const code = ($("#f-pin").value || "").trim();
-  const st = await loadSettings();
-  const need = (st || {}).owner_code_hash;
-  if (!code || !need || (await hashPw(code)) !== need) { $("#pw-pin").classList.add("has-error"); return; }
+  let ok = false;
+  try { ok = await rpc("cw_check_code", { p_code: code }); } catch (err) { ok = false; }
+  if (!code || !ok) { $("#pw-pin").classList.add("has-error"); return; }
   S.adminOK = true; sessionStorage.setItem(K.admin, "1");
   render(true); refresh();
 }
