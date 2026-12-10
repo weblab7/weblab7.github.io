@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.3",
+  VERSION: "1.5.4",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -686,11 +686,7 @@ function authView() {
         <div class="hint">العميل هيكلمك على الرقم ده.</div>
         <div class="error">اكتب رقم موبايل مصري صحيح (11 رقم)</div>
       </div>
-      <div class="field" id="aw-ocode" style="display:none">
-        <label for="a-ocode">كود المالك</label>
-        <input class="input tnum" id="a-ocode" type="password" placeholder="••••••">
-        <div class="hint">الرقم ده رقم المالك — الكود مطلوب عشان الحساب يبقى مالك.</div>
-      </div>` : ""}
+      ` : ""}
       <div class="field">
         <label for="a-pw">كلمة السر</label>
         <input class="input" id="a-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="••••••" value="${esc((S.draft && S.draft.pw) || "")}">
@@ -770,10 +766,6 @@ function accountSheet() {
   const u = me();
   sheet(`<h3>${esc(u.name)}</h3>
     <p>${u.role === "driver" ? "حساب طيار" : "حساب عميل"}${u.phone ? " — " + esc(u.phone) : ""}</p>
-    ${!u.owner && isOwnerPhone(u.phone || "") ? `<div class="field"><label for="ac-ocode">كود المالك</label>
-      <input class="input tnum" id="ac-ocode" type="password" placeholder="••••••">
-      <div class="hint">الرقم ده رقم المالك — اكتب الكود عشان الحساب يبقى مالك.</div></div>
-      <button class="btn btn-primary btn-block" data-act="claim-owner">خلّي الحساب مالك</button>` : ""}
     <div class="card" style="padding:12px;margin:10px 0;background:var(--card-2)">
       <div style="display:flex;align-items:center;gap:8px">
         <div style="flex:1;font-size:13.5px;font-weight:700">الإشعارات</div>
@@ -1204,8 +1196,6 @@ function adminView() {
     <h1 class="h1">لوحة الإدارة</h1>
     <p class="sub">${new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })}</p>
     ${S.err ? `<div class="banner"><div>${esc(S.err)}</div></div>` : ""}
-    ${isOwnUser() ? "" : `<div class="banner"><div>الحساب اللي داخل بيه مش مالك — الإعدادات والرسوم وكود الإدارة للعرض بس.</div>
-      <button class="btn btn-ghost btn-sm" data-act="logout" style="margin-top:8px">ادخل بحساب المالك</button></div>`}
     <div class="stats">
       <div class="stat"><div class="v">${todays.length}</div><div class="k">طلبات النهاردة</div></div>
       <div class="stat"><div class="v">${open.length}</div><div class="k">مفتوحة دلوقتي</div></div>
@@ -1255,13 +1245,6 @@ function adminView() {
       <div class="field"><label for="own-share">نصيب المالك من التوصيلة (ج)</label><input class="input tnum" id="own-share" value="${fees().owner_share}"><div class="hint">الباقي كله بيروح للطيار. خليها 0 يعني الطيار بياخد الرسم كله.</div></div>
       <div class="field"><label for="fee-comm">عمولة المحلات (%)</label><input class="input tnum" id="fee-comm" value="${fees().commission}"></div>
       <button class="btn btn-primary btn-block" data-act="savefees">حفظ الرسوم</button>
-    </div>
-    <div class="section-title">كود الإدارة</div>
-    <div class="card">
-      <div class="hint" style="margin-bottom:10px">اكتب الكود الجديد مرتين واحفظ — مش لازم تكتب الكود القديم.</div>
-      <div class="field"><label for="own-code">كود جديد</label><input class="input tnum" id="own-code" type="password" placeholder="••••"><div class="hint">4 حروف أو أرقام على الأقل. بيتحفظ مشفّر على السيرفر ومش موجود في الكود المرفوع.</div></div>
-      <div class="field"><label for="own-code2">الكود الجديد تاني</label><input class="input tnum" id="own-code2" type="password" placeholder="••••"></div>
-      <button class="btn btn-primary btn-block" data-act="savecode">حفظ كود الإدارة</button>
     </div>
     <div style="display:flex;gap:10px;margin-top:14px">
       <button class="btn btn-ghost btn-sm" style="flex:1" data-act="back-owner">تبديل الدور</button>
@@ -1351,11 +1334,6 @@ function bind(h) {
   f("auth-form", onAuthSubmit);
   f("order-form", onOrderSubmit);
   f("chat-form", e => { e.preventDefault(); sendChat(h.slice(2)); });
-  const ph = document.getElementById("a-phone");
-  if (ph) {
-    const sync = () => { const w = document.getElementById("aw-ocode"); if (w) w.style.display = isOwnerPhone(ph.value) ? "" : "none"; };
-    ph.addEventListener("input", sync); sync();
-  }
   const ar = document.getElementById("f-area"), ty = document.getElementById("f-type");
   const syncFee = () => {
     const fl = document.getElementById("fee-line");
@@ -1551,19 +1529,6 @@ document.addEventListener("click", async e => {
     go(homeFor(r)); render(true); refresh();
   }
   else if (act === "about") { closeSheet(); go("#/about"); render(true); }
-  else if (act === "savecode") {
-    if (!isOwnUser()) { toast("كود الإدارة بيتغيّر من حساب المالك بس"); return; }
-    const c1 = ((document.getElementById("own-code") || {}).value || "").trim();
-    const c2 = ((document.getElementById("own-code2") || {}).value || "").trim();
-    if (c1.length < 4) { toast("الكود لازم 4 حروف أو أرقام على الأقل"); return; }
-    if (c1 !== c2) { toast("الكودين مش زي بعض"); return; }
-    try {
-      await Store.saveSettings({ code: c1 });
-      S.settings = Object.assign({}, S.settings || {}, { has_code: true });
-      toast("كود الإدارة اتغير");
-      render(true);
-    } catch (e) { toast((e && e.code === "not_owner") ? "كود الإدارة بيتغيّر من حساب المالك بس" : "مش قادر أحفظ الكود"); }
-  }
   else if (act === "saveowner") {
     if (!isOwnUser()) { toast("بيانات المالك بتتعدّل من حساب المالك بس"); return; }
     const nm = ((document.getElementById("own-name") || {}).value || "").trim();
@@ -1585,21 +1550,6 @@ document.addEventListener("click", async e => {
     }
   }
   else if (act === "own-as") { const r = t.dataset.role; if (r === "admin") { go("#/admin"); render(true); } else { S.user.role = r; ls.set(K.sess, S.user); go(homeFor(r)); render(true); } }
-  else if (act === "claim-owner") {
-    const code = ((document.getElementById("ac-ocode") || {}).value || "").trim();
-    await loadSettings();
-    let owners = [];
-    try { owners = (await Store.listOwners()) || []; } catch (e) {}
-    const other = owners.filter(o => o.id !== S.user.id);
-    if (other.length) { toast("الرقم ده متقفل على حساب مالك خلاص"); return; }
-    const need = (S.settings || {}).owner_code_hash;
-    if (!code || !need || (await hashPw(code)) !== need) { toast("الكود غلط"); return; }
-    try {
-      await Store.patchUser(S.user.id, { role: "owner" });
-      S.user.role = "owner"; S.user.owner = true; ls.set(K.sess, S.user);
-      closeSheet(); toast("بقيت مالك"); go("#/admin"); render(true);
-    } catch (e) { toast("مش قادر أرقّي الحساب"); }
-  }
   else if (act === "back-owner") { S.user.role = "owner"; ls.set(K.sess, S.user); closeSheet(); go("#/owner"); render(true); }
   else if (act === "soon") toast("حساب المحل جاي في التحديث اللي بعده");
   else if (act === "account") accountSheet();
@@ -1673,7 +1623,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.3";
+  var APP_VERSION = "1.5.4";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
