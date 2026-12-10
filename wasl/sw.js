@@ -1,4 +1,4 @@
-const CACHE='choo-wasl-v37';
+const CACHE='choo-wasl-v38';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE&&k!=='cw-push-log'}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}).then(function(){return self.clients.matchAll({type:'window'}).then(function(cs){cs.forEach(function(c){try{c.postMessage({type:'cw-updated'})}catch(err){}})})}))});
@@ -16,7 +16,7 @@ e.respondWith(caches.match(req,{ignoreSearch:true}).then(function(hit){return hi
 self.addEventListener('push', function(e){
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'چو وصل', body: (e.data && e.data.text()) || '' }; }
-  var title = d.title || 'چو وصل';
+  var title = d.title ? ('چو وصل · ' + d.title) : 'چو وصل';
   var body = d.body || '';
   var url = d.url || './';
   e.waitUntil((async function(){
@@ -26,8 +26,9 @@ self.addEventListener('push', function(e){
     } catch (err) {}
     await self.registration.showNotification(title, {
       body: body,
-      icon: './icon-192.png',
-      badge: './icon-192.png',
+      icon: 'https://weblab7.github.io/wasl/icon-192.png',
+      badge: 'https://weblab7.github.io/wasl/icon-192.png',
+      image: 'https://weblab7.github.io/wasl/icon-192.png',
       tag: d.tag || 'cw',
       dir: 'rtl',
       lang: 'ar',
