@@ -365,7 +365,7 @@ const Store = {
   async listUsers() { if (!CLOUD) return LU.all(); return (await rpc("cw_users", { p_token: TOK.get() })) || []; },
   async touchUser() {},
   async listMsgs(orderId) { if (!CLOUD) return LM.all().filter(m => m.order_id === orderId); return (await rpc("cw_msgs", { p_token: TOK.get(), p_id: orderId })) || []; },
-  async sendMsg(m) { if (!CLOUD) return LM.add(m); return await rpc("cw_send_msg", { p_token: TOK.get(), p_order: m.order_id, p_text: m.text }); }
+  async sendMsg(m) { if (!CLOUD) return LM.add(m); return await rpc("cw_send_msg", { p_token: TOK.get(), p_id: m.order_id, p_text: m.text }); }
 };
 
 let bc = null;
