@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.13",
+  VERSION: "1.5.14",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -1299,10 +1299,16 @@ function adminView() {
     <div class="section-title">الطيارين — ${working.length} شغال من ${drivers.length}</div>
     ${drivers.length ? drivers.map(u => {
       const on = u.last_seen && Date.now() - new Date(u.last_seen).getTime() < 120000;
+      const rated = S.orders.filter(o => o.driver_id === u.id && o.rating);
+      const avg = rated.length ? (rated.reduce((t, o) => t + Number(o.rating), 0) / rated.length) : 0;
+      const rateLine = rated.length
+        ? `<span style="color:var(--gold-ink);font-weight:700">★ ${avg.toFixed(1)}</span><span>من ${rated.length} تقييم</span>`
+        : `<span>لسه مفيش تقييمات</span>`;
       return `<div class="card" style="padding:12px 14px"><div class="card-row" style="align-items:center">
         <div class="card-main"><div style="font-weight:700">${esc(u.name)}</div>
           <div class="card-meta"><span class="tnum">${esc(u.phone || "")}</span>
-          <span>${u.last_seen ? "آخر ظهور " + ago(u.last_seen) : "لسه مفتحش"}</span></div></div>
+          <span>${u.last_seen ? "آخر ظهور " + ago(u.last_seen) : "لسه مفتحش"}</span></div>
+          <div class="card-meta" style="margin-top:4px">${rateLine}</div></div>
         <span class="pill ${on ? "pill-delivered" : "pill-canceled"}">${on ? "شغال" : "مش شغال"}</span>
       </div></div>`;
     }).join("") : `<div style="font-size:13.5px;color:var(--muted)">مفيش حسابات طيارين لسه.</div>`}
@@ -1518,7 +1524,10 @@ async function doCancel(id) {
 
 async function rate(id, n) {
   try { await Store.patchOrder(id, { rating: n }, null); toast("شكرًا على التقييم"); await refresh(); }
-  catch (e) { toast("جرّب تاني"); }
+  catch (e) {
+    const c = String((e && (e.code || e.message)) || "");
+    toast(c.indexOf("already_rated") >= 0 ? "الطلب ده اتقيّم خلاص" : (c.indexOf("not_delivered") >= 0 ? "التقييم بعد ما الطلب يوصل" : "جرّب تاني"));
+  }
 }
 
 async function sendChat(orderId) {
@@ -1709,7 +1718,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.13";
+  var APP_VERSION = "1.5.14";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
