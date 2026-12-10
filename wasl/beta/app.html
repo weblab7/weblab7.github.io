@@ -193,7 +193,6 @@ const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
   ADMIN_PIN: "1234",        // رمز شاشة الإدارة
-  OWNER_PHONES: ["01008119151"],  // أرقام المالك — أي حساب بيتسجل بالرقم ده يبقى أونر
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }
 };
@@ -366,6 +365,9 @@ const homeFor = r => (r === "owner" ? "#/owner" : r === "driver" ? "#/driver" : 
 const me = () => S.user || {};
 const DEF_FEES = { fee_in: 10, fee_out: 15, owner_share: 0, commission: 0 };
 const fees = () => Object.assign({}, DEF_FEES, S.settings || {});
+const ownerPhone = () => normPhone((S.settings && S.settings.owner_phone) || "");
+const isOwnerPhone = p => !!ownerPhone() && normPhone(p) === ownerPhone();
+async function loadSettings() { if (!S.settings) { try { S.settings = await Store.getSettings(); } catch (e) {} } return S.settings || {}; }
 function feeFor(a) {
   const f = fees();
   const over = (S.settings && S.settings.area_fees) || {};
@@ -556,7 +558,8 @@ async function onAuthSubmit(e) {
         S.authErr = "الاسم ده مستعمل، اختار اسم تاني";
         btn.disabled = false; btn.textContent = "اعمل الحساب"; return render(true);
       }
-      const isOwner = (CONFIG.OWNER_PHONES || []).includes(phone);
+      await loadSettings();
+      const isOwner = isOwnerPhone(phone);
       const u = {
         id: nid(), name: name, name_key: key, phone: phone, pw: await hashPw(pw),
         role: isOwner ? "owner" : S.authRole, created_at: nowISO(), last_seen: nowISO()
@@ -574,7 +577,7 @@ async function onAuthSubmit(e) {
 }
 
 function signIn(u) {
-  const isOwner = u.role === "owner" || (CONFIG.OWNER_PHONES || []).includes(normPhone(u.phone || ""));
+  const isOwner = u.role === "owner" || isOwnerPhone(u.phone || "");
   S.user = { id: u.id, name: u.name, role: isOwner ? "owner" : u.role, phone: u.phone, owner: isOwner };
   ls.set(K.sess, S.user);
   S.authErr = "";
@@ -992,8 +995,9 @@ function adminView() {
     }).join("") : `<div style="font-size:13.5px;color:var(--muted)">مفيش حسابات طيارين لسه.</div>`}
     <div class="section-title">طلبات النهاردة</div>
     ${todays.length ? rows : emptyState("list", "مفيش طلبات النهاردة", "")}
-    <div class="section-title">الرسوم</div>
+    <div class="section-title">الإعدادات والرسوم</div>
     <div class="card">
+      <div class="field"><label for="own-phone">رقم موبايل المالك</label><input class="input tnum" id="own-phone" value="${esc((S.settings && S.settings.owner_phone) || "")}" placeholder="01xxxxxxxxx"><div class="hint">أي حساب بيتسجل بالرقم ده بيبقى أونر وتفتحله اللوحة.</div></div>
       <div class="field"><label for="fee-in">توصيل جوه كفر سليمان (ج)</label><input class="input tnum" id="fee-in" value="${fees().fee_in}"></div>
       <div class="field"><label for="fee-out">توصيل المناطق الأبعد (ج)</label><input class="input tnum" id="fee-out" value="${fees().fee_out}"></div>
       <div class="field"><label for="own-share">نصيب المالك من التوصيلة (ج)</label><input class="input tnum" id="own-share" value="${fees().owner_share}"><div class="hint">الباقي كله بيروح للطيار. خليها 0 يعني الطيار بياخد الرسم كله.</div></div>
@@ -1188,7 +1192,9 @@ document.addEventListener("click", async e => {
   else if (act === "authrole") { S.authRole = t.dataset.role; render(true); }
   else if (act === "savefees") {
     const g = i => Number((document.getElementById(i) || {}).value || 0);
-    const body = { fee_in: g("fee-in"), fee_out: g("fee-out"), owner_share: g("own-share"), commission: g("fee-comm") };
+    const op = normPhone((document.getElementById("own-phone") || {}).value || "");
+    if (op && !phoneOK(op)) { toast("رقم المالك مش صحيح"); return; }
+    const body = { fee_in: g("fee-in"), fee_out: g("fee-out"), owner_share: g("own-share"), commission: g("fee-comm"), owner_phone: op || null };
     try { await Store.saveSettings(body); S.settings = Object.assign({}, S.settings || {}, body); toast("الرسوم اتحفظت"); render(true); }
     catch (err) { toast("مش قادر أحفظ الرسوم"); }
   }
