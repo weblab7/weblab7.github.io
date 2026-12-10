@@ -39,10 +39,10 @@ input,textarea,select{font:inherit;color:inherit}
 
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
   padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
-.topbar .brand{font-size:19px;font-weight:800;color:var(--gold)}
+.topbar .brand{font-size:19px;font-weight:800;color:var(--gold);flex-shrink:0}
 .topbar .spacer{flex:1}
 .rolepill{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);
-  border:1px solid #f6c8b2;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+  border:1px solid #f6c8b2;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
   border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:19px;line-height:1}
 .iconbtn:active{background:var(--card-2)}
@@ -561,13 +561,13 @@ function authView() {
       ${up ? roleCards : ""}
       <div class="field">
         <label for="a-name">الاسم</label>
-        <input class="input" id="a-name" autocomplete="username" placeholder="اسمك">
+        <input class="input" id="a-name" autocomplete="username" placeholder="اسمك" value="${esc((S.draft && S.draft.name) || "")}">
         ${up ? `<div class="hint">الاسم هو حسابك — مينفعش يتكرر.</div>` : ""}
       </div>
       ${up ? `<div class="field" id="aw-phone">
         <label for="a-phone">رقم الموبايل</label>
-        <input class="input tnum" id="a-phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14">
-        <div class="hint">الطيار هيكلمك عليه.</div>
+        <input class="input tnum" id="a-phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" maxlength="14" value="${esc((S.draft && S.draft.phone) || "")}">
+        <div class="hint">العميل هيكلمك على الرقم ده.</div>
         <div class="error">اكتب رقم موبايل مصري صحيح (11 رقم)</div>
       </div>
       <div class="field" id="aw-ocode" style="display:none">
@@ -577,12 +577,12 @@ function authView() {
       </div>` : ""}
       <div class="field">
         <label for="a-pw">كلمة السر</label>
-        <input class="input" id="a-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="••••••">
+        <input class="input" id="a-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="••••••" value="${esc((S.draft && S.draft.pw) || "")}">
         ${up ? `<div class="hint">4 حروف أو أرقام على الأقل.</div>` : ""}
       </div>
       ${up ? `<div class="field" id="aw-pw2">
         <label for="a-pw2">كلمة السر تاني</label>
-        <input class="input" id="a-pw2" type="password" autocomplete="new-password" placeholder="••••••">
+        <input class="input" id="a-pw2" type="password" autocomplete="new-password" placeholder="••••••" value="${esc((S.draft && S.draft.pw2) || "")}">
         <div class="error">كلمتين السر مش متطابقين</div>
       </div>` : ""}
       <button class="btn btn-primary btn-block" type="submit" id="auth-go">${up ? "اعمل الحساب" : "دخول"}</button>
@@ -602,8 +602,9 @@ async function onAuthSubmit(e) {
   const pw = $("#a-pw").value;
   const pw2El = $("#a-pw2"), phoneEl = $("#a-phone");
   S.authErr = "";
+  S.draft = { name: name, pw: pw, pw2: pw2El ? pw2El.value : "", phone: phoneEl ? phoneEl.value : "" };
   if (!name) { S.authErr = "اكتب الاسم"; return render(true); }
-  if (pw.length < 4) { S.authErr = "كلمة السر 4 حروف على الأقل"; return render(true); }
+  if (pw.length < 4) { S.authErr = "كلمة السر 4 حروف أو أرقام على الأقل"; return render(true); }
   const key = nameKey(name);
   const btn = $("#auth-go"); btn.disabled = true; btn.innerHTML = '<span class="loader"></span>';
 
@@ -645,6 +646,7 @@ function signIn(u) {
   S.user = { id: u.id, name: u.name, role: isOwner ? "owner" : u.role, phone: u.phone, owner: isOwner };
   ls.set(K.sess, S.user);
   S.authErr = "";
+  S.draft = null;
   toast("أهلاً " + u.name);
   go(isOwner ? "#/admin" : homeFor(u.role));
   render(true);
@@ -1156,7 +1158,6 @@ function aboutView() {
     <div class="card">
       <div class="aboutrow"><span>الإصدار</span><b class="tnum">${CONFIG.VERSION}</b></div>
       <div class="aboutrow"><span>المالك</span><b>${esc(own.name || "—")}</b></div>
-      <div class="aboutrow"><span>موبايل المالك</span><b class="tnum">${esc((S.settings && S.settings.owner_phone) || "—")}</b></div>
       <div class="aboutrow"><span>منطقة الخدمة</span><b>${esc((CONFIG.AREAS || []).join("، ") || "—")}</b></div>
     </div>
     <p class="sub" style="margin-top:14px">تطبيق توصيل محلي لكفر سليمان. اطلب أي حاجة وطيار بيجيبهالك، والدفع كاش عند التسليم.</p>
