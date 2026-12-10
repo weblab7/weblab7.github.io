@@ -1081,7 +1081,7 @@ function adminView() {
     </div>
     <div class="section-title">كود الإدارة</div>
     <div class="card">
-      <div class="hint" style="margin-bottom:10px">${(me().role === "owner" || isOwnerPhone(me().phone || "")) ? "إنت داخل كمالك، فمش محتاج الكود القديم — اكتب الجديد مرتين واحفظ." : "لازم تكون داخل كمالك عشان تغيّر الكود."}</div>
+      <div class="hint" style="margin-bottom:10px">اكتب الكود الجديد مرتين واحفظ — مش لازم تكتب الكود القديم.</div>
       <div class="field"><label for="own-code">كود جديد</label><input class="input tnum" id="own-code" type="password" placeholder="••••"><div class="hint">4 حروف أو أرقام على الأقل. بيتحفظ مشفّر على السيرفر ومش موجود في الكود المرفوع.</div></div>
       <div class="field"><label for="own-code2">الكود الجديد تاني</label><input class="input tnum" id="own-code2" type="password" placeholder="••••"></div>
       <button class="btn btn-primary btn-block" data-act="savecode">حفظ كود الإدارة</button>
