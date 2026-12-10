@@ -210,7 +210,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   APP_NAME: "چو وصل",
   TAGLINE: "توصيل طلبات كفر سليمان",
-  VERSION: "1.5.10",
+  VERSION: "1.5.11",
   AREAS: ["كفر سليمان البلد"],   // قايمة المناطق الثابتة — زوّد أسماء المناطق هنا
   BACKEND: { url: "https://cfrccxlsklblsailktzc.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNmcmNjeGxza2xibHNhaWxrdHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDg3OTIsImV4cCI6MjExMjQyNDc5Mn0.4lZNn46KpZd4a3NHML0q9iw047pXT9EXJz0T6JzcHTU" }   // السيرفر
 };
@@ -345,7 +345,7 @@ async function enablePush() {
   try {
     S.pushErr = "";
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-      S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة في الصفحة"; render(true); refreshAccountSheet();
+      S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة"; render(true); refreshAccountSheet();
       toast("الإشعارات مش متاحة على الجهاز ده"); return;
     }
     var perm = Notification.permission;
@@ -356,8 +356,8 @@ async function enablePush() {
       ]);
     }
     if (perm === "timeout") {
-      S.pushState = "blocked"; S.pushErr = "النافذة مجتش في 6 ثواني (TWA=" + cwIsTWA() + ")"; render(true); refreshAccountSheet();
-      toast("مفيش نافذة سماح ظهرت — " + howto); return;
+      S.pushState = "blocked"; S.pushErr = "السماح مجاش في 6 ثواني"; render(true); refreshAccountSheet();
+      toast("مفيش سماح ظهر — " + howto); return;
     }
     if (perm !== "granted") {
       S.pushState = "denied"; S.pushErr = "permission=" + perm + " (TWA=" + cwIsTWA() + ")"; render(true); refreshAccountSheet();
@@ -407,13 +407,13 @@ async function autoPush() {
   try {
     if (!S.user || !S.user.id) { S.pushErr = "مفيش حساب مسجل على الجهاز"; return; }
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-      S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة في الصفحة";
+      S.pushState = "unsupported"; S.pushErr = "Notification API مش موجودة";
       render(true); refreshAccountSheet(); return;
     }
     var perm = Notification.permission;
     if (perm !== "granted") {
       S.pushState = (perm === "denied") ? "denied" : "off";
-      S.pushErr = "permission=" + perm + (cwIsTWA() ? " · جوه التطبيق" : " · كروم");
+      S.pushErr = "permission=" + perm + (cwIsTWA() ? " · جوه التطبيق" : "");
       render(true); refreshAccountSheet(); return;
     }
     var reg = await navigator.serviceWorker.ready;
@@ -422,7 +422,7 @@ async function autoPush() {
     var j = sub.toJSON();
     await Store.pushSubscribe(j.endpoint, j.keys.p256dh, j.keys.auth);
     S.pushState = "on"; S.pushSynced = true;
-    S.pushErr = "endpoint=" + ((j.endpoint || "").split("/")[2] || "?") + (cwIsTWA() ? " · جوه التطبيق" : " · كروم");
+    S.pushErr = "endpoint=" + ((j.endpoint || "").split("/")[2] || "?") + (cwIsTWA() ? " · جوه التطبيق" : "");
   } catch (e) {
     S.pushErr = "auto: " + (e && e.message ? e.message : String(e));
   }
@@ -441,12 +441,12 @@ function pushBanner() {
       <button class="btn btn-primary btn-block" style="margin-top:8px" data-act="enablepush">جرّب تاني</button>${dbg}
     </div>`;
   if (st === "blocked") return `<div class="card" style="background:#fde8e8;border-color:#f5b5b5">
-      <div style="font-weight:800;color:#a11a1a">الموبايل مفتحش نافذة السماح</div>
+      <div style="font-weight:800;color:#a11a1a">الموبايل مفتحش شاشة السماح</div>
       <div style="font-size:13.5px;color:#6b2a2a;line-height:1.6">افتح إعدادات الموبايل: التطبيقات ← چو وصل ← الإشعارات ← اسمح، وبعدين اضغط الزرار تحت تاني.</div>
       <button class="btn btn-primary btn-block" style="margin-top:8px" data-act="enablepush">جرّب تاني</button>${dbg}
     </div>`;
   if (st === "unsupported") return `<div class="card" style="background:var(--warn-soft);border-color:#f0d9a8">
-      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">الإشعارات مش متاحة هنا. افتح التطبيق من الأيقونة على الشاشة الرئيسية عشان توصلك.</div>${dbg}
+      <div style="font-size:13.5px;color:#8a5d12;line-height:1.6">الإشعارات مش متاحة هنا. افتح التطبيق عشان توصلك.</div>${dbg}
     </div>`;
   return `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
       <div style="font-weight:800;color:var(--gold-ink)">شغّل الإشعارات</div>
@@ -996,7 +996,7 @@ function orderCard(o) {
 
 
 /* ==================================================================
-   صفحة الطلب + الشات
+   الطلب + الشات
    ================================================================== */
 const canChat = o => o.status === "open" || o.status === "taken" || o.status === "picked";
 const isOwner = o => S.user && o.customer_id === S.user.id;
@@ -1073,7 +1073,7 @@ function trackView(id) {
   <div class="page nonav">
     ${S.justCreated === o.id ? `<div class="card" style="background:var(--gold-soft);border-color:#f6c8b2">
       <div style="font-weight:800;color:var(--gold-ink);margin-bottom:2px">تم استلام طلبك ✓</div>
-      <div style="font-size:13.5px;color:#4d463d">الطلب اتبعت للطيارين. سيب الصفحة دي مفتوحة أو احفظ الرابط.</div></div>` : ""}
+      <div style="font-size:13.5px;color:#4d463d">الطلب اتبعت للطيارين. سيب التطبيق مفتوح عشان تتابع.</div></div>` : ""}
     <div class="card">
       <div class="card-row" style="align-items:center">
         <div class="card-main">
@@ -1212,7 +1212,7 @@ function driverMineView() {
       </div>
       ${next}${back}
     </div>`;
-  }).join("") : emptyState("scooter", "مفيش طلب معاك", "روح تبويب «الطلبات» وخد طلب.");
+  }).join("") : emptyState("scooter", "مفيش طلب معاك", "روح لشاشة «الطلبات» وخد طلب.");
 
   return `${topbar({})}
   <div class="page">
@@ -1244,7 +1244,7 @@ function adminView() {
   if (me().role !== "owner") {
     return `${topbar({ back: true })}
     <div class="page nonav">
-      <h1 class="h1">الصفحة دي للمالك بس</h1>
+      <h1 class="h1">الشاشة دي للمالك بس</h1>
       <p class="sub">لو انت المالك، ادخل بحساب المالك.</p>
       <a class="btn btn-ghost btn-block" href="${S.user ? homeFor(S.user.role) : "#/auth"}">رجوع</a>
     </div>`;
@@ -1688,7 +1688,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 <script>
 /* التحديث: شاشة مانعة بس لو النسخة أقل من min */
 (function(){
-  var APP_VERSION = "1.5.10";
+  var APP_VERSION = "1.5.11";
   window.CW_APP_VERSION = APP_VERSION;
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.'); for (var i = 0; i < 3; i++){ var x = parseInt(a[i]||0,10), y = parseInt(b[i]||0,10); if (x !== y) return x - y; } return 0; }
   function hardReload(btn){
