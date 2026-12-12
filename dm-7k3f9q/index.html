@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>كافيه دي ميلانو — قهوة وحلويات على مدار اليوم</title>
 <meta name="description" content="كافيه دي ميلانو، الشارع الجديد، كفر سعد. منيو كامل بالأسعار: قهوة، آيس كوفي، حلويات، وافل، بان كيك وعصاير. مفتوح ٢٤ ساعة.">
-<meta name="theme-color" content="#06231b">
+<meta name="theme-color" content="#f6f3ec">
 <meta property="og:title" content="كافيه دي ميلانو">
 <meta property="og:description" content="قهوة وحلويات على مدار اليوم. المنيو كامل بالأسعار، ومفتوح ٢٤ ساعة.">
 <meta property="og:type" content="website">
@@ -16,13 +16,14 @@
 <link rel="preload" href="assets/cairo-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/photos/hero-storefront.jpg" as="image">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="nav__mark" href="#top" aria-label="كافيه دي ميلانو — أول الصفحة">
-    <img src="assets/logo.png" alt="" width="40" height="40">
+    <img src="assets/logo.png" alt="" width="34" height="34">
     <span>دي ميلانو</span>
   </a>
   <nav class="nav__links" aria-label="روابط">
@@ -31,125 +32,124 @@
     <a href="#gallery">شغلنا</a>
     <a href="#visit">زورنا</a>
   </nav>
-  <button class="btn btn--gold btn--sm" data-order>اطلب</button>
+  <button class="btn btn--dark btn--sm" data-order>اطلب</button>
 </header>
 
 <main>
-<section class="hero" id="top">
-  <div class="hero__stack" aria-hidden="true">
-    <img class="hero__img is-on" src="assets/photos/hero-storefront.jpg" alt="" width="960" height="960" fetchpriority="high">
-    <img class="hero__img" src="assets/photos/hero-waffle-hand.jpg" alt="" width="1100" height="1466" loading="lazy" decoding="async">
-    <img class="hero__img" src="assets/photos/hero-three-drinks.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
-    <img class="hero__img" src="assets/photos/hero-interior-gold.jpg" alt="" width="1100" height="1548" loading="lazy" decoding="async">
-  </div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="hero__grain" aria-hidden="true"></div>
-  <div class="hero__veil" id="heroVeil" aria-hidden="true"></div>
+<!-- ============ scroll-driven hero ============ -->
+<section class="stage" id="top">
+  <div class="stage__pin">
+    <div class="stage__media" id="stageMedia" aria-hidden="true">
+      <img class="stage__img is-on" src="assets/photos/hero-storefront.jpg" alt="" width="960" height="960" fetchpriority="high">
+      <img class="stage__img" data-src="assets/photos/g-t8.jpg" alt="" width="820" height="1154" loading="lazy" decoding="async">
+      <img class="stage__img" data-src="assets/photos/hero-three-drinks.jpg" alt="" width="576" height="1024" loading="lazy" decoding="async">
+      <img class="stage__img" data-src="assets/photos/hero-interior-gold.jpg" alt="" width="1100" height="1548" loading="lazy" decoding="async">
+    </div>
+    <div class="stage__scrim" aria-hidden="true"></div>
+    <p class="stage__kicker" aria-hidden="true">كافيه · كفر سعد · مفتوح ٢٤ ساعة</p>
 
-  <div class="hero__in">
-    <p class="eyebrow rise" style="--d:.1s"><span class="dot"></span>كافيه دي ميلانو</p>
-    <h1 class="h1">
-      <span class="ln"><i class="rise" style="--d:.22s">دي ميلانو</i></span>
-    </h1>
-    <p class="hero__sub rise" style="--d:.4s">قهوة تتظبط على مزاجك، وافل سخن، وعصاير بتتعصر قصادك. من الصبح لبعد نص الليل، والمنيو كله تحت بأسعاره.</p>
-    <div class="hero__cta rise" style="--d:.52s">
-      <a class="btn btn--gold" href="#menu">شوف المنيو<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn btn--ghost" href="https://wa.me/201064803999?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%AF%D9%8A%20%D9%85%D9%8A%D9%84%D8%A7%D9%86%D9%88" target="_blank" rel="noopener">اطلب واتساب</a>
+
+    <div class="stage__type" id="stageType">
+      <h1 class="mega" id="megaWord">دي ميلانو</h1>
+      <p class="stage__sub" id="stageSub">قهوة تتظبط على مزاجك، وافل سخن، وعصاير بتتعصر قصادك. من الصبح لبعد نص الليل، والمنيو كله تحت بأسعاره.</p>
+    </div>
+
+    <div class="stage__foot">
+      <span class="stage__idx"><b id="shotNum">٠١</b><i>من ٠٤</i></span>
+      <span class="stage__bar"><i id="stageBar"></i></span>
+      <a class="btn btn--light btn--sm" href="#menu">شوف المنيو</a>
     </div>
   </div>
-
-  <div class="hero__foot rise" style="--d:.7s">
-    <span>مفتوح ٢٤ ساعة</span>
-    <span>الشارع الجديد، كفر سعد</span>
-    <a href="tel:01064803999">01064803999</a>
-    <span class="hero__meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-  </div>
-  <div class="hero__scroll" aria-hidden="true"><i></i></div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__row">
+<!-- ============ kinetic band ============ -->
+<div class="band" aria-hidden="true">
+  <div class="band__row" id="bandA">
     <span>قهوة مختصة</span><em>·</em><span>وافل</span><em>·</em><span>بان كيك</span><em>·</em><span>حلويات</span><em>·</em><span>عصاير فريش</span><em>·</em><span>ميلك شيك</span><em>·</em>
     <span>قهوة مختصة</span><em>·</em><span>وافل</span><em>·</em><span>بان كيك</span><em>·</em><span>حلويات</span><em>·</em><span>عصاير فريش</span><em>·</em><span>ميلك شيك</span><em>·</em>
+  </div>
+  <div class="band__row band__row--rev" id="bandB">
+    <span>دي ميلانو</span><em>·</em><span>الشارع الجديد</span><em>·</em><span>كفر سعد</span><em>·</em><span>دمياط</span><em>·</em><span>مفتوح ٢٤ ساعة</span><em>·</em>
+    <span>دي ميلانو</span><em>·</em><span>الشارع الجديد</span><em>·</em><span>كفر سعد</span><em>·</em><span>دمياط</span><em>·</em><span>مفتوح ٢٤ ساعة</span><em>·</em>
   </div>
 </div>
 
-<section class="menu" id="menu">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="chap reveal"><span class="chap__n">٠١</span><span class="chap__t">المنيو</span><span class="chap__line"></span></p>
-      <h2 class="h2 reveal">كل حاجة، بصورتها وسعرها</h2>
-      <p class="lede reveal">الأسعار بالجنيه المصري. دوس على أي صنف يتحول لطلبك، ولما تخلص ابعته واتساب.</p>
-    </div>
+<!-- ============ editorial intro, type breaks the grid ============ -->
+<section class="intro">
+  <div class="intro__bleed" aria-hidden="true">٩١</div>
+  <div class="wrap intro__in">
+    <p class="chap"><span class="chap__n">٠١</span><span>المنيو</span><span class="chap__line"></span></p>
+    <h2 class="intro__h">واحد وتسعين حاجة<br><span>على منيو واحد.</span></h2>
+    <p class="intro__p">قهوة، آيس كوفي، ميلك شيك، عصاير فريش، وافل، بان كيك وحلويات. دوس على أي صنف يفتحلك صورته وسعره، وأضفه لطلبك، ولما تخلص ابعته واتساب.</p>
   </div>
+</section>
+
+<!-- ============ menu: sticky rail + photo-led rows ============ -->
+<section class="menu" id="menu">
   <div class="railwrap">
     <div class="rail" id="rail" role="tablist" aria-label="أقسام المنيو"></div>
     <i class="rail__prog" id="railProg" aria-hidden="true"></i>
   </div>
   <div class="wrap">
-    <div id="menuBody"></div>
+    <div id="menuRows"></div>
   </div>
 </section>
 
-<section class="statement reveal" id="statement">
-  <i class="statement__rule statement__rule--top" aria-hidden="true"></i>
-  <div class="wrap">
-    <p class="statement__p" id="stmt">من الصبح لحد بعد نص الليل الكافيه فاتح والمنيو كله موجود في أي وقت</p>
+<!-- ============ gallery: drag strip ============ -->
+<section class="shots" id="gallery">
+  <div class="wrap shots__head">
+    <p class="chap"><span class="chap__n">٠٢</span><span>من الكافيه</span><span class="chap__line"></span></p>
+    <h2 class="shots__h">اللي بيطلع من التلاجة والفرن</h2>
+    <p class="shots__hint">اسحب</p>
   </div>
-  <i class="statement__rule statement__rule--bottom" aria-hidden="true"></i>
+  <div class="strip" id="arc">
+    <figure class="strip__c" data-i="0"><img src="assets/photos/g-t20.jpg" alt="وافل دي ميلانو" width="820" height="1093" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="1"><img src="assets/photos/g-t4.jpg" alt="مشروبات دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="2"><img src="assets/photos/g-t7.jpg" alt="حلى دي ميلانو" width="820" height="1145" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="3"><img src="assets/photos/g-t8.jpg" alt="داخل كافيه دي ميلانو" width="820" height="1154" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="4"><img src="assets/photos/g-t6.jpg" alt="عصاير دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="5"><img src="assets/photos/g-t17.jpg" alt="آيس كوفي دي ميلانو" width="820" height="1458" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="6"><img src="assets/photos/g-t3.jpg" alt="بار كافيه دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="7"><img src="assets/photos/g-t15.jpg" alt="تحضير القهوة" width="820" height="1094" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="8"><img src="assets/photos/g-t18.jpg" alt="أكواب دي ميلانو" width="820" height="1457" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="9"><img src="assets/photos/g-t9.jpg" alt="ميلك شيك دي ميلانو" width="820" height="1332" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="10"><img src="assets/photos/g-t23.jpg" alt="مشروب دي ميلانو" width="820" height="1093" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="11"><img src="assets/photos/g-t16.jpg" alt="كوب دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="12"><img src="assets/photos/g-t5.jpg" alt="باريستا دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="13"><img src="assets/photos/g-t13.jpg" alt="ماكينة القهوة" width="820" height="1058" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="14"><img src="assets/photos/g-t24.jpg" alt="بن دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="15"><img src="assets/photos/g-t14.jpg" alt="لوجو دي ميلانو" width="820" height="1071" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="16"><img src="assets/photos/g-t2.jpg" alt="مشروب دي ميلانو" width="480" height="852" loading="lazy" decoding="async"></figure>
+    <figure class="strip__c" data-i="17"><img src="assets/photos/g-t1.jpg" alt="واجهة كافيه دي ميلانو" width="820" height="820" loading="lazy" decoding="async"></figure>
+  </div>
 </section>
 
+<!-- ============ beans ============ -->
 <section class="beans" id="beans">
   <div class="wrap beans__grid">
     <div class="beans__copy">
-      <p class="chap reveal"><span class="chap__n">٠٢</span><span class="chap__t">بن مختص</span><span class="chap__line"></span></p>
-      <h2 class="h2 reveal">بن ياخد مكانه في بيتك</h2>
-      <p class="lede reveal">تركي واسبيشيال، يتوزن على مزاجك وتاخده معاك. اسألنا على واتساب عن المتاح والتحميصة.</p>
-      <a class="btn btn--ghost reveal" href="https://wa.me/201064803999?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D9%86" target="_blank" rel="noopener">اسأل عن البن<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <p class="chap"><span class="chap__n">٠٣</span><span>بن مختص</span><span class="chap__line"></span></p>
+      <h2 class="shots__h">بن ياخد مكانه في بيتك</h2>
+      <p class="intro__p">تركي واسبيشيال، يتوزن على مزاجك وتاخده معاك. اسألنا على واتساب عن المتاح والتحميصة.</p>
+      <a class="btn btn--dark" href="https://wa.me/201064803999?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D9%86" target="_blank" rel="noopener">اسأل عن البن<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
     <div class="beans__list" id="beansList"></div>
   </div>
 </section>
 
-<section class="gallery" id="gallery">
-  <div class="wrap sec-head sec-head--center">
-    <p class="chap reveal"><span class="chap__n">٠٣</span><span class="chap__t">من الكافيه</span><span class="chap__line"></span></p>
-    <h2 class="h2 reveal">اللي بيطلع من التلاجة والفرن</h2>
-  </div>
-  <div class="arc" id="arc">
-    <figure class="arc__card" data-i="0"><img src="assets/photos/g-t20.jpg" alt="وافل دي ميلانو" width="820" height="1093" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="1"><img src="assets/photos/g-t4.jpg" alt="مشروبات دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="2"><img src="assets/photos/g-t7.jpg" alt="حلى دي ميلانو" width="820" height="1145" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="3"><img src="assets/photos/g-t8.jpg" alt="داخل كافيه دي ميلانو" width="820" height="1154" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="4"><img src="assets/photos/g-t6.jpg" alt="عصاير دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="5"><img src="assets/photos/g-t17.jpg" alt="آيس كوفي دي ميلانو" width="820" height="1458" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="6"><img src="assets/photos/g-t3.jpg" alt="بار كافيه دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="7"><img src="assets/photos/g-t15.jpg" alt="تحضير القهوة" width="820" height="1094" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="8"><img src="assets/photos/g-t18.jpg" alt="أكواب دي ميلانو" width="820" height="1457" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="9"><img src="assets/photos/g-t9.jpg" alt="ميلك شيك دي ميلانو" width="820" height="1332" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="10"><img src="assets/photos/g-t23.jpg" alt="مشروب دي ميلانو" width="820" height="1093" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="11"><img src="assets/photos/g-t16.jpg" alt="كوب دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="12"><img src="assets/photos/g-t5.jpg" alt="باريستا دي ميلانو" width="576" height="1024" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="13"><img src="assets/photos/g-t13.jpg" alt="ماكينة القهوة" width="820" height="1058" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="14"><img src="assets/photos/g-t24.jpg" alt="بن دي ميلانو" width="720" height="1280" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="15"><img src="assets/photos/g-t14.jpg" alt="لوجو دي ميلانو" width="820" height="1071" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="16"><img src="assets/photos/g-t2.jpg" alt="مشروب دي ميلانو" width="480" height="852" loading="lazy" decoding="async"></figure>
-    <figure class="arc__card" data-i="17"><img src="assets/photos/g-t1.jpg" alt="واجهة كافيه دي ميلانو" width="820" height="820" loading="lazy" decoding="async"></figure>
-  </div>
-</section>
-
+<!-- ============ visit ============ -->
 <section class="visit" id="visit">
-  <div class="visit__media"><img src="assets/photos/g-t1.jpg" alt="واجهة كافيه دي ميلانو" width="820" height="820" loading="lazy" decoding="async"></div>
+  <div class="visit__media" aria-hidden="true"><img src="assets/photos/g-t1.jpg" alt="" width="820" height="820" loading="lazy" decoding="async"></div>
   <div class="wrap visit__in">
-    <p class="chap reveal"><span class="chap__n">٠٤</span><span class="chap__t">زورنا</span><span class="chap__line"></span></p>
-    <h2 class="h2 reveal">تعالى اقعد معانا</h2>
-    <p class="lede reveal">الشارع الجديد، كفر سعد، دمياط<br>مفتوح ٢٤ ساعة، كل يوم.</p>
-    <div class="visit__acts reveal">
-      <a class="btn btn--gold" href="https://www.google.com/maps/search/?api=1&amp;query=31.3535781,31.6839889" target="_blank" rel="noopener">الموقع على الخريطة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      <a class="btn btn--ghost" href="tel:01064803999">01064803999</a>
-      <a class="btn btn--ghost" href="tel:01095906142">01095906142</a>
+    <p class="chap"><span class="chap__n">٠٤</span><span>زورنا</span><span class="chap__line"></span></p>
+    <h2 class="visit__h">تعالى اقعد<br><span>معانا</span></h2>
+    <p class="visit__p">الشارع الجديد، كفر سعد، دمياط<br>مفتوح ٢٤ ساعة، كل يوم.</p>
+    <div class="visit__acts">
+      <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=31.3535781,31.6839889" target="_blank" rel="noopener">الموقع على الخريطة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="visit__tel" href="tel:01064803999">01064803999</a>
+      <a class="visit__tel" href="tel:01095906142">01095906142</a>
     </div>
-    <div class="visit__social reveal">
+    <div class="visit__social">
       <a href="https://www.facebook.com/share/1CkLdF7T6R/" target="_blank" rel="noopener" aria-label="فيسبوك">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
         <span>فيسبوك</span>
@@ -165,7 +165,7 @@
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <img src="assets/logo.png" alt="" width="44" height="44">
+    <img src="assets/logo.png" alt="" width="38" height="38">
     <p>كافيه دي ميلانو</p>
     <span>الأسعار بالجنيه المصري</span>
   </div>
