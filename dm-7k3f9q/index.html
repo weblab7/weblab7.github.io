@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كافيه دي ميلانو — قهوة وحلويات على مدار اليوم</title>
+<meta name="description" content="كافيه دي ميلانو، الشارع الجديد، كفر سعد. منيو كامل بالأسعار: قهوة، آيس كوفي، حلويات، وافل، بان كيك وعصاير. مفتوح ٢٤ ساعة.">
+<meta name="theme-color" content="#06231b">
+<meta property="og:title" content="كافيه دي ميلانو">
+<meta property="og:description" content="قهوة وحلويات على مدار اليوم. المنيو كامل بالأسعار، ومفتوح ٢٤ ساعة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/cairo-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/cairo-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="كافيه دي ميلانو — أول الصفحة">
+    <img src="assets/logo.png" alt="" width="40" height="40">
+    <span>دي ميلانو</span>
+  </a>
+  <nav class="nav__links" aria-label="روابط">
+    <a href="#menu">المنيو</a>
+    <a href="#beans">البن</a>
+    <a href="#gallery">شغلنا</a>
+    <a href="#visit">زورنا</a>
+  </nav>
+  <button class="btn btn--gold btn--sm" data-order>اطلب</button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero__ghost" aria-hidden="true">CAFFÈ</div>
+  <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+  <div class="hero__poster" aria-hidden="true">
+    <img src="assets/s1.jpg" alt="" width="480" height="640">
+  </div>
+  <div class="hero__fade" aria-hidden="true"></div>
+
+  <div class="hero__in">
+    <p class="eyebrow rise" style="--d:.1s"><span class="dot"></span>كافيه دي ميلانو — كفر سعد</p>
+    <h1 class="h1">
+      <span class="ln"><i class="rise" style="--d:.22s">دي ميلانو</i></span>
+    </h1>
+    <p class="hero__sub rise" style="--d:.4s">قهوة، حلويات، وعصاير طازة. المنيو كامل بالأسعار على موبايلك، والكافيه مفتوح ٢٤ ساعة.</p>
+    <div class="hero__cta rise" style="--d:.52s">
+      <a class="btn btn--gold" href="#menu">شوف المنيو<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn btn--ghost" href="https://wa.me/201064803999?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%AF%D9%8A%20%D9%85%D9%8A%D9%84%D8%A7%D9%86%D9%88" target="_blank" rel="noopener">اطلب واتساب</a>
+    </div>
+  </div>
+
+  <div class="hero__foot rise" style="--d:.7s">
+    <span><b>مفتوح</b> ٢٤ ساعة</span>
+    <span class="sep"></span>
+    <span>الشارع الجديد، كفر سعد</span>
+    <span class="sep"></span>
+    <span>01064803999</span>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><i></i></div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span>قهوة مختصة</span><em>✦</em><span>وافل</span><em>✦</em><span>بان كيك</span><em>✦</em><span>حلويات</span><em>✦</em><span>عصاير فريش</span><em>✦</em><span>ميلك شيك</span><em>✦</em>
+    <span>قهوة مختصة</span><em>✦</em><span>وافل</span><em>✦</em><span>بان كيك</span><em>✦</em><span>حلويات</span><em>✦</em><span>عصاير فريش</span><em>✦</em><span>ميلك شيك</span><em>✦</em>
+  </div>
+</div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal"><span class="dot"></span>المنيو</p>
+      <h2 class="h2 reveal">كل حاجة على المنيو</h2>
+      <p class="lede reveal">الأسعار بالجنيه المصري. اضغط على أي صنف يتحول لطلبك، ولما تخلص ابعته واتساب.</p>
+    </div>
+  </div>
+  <div class="railwrap">
+    <div class="rail" id="rail" role="tablist" aria-label="أقسام المنيو"></div>
+  </div>
+  <div class="wrap">
+    <div id="menuBody"></div>
+  </div>
+</section>
+
+<section class="statement" id="statement">
+  <div class="wrap">
+    <p class="statement__p" id="stmt">الصبح، الضهر، وبعد نص الليل. الكافيه فاتح ٢٤ ساعة، والمنيو كله موجود في أي وقت.</p>
+  </div>
+</section>
+
+<section class="beans" id="beans">
+  <div class="wrap beans__grid">
+    <div class="beans__copy">
+      <p class="eyebrow reveal"><span class="dot"></span>بن مختص</p>
+      <h2 class="h2 reveal">بن تاخده معاك</h2>
+      <p class="lede reveal">بن تركي واسبيشيال، معبأ بالوزن اللي تحبه. اسألنا على واتساب عن المتاح والتحميصة.</p>
+      <a class="btn btn--ghost reveal" href="https://wa.me/201064803999?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D9%86" target="_blank" rel="noopener">اسأل عن البن<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="beans__list" id="beansList"></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap sec-head sec-head--center">
+    <p class="eyebrow reveal"><span class="dot"></span>من الكافيه</p>
+    <h2 class="h2 reveal">شوف الشغل بعينك</h2>
+  </div>
+  <div class="arc" id="arc">
+    <figure class="arc__card" data-i="0"><img src="assets/p1.jpg" alt="حلى دي ميلانو" width="720" height="960" loading="lazy" decoding="async"></figure>
+    <figure class="arc__card" data-i="1"><img src="assets/p2.jpg" alt="وافل دي ميلانو" width="720" height="960" loading="lazy" decoding="async"></figure>
+    <figure class="arc__card" data-i="2"><img src="assets/p3.jpg" alt="ميني بان كيك" width="720" height="960" loading="lazy" decoding="async"></figure>
+    <figure class="arc__card" data-i="3"><img src="assets/p4.jpg" alt="مشروب دي ميلانو" width="720" height="960" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="visit__media"><img src="assets/store.jpg" alt="واجهة كافيه دي ميلانو" width="900" height="456" loading="lazy" decoding="async"></div>
+  <div class="wrap visit__in">
+    <p class="eyebrow reveal"><span class="dot"></span>زورنا</p>
+    <h2 class="h2 reveal">تعالى اقعد معانا</h2>
+    <p class="lede reveal">الشارع الجديد، كفر سعد، دمياط. فاتحين ٢٤ ساعة، كل يوم.</p>
+    <div class="visit__acts reveal">
+      <a class="btn btn--gold" href="https://www.google.com/maps/search/?api=1&amp;query=31.3535781,31.6839889" target="_blank" rel="noopener">الموقع على الخريطة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="btn btn--ghost" href="tel:01064803999">01064803999</a>
+      <a class="btn btn--ghost" href="tel:01095906142">01095906142</a>
+    </div>
+    <div class="visit__social reveal">
+      <a href="https://www.facebook.com/share/1CkLdF7T6R/" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        <span>فيسبوك</span>
+      </a>
+      <a href="https://www.tiktok.com/@user50777181" target="_blank" rel="noopener" aria-label="تيك توك">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.7v3c-1.6 0-3-.5-4.1-1.3v6.4a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.2a3 3 0 1 0 2.1 2.8V3h3z"/></svg>
+        <span>تيك توك</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="assets/logo.png" alt="" width="44" height="44">
+    <p>كافيه دي ميلانو</p>
+    <span>الأسعار بالجنيه المصري</span>
+  </div>
+</footer>
+
+<div class="pill" id="pill" hidden>
+  <button class="pill__btn" data-order><b id="pillCount">0</b> في طلبك <span id="pillTot"></span></button>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__bg" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="طلبك">
+    <header class="sheet__head">
+      <h3>طلبك</h3>
+      <button class="sheet__x" data-close aria-label="قفل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__lines" id="sheetLines"></div>
+    <div class="sheet__tot"><span>الإجمالي</span><b id="sheetTot">0 ج</b></div>
+    <div class="sheet__form">
+      <input id="fName" type="text" placeholder="اسمك" autocomplete="name">
+      <textarea id="fNote" rows="2" placeholder="ملاحظات"></textarea>
+    </div>
+    <button class="btn btn--gold sheet__send" id="send1">ابعت الطلب واتساب</button>
+    <button class="btn btn--ghost sheet__send" id="send2">ابعت على الرقم التاني</button>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="lb__x" data-lb-close aria-label="قفل">&times;</button></div>
+
+<script src="hero3d.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
