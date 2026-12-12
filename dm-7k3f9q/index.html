@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/cairo-800.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/cairo-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/amiri.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/photos/hero-storefront.jpg" as="image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -46,18 +47,23 @@
       <img class="stage__img" data-src="assets/photos/hero-interior-gold.jpg" alt="" width="1100" height="1548" loading="lazy" decoding="async">
     </div>
     <div class="stage__scrim" aria-hidden="true"></div>
-    <p class="stage__kicker" aria-hidden="true">كافيه · كفر سعد · مفتوح ٢٤ ساعة</p>
 
 
     <div class="stage__type" id="stageType">
+      <span class="mega__ghost" aria-hidden="true">دي ميلانو</span>
       <h1 class="mega" id="megaWord">دي ميلانو</h1>
-      <p class="stage__sub" id="stageSub">قهوة تتظبط على مزاجك، وافل سخن، وعصاير بتتعصر قصادك. من الصبح لبعد نص الليل، والمنيو كله تحت بأسعاره.</p>
+    </div>
+
+    <div class="stage__copy">
+      <p class="stage__eyebrow"><span class="dot"></span>كافيه · الشارع الجديد</p>
+      <p class="stage__sub" id="stageSub">قهوة تتظبط على مزاجك، وافل سخن، وعصاير بتتعصر قصادك.</p>
+      <a class="stage__pill" href="#menu">شوف المنيو<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
 
     <div class="stage__foot">
       <span class="stage__idx"><b id="shotNum">٠١</b><i>من ٠٤</i></span>
       <span class="stage__bar"><i id="stageBar"></i></span>
-      <a class="btn btn--light btn--sm" href="#menu">شوف المنيو</a>
+      <span class="stage__hint">انزل</span>
     </div>
   </div>
 </section>

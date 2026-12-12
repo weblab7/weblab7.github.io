@@ -312,3 +312,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   padding:3px 8px;border:1px solid rgba(185,138,52,.4);border-radius:6px;line-height:1}
 .chap__line{flex:1;height:1px;background:linear-gradient(to left,rgba(185,138,52,.45),rgba(185,138,52,0))}
 .visit .chap__n{border-color:rgba(220,178,100,.45)}
+
+/* ============ STAGE 1 — the new hero ============ */
+@font-face{font-family:Amiri;src:url(assets/amiri.woff2) format('woff2');font-weight:700;font-display:swap}
+.stage__type{position:absolute;z-index:3;inset-block-start:50%;inset-block-end:auto;inset-inline:0;
+  display:flex;justify-content:center;padding:0;color:var(--paper);transform:translateY(-50%)}
+.stage__type>*{flex:none}
+.mega,.mega__ghost{font-family:Amiri,Cairo,serif;font-weight:700;font-size:var(--mega,140px);
+  line-height:.78;white-space:nowrap;margin:0;letter-spacing:0}
+.mega{position:relative;z-index:2;color:var(--paper);text-shadow:0 12px 60px rgba(0,0,0,.55);
+  transform-origin:50% 62%}
+.mega__ghost{position:absolute;z-index:1;inset-block-start:0;left:50%;translate:-50% 0;
+  color:var(--gold-2);opacity:.38;filter:blur(.4px);pointer-events:none;will-change:transform}
+.stage__copy{position:absolute;z-index:4;inset-block-end:calc(94px + env(safe-area-inset-bottom));
+  inset-inline-start:var(--pad);inset-inline-end:auto;max-width:min(62vw,25ch);text-align:start}
+.stage__eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:9.5px;font-weight:700;
+  letter-spacing:.24em;color:rgba(244,239,226,.6);text-transform:uppercase}
+.stage__eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-2);flex:none}
+.stage__copy .stage__sub{margin:0;font-size:12.5px;line-height:1.72;color:rgba(244,239,226,.8);
+  text-shadow:0 2px 18px rgba(0,0,0,.5);max-width:none}
+.stage__pill{display:inline-flex;align-items:center;gap:8px;margin-block-start:15px;min-height:42px;
+  padding:0 18px;border-radius:999px;background:var(--paper);color:var(--bg);font-size:13px;font-weight:700;
+  box-shadow:0 16px 34px -16px rgba(0,0,0,.75);transition:transform .25s var(--ease)}
+.stage__pill:active{transform:scale(.97)}
+.stage__pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage__foot{inset-block-end:calc(22px + env(safe-area-inset-bottom))}
+.stage__hint{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,239,226,.55)}
+@media (max-height:700px){.stage__copy{inset-block-end:calc(78px + env(safe-area-inset-bottom))}}

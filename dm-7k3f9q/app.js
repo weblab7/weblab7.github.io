@@ -85,7 +85,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
     var pr = '';
     if (b.p250) pr += '<span class="pk"><span class="pk__w">250 جم</span><b class="pk__p">' + b.p250 + ' ج</b></span>';
     if (b.p500) pr += '<span class="pk"><span class="pk__w">500 جم</span><b class="pk__p">' + b.p500 + ' ج</b></span>';
-    if (b.p1000) pr += '<span class="pk"><span class="pk__w">1 كجم</span><b class="pk__p">' + b.p1000 + ' ج</b></span>';
+    if (b.p1000) pr += '<span class="pk"><span class="pk__w">١ كجم</span><b class="pk__p">' + b.p1000 + ' ج</b></span>';
     return '<div class="bean"><div class="bean__n">' + esc(b.name) + '</div>' +
       (b.origin ? '<div class="bean__s">' + esc(b.origin) + '</div>' : '') +
       (pr ? '<div class="bean__pr">' + pr + '</div>'
@@ -202,6 +202,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
   var sub = document.getElementById('stageSub');
   var bar = document.getElementById('stageBar');
   var num = document.getElementById('shotNum');
+  var ghost = document.querySelector('.mega__ghost');
   var ARN = ['٠١', '٠٢', '٠٣', '٠٤'];
   var lastIdx = 0, ticking = false;
   var clamp = function (v, a, b) { return v < a ? a : (v > b ? b : v); };
@@ -225,17 +226,18 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
   /* ---------- wordmark fits the viewport exactly ---------- */
   function fitWord() {
     if (!mega) return;
-    var box = mega.clientWidth;
+    var vw = window.innerWidth;
     var probe = document.createElement('span');
     probe.textContent = mega.textContent;
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:Cairo,system-ui,sans-serif;' +
-      'font-weight:800;letter-spacing:-.055em;font-size:100px;left:-9999px;top:0';
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:Amiri,Cairo,serif;' +
+      'font-weight:700;font-size:100px;left:-9999px;top:0';
     document.body.appendChild(probe);
     var w = probe.offsetWidth;
     document.body.removeChild(probe);
     if (!w) return;
-    var size = 100 * (box * 0.93) / w;
-    mega.style.fontSize = Math.max(44, Math.min(size, 190)).toFixed(2) + 'px';
+    /* wider than the column on purpose: the word bleeds off both edges */
+    var size = 100 * (vw * 1.02) / w;
+    document.documentElement.style.setProperty('--mega', Math.max(64, Math.min(size, 460)).toFixed(2) + 'px');
   }
   fitWord();
   window.addEventListener('resize', fitWord);
@@ -265,6 +267,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
     mega.style.opacity = String(1 - smooth(0.42, 0.78, p));
     sub.style.opacity = String(1 - smooth(0.06, 0.34, p));
     sub.style.transform = 'translate3d(0,' + (-2 * smooth(0, 0.4, p)).toFixed(2) + 'vh,0)';
+    if (ghost) ghost.style.transform = 'translate3d(' + (-7 - 2.5 * smooth(0,1,p)).toFixed(2) + 'vw,' + (-44 - 12 * smooth(0,1,p)).toFixed(2) + '%,0) scale(1.03)';
     bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
   }
   function onScrollStage() { if (!ticking) { ticking = true; requestAnimationFrame(paintStage); } }
