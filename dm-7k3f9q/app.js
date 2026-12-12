@@ -5,6 +5,8 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
   var PHONE1 = '201064803999', PHONE2 = '201095906142';
   var ART = {1:0,2:1,3:2,4:3,5:4,6:5,7:6,8:7,9:8,10:13,11:14,12:15,13:16,14:17,15:18,16:19,17:7,18:6,19:31,20:64,21:65,22:67,23:69,24:70,25:71,26:72,27:73,28:74,29:75,30:76,31:77,32:78,33:79,34:80,35:81,36:21,37:22,38:23,39:23,40:24,41:20,42:20,43:27,44:25,45:26,46:28,47:30,48:31,49:32,50:33,51:34,52:35,53:36,54:37,55:38,56:39,57:40,58:41,59:42,60:43,61:44,62:45,63:46,64:47,65:48,66:49,67:50,68:51,69:52,70:53,71:82,72:83,73:84,74:85,75:86,76:87,77:88,78:89,79:90,80:91,81:54,82:55,83:56,84:57,85:58,86:59,87:60,88:61,89:62,90:63};
   var FEATURED = [73, 21, 50, 81, 6, 35];
+  /* real café photos, only where the photo clearly shows that exact item */
+  var PHOTO = { 50: 'g-t7.jpg', 86: 'g-t23.jpg', 73: 'g-t20.jpg', 64: 'g-t6.jpg' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -16,6 +18,11 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
     if (t == null) return '';
     var c = t % 8, r = (t - c) / 8;
     return 'background-position:' + (c / 7 * 100) + '% ' + (r / 11 * 100) + '%';
+  }
+  function artStyle(id) {
+    var p = PHOTO[id];
+    if (p) return 'background-image:url(assets/photos/' + p + ');background-size:cover;background-position:center';
+    return artPos(id);
   }
   function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id == id) return ITEMS[i]; return null; }
 
@@ -33,7 +40,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
   var featHTML = '<div class="feat">' + featItems.map(function (i) {
     var two = i.price2 ? '<span style="opacity:.6;font-size:12px"> · ٢٤ قطعة ' + i.price2 + '</span>' : '';
     return '<button class="fcard" data-add="' + i.id + '" data-p="1">' +
-      '<span class="fcard__art" style="display:block;' + artPos(i.id) + '"></span>' +
+      '<span class="fcard__art" style="display:block;' + artStyle(i.id) + '"></span>' +
       '<span class="fcard__n">' + esc(i.name) + '</span>' +
       '<span class="fcard__p">' + i.price + ' ج' + two + '</span></button>';
   }).join('') + '</div>';
@@ -51,7 +58,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
       '<div class="cat__h"><h3>' + esc(c[1]) + '</h3><small>' + esc(c[2]) + '</small></div>' + note +
       '<div class="items">' + list.map(function (i) {
         var art = ART[i.id] != null
-          ? '<span class="icard__art" style="' + artPos(i.id) + '"></span>'
+          ? '<span class="icard__art" style="' + artStyle(i.id) + '"></span>'
           : '<span class="icard__art" style="background-image:none"></span>';
         var noteEl = i.note ? '<span class="icard__note">' + esc(i.note) + '</span>' : '';
         var off = i.available === false ? ' is-off' : '';
