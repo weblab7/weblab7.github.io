@@ -293,3 +293,5 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .visit::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(190deg,rgba(10,44,33,.72),rgba(10,44,33,.9) 62%,rgba(10,44,33,.96))}
 .visit__media img{opacity:.2}
+.mega{line-height:.9}
+.stage__sub{margin-block-start:32px}

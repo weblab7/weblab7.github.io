@@ -208,6 +208,20 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
   var smooth = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 
+  /* ---------- hero frames 2-4 load on the first scroll, not before ---------- */
+  (function () {
+    var lazy = [].slice.call(document.querySelectorAll('.stage__img[data-src]'));
+    if (!lazy.length) return;
+    var load = function () {
+      lazy.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+      window.removeEventListener('scroll', load);
+      window.removeEventListener('touchstart', load);
+    };
+    window.addEventListener('scroll', load, { passive: true, once: true });
+    window.addEventListener('touchstart', load, { passive: true, once: true });
+    setTimeout(load, 2500);
+  })();
+
   /* ---------- wordmark fits the viewport exactly ---------- */
   function fitWord() {
     if (!mega) return;
