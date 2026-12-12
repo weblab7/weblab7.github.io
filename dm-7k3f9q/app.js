@@ -51,22 +51,21 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
       '<div class="cat__h"><h3>' + esc(c[1]) + '</h3><small>' + esc(c[2]) + '</small></div>' + note +
       '<div class="items">' + list.map(function (i) {
         var art = ART[i.id] != null
-          ? '<span class="item__art" style="' + artPos(i.id) + '"></span>'
-          : '<span class="item__art" style="background:#0c2b22;background-image:url(assets/logo.png);background-size:60%;background-repeat:no-repeat;background-position:center"></span>';
-        var noteEl = i.note ? '<div class="item__note">' + esc(i.note) + '</div>' : '';
-        var price = '<span class="item__p">' + i.price + '<em>ج</em></span>';
+          ? '<span class="icard__art" style="' + artPos(i.id) + '"></span>'
+          : '<span class="icard__art" style="background-image:none"></span>';
+        var noteEl = i.note ? '<span class="icard__note">' + esc(i.note) + '</span>' : '';
         var off = i.available === false ? ' is-off' : '';
         if (i.price2) {
-          return '<div class="item item--dual' + off + '" data-id="' + i.id + '">' + art +
-            '<span class="item__t"><span class="item__n">' + esc(i.name) + '</span>' + noteEl +
-            '<span class="item__opts">' +
-            '<button class="opt" data-add="' + i.id + '" data-p="1"><b>' + i.price + '</b> ج · ١٢ قطعة</button>' +
-            '<button class="opt" data-add="' + i.id + '" data-p="2"><b>' + i.price2 + '</b> ج · ٢٤ قطعة</button>' +
+          return '<div class="icard' + off + '" data-id="' + i.id + '">' + art +
+            '<span class="icard__b"><span class="icard__n">' + esc(i.name) + '</span>' + noteEl +
+            '<span class="icard__opts">' +
+            '<button class="opt" data-add="' + i.id + '" data-p="1"><b>' + i.price + '</b> ج · ١٢</button>' +
+            '<button class="opt" data-add="' + i.id + '" data-p="2"><b>' + i.price2 + '</b> ج · ٢٤</button>' +
             '</span></span></div>';
         }
-        return '<button class="item' + off + '" data-add="' + i.id + '" data-p="1">' + art +
-          '<span class="item__t"><span class="item__n">' + esc(i.name) + '</span>' + noteEl + '</span>' +
-          price + '</button>';
+        return '<button class="icard' + off + '" data-add="' + i.id + '" data-p="1">' + art +
+          '<span class="icard__b"><span class="icard__n">' + esc(i.name) + '</span>' + noteEl +
+          '<span class="icard__p">' + i.price + '<em>ج</em></span></span></button>';
       }).join('') + '</div></section>';
   });
   body.innerHTML = html;
@@ -115,7 +114,7 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
     pill.hidden = !n;
     pillCount.textContent = n;
     pillTot.textContent = t ? t + ' ج' : '';
-    document.querySelectorAll('.item[data-add]').forEach(function (el) {
+    document.querySelectorAll('.icard[data-add]').forEach(function (el) {
       var k = el.getAttribute('data-add') + ':1';
       el.classList.toggle('is-in', !!cart[k]);
     });
@@ -295,6 +294,35 @@ window.MENU={"cats":[["juice","عصاير فريش","Fresh Juice"],["smoothie","
     lb.addEventListener('click', closeLb);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   }
+
+  /* hero photo sequence: slow crossfade + scroll parallax */
+  (function () {
+    var stack = document.querySelector('.hero__stack');
+    var imgs = stack ? [].slice.call(stack.querySelectorAll('.hero__img')) : [];
+    if (imgs.length > 1 && !reduce) {
+      var i = 0;
+      var step = function () {
+        imgs[i].classList.remove('is-on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('is-on');
+      };
+      var tick = setInterval(step, 5200);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { clearInterval(tick); } else { tick = setInterval(step, 5200); }
+      });
+    }
+    if (stack && !reduce) {
+      var ticking = false;
+      var par = function () {
+        ticking = false;
+        var y = Math.min(window.scrollY, window.innerHeight);
+        stack.style.transform = 'translate3d(0,' + (y * 0.18) + 'px,0) scale(' + (1 + y * 0.00012) + ')';
+      };
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(par); }
+      }, { passive: true });
+    }
+  })();
 
   /* start the 3D after the first paint */
   var kick = function () {
