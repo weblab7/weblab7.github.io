@@ -271,7 +271,7 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
     requestAnimationFrame(function(){
       if (window.scrollY > 420) top.classList.add('on');
       else top.classList.remove('on');
-      if (window.scrollY < 240) setActive(null);
+      if (window.scrollY < 240) setActive('hot');
       ticking = false;
     });
   }, {passive: true});
