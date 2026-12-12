@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--ink); color:var(--text); font-family:var(--font);
   line-height:1.5; -webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(120% 60% at 50% -10%, #1a1608 0%, #080808 60%);
+  background-image:radial-gradient(95% 44% at 50% 0%, rgba(255,212,0,.15), rgba(255,212,0,.035) 52%, transparent 78%);
   background-repeat:no-repeat;
 }
 .skip{position:absolute; right:-9999px}
@@ -46,7 +46,6 @@ body{
 
 /* ── hero ────────────────────────────────────────────── */
 .hero{position:relative; overflow:hidden; text-align:center; padding:34px 20px 30px; max-width:720px; margin:0 auto}
-.hero-glow{position:absolute; inset:-40% -30% auto; height:420px; background:radial-gradient(closest-side, rgba(255,212,0,.22), transparent 70%); pointer-events:none}
 .hero-bolt{position:relative; display:inline-grid; place-items:center; width:88px; height:88px; margin-bottom:6px}
 .hero-bolt svg{width:88px; height:88px; filter:drop-shadow(0 6px 26px rgba(255,212,0,.55)); animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
@@ -82,6 +81,7 @@ main{max-width:720px; margin:0 auto; padding:0 18px 40px}
 .item.is-temp{background:transparent; border:1px dashed #2e2e2e}
 .item.is-temp h3{color:#A9A49B; font-weight:600}
 .item.is-temp .item-price{color:#5f5b55}
+.ph{display:block; width:112px; height:6px; border-radius:3px; background:#26231f; margin-top:9px}
 .tag{display:inline-block; margin-inline-start:7px; font-size:10px; font-weight:700; letter-spacing:.06em; color:#7d7870; border:1px dashed #35312b; border-radius:6px; padding:2px 6px; vertical-align:2px}
 
 /* ── footer ──────────────────────────────────────────── */
@@ -92,7 +92,7 @@ footer p{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.06em}
 footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.02em}
 
 /* ── to top ──────────────────────────────────────────── */
-.top{position:fixed; inset-inline-start:16px; bottom:18px; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--yellow); border:0; box-shadow:0 10px 30px -12px rgba(255,212,0,.9); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .2s, transform .2s; z-index:45}
+.top{position:fixed; inset-inline-end:16px; bottom:18px; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--yellow); border:0; box-shadow:0 10px 30px -12px rgba(255,212,0,.9); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .2s, transform .2s; z-index:45}
 .top.on{opacity:1; transform:none; pointer-events:auto}
 .top svg{width:18px; height:18px}
 @media (min-width:768px){
@@ -129,7 +129,6 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
 
 <main id="menu">
   <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-bolt" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg>
     </div>
@@ -152,10 +151,10 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
       <span class="sec-count">٤ أصناف</span>
     </div>
     <div class="list">
-      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
     </div>
   </section>
 
@@ -166,10 +165,10 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
       <span class="sec-count">٤ أصناف</span>
     </div>
     <div class="list">
-      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
     </div>
   </section>
 
@@ -180,9 +179,9 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
       <span class="sec-count">٣ أصناف</span>
     </div>
     <div class="list">
-      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
     </div>
   </section>
 
@@ -193,9 +192,9 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
       <span class="sec-count">٣ أصناف</span>
     </div>
     <div class="list">
-      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
     </div>
   </section>
 
@@ -206,9 +205,9 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
       <span class="sec-count">٣ أصناف</span>
     </div>
     <div class="list">
-      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
-      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3><span class="ph"></span></div><div class="item-price">—</div></article>
     </div>
   </section>
 </main>
@@ -235,8 +234,13 @@ footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.
     if (id === current) return;
     current = id;
     chips.forEach(function(c){
-      if (c.getAttribute('href') === '#' + id) c.setAttribute('aria-current','true');
-      else c.removeAttribute('aria-current');
+      if (c.getAttribute('href') === '#' + id){
+        c.setAttribute('aria-current','true');
+        var bar = c.parentNode;
+        var left = c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2;
+        if (bar.scrollTo) bar.scrollTo({left: left, behavior: reduce ? 'auto' : 'smooth'});
+        else bar.scrollLeft = left;
+      } else c.removeAttribute('aria-current');
     });
   }
 
