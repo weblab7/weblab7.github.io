@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Twist — المنيو</title>
+<meta name="description" content="المنيو الإلكتروني لكافيه Twist في شارع الوزير.">
+<meta property="og:title" content="Twist — المنيو">
+<meta property="og:description" content="المنيو الإلكتروني لكافيه Twist في شارع الوزير.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23080808'/%3E%3Cpath d='M19 4 7 19h6.6L12 28l12-15.6h-7.2z' fill='%23FFD400'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#080808; --panel:#111111; --line:#232323; --line-soft:#1b1b1b;
+  --yellow:#FFD400; --yellow-2:#FFE873;
+  --text:#F4F1EA; --muted:#918D85;
+  --r:16px;
+  --font:"SF Arabic","Geeza Pro",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ink); color:var(--text); font-family:var(--font);
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 60% at 50% -10%, #1a1608 0%, #080808 60%);
+  background-repeat:no-repeat;
+}
+.skip{position:absolute; right:-9999px}
+.skip:focus{right:12px; top:12px; z-index:60; background:var(--yellow); color:#000; padding:10px 14px; border-radius:10px; font-weight:700}
+
+/* ── top bar ─────────────────────────────────────────── */
+.bar{position:sticky; top:0; z-index:40; background:rgba(8,8,8,.88); backdrop-filter:saturate(140%) blur(12px); border-bottom:1px solid var(--line-soft)}
+.bar-in{display:flex; align-items:center; gap:10px; padding:12px 18px 10px; max-width:720px; margin:0 auto}
+.mark{width:34px; height:34px; border-radius:11px; background:var(--yellow); display:grid; place-items:center; box-shadow:0 0 0 1px rgba(255,212,0,.25), 0 8px 22px -10px rgba(255,212,0,.85); flex:none}
+.mark svg{width:20px; height:20px; display:block}
+.wordmark{font-weight:900; letter-spacing:.22em; font-size:17px; line-height:1}
+.bar-tag{margin-inline-start:auto; font-size:11px; letter-spacing:.18em; color:var(--muted); border:1px solid var(--line); padding:5px 9px; border-radius:999px}
+
+/* ── category chips ──────────────────────────────────── */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:0 18px 12px; max-width:720px; margin:0 auto; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; font:inherit; font-size:13.5px; font-weight:700; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:999px; padding:8px 15px; text-decoration:none; white-space:nowrap; transition:color .18s, border-color .18s, background .18s, transform .18s}
+.chip:active{transform:scale(.97)}
+.chip[aria-current="true"]{background:var(--yellow); border-color:var(--yellow); color:#0b0b0b}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{position:relative; overflow:hidden; text-align:center; padding:34px 20px 30px; max-width:720px; margin:0 auto}
+.hero-glow{position:absolute; inset:-40% -30% auto; height:420px; background:radial-gradient(closest-side, rgba(255,212,0,.22), transparent 70%); pointer-events:none}
+.hero-bolt{position:relative; display:inline-grid; place-items:center; width:88px; height:88px; margin-bottom:6px}
+.hero-bolt svg{width:88px; height:88px; filter:drop-shadow(0 6px 26px rgba(255,212,0,.55)); animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+h1{position:relative; margin:0; font-size:clamp(46px,17vw,74px); font-weight:900; letter-spacing:.14em; line-height:1; color:#fff}
+.hero-sub{position:relative; margin:12px 0 0; font-size:13.5px; letter-spacing:.2em; color:var(--muted)}
+.hero-rule{position:relative; display:flex; align-items:center; justify-content:center; gap:10px; margin:20px auto 0; max-width:260px}
+.hero-rule::before,.hero-rule::after{content:""; height:1px; flex:1; background:linear-gradient(90deg, transparent, rgba(255,212,0,.5))}
+.hero-rule::after{background:linear-gradient(270deg, transparent, rgba(255,212,0,.5))}
+.hero-rule i{width:6px; height:6px; border-radius:2px; background:var(--yellow); transform:rotate(45deg); flex:none}
+
+/* ── notice ──────────────────────────────────────────── */
+.notice{max-width:720px; margin:0 auto; padding:0 18px}
+.notice-in{display:flex; gap:10px; align-items:flex-start; border:1px solid rgba(255,212,0,.28); background:linear-gradient(180deg, rgba(255,212,0,.09), rgba(255,212,0,.03)); border-radius:14px; padding:12px 14px}
+.notice-in svg{width:16px; height:16px; flex:none; margin-top:2px}
+.notice p{margin:0; font-size:12.8px; line-height:1.65; color:#E8E1D2}
+.notice b{color:var(--yellow); font-weight:800}
+
+/* ── sections ────────────────────────────────────────── */
+main{max-width:720px; margin:0 auto; padding:0 18px 40px}
+.sec{padding-top:34px; scroll-margin-top:104px; content-visibility:auto; contain-intrinsic-size:auto 520px}
+.sec-head{display:flex; align-items:center; gap:9px; margin:0 0 14px}
+.sec-head .dot{width:22px; height:22px; border-radius:7px; background:rgba(255,212,0,.12); display:grid; place-items:center; flex:none}
+.sec-head .dot svg{width:13px; height:13px; display:block}
+.sec-head h2{margin:0; font-size:20px; font-weight:800; letter-spacing:.01em}
+.sec-count{margin-inline-start:auto; font-size:11.5px; color:var(--muted); letter-spacing:.08em}
+.list{display:flex; flex-direction:column; gap:10px}
+
+/* ── item ────────────────────────────────────────────── */
+.item{display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--r); background:var(--panel); border:1px solid var(--line-soft)}
+.item h3{margin:0; font-size:16px; font-weight:700; line-height:1.35}
+.item p{margin:3px 0 0; font-size:12.5px; color:var(--muted); line-height:1.55}
+.item-price{flex:none; font-weight:800; font-size:15px; color:var(--yellow); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.item.is-temp{background:transparent; border:1px dashed #2e2e2e}
+.item.is-temp h3{color:#A9A49B; font-weight:600}
+.item.is-temp .item-price{color:#5f5b55}
+.tag{display:inline-block; margin-inline-start:7px; font-size:10px; font-weight:700; letter-spacing:.06em; color:#7d7870; border:1px dashed #35312b; border-radius:6px; padding:2px 6px; vertical-align:2px}
+
+/* ── footer ──────────────────────────────────────────── */
+footer{max-width:720px; margin:0 auto; padding:8px 18px 46px; text-align:center}
+.f-bolt{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:10px; background:rgba(255,212,0,.1); margin-bottom:10px}
+.f-bolt svg{width:15px; height:15px}
+footer p{margin:0; font-size:12.5px; color:var(--muted); letter-spacing:.06em}
+footer p.f-small{margin-top:6px; font-size:11px; color:#5e5a54; letter-spacing:.02em}
+
+/* ── to top ──────────────────────────────────────────── */
+.top{position:fixed; inset-inline-start:16px; bottom:18px; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--yellow); border:0; box-shadow:0 10px 30px -12px rgba(255,212,0,.9); opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .2s, transform .2s; z-index:45}
+.top.on{opacity:1; transform:none; pointer-events:auto}
+.top svg{width:18px; height:18px}
+@media (min-width:768px){
+  .hero{padding-top:48px}
+  .item{padding:16px 18px}
+  .sec-head h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto !important}
+}
+:focus-visible{outline:2px solid var(--yellow); outline-offset:3px; border-radius:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">تخطَّ إلى المنيو</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#0b0b0b"/></svg>
+    </span>
+    <span class="wordmark">TWIST</span>
+    <span class="bar-tag">المنيو</span>
+  </div>
+  <nav class="chips" aria-label="أقسام المنيو">
+    <a class="chip" href="#hot" aria-current="true">قهوة ساخنة</a>
+    <a class="chip" href="#cold">قهوة باردة</a>
+    <a class="chip" href="#drinks">مشروبات</a>
+    <a class="chip" href="#sweets">حلويات</a>
+    <a class="chip" href="#snacks">سناكس</a>
+  </nav>
+</header>
+
+<main id="menu">
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-bolt" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg>
+    </div>
+    <h1>TWIST</h1>
+    <p class="hero-sub">كافيه · شارع الوزير</p>
+    <div class="hero-rule" aria-hidden="true"><i></i></div>
+  </section>
+
+  <div class="notice">
+    <div class="notice-in">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg>
+      <p><b>نسخة عرض.</b> الأقسام والأصناف والأسعار هنا <b>مش من منيو Twist</b> — دي صفوف مؤقتة بتوضح شكل الصفحة بس. أول ما منيو الكافيه يوصل بتتحول لبياناته الحقيقية، والصفوف اللي عليها «مؤقت» بتتشال.</p>
+    </div>
+  </div>
+
+  <section class="sec" id="hot">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+      <h2>قهوة ساخنة</h2>
+      <span class="sec-count">٤ أصناف</span>
+    </div>
+    <div class="list">
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="cold">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+      <h2>قهوة باردة</h2>
+      <span class="sec-count">٤ أصناف</span>
+    </div>
+    <div class="list">
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٤<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="drinks">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+      <h2>مشروبات</h2>
+      <span class="sec-count">٣ أصناف</span>
+    </div>
+    <div class="list">
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="sweets">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+      <h2>حلويات</h2>
+      <span class="sec-count">٣ أصناف</span>
+    </div>
+    <div class="list">
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="snacks">
+    <div class="sec-head">
+      <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+      <h2>سناكس</h2>
+      <span class="sec-count">٣ أصناف</span>
+    </div>
+    <div class="list">
+      <article class="item is-temp"><div><h3>صنف مؤقت ١<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٢<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+      <article class="item is-temp"><div><h3>صنف مؤقت ٣<span class="tag">مؤقت</span></h3></div><div class="item-price">—</div></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="f-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2 4 14h5.7L8 22l11-13h-6.3L14 2Z" fill="#FFD400"/></svg></span>
+  <p>Twist · شارع الوزير</p>
+  <p class="f-small">المنيو الإلكتروني</p>
+</footer>
+
+<button class="top" type="button" aria-label="لأعلى">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V6m0 0-6 6m6-6 6 6" stroke="#0b0b0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+(function(){
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var secs = [].slice.call(document.querySelectorAll('.sec'));
+  var top = document.querySelector('.top');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = null;
+
+  function setActive(id){
+    if (id === current) return;
+    current = id;
+    chips.forEach(function(c){
+      if (c.getAttribute('href') === '#' + id) c.setAttribute('aria-current','true');
+      else c.removeAttribute('aria-current');
+    });
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(e){
+      var target = document.querySelector(c.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      setActive(target.id);
+      history.replaceState(null, '', c.getAttribute('href'));
+    });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) setActive(en.target.id);
+      });
+    }, {rootMargin: '-25% 0px -60% 0px', threshold: 0});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      if (window.scrollY > 420) top.classList.add('on');
+      else top.classList.remove('on');
+      ticking = false;
+    });
+  }, {passive: true});
+
+  top.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
