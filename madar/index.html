@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَدار — قهوة ومطبخ</title>
+<meta name="description" content="مَدار: محمصة صغيرة ومطبخ. منيو رقمي، طلب على واتساب، وحجز طاولة من الموبايل.">
+<meta name="theme-color" content="#0B0705">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0705' stroke='%23D98F4A' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F0B67C' font-family='serif'%3Eم%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ preloader : Uiverse.io coffee machine (isfan4ik) ============ -->
+<div id="preloader">
+  <div class="coffee-loader">
+    <div class="coffee-machine">
+      <div class="coffee-header">
+        <div class="coffee-header__buttons coffee-header__button-one"></div>
+        <div class="coffee-header__buttons coffee-header__button-two"></div>
+        <div class="coffee-header__display"></div>
+        <div class="coffee-header__details"></div>
+      </div>
+      <div class="coffee-medium">
+        <div class="coffe-medium__exit"></div>
+        <div class="coffee-medium__arm"></div>
+        <div class="coffee-medium__liquid"></div>
+        <div class="coffee-medium__smoke coffee-medium__smoke-one"></div>
+        <div class="coffee-medium__smoke coffee-medium__smoke-two"></div>
+        <div class="coffee-medium__smoke coffee-medium__smoke-three"></div>
+        <div class="coffee-medium__smoke coffee-medium__smoke-for"></div>
+        <div class="coffee-medium__cup"></div>
+      </div>
+      <div class="coffee-footer"></div>
+    </div>
+  </div>
+  <div class="pl-brand">MADAR</div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ header ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="مَدار">
+    <span class="mark">م</span>
+    <b>مَدار</b>
+    <span>MADAR</span>
+  </a>
+
+  <div id="island-nav"></div>
+
+  <button class="cart-pill" id="open-cart" aria-label="عرض الطلب">
+    <span>طلبك</span>
+    <span class="count" id="cart-count">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ============ hero ============ -->
+  <section class="hero">
+    <div class="hero-bg" id="island-hero-bg"></div>
+    <div class="hero-veil"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">محمصة صغيرة · القاهرة الجديدة</span>
+        <h1>قهوة <em>تُحمَّص</em> على مهل، وطبق يفتح النفس.</h1>
+        <p class="lede">منيو رقمي، طلب على واتساب، وحجز طاولة في ثانيتين. كل ده من موبايلك، من غير أي تطبيق.</p>
+        <div class="hero-actions">
+          <a class="btn-glow" href="#menu">شوف المنيو</a>
+          <a class="btn-ghost" href="#reserve">احجز طاولة <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-meta">
+          <span class="dot" id="open-dot"></span>
+          <span id="open-text">جاري التحقق…</span>
+          <span class="sep">·</span>
+          <span>توصيل خلال ٣٥ دقيقة</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="latte2.jpg" alt="فنجان لاتيه مع رسمة حليب" width="1280" height="855" id="hero-img">
+        <div class="hero-chip">
+          تحميص هذا الأسبوع
+          <span>إثيوبيا · جوجي · تحميصة فاتحة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ============ marquee ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>تحميص طازج أسبوعيًا <i>✳</i> حلويات تُخبز كل صباح <i>✳</i> فطور لحد ١ الظهر <i>✳</i> قهوة مختصة <i>✳</i> توصيل للمنطقة <i>✳</i> واي فاي وشغل هادي <i>✳</i></span>
+      <span>تحميص طازج أسبوعيًا <i>✳</i> حلويات تُخبز كل صباح <i>✳</i> فطور لحد ١ الظهر <i>✳</i> قهوة مختصة <i>✳</i> توصيل للمنطقة <i>✳</i> واي فاي وشغل هادي <i>✳</i></span>
+    </div>
+  </div>
+
+  <!-- ============ menu ============ -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="menu-top">
+        <div class="section-head">
+          <span class="eyebrow">المنيو</span>
+          <h2>من المحمصة للفنجان</h2>
+          <p>اختار القسم، دوس «أضف»، والطلب يتبعت على واتساب جاهز — من غير مكالمة ولا انتظار.</p>
+        </div>
+        <div class="menu-count"><span id="menu-count">17</span> صنف متاح</div>
+      </div>
+
+      <div class="menu-tabs" id="island-tabs"></div>
+
+      <div class="menu-grid" id="menu-grid">
+
+        <!-- ===== قهوة ساخنة ===== -->
+        <article class="dish" data-cat="hot" data-id="espresso" data-name="إسبريسو مزدوج" data-price="55">
+          <div class="dish-glyph"><span>ESP</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>إسبريسو مزدوج</h3><span class="dish-price">55 <i>ج.م</i></span></div>
+            <p>بن إثيوبي تحميصة فاتحة، حموضة برتقالية وقوام كثيف.</p>
+            <div class="dish-foot">
+              <span class="tag">تحميص فاتح</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="hot" data-id="flatwhite" data-name="فلات وايت" data-price="70">
+          <div class="dish-media"><img src="latte1.jpg" alt="فلات وايت" loading="lazy" width="900" height="600"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>فلات وايت</h3><span class="dish-price">70 <i>ج.م</i></span></div>
+            <p>دبل شوت مع لبن مخملي، لبن أقل عشان البن يبان.</p>
+            <div class="dish-foot">
+              <span class="tag">الأكثر طلبًا</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="hot" data-id="cappuccino" data-name="كابتشينو" data-price="65">
+          <div class="dish-glyph"><span>CAP</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>كابتشينو</h3><span class="dish-price">65 <i>ج.م</i></span></div>
+            <p>رغوة كثيفة ووش شوكولاتة، على الطريقة الإيطالية.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">كلاسيك</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="hot" data-id="pistachio" data-name="لاتيه بالفستق" data-price="85">
+          <div class="dish-glyph"><span>PST</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>لاتيه بالفستق</h3><span class="dish-price">85 <i>ج.م</i></span></div>
+            <p>معجون فستق حلبي حقيقي، مش شراب نكهة.</p>
+            <div class="dish-foot">
+              <span class="tag tag-new">جديد</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="hot" data-id="turkish" data-name="قهوة تركي" data-price="45">
+          <div class="dish-glyph"><span>TRK</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>قهوة تركي</h3><span class="dish-price">45 <i>ج.م</i></span></div>
+            <p>تُحضّر على الرمل، سادة أو سكر خفيف، مع كوب مية.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">على الرمل</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="hot" data-id="mocha-hot" data-name="موكا ساخن" data-price="80">
+          <div class="dish-glyph"><span>MOK</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>موكا ساخن</h3><span class="dish-price">80 <i>ج.م</i></span></div>
+            <p>شوكولاتة داكنة ٧٠٪ مع إسبريسو، حلو ومش تقيل.</p>
+            <div class="dish-foot">
+              <span class="tag">شوكولاتة ٧٠٪</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== قهوة باردة ===== -->
+        <article class="dish" data-cat="cold" data-id="iced-latte" data-name="آيس لاتيه" data-price="75">
+          <div class="dish-media"><img src="icedlatte.jpg" alt="آيس لاتيه" loading="lazy" width="900" height="995"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>آيس لاتيه</h3><span class="dish-price">75 <i>ج.م</i></span></div>
+            <p>ثلج صافي ولبن بارد، من غير سكر إلا لو طلبت.</p>
+            <div class="dish-foot">
+              <span class="tag">الأكثر طلبًا</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="cold" data-id="coldbrew" data-name="كولد برو" data-price="80">
+          <div class="dish-glyph"><span>CB</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>كولد برو</h3><span class="dish-price">80 <i>ج.م</i></span></div>
+            <p>تنقيط ١٨ ساعة، حلاوة طبيعية وحموضة منخفضة.</p>
+            <div class="dish-foot">
+              <span class="tag">١٨ ساعة</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="cold" data-id="iced-mocha" data-name="موكا مثلج" data-price="90">
+          <div class="dish-glyph"><span>MOC</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>موكا مثلج</h3><span class="dish-price">90 <i>ج.م</i></span></div>
+            <p>إسبريسو وشوكولاتة على تلج، مع كريمة اختياري.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">صيفي</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="cold" data-id="spanish" data-name="آيس سبانيش" data-price="95">
+          <div class="dish-glyph"><span>SPN</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>آيس سبانيش</h3><span class="dish-price">95 <i>ج.م</i></span></div>
+            <p>لبن مكثف محلّى مع إسبريسو — حلو زيادة، متعة زيادة.</p>
+            <div class="dish-foot">
+              <span class="tag">حلو</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== فطور ===== -->
+        <article class="dish" data-cat="breakfast" data-id="shakshuka" data-name="شكشوكة" data-price="120">
+          <div class="dish-media"><img src="shakshuka.jpg" alt="شكشوكة بالبيض" loading="lazy" width="900" height="675"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>شكشوكة</h3><span class="dish-price">120 <i>ج.م</i></span></div>
+            <p>بيض بلدي في صوص طماطم بالفلفل، ومعاها عيش سخن.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">نباتي</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="breakfast" data-id="ful" data-name="فول بالزيت الحار" data-price="60">
+          <div class="dish-media"><img src="ful.jpg" alt="طبق فول" loading="lazy" width="900" height="515"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>فول بالزيت الحار</h3><span class="dish-price">60 <i>ج.م</i></span></div>
+            <p>فول بلدي، زيت حار وليمون، مع عيش بلدي وطماطم.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">نباتي</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="breakfast" data-id="pancakes" data-name="بان كيك بالعسل والجوز" data-price="110">
+          <div class="dish-media"><img src="pancakes.jpg" alt="بان كيك بالعسل" loading="lazy" width="1200" height="1500"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>بان كيك بالعسل والجوز</h3><span class="dish-price">110 <i>ج.م</i></span></div>
+            <p>ثلاث طبقات، عسل جبلي وجوز مفروم، تُقدّم سخنة.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">نباتي</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="breakfast" data-id="avocado" data-name="توست أفوكادو" data-price="130">
+          <div class="dish-glyph"><span>AVO</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>توست أفوكادو</h3><span class="dish-price">130 <i>ج.م</i></span></div>
+            <p>خبز حبوب كاملة، أفوكادو، بيضة مسلوقة وسمسم.</p>
+            <div class="dish-foot">
+              <span class="tag tag-new">جديد</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== حلويات ===== -->
+        <article class="dish" data-cat="dessert" data-id="cheesecake" data-name="تشيز كيك" data-price="95">
+          <div class="dish-media"><img src="cheesecake.jpg" alt="قطعة تشيز كيك" loading="lazy" width="900" height="1200"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>تشيز كيك</h3><span class="dish-price">95 <i>ج.م</i></span></div>
+            <p>بيسكوت وكريم جبن، مع صوص لوتس على الوش.</p>
+            <div class="dish-foot">
+              <span class="tag">تُخبز يوميًا</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="dessert" data-id="kunafa" data-name="كنافة بالقشطة" data-price="105">
+          <div class="dish-media"><img src="kunafa.jpg" alt="كنافة بالقشطة" loading="lazy" width="900" height="600"></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>كنافة بالقشطة</h3><span class="dish-price">105 <i>ج.م</i></span></div>
+            <p>تُقدّم سخنة، شربات خفيف وفستق حلبي مفروم.</p>
+            <div class="dish-foot">
+              <span class="tag">شرقي</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish" data-cat="dessert" data-id="croissant" data-name="كرواسون بالزبدة" data-price="50">
+          <div class="dish-glyph"><span>CRS</span></div>
+          <div class="dish-body">
+            <div class="dish-head"><h3>كرواسون بالزبدة</h3><span class="dish-price">50 <i>ج.م</i></span></div>
+            <p>عجين مورّق بالزبدة الطبيعية، من الفرن للرف.</p>
+            <div class="dish-foot">
+              <span class="tag tag-veg">طازج</span>
+              <button class="add-btn" data-add>أضف +</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ story ============ -->
+  <section class="section story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-art reveal">
+        <img src="pancakes.jpg" alt="بان كيك بالعسل على خشب" loading="lazy" width="1200" height="1500">
+        <div class="frame" aria-hidden="true"></div>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">قصتنا</span>
+        <h2>بدأنا بمحمصة صغيرة، ولسه بنحمّص كل أسبوع</h2>
+        <div class="island-reveal" id="island-reveal" data-text="المحمصة بتشتري البن أخضر، وتحمّصه على دفعات صغيرة عشان الطزاجة. المطبخ بيشتغل جنبها: فطور لحد الظهر، وحلويات تتخبز في نفس اليوم. مفيش صنف قديم على الرف."></div>
+        <div class="stats">
+          <div class="stat"><b data-count="6">0</b><span>سنين تحميص</span></div>
+          <div class="stat"><b data-count="9400" data-suffix="+">0</b><span>كوب في الشهر</span></div>
+          <div class="stat"><b data-count="12">0</b><span>نوع بن</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ reserve ============ -->
+  <section class="section reserve" id="reserve">
+    <div class="wrap reserve-grid">
+      <div class="reserve-aside">
+        <span class="eyebrow">الحجز</span>
+        <h2>طاولتك جاهزة، اختار الوقت</h2>
+        <p>اكتب اسمك ورقمك، واختار اليوم والوقت. الحجز بيوصل للمكان على واتساب فورًا، ويرجعلك تأكيد قبل ما تيجي.</p>
+        <div class="hours">
+          <div><span>السبت – الخميس</span><span>٧:٠٠ ص – ١٢:٠٠ م</span></div>
+          <div><span>الجمعة</span><span>٨:٠٠ ص – ١:٠٠ ص</span></div>
+          <div><span>المطبخ</span><span>لحد ١١:٠٠ م</span></div>
+        </div>
+      </div>
+
+      <div class="reserve-card">
+        <form id="reserve-form" novalidate>
+          <div class="field">
+            <label for="r-name">الاسم</label>
+            <input class="field-input" id="r-name" name="name" type="text" placeholder="اسمك إيه؟" required>
+          </div>
+          <div class="field">
+            <label for="r-phone">رقم الموبايل</label>
+            <input class="field-input" id="r-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="r-date">اليوم</label>
+              <input class="field-input" id="r-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="r-time">الوقت</label>
+              <input class="field-input" id="r-time" name="time" type="time" value="19:00" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-guests">عدد الأفراد</label>
+            <select class="field-input" id="r-guests" name="guests">
+              <option value="2">٢ أفراد</option>
+              <option value="3">٣ أفراد</option>
+              <option value="4">٤ أفراد</option>
+              <option value="6">٦ أفراد</option>
+              <option value="8">٨ أفراد أو أكثر</option>
+            </select>
+          </div>
+          <button class="btn-glow" type="submit" style="width:100%;margin-top:.4rem">أكّد الحجز</button>
+          <p class="reserve-note">مفيش دفع أونلاين. الحجز بيتأكد على واتساب، ولو مش هتيجي بلّغنا عشان الطاولة تتحرر.</p>
+        </form>
+
+        <div class="form-success" id="reserve-success">
+          <div class="tick">✓</div>
+          <h3>تم، حجزك وصل</h3>
+          <p>هيتبعتلك رسالة تأكيد على واتساب قبل الميعاد.</p>
+          <div class="summary" id="reserve-summary"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="mark">م</span>
+        <b>مَدار</b>
+        <span>MADAR</span>
+      </a>
+      <p>محمصة ومطبخ. بن على دفعات صغيرة، وفطور لحد الظهر، في مكان هادي وسط البلد.</p>
+    </div>
+
+    <div>
+      <h4>الموقع</h4>
+      <ul>
+        <li><a href="#menu">المنيو</a></li>
+        <li><a href="#story">قصتنا</a></li>
+        <li><a href="#reserve">حجز طاولة</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>تواصل</h4>
+      <ul>
+        <li><a href="https://wa.me/201000000000" rel="noopener">واتساب</a></li>
+        <li><a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></li>
+        <li><a href="#" rel="noopener">إنستجرام</a></li>
+        <li>القاهرة الجديدة · التجمع الأول</li>
+      </ul>
+    </div>
+
+    <div class="qr">
+      <img src="qr.svg" alt="كود QR يفتح المنيو" width="104" height="104" loading="lazy">
+      <small>امسح الكود تفتح المنيو</small>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© ٢٠٢٦ مَدار — نموذج تجريبي من ويب لاب</span>
+    <span class="credits" id="credits">صور من ويكيميديا كومنز بترخيص CC: لاتيه — <a href="https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_latte_art_2016.jpg" rel="noopener">Rainer Zenz</a>؛ شكشوكة — Calliopejen1؛ بان كيك — Foodiesfeed؛ تشيز كيك — CC0؛ كنافة — CC BY-SA 4.0؛ فول — CC BY-SA 3.0؛ آيس لاتيه — CC BY-SA 4.0. التفاصيل في CREDITS.md</span>
+  </div>
+</footer>
+
+<!-- ============ cart ============ -->
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="cart-head">
+    <h3>طلبك</h3>
+    <button class="cart-close" id="cart-close" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">السلة فاضية. اختار من المنيو وابدأ.</p>
+  </div>
+
+  <div class="cart-foot">
+    <div class="cart-mode">
+      <div class="labels">
+        <span id="mode-label">استلام من الفرع</span>
+      </div>
+      <!-- Uiverse.io by Shubh0408 — chilly-cobra-48 -->
+      <label class="relative inline-block h-8 w-14 cursor-pointer rounded-full bg-[#2A1F16] transition [-webkit-tap-highlight-color:_transparent] has-[:checked]:bg-[#D98F4A]">
+        <input class="peer sr-only" id="delivery-toggle" type="checkbox">
+        <span class="absolute inset-y-0 start-0 m-1 size-6 rounded-full bg-[#8a7a6b] ring-[6px] ring-inset ring-[#160E09] transition-all peer-checked:start-8 peer-checked:w-2 peer-checked:bg-[#1a1008] peer-checked:ring-transparent"></span>
+      </label>
+    </div>
+
+    <div class="cart-row"><span>الإجمالي الفرعي</span><span id="cart-subtotal">0 ج.م</span></div>
+    <div class="cart-row" id="delivery-row" hidden><span>التوصيل</span><span id="cart-delivery">25 ج.م</span></div>
+    <div class="cart-row total"><span>الإجمالي</span><b id="cart-total">0 ج.م</b></div>
+
+    <a class="btn-glow" id="order-wa" href="#" target="_blank" rel="noopener" style="text-align:center;display:block">ابعث الطلب على واتساب</a>
+    <p class="reserve-note" style="margin:0;text-align:center">الطلب بيتبعت جاهز، والمكان بيرد يأكد الوقت.</p>
+  </div>
+</aside>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="app.js" defer></script>
+
+</body>
+</html>
