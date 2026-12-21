@@ -617,10 +617,10 @@ if(window.gsap){
     const tl=gsap.timeline({delay:.15});
     tl.from('.hero .kick',{y:16,opacity:0,duration:.6,ease:'power3.out'})
       .from(lines?lines.lines:'#heroTitle',{yPercent:110,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.3')
-      .from('#heroLead',{y:18,opacity:0,duration:.7},'-=.5')
-      .from('.hero-cta .btn',{y:14,opacity:0,duration:.5,stagger:.08},'-=.45')
-      .from('.hero-foot',{opacity:0,duration:.6},'-=.35')
-      .from('#heroMedia img',{scale:1.25,duration:2.4,ease:'power2.out'},0);
+      .from('#heroLead',{y:18,opacity:0,duration:.7},'-=.5');
+    gsap.fromTo('.hero-cta .btn',{y:14,opacity:0},{y:0,opacity:1,duration:.55,stagger:.08,delay:1,clearProps:'transform'});
+    gsap.fromTo('.hero-foot',{opacity:0},{opacity:1,duration:.6,delay:1.3});
+    setTimeout(()=>{document.querySelectorAll('.hero-cta .btn,.hero-foot').forEach(el=>{el.style.opacity='1';el.style.transform='none'})},2600);
     gsap.utils.toArray('.rv').forEach(el=>{
       gsap.fromTo(el,{opacity:0,y:26},{opacity:1,y:0,duration:.9,ease:'power3.out',
         scrollTrigger:{trigger:el,start:'top 88%',once:true}});
