@@ -134,9 +134,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,22px);grid-auto-rows:1fr}
 .card{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease);text-align:start}
 .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(44,7,16,.45)}
-.card{min-height:212px}
+.card{min-height:192px}
 .card.photo{color:var(--cream);background:var(--wine-2);border-radius:96px 96px 16px 16px;border-color:rgba(44,7,16,.18)}
-.card.photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(44,7,16,.05) 0%,rgba(44,7,16,.45) 52%,rgba(44,7,16,.9) 100%)}
+.card.photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(180deg,rgba(44,7,16,.18) 0%,rgba(44,7,16,.62) 46%,rgba(44,7,16,.94) 82%,rgba(44,7,16,.98) 100%)}
 .card.photo .ph{position:absolute;inset:0;z-index:0;aspect-ratio:auto;max-height:none;margin:0;border-radius:inherit}
 .card.photo .ph img{width:100%;height:100%;object-fit:cover}
 .card.photo .bd{position:relative;z-index:2;margin-top:auto;color:var(--cream)}
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .add{width:34px;height:34px;border-radius:50%;border:1px solid rgba(75,15,28,.3);color:var(--wine);display:grid;place-items:center;font-size:1.1rem;transition:.3s}
 .add:hover{background:var(--wine);color:var(--cream);border-color:var(--wine);transform:scale(1.08)}
 .card.txt{background:linear-gradient(160deg,#fffdf9,#f6efe1)}
-.card.txt .bd{justify-content:flex-start;gap:6px;padding:18px 16px 16px}
+.card.txt .bd{justify-content:center;gap:6px;padding:16px}
 .card.txt .nm{font-size:1.32rem}
 .card.txt .row{margin-top:8px;padding-top:0}
 .card.txt::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(75,15,28,.12) 1px,transparent 1px);background-size:14px 14px;opacity:.35;pointer-events:none}
