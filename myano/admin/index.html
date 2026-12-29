@@ -1009,16 +1009,16 @@ function draw(){
 }
 function resizeImage(file, max){
   return new Promise((res,rej)=>{
-    const img=new Image(), url=URL.createObjectURL(file);
+    const img=new Image(), url=window.URL.createObjectURL(file);
     img.onload=()=>{
-      URL.revokeObjectURL(url);
+      window.URL.revokeObjectURL(url);
       const s=Math.min(img.width,img.height);
       const c=document.createElement('canvas'); c.width=c.height=max;
       const g=c.getContext('2d');
       g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,max,max);
       c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/webp',0.82);
     };
-    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('decode'));};
+    img.onerror=()=>{window.URL.revokeObjectURL(url);rej(new Error('decode'));};
     img.src=url;
   });
 }
