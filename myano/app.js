@@ -1488,7 +1488,6 @@ function renderPlace(c) {
     if (c.fb) L.push(['فيسبوك', c.fb]);
     if (c.ig) L.push(['انستجرام', c.ig]);
     if (c.tt) L.push(['تيك توك', c.tt]);
-    if (c.map) L.push(['جوجل ماب', c.map]);
     s.innerHTML = L.map(([t, u]) =>
       '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join('');
   }
@@ -1588,4 +1587,23 @@ api('menu_read', {}).then(d => {
     buildMenu(d.sections);
   }
   if (d && d.cfg) { Object.assign(CFG, d.cfg); renderPlace(CFG); }
-}).catch(() => {});
+  try { localStorage.setItem('myano-menu-cache', JSON.stringify(d)); } catch (e) {}
+}).catch(() => {
+  // server unreachable: use the last copy this visitor saw, then the repo snapshot, then the built-in copy
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem('myano-menu-cache') || 'null'); } catch (e) {}
+  if (cached && cached.sections && cached.sections.length) {
+    buildMenu(cached.sections);
+    if (cached.cfg) { Object.assign(CFG, cached.cfg); renderPlace(CFG); }
+    return;
+  }
+  fetch('menu-snapshot.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(snap => {
+      if (snap && snap.sections && snap.sections.length) {
+        buildMenu(snap.sections);
+        if (snap.cfg) { Object.assign(CFG, snap.cfg); renderPlace(CFG); }
+      }
+    })
+    .catch(() => {});
+});
