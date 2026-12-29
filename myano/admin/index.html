@@ -67,7 +67,8 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .sec-title small{margin-inline-start:auto;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--ink-3)}
 
 .item{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.th-btn{position:relative;flex:0 0 auto;width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:visible}
+.th-btn{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:block;cursor:pointer}
+.th-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .item .th{width:38px;height:38px;border-radius:10px;object-fit:cover;background:var(--paper-3);display:block}
 .th-plus{position:absolute;inset-inline-end:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:.7rem;line-height:16px;text-align:center;border:1px solid var(--paper-2)}
 .th-btn:hover .th{outline:2px solid var(--gold-l);outline-offset:1px}
@@ -977,18 +978,19 @@ function draw(){
       const isAbs = photo && photo.indexOf('http')===0;
       const src = photo ? (isAbs ? photo : '../'+photo) : null;
       row.innerHTML=
-        '<button class="th-btn" type="button" title="تغيير الصورة" aria-label="تغيير صورة '+esc(it.n)+'">'+
+        '<span class="th-btn" title="تغيير الصورة">'+
           (src?'<img class="th" src="'+src+'" alt="" loading="lazy" decoding="async">'
                :'<span class="th empty">'+esc(it.n.slice(0,1))+'</span>')+
+          '<input class="th-file" type="file" accept="image/*" aria-label="تغيير صورة '+esc(it.n)+'">'+
           '<i class="th-plus">+</i>'+
-        '</button>'+
+        '</span>'+
         (it.photo && String(it.photo).indexOf('http')===0
           ? '<button class="rv" type="button" title="رجوع للصورة الأصلية" aria-label="رجوع لصورة '+esc(it.n)+'">↺</button>' : '')+
         '<span class="nm">'+esc(it.n)+'</span>'+
         '<input type="number" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—" aria-label="سعر '+esc(it.n)+'">'+
         '<span class="sw-lbl">مخفي</span>'+
         '<label class="sw"><input type="checkbox" '+(it.hidden?'checked':'')+' aria-label="إخفاء '+esc(it.n)+'"><i></i></label>';
-      row.querySelector('.th-btn').addEventListener('click',()=>{ pickFor(it, sec.id); });
+      row.querySelector('.th-file').addEventListener('change',e=>{ uploadFor(it, e.target); });
       const rv=row.querySelector('.rv');
       if(rv) rv.addEventListener('click',async()=>{
         it.photo=null; dirty=true; draw();
@@ -1005,9 +1007,6 @@ function draw(){
     });
   });
 }
-const picker=document.getElementById('picker');
-let pickTarget=null, pickSec=null;
-function pickFor(it, secId){ pickTarget=it; pickSec=secId; picker.value=''; picker.click(); }
 function resizeImage(file, max){
   return new Promise((res,rej)=>{
     const img=new Image(), url=URL.createObjectURL(file);
@@ -1023,9 +1022,9 @@ function resizeImage(file, max){
     img.src=url;
   });
 }
-picker.addEventListener('change',async e=>{
-  const f=e.target.files&&e.target.files[0];
-  if(!f||!pickTarget) return;
+async function uploadFor(it, input){
+  const f=input.files&&input.files[0];
+  if(!f) return;
   toast('بنرفع الصورة…');
   try{
     const blob=await resizeImage(f,900);
@@ -1036,13 +1035,13 @@ picker.addEventListener('change',async e=>{
       body:blob
     });
     if(!up.ok) throw new Error('upload '+up.status);
-    pickTarget.photo=URL+'/storage/v1/object/public/menu/'+name;
+    it.photo=URL+'/storage/v1/object/public/menu/'+name;
     dirty=true; draw();
     const r=await api('menu_save',{p:pass,d:data});
     if(r&&r.ok){dirty=false;setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
     else toast('الصورة اترفعت بس الحفظ فشل');
   }catch(err){ toast('مش عارف أرفع الصورة'); }
-});
+}
 function setStatus(){
   const s=document.getElementById('status');
   s.className='status '+(dirty?'dirty':'ok');
