@@ -1,0 +1,31 @@
+name: menu-snapshot
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the live menu
+        run: |
+          curl -sS -X POST "https://bvaiifpnxpoxmabjadfn.supabase.co/rest/v1/rpc/menu_read" \
+            -H "apikey: sb_publishable_f-FNL5-pc7XFA2cziBMJaA_jR2ZXI5n" \
+            -H "Authorization: Bearer sb_publishable_f-FNL5-pc7XFA2cziBMJaA_jR2ZXI5n" \
+            -H "Content-Type: application/json" -d '{}' -o /tmp/doc.json
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/doc.json'))
+          if not d.get('sections'): sys.exit('empty menu from server, keeping the repo copy')
+          json.dump(d, open('myano/menu-snapshot.json','w'), ensure_ascii=False, separators=(',',':'))
+          PY
+      - name: Commit if the menu changed
+        run: |
+          git config user.name "myano-menu-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add myano/menu-snapshot.json
+          git diff --cached --quiet && echo "no change" || git commit -m "menu snapshot sync"
+          git push
