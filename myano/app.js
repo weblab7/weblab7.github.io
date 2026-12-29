@@ -1050,7 +1050,7 @@ const DEFAULT_MENU = [
 
 /* one photo per item, keyed by section + name, from the same shoot */
 const PHOTOS = {
-  "fresh|ليمون نعناع":"img/d-juice-lemon.webp",
+  "fresh|ليمون نعناع":"img/g-juice-lemon-mint.webp",
   "fresh|كيوي":"img/d-juice-kiwi.webp",
   "fresh|فراولة":"img/d-juice-strawberry.webp",
   "fresh|برتقال":"img/d-juice-orange.webp",
@@ -1147,7 +1147,7 @@ const PHOTOS = {
   "iced|ايس لاتيه ميجا":"img/d-iced-latte-mega.webp",
   "iced|ايس لاتيه بوبا":"img/d-iced-boba-latte.webp",
   "iced|ماتشا":"img/d-iced-matcha.webp",
-  "milk|ميلك فراوله":"img/d-juice-strawberry.webp",
+  "milk|ميلك فراوله":"img/g-milk-strawberry.webp",
   "milk|ميلك مانجا":"img/d-shake-mango.webp",
   "milk|ميلك اوريو":"img/d-shake-oreo.webp",
   "milk|ميلك تشيز":"img/d-shake-cheesecake.webp",
@@ -1531,6 +1531,47 @@ function onScroll() {
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 
+
+/* ---------- place settings (editable from the owner panel) ---------- */
+const CFG = {
+  ig: 'https://www.instagram.com/myano.cafe/',
+  fb: '',
+  tt: '',
+  wa: 'https://wa.me/201001223343',
+  map: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
+  embed: 'https://maps.google.com/maps?q=31.4369981,31.676366&z=17&hl=ar&output=embed',
+  review: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
+  reviews: []
+};
+
+function renderPlace(c) {
+  const s = $('#socials');
+  if (s) {
+    const L = [];
+    if (c.ig) L.push(['انستجرام', c.ig]);
+    if (c.fb) L.push(['فيسبوك', c.fb]);
+    if (c.tt) L.push(['تيك توك', c.tt]);
+    if (c.wa) L.push(['واتساب', c.wa]);
+    if (c.map) L.push(['جوجل ماب', c.map]);
+    s.innerHTML = L.map(([t, u]) =>
+      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join('');
+  }
+  const ml = $('#map-link'); if (ml && c.map) ml.href = c.map;
+  const me = $('#map-embed'); if (me && c.embed) { me.src = c.embed; me.style.width = (me.parentElement.clientWidth || 340) + 'px'; }
+  const g = $('#rev-grid');
+  if (g) {
+    if (c.reviews && c.reviews.length) {
+      g.innerHTML = c.reviews.slice(0, 6).map(r =>
+        '<figure class="rev"><blockquote>' + esc(r.text || '') + '</blockquote>' +
+        '<figcaption>' + esc(r.name || '') + (r.stars ? ' · ' + '★'.repeat(Math.max(1, Math.min(5, +r.stars))) : '') + '</figcaption></figure>').join('');
+    } else {
+      g.innerHTML = '<div class="rev-cta"><p>قيّمنا على جوجل — رأيك بيفرق معانا.</p>' +
+        '<a class="btn btn-primary" href="' + esc(c.review || c.map || '#') + '" target="_blank" rel="noopener">قيّمنا</a></div>';
+    }
+  }
+}
+renderPlace(CFG);
+
 /* ---------- boot ---------- */
 buildMenu(DEFAULT_MENU);
 onScroll();
@@ -1539,4 +1580,5 @@ api('menu_read', {}).then(d => {
   if (d && d.sections && d.sections.length) {
     buildMenu(d.sections);
   }
+  if (d && d.cfg) { Object.assign(CFG, d.cfg); renderPlace(CFG); }
 }).catch(() => {});
