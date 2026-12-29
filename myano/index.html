@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MYANO — منيو الكافيه | دمياط الجديدة</title>
-<meta name="description" content="MYANO كافيه، دمياط الجديدة — المنيو كامل بالصور والأسعار: قهوة، شوكلت، فرابيه، ميلك شيك، وافل وحلويات. الطلب على واتساب.">
+<meta name="description" content="MYANO كافيه، دمياط الجديدة — المنيو كامل بالصور والأسعار: قهوة، شوكلت، فرابيه، ميلك شيك، وافل وحلويات.">
 <meta name="theme-color" content="#F6F1E7">
 <meta property="og:title" content="MYANO — منيو الكافيه">
 <meta property="og:description" content="دمياط الجديدة، المنطقة المركزية. من ٨ الصبح لحد ٣ الفجر.">
@@ -28,7 +28,6 @@
     <a href="#place">المكان</a>
     <a href="#visit">تواصل</a>
   </nav>
-  <a class="btn btn-primary btn-sm" href="https://wa.me/201001223343" target="_blank" rel="noopener">اطلب</a>
 </header>
 
 <main id="top">
@@ -44,7 +43,7 @@
       <p class="hero-sub">قهوة على مزاجك، شوكلت وفرابيه وحلويات — من ٨ الصبح لحد ٣ الفجر.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#menu">شوف المنيو</a>
-        <a class="btn btn-line" href="https://wa.me/201001223343" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn btn-line" href="#visit">الموقع والمواعيد</a>
       </div>
     </div>
   </section>
@@ -70,7 +69,7 @@
       <div class="head">
         <p class="eyebrow">المنيو</p>
         <h2>كل الأصناف</h2>
-        <p class="lede">دوس على الصنف يتحط في السلة، ولما تخلص ابعتهالنا على واتساب.</p>
+        <p class="lede">كل صنف بصورته وسعره — دوس عليه تشوفه أكبر.</p>
       </div>
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
@@ -122,8 +121,7 @@
           <li><span>العنوان</span><b>المنطقة المركزية، دمياط الجديدة</b></li>
         </ul>
         <div class="visit-actions">
-          <a class="btn btn-primary" href="https://wa.me/201001223343" target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="btn btn-line" id="map-link" href="https://maps.google.com/?q=MYANO+cafe+New+Damietta" target="_blank" rel="noopener">الموقع على الخريطة</a>
+          <a class="btn btn-primary" id="map-link" href="https://maps.google.com/?q=MYANO+cafe+New+Damietta" target="_blank" rel="noopener">الموقع على الخريطة</a>
         </div>
         <div class="socials" id="socials"></div>
       </div>
@@ -149,7 +147,28 @@
   <section class="reviews" id="reviews">
     <div class="wrap">
       <p class="eyebrow">تقييمات</p>
-      <h2>رأي الناس فينا</h2>
+      <h2>قول رأيك في MYANO</h2>
+      <p class="lede">اكتب اللي حسّيت بيه وإحنا بننشره على طول. صاحب المكان بيقرا كل كلمة.</p>
+      <form class="rev-form" id="rev-form" novalidate>
+        <div class="rev-stars" id="rev-stars" role="radiogroup" aria-label="تقييم بالنجوم">
+          <button type="button" data-star="1" aria-label="نجمة">★</button>
+          <button type="button" data-star="2" aria-label="نجمتين">★</button>
+          <button type="button" data-star="3" aria-label="٣ نجوم">★</button>
+          <button type="button" data-star="4" aria-label="٤ نجوم">★</button>
+          <button type="button" data-star="5" aria-label="٥ نجوم">★</button>
+        </div>
+        <label class="rev-fld"><span>اسمك</span>
+          <input id="rev-name" type="text" maxlength="24" autocomplete="name" placeholder="مثال: أحمد">
+        </label>
+        <label class="rev-fld"><span>رأيك</span>
+          <textarea id="rev-body" maxlength="400" rows="3" placeholder="القهوة، الحلويات، القعدة… قولنا بصراحة."></textarea>
+        </label>
+        <div class="rev-actions">
+          <button class="btn btn-primary" id="rev-send" type="submit">انشر التقييم</button>
+          <a class="rev-google" id="rev-google" href="#" target="_blank" rel="noopener">أو قيّمنا على جوجل</a>
+        </div>
+        <p class="rev-msg" id="rev-msg" role="status"></p>
+      </form>
       <div class="rev-grid" id="rev-grid"></div>
     </div>
   </section>
@@ -163,27 +182,14 @@
 
 </main>
 
-<div class="orderbar" id="orderbar" hidden>
-  <button class="ob-open" id="ob-open" type="button">
-    <span class="ob-count" id="ob-count">0</span>
-    <span class="ob-label">في السلة</span>
-  </button>
-  <span class="ob-total" id="ob-total">0 ج.م</span>
-  <button class="btn btn-primary btn-sm" id="ob-send" type="button">أرسل الطلب</button>
-</div>
-
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-backdrop" id="sheet-backdrop"></div>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="سلة الطلب">
-    <div class="sheet-top">
-      <h3>سلة الطلب</h3>
-      <button class="sheet-close" id="sheet-close" type="button" aria-label="إغلاق">✕</button>
-    </div>
-    <div class="sheet-body" id="sheet-body"></div>
-    <div class="sheet-foot">
-      <div class="sheet-sum"><span>الإجمالي</span><b id="sheet-total">0 ج.م</b></div>
-      <a class="btn btn-primary" id="sheet-send" href="#" target="_blank" rel="noopener">أرسل على واتساب</a>
-      <button class="link-clear" id="sheet-clear" type="button">فضّي السلة</button>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-backdrop" id="viewer-backdrop"></div>
+  <div class="viewer-card" role="dialog" aria-modal="true" aria-label="تفاصيل الصنف">
+    <button class="viewer-close" id="viewer-close" type="button" aria-label="إغلاق">✕</button>
+    <div class="viewer-img"><img id="viewer-img" alt="" decoding="async"></div>
+    <div class="viewer-body">
+      <p class="viewer-name" id="viewer-name"></p>
+      <p class="viewer-price" id="viewer-price"></p>
     </div>
   </div>
 </div>

@@ -1291,7 +1291,6 @@ const FEATURED = [
   { sec:'shake',    img:'img/d-shake-mango.webp',  title:'ميلك شيك', sub:'فرابيه وشيك' }
 ];
 
-const PHONE = '201001223343';
 const money = n => n + ' ج.م';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -1327,8 +1326,7 @@ function dishCard(it, sec) {
   if (!flat) b.dataset.price = it.p;
 
   const ph = it.photo
-    ? '<span class="ph"><img src="' + it.photo + '" alt="' + esc(it.n) + '" loading="lazy" decoding="async" width="420" height="420">' +
-      (flat ? '' : '<span class="add" aria-hidden="true">+</span>') + '</span>'
+    ? '<span class="ph"><img src="' + it.photo + '" alt="' + esc(it.n) + '" loading="lazy" decoding="async" width="420" height="420"></span>'
     : '<span class="ph ph-empty"><b>' + esc(it.n.slice(0, 1)) + '</b></span>';
 
   b.innerHTML = ph +
@@ -1338,13 +1336,7 @@ function dishCard(it, sec) {
             : '<span class="pr">' + it.p + '<i>ج.م</i></span>') +
     '</span>';
 
-  if (!flat) {
-    b.addEventListener('click', () => {
-      addToCart(it.n, it.p, sec.name);
-      b.classList.add('added');
-      setTimeout(() => b.classList.remove('added'), 800);
-    });
-  }
+  b.addEventListener('click', () => openViewer(it));
   return b;
 }
 
@@ -1402,86 +1394,29 @@ function buildMenu(menu) {
 
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   observeSections();
-  render();
 }
 
-/* ---------- cart ---------- */
-const KEY = 'myano-cart-v1';
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
-
-const orderbar = $('#orderbar');
-const obCount = $('#ob-count');
-const obTotal = $('#ob-total');
-const sheet = $('#sheet');
-const sheetBody = $('#sheet-body');
-const sheetTotal = $('#sheet-total');
-const sheetSend = $('#sheet-send');
-
-function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
-function totals() {
-  let count = 0, sum = 0;
-  Object.values(cart).forEach(l => { count += l.qty; sum += l.qty * l.price; });
-  return { count, sum };
+/* ---------- item viewer (photo larger, no cart) ---------- */
+const viewer = $('#viewer'), viewerImg = $('#viewer-img'),
+      viewerName = $('#viewer-name'), viewerPrice = $('#viewer-price');
+function openViewer(it) {
+  if (!viewer) return;
+  if (it.photo) { viewerImg.src = it.photo; viewerImg.alt = it.n; viewerImg.hidden = false; }
+  else { viewerImg.removeAttribute('src'); viewerImg.hidden = true; }
+  viewerName.textContent = it.n;
+  viewerPrice.textContent = (it.p === null || it.p === undefined) ? 'السعر عند الطلب' : it.p + ' ج.م';
+  viewer.hidden = false;
+  document.body.style.overflow = 'hidden';
 }
-function addToCart(name, price, secName) {
-  const k = secName + '|' + name;
-  if (!cart[k]) cart[k] = { name, price, sec: secName, qty: 0 };
-  cart[k].qty += 1;
-  save(); render();
+function closeViewer() {
+  if (!viewer) return;
+  viewer.hidden = true;
+  document.body.style.overflow = '';
 }
-function render() {
-  const t = totals();
-  obCount.textContent = t.count;
-  obTotal.textContent = money(t.sum);
-  orderbar.hidden = t.count === 0;
-  orderbar.classList.toggle('show', t.count > 0);
-  document.body.style.paddingBottom = t.count > 0 ? '76px' : '0';
-
-  sheetBody.innerHTML = '';
-  if (t.count === 0) {
-    sheetBody.innerHTML = '<p class="empty">السلة فاضية — دوس على أي صنف في المنيو.</p>';
-  } else {
-    Object.entries(cart).forEach(([k, l]) => {
-      const row = document.createElement('div');
-      row.className = 'line';
-      row.innerHTML =
-        '<div class="qty">' +
-          '<button type="button" data-act="minus" data-k="' + esc(k) + '" aria-label="أقل">−</button>' +
-          '<b>' + l.qty + '</b>' +
-          '<button type="button" data-act="plus" data-k="' + esc(k) + '" aria-label="أكتر">+</button>' +
-        '</div>' +
-        '<span class="line-name">' + esc(l.name) + '</span>' +
-        '<span class="line-price">' + (l.qty * l.price) + '</span>';
-      sheetBody.appendChild(row);
-    });
-  }
-  sheetTotal.textContent = money(t.sum);
-  sheetSend.href = waLink();
-}
-function waLink() {
-  const lines = Object.values(cart).map(l => '• ' + l.qty + ' × ' + l.name + ' — ' + (l.qty * l.price) + ' ج.م');
-  const text = 'السلام عليكم، عايز أطلب من MYANO:\n' + lines.join('\n') + '\n\nالإجمالي: ' + totals().sum + ' ج.م';
-  return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
-}
-sheetBody.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  const k = btn.dataset.k;
-  if (!cart[k]) return;
-  if (btn.dataset.act === 'plus') cart[k].qty += 1;
-  else { cart[k].qty -= 1; if (cart[k].qty <= 0) delete cart[k]; }
-  save(); render();
-});
-$('#ob-open').addEventListener('click', () => openSheet(true));
-$('#sheet-close').addEventListener('click', () => openSheet(false));
-$('#sheet-backdrop').addEventListener('click', () => openSheet(false));
-$('#ob-send').addEventListener('click', () => { window.open(waLink(), '_blank', 'noopener'); });
-$('#sheet-clear').addEventListener('click', () => { cart = {}; save(); render(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') openSheet(false); });
-function openSheet(open) {
-  sheet.hidden = !open;
-  document.body.style.overflow = open ? 'hidden' : '';
+if (viewer) {
+  $('#viewer-close').addEventListener('click', closeViewer);
+  $('#viewer-backdrop').addEventListener('click', closeViewer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
 }
 
 /* ---------- search ---------- */
@@ -1540,7 +1475,6 @@ const CFG = {
   ig: 'https://www.instagram.com/myano.cafe/',
   fb: '',
   tt: '',
-  wa: 'https://wa.me/201001223343',
   map: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
   embed: 'https://maps.google.com/maps?q=31.4369981,31.676366&z=17&hl=ar&output=embed',
   review: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
@@ -1551,29 +1485,98 @@ function renderPlace(c) {
   const s = $('#socials');
   if (s) {
     const L = [];
-    if (c.ig) L.push(['انستجرام', c.ig]);
     if (c.fb) L.push(['فيسبوك', c.fb]);
+    if (c.ig) L.push(['انستجرام', c.ig]);
     if (c.tt) L.push(['تيك توك', c.tt]);
-    if (c.wa) L.push(['واتساب', c.wa]);
     if (c.map) L.push(['جوجل ماب', c.map]);
     s.innerHTML = L.map(([t, u]) =>
       '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join('');
   }
   const ml = $('#map-link'); if (ml && c.map) ml.href = c.map;
   const mc = $('#map-card'); if (mc && c.map) mc.href = c.map;
-  const g = $('#rev-grid');
-  if (g) {
-    if (c.reviews && c.reviews.length) {
-      g.innerHTML = c.reviews.slice(0, 6).map(r =>
-        '<figure class="rev"><blockquote>' + esc(r.text || '') + '</blockquote>' +
-        '<figcaption>' + esc(r.name || '') + (r.stars ? ' · ' + '★'.repeat(Math.max(1, Math.min(5, +r.stars))) : '') + '</figcaption></figure>').join('');
-    } else {
-      g.innerHTML = '<div class="rev-cta"><p>قيّمنا على جوجل — رأيك بيفرق معانا.</p>' +
-        '<a class="btn btn-primary" href="' + esc(c.review || c.map || '#') + '" target="_blank" rel="noopener">قيّمنا</a></div>';
-    }
-  }
+  const gl = $('#rev-google'); if (gl && (c.review || c.map)) gl.href = c.review || c.map;
 }
 renderPlace(CFG);
+
+/* ---------- reviews (stored in the database, moderated from the panel) ---------- */
+const VISITOR = (() => {
+  try {
+    let v = localStorage.getItem('myano-visitor');
+    if (!v) { v = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('myano-visitor', v); }
+    return v;
+  } catch (e) { return 'anon'; }
+})();
+const REV_ERR = {
+  name: 'اكتب اسمك (حرفين على الأقل).',
+  body: 'اكتب رأيك في جملة قصيرة (٤ حروف على الأقل).',
+  links: 'بلاش لينكات أو إيميلات في التقييم.',
+  rate: 'استنى شوية قبل ما تكتب تقييم تاني.'
+};
+let revStars = 5;
+
+function paintStars(n) {
+  document.querySelectorAll('#rev-stars button').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.star) <= n);
+  });
+}
+
+function renderReviews(list) {
+  const g = $('#rev-grid');
+  if (!g) return;
+  if (!list.length) {
+    g.innerHTML = '<p class="rev-empty">لسه مفيش تقييمات — كن أول واحد يقول رأيه في MYANO.</p>';
+    return;
+  }
+  g.innerHTML = list.slice(0, 30).map(r => {
+    const st = Math.max(0, Math.min(5, Number(r.stars) || 0));
+    return '<figure class="rev"><blockquote>' + esc(r.body) + '</blockquote>' +
+      '<figcaption>' + esc(r.name) + (st ? ' · ' + '★'.repeat(st) : '') + '</figcaption></figure>';
+  }).join('');
+}
+
+function loadReviews() {
+  return api('review_list', {}).then(r => {
+    const list = Array.isArray(r) ? r : (r && r.reviews) || [];
+    renderReviews(list);
+  }).catch(() => {});
+}
+
+const revForm = $('#rev-form');
+if (revForm) {
+  paintStars(revStars);
+  $('#rev-stars').addEventListener('click', e => {
+    const b = e.target.closest('button[data-star]');
+    if (!b) return;
+    revStars = Number(b.dataset.star);
+    paintStars(revStars);
+  });
+  revForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = $('#rev-msg');
+    const name = $('#rev-name').value.trim();
+    const body = $('#rev-body').value.trim();
+    msg.className = 'rev-msg';
+    if (name.length < 2) { msg.textContent = REV_ERR.name; msg.classList.add('bad'); return; }
+    if (body.length < 4) { msg.textContent = REV_ERR.body; msg.classList.add('bad'); return; }
+    const btn = $('#rev-send');
+    btn.disabled = true; msg.textContent = 'بننشر تقييمك…';
+    api('review_add', { p_name: name, p_body: body, p_stars: revStars, p_visitor: VISITOR })
+      .then(r => {
+        btn.disabled = false;
+        if (r && r.ok) {
+          $('#rev-body').value = '';
+          msg.textContent = 'شكرًا! تقييمك بقى على الموقع.';
+          loadReviews();
+        } else {
+          const code = (r && r.error) || 'body';
+          msg.textContent = REV_ERR[code] || 'مش عارفين ننشر التقييم دلوقتي، جرّب تاني.';
+          msg.classList.add('bad');
+        }
+      })
+      .catch(() => { btn.disabled = false; msg.textContent = 'النت واقع شوية — جرّب تاني.'; msg.classList.add('bad'); });
+  });
+  loadReviews();
+}
 
 /* ---------- boot ---------- */
 buildMenu(DEFAULT_MENU);
