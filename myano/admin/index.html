@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم المنيو — ميانو</title>
+<style>
+:root{--g:#07211D;--g2:#0D322B;--gold:#D9B463;--cream:#F3ECDC;--dim:#CBBFA6;--line:rgba(217,180,99,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.3rem;margin:.4rem 0 1rem}
+.card{background:var(--g2);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.9rem}
+input,select,button{font:inherit;color:inherit}
+input[type=password],input[type=text],input[type=number],select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;color:var(--cream)}
+.btn{display:inline-block;background:linear-gradient(180deg,#E4C177,#B98F35);color:#1A1206;border:0;border-radius:999px;padding:.65rem 1.2rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--gold)}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 .4rem;font-weight:700;color:var(--gold)}
+.item{display:flex;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(217,180,99,.12)}
+.item .nm{flex:1;font-size:.95rem}
+.item input[type=number]{width:88px;text-align:center}
+.item .hid{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--dim)}
+.item.off .nm{opacity:.45;text-decoration:line-through}
+.hint{font-size:.8rem;color:var(--dim)}
+#toast{position:fixed;inset-inline:0;bottom:1rem;text-align:center;pointer-events:none}
+#toast span{background:#0f4a3e;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.85rem;display:inline-block}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="login">
+    <h1>لوحة تحكم منيو ميانو</h1>
+    <div class="card">
+      <p class="hint">ادخل كلمة السر عشان تعدّل الأسعار والأصناف. التعديلات بتظهر على المنيو فورًا بعد الحفظ.</p>
+      <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+      <p></p>
+      <button class="btn" id="go">دخول</button>
+      <p class="hint" id="loginErr" style="color:#f2a3a3"></p>
+    </div>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="row" style="justify-content:space-between">
+      <h1 style="margin:0">تعديل المنيو</h1>
+      <button class="btn ghost" id="logout">خروج</button>
+    </div>
+    <div class="card">
+      <div class="row">
+        <button class="btn" id="save">حفظ ونشر</button>
+        <span class="hint" id="status">لسه محفوظش</span>
+      </div>
+      <p class="hint">غيّر السعر أو علّم على «مخفي» عشان تشيل صنف من المنيو. السعر الفاضي = «السعر عند الطلب».</p>
+    </div>
+    <div id="menu"></div>
+    <div class="card">
+      <div class="sec-title"><span>إضافة صنف جديد</span></div>
+      <div class="row">
+        <select id="newSec" style="flex:1 1 160px"></select>
+        <input id="newName" type="text" placeholder="اسم الصنف" style="flex:2 1 200px">
+        <input id="newPrice" type="number" placeholder="السعر" style="width:100px">
+        <button class="btn" id="add">إضافة</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title"><span>الرجوع لنسخة قديمة</span><button class="btn ghost" id="hist">تحديث القائمة</button></div>
+      <div id="history" class="hint">اضغط «تحديث القائمة».</div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const URL='https://bvaiifpnxpoxmabjadfn.supabase.co';
+const KEY='sb_publishable_f-FNL5-pc7XFA2cziBMJaA_jR2ZXI5n';
+const DEFAULT_MENU=[{"id": "hot", "name": "هوت درينك", "img": null, "items": [["شاي بريك فاست", 25], ["شاي فروت", 35], ["شاي كرك", 60], ["نسكافيه", 60], ["هوت سيدار", 50]]}, {"id": "turkish", "name": "قهوة تركي", "img": "img/turk.webp", "items": [["قهوة تركي", 30], ["قهوة تركي محوج", 35], ["قهوة تركي غامق", 35], ["قهوه العميد", 50]]}, {"id": "french", "name": "كلاسيك فرنساوي", "img": null, "items": [["فرنساوي", 60], ["بندق", 60], ["قرفه", 60], ["نيوتيلا", 70], ["لوتس", 70]]}, {"id": "choco", "name": "هوت شوكلت", "img": null, "items": [["هوت شوكلت دارك", 70], ["هوت شوكلت اوريو", 80], ["هوت شوكلت وايت كراميل", 80], ["هوت شوكلت مارشيملو", 80], ["هوت شوكلت ويب كريم", 80], ["هوت شوكلت لوتس", 80], ["هوت شوكلت مالتيزر", 100], ["هوت شوكلت ترامسيو", 100]]}, {"id": "espresso", "name": "هوت اسبرسو", "img": "img/coffee1.webp", "items": [["ديبو", 50], ["فلات وايت", 80], ["كروتادو", 70], ["لاتيه", 80], ["كابتشينو", 80], ["سولتد كراميل", 100], ["وايت دراك موكا", 100], ["اسبانش", 100], ["امريكان", 80], ["اسبرسو افوكادو", 80], ["ماتشا", 120]]}, {"id": "filter", "name": "قهوة فلتر", "img": "img/coffee2.webp", "items": [["V60 كولومبي", null], ["V60 اربيكا", null], ["V60 رواندي", null], ["كولد كوفي", null]], "note": "السعر عند الطلب"}, {"id": "iced", "name": "ايس كوفي", "img": "img/iced.webp", "items": [["ايس لاتيه", 80], ["ايس سولتد كراميل", 100], ["ايس كراميل ميكاتو", 100], ["ايس اسبانش لاتيه", 120], ["ايس كريم بروليه", 120], ["ايس موكا", 100], ["ايس امريكان", 80], ["ايس لاتيه ميجا", 120], ["ايس لاتيه بوبا", 120], ["ماتشا", 120]]}, {"id": "frappe", "name": "فرابيه", "img": null, "items": [["فرابيه موكا", 100], ["فرابيه كوفي", 100], ["فرابيه وايت موكا", 100], ["فرابيه كراميل", 100], ["فرابيه تشيز كيك", 150], ["فرابيه كوفي كريمي", 120], ["فرابيه كوكيز", 150]]}, {"id": "fresh", "name": "فريش", "img": null, "items": [["مانجا", 80], ["فراوله", 70], ["برتقال", 70], ["ليمون", 70], ["كيوي", 100], ["افوكادو", 100], ["افوكادو مكسرات", 120]]}, {"id": "soda", "name": "صودا", "img": "img/cloud.webp", "items": [["موهيتو كلاسك", 80], ["موهيتو فليفر", 100], ["بلو باشون", 100], ["بلو بيتش", 100], ["شيري كولا", 80], ["جيلي كولا", 80], ["يوسفي فراوله كلاودي", 120], ["جيلي اناناس كلاودي", 120], ["مانجا فراوله كلاودي", 120], ["كيوي تفاح اخضر كلاودي", 120], ["جوز هند اناناس تفاح", 120], ["رد بول فليفر", 100]]}, {"id": "shake", "name": "ميلك شيك", "img": "img/sign.webp", "items": [["ميلك شيك مانجا", 80], ["ميلك شيك باشون", 80], ["ميلك شيك تشيز كيك", 120], ["ميلك شيك براونيز", 120], ["ميلك شيك كاجو", 100], ["ميلك شيك بلوبيري", 100], ["ميلك شيك اوريو", 100], ["ميلك شيك كيندر", 120], ["ميلك شيك لوتس", 100], ["ميلك شيك فسدق", 150], ["ميلك شيك نيوتيلا بندق", 120]]}, {"id": "ichoco", "name": "ايس شوكلت", "img": null, "items": [["ايس شوكلت دراك", 80], ["ايس شوكلت نيوتيلا", 100], ["ايس شوكلت براونيز", 100], ["ايس شوكلت كراميل", 80], ["ايس شوكلت لوتس", 100]]}, {"id": "boba", "name": "ايس بوبا", "img": null, "items": [["ايس بوبا فراوله", 80], ["ايس بوبا مانجا", 80], ["ايس بوبا بلوبيري", 80], ["ايس بوبا خوخ", 80]]}, {"id": "waffle", "name": "وافل", "img": null, "items": [["وافل نيوتيلا", null], ["وافل اوريو", null], ["وافل وايت شوكلت", null], ["وافل كيندر", null], ["وافل لوتس", null], ["وافل فسدق", null], ["وافل فروت", null], ["وافل ميجا", null], ["وافل ويتش", null]], "note": "السعر عند الطلب"}, {"id": "dessert", "name": "الديزرت", "img": "img/cake3.webp", "items": [["كوكيز", 80], ["كوكيز تارت", 120], ["براونيز", 100], ["تشيز كيك", 100], ["تراميسو", 120], ["مولتن كيك", 100], ["مولتن ميجا", 120], ["سان سبتيان", 120], ["هاني كيك", 100], ["روشيه بندق", 100], ["موسي جلاكسي", 100], ["دراجون بولز", 100], ["كرواسان", 80], ["كرواسان باستري", 120]]}, {"id": "extra", "name": "إضافات", "img": null, "items": [["ويب كريم / صوص مارشميلو / ميجا بوبا", null]], "note": "السعر عند الطلب"}, {"id": "soft", "name": "سوفت درينك", "img": null, "items": [["مياه", 10], ["بيبسي", 40], ["بيبسي فري", 40], ["في كولا", 40], ["في كولا فري", 40], ["رد بول", 90], ["رد بول فري", 90], ["رد بول توت", 90], ["رد بول وايت", 90]]}, {"id": "shisha", "name": "شيشه", "img": null, "items": [["شيشه ايمي", 120], ["شيشه تيبول", 100]]}];
+let pass='', data=null, dirty=false;
+
+function api(fn, body){
+  return fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)));
+}
+function toast(m){const t=document.getElementById('toast');t.innerHTML='<span>'+m+'</span>';setTimeout(()=>t.innerHTML='',2600);}
+const norm=it=>Array.isArray(it)?{n:it[0],p:it[1]}:{n:it.n,p:it.p===undefined?null:it.p,hidden:!!it.hidden};
+
+async function login(){
+  pass=document.getElementById('pass').value.trim();
+  if(!pass){document.getElementById('loginErr').textContent='اكتب كلمة السر';return;}
+  try{
+    const ok=await api('myano_ok',{p:pass});
+    if(!ok){document.getElementById('loginErr').textContent='كلمة السر غلط';return;}
+    sessionStorage.setItem('myano-pass',pass);
+    await open();
+  }catch(e){document.getElementById('loginErr').textContent='مش قادر أوصل للسيرفر';}
+}
+async function open(){
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('panel').classList.remove('hide');
+  let d=null;
+  try{ d=await api('menu_read',{}); }catch(e){}
+  data = (d && d.sections && d.sections.length) ? d : {sections:DEFAULT_MENU};
+  draw();
+}
+function draw(){
+  const box=document.getElementById('menu'); box.innerHTML='';
+  const sel=document.getElementById('newSec'); sel.innerHTML='';
+  data.sections.forEach((sec,si)=>{
+    const opt=document.createElement('option'); opt.value=si; opt.textContent=sec.name; sel.appendChild(opt);
+    const t=document.createElement('div'); t.className='sec-title'; t.textContent=sec.name; box.appendChild(t);
+    (sec.items||[]).forEach((raw,ii)=>{
+      const it=norm(raw); sec.items[ii]=it;
+      const row=document.createElement('div'); row.className='item'+(it.hidden?' off':'');
+      row.innerHTML='<span class="nm">'+it.n+'</span>'+
+        '<input type="number" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—">'+
+        '<label class="hid"><input type="checkbox" '+(it.hidden?'checked':'')+'> مخفي</label>';
+      row.querySelector('input[type=number]').addEventListener('input',e=>{
+        it.p = e.target.value===''?null:Number(e.target.value); dirty=true; setStatus();
+      });
+      row.querySelector('input[type=checkbox]').addEventListener('change',e=>{
+        it.hidden=e.target.checked; row.classList.toggle('off',it.hidden); dirty=true; setStatus();
+      });
+      box.appendChild(row);
+    });
+  });
+}
+function setStatus(){document.getElementById('status').textContent = dirty?'فيه تعديلات لسه متحفظتش':'كل حاجة محفوظة';}
+document.getElementById('go').addEventListener('click',login);
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+document.getElementById('logout').addEventListener('click',()=>{sessionStorage.removeItem('myano-pass');location.reload();});
+document.getElementById('save').addEventListener('click',async()=>{
+  try{
+    const r=await api('menu_save',{p:pass,d:data});
+    if(r&&r.ok){dirty=false;setStatus();toast('تم الحفظ — المنيو اتحدّث');}
+    else toast('كلمة السر اتغيرت أو مش مقبولة');
+  }catch(e){toast('فشل الحفظ');}
+});
+document.getElementById('add').addEventListener('click',()=>{
+  const si=Number(document.getElementById('newSec').value);
+  const name=document.getElementById('newName').value.trim();
+  const price=document.getElementById('newPrice').value;
+  if(!name){toast('اكتب اسم الصنف');return;}
+  const sec=data.sections[si];
+  sec.items=sec.items||[];
+  sec.items.push({n:name,p:price===''?null:Number(price),hidden:false});
+  dirty=true; document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
+  draw(); setStatus(); toast('اتضاف — اضغط حفظ ونشر');
+});
+document.getElementById('hist').addEventListener('click',async()=>{
+  const box=document.getElementById('history');
+  try{
+    const list=await api('menu_history_list',{p:pass});
+    if(!list.length){box.textContent='مفيش نسخ قديمة لسه.';return;}
+    box.innerHTML='';
+    list.forEach(h=>{
+      const row=document.createElement('div'); row.className='item';
+      const when=new Date(h.saved_at).toLocaleString('ar-EG');
+      row.innerHTML='<span class="nm">'+when+'</span><button class="btn ghost" data-id="'+h.id+'">رجوع</button>';
+      row.querySelector('button').addEventListener('click',async()=>{
+        if(!confirm('ترجع المنيو للنسخة دي؟')) return;
+        const r=await api('menu_restore',{p:pass,i:h.id});
+        if(r&&r.ok){toast('رجعت النسخة القديمة');await open();}else toast('مش عارف أرجع');
+      });
+      box.appendChild(row);
+    });
+  }catch(e){box.textContent='مش قادر أجيب النسخ';}
+});
+const saved=sessionStorage.getItem('myano-pass');
+if(saved){document.getElementById('pass').value=saved;login();}
+</script>
+</body>
+</html>
