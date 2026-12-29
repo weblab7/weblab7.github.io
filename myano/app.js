@@ -1495,6 +1495,7 @@ function renderPlace(c) {
   const ml = $('#map-link'); if (ml && c.map) ml.href = c.map;
   const mc = $('#map-card'); if (mc && c.map) mc.href = c.map;
   const gl = $('#rev-google'); if (gl && (c.review || c.map)) gl.href = c.review || c.map;
+  const vr = $('#visit-review'); if (vr && (c.review || c.map)) vr.href = c.review || c.map;
 }
 renderPlace(CFG);
 
@@ -1538,7 +1539,7 @@ function loadReviews() {
   return api('review_list', {}).then(r => {
     const list = Array.isArray(r) ? r : (r && r.reviews) || [];
     renderReviews(list);
-  }).catch(() => {});
+  }).catch(() => { renderReviews([]); });
 }
 
 const revForm = $('#rev-form');
