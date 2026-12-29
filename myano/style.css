@@ -160,6 +160,7 @@ section{position:relative}
 .sec-num{font-size:.78rem;letter-spacing:.2em;color:var(--gold-deep);font-weight:700}
 .sec-count{margin-inline-start:auto;font-size:.72rem;color:var(--cream-dim);letter-spacing:.08em}
 .sec-banner{margin:0 0 1.3rem;border-radius:18px;overflow:hidden;height:210px;position:relative;box-shadow:0 20px 40px -28px rgba(0,0,0,.9)}
+@media(min-width:820px){.sec-banner{max-width:620px;height:170px;margin-inline:auto}}
 .sec-banner img{width:100%;height:100%;object-fit:cover;filter:brightness(.92) saturate(1.02)}
 .sec-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,27,24,.15),rgba(5,27,24,.55))}
 .items{display:grid;gap:.15rem}
