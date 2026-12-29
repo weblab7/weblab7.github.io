@@ -3,713 +3,1062 @@ const SUPABASE_URL = 'https://bvaiifpnxpoxmabjadfn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_f-FNL5-pc7XFA2cziBMJaA_jR2ZXI5n';
 
 const DEFAULT_MENU = [
-{
-"id": "hot",
-"name": "هوت درينك",
-"img": null,
-"items": [
-[
-"شاي بريك فاست",
-25
-],
-[
-"شاي فروت",
-35
-],
-[
-"شاي كرك",
-60
-],
-[
-"نسكافيه",
-60
-],
-[
-"هوت سيدار",
-50
-]
-]
-},
-{
-"id": "turkish",
-"name": "قهوة تركي",
-"img": "img/turk.webp",
-"items": [
-[
-"قهوة تركي",
-30
-],
-[
-"قهوة تركي محوج",
-35
-],
-[
-"قهوة تركي غامق",
-35
-],
-[
-"قهوه العميد",
-50
-]
-]
-},
-{
-"id": "french",
-"name": "كلاسيك فرنساوي",
-"img": null,
-"items": [
-[
-"فرنساوي",
-60
-],
-[
-"بندق",
-60
-],
-[
-"قرفه",
-60
-],
-[
-"نيوتيلا",
-70
-],
-[
-"لوتس",
-70
-]
-]
-},
-{
-"id": "choco",
-"name": "هوت شوكلت",
-"img": null,
-"items": [
-[
-"هوت شوكلت دارك",
-70
-],
-[
-"هوت شوكلت اوريو",
-80
-],
-[
-"هوت شوكلت وايت كراميل",
-80
-],
-[
-"هوت شوكلت مارشيملو",
-80
-],
-[
-"هوت شوكلت ويب كريم",
-80
-],
-[
-"هوت شوكلت لوتس",
-80
-],
-[
-"هوت شوكلت مالتيزر",
-100
-],
-[
-"هوت شوكلت ترامسيو",
-100
-]
-]
-},
-{
-"id": "espresso",
-"name": "هوت اسبرسو",
-"img": "img/coffee1.webp",
-"items": [
-[
-"ديبو",
-50
-],
-[
-"فلات وايت",
-80
-],
-[
-"كروتادو",
-70
-],
-[
-"لاتيه",
-80
-],
-[
-"كابتشينو",
-80
-],
-[
-"سولتد كراميل",
-100
-],
-[
-"وايت دراك موكا",
-100
-],
-[
-"اسبانش",
-100
-],
-[
-"امريكان",
-80
-],
-[
-"اسبرسو افوكادو",
-80
-],
-[
-"ماتشا",
-120
-]
-]
-},
-{
-"id": "filter",
-"name": "قهوة فلتر",
-"img": "img/coffee2.webp",
-"items": [
-[
-"V60 كولومبي",
-null
-],
-[
-"V60 اربيكا",
-null
-],
-[
-"V60 رواندي",
-null
-],
-[
-"كولد كوفي",
-null
-]
-],
-"note": "السعر عند الطلب"
-},
-{
-"id": "iced",
-"name": "ايس كوفي",
-"img": "img/iced.webp",
-"items": [
-[
-"ايس لاتيه",
-80
-],
-[
-"ايس سولتد كراميل",
-100
-],
-[
-"ايس كراميل ميكاتو",
-100
-],
-[
-"ايس اسبانش لاتيه",
-120
-],
-[
-"ايس كريم بروليه",
-120
-],
-[
-"ايس موكا",
-100
-],
-[
-"ايس امريكان",
-80
-],
-[
-"ايس لاتيه ميجا",
-120
-],
-[
-"ايس لاتيه بوبا",
-120
-],
-[
-"ماتشا",
-120
-]
-]
-},
-{
-"id": "frappe",
-"name": "فرابيه",
-"img": null,
-"items": [
-[
-"فرابيه موكا",
-100
-],
-[
-"فرابيه كوفي",
-100
-],
-[
-"فرابيه وايت موكا",
-100
-],
-[
-"فرابيه كراميل",
-100
-],
-[
-"فرابيه تشيز كيك",
-150
-],
-[
-"فرابيه كوفي كريمي",
-120
-],
-[
-"فرابيه كوكيز",
-150
-]
-]
-},
-{
-"id": "fresh",
-"name": "فريش",
-"img": null,
-"items": [
-[
-"مانجا",
-80
-],
-[
-"فراوله",
-70
-],
-[
-"برتقال",
-70
-],
-[
-"ليمون",
-70
-],
-[
-"كيوي",
-100
-],
-[
-"افوكادو",
-100
-],
-[
-"افوكادو مكسرات",
-120
-]
-]
-},
-{
-"id": "soda",
-"name": "صودا",
-"img": "img/cloud.webp",
-"items": [
-[
-"موهيتو كلاسك",
-80
-],
-[
-"موهيتو فليفر",
-100
-],
-[
-"بلو باشون",
-100
-],
-[
-"بلو بيتش",
-100
-],
-[
-"شيري كولا",
-80
-],
-[
-"جيلي كولا",
-80
-],
-[
-"يوسفي فراوله كلاودي",
-120
-],
-[
-"جيلي اناناس كلاودي",
-120
-],
-[
-"مانجا فراوله كلاودي",
-120
-],
-[
-"كيوي تفاح اخضر كلاودي",
-120
-],
-[
-"جوز هند اناناس تفاح",
-120
-],
-[
-"رد بول فليفر",
-100
-]
-]
-},
-{
-"id": "shake",
-"name": "ميلك شيك",
-"img": "img/sign.webp",
-"items": [
-[
-"ميلك شيك مانجا",
-80
-],
-[
-"ميلك شيك باشون",
-80
-],
-[
-"ميلك شيك تشيز كيك",
-120
-],
-[
-"ميلك شيك براونيز",
-120
-],
-[
-"ميلك شيك كاجو",
-100
-],
-[
-"ميلك شيك بلوبيري",
-100
-],
-[
-"ميلك شيك اوريو",
-100
-],
-[
-"ميلك شيك كيندر",
-120
-],
-[
-"ميلك شيك لوتس",
-100
-],
-[
-"ميلك شيك فسدق",
-150
-],
-[
-"ميلك شيك نيوتيلا بندق",
-120
-]
-]
-},
-{
-"id": "ichoco",
-"name": "ايس شوكلت",
-"img": null,
-"items": [
-[
-"ايس شوكلت دراك",
-80
-],
-[
-"ايس شوكلت نيوتيلا",
-100
-],
-[
-"ايس شوكلت براونيز",
-100
-],
-[
-"ايس شوكلت كراميل",
-80
-],
-[
-"ايس شوكلت لوتس",
-100
-]
-]
-},
-{
-"id": "boba",
-"name": "ايس بوبا",
-"img": null,
-"items": [
-[
-"ايس بوبا فراوله",
-80
-],
-[
-"ايس بوبا مانجا",
-80
-],
-[
-"ايس بوبا بلوبيري",
-80
-],
-[
-"ايس بوبا خوخ",
-80
-]
-]
-},
-{
-"id": "waffle",
-"name": "وافل",
-"img": null,
-"items": [
-[
-"وافل نيوتيلا",
-null
-],
-[
-"وافل اوريو",
-null
-],
-[
-"وافل وايت شوكلت",
-null
-],
-[
-"وافل كيندر",
-null
-],
-[
-"وافل لوتس",
-null
-],
-[
-"وافل فسدق",
-null
-],
-[
-"وافل فروت",
-null
-],
-[
-"وافل ميجا",
-null
-],
-[
-"وافل ويتش",
-null
-]
-],
-"note": "السعر عند الطلب"
-},
-{
-"id": "dessert",
-"name": "الديزرت",
-"img": "img/cake3.webp",
-"items": [
-[
-"كوكيز",
-80
-],
-[
-"كوكيز تارت",
-120
-],
-[
-"براونيز",
-100
-],
-[
-"تشيز كيك",
-100
-],
-[
-"تراميسو",
-120
-],
-[
-"مولتن كيك",
-100
-],
-[
-"مولتن ميجا",
-120
-],
-[
-"سان سبتيان",
-120
-],
-[
-"هاني كيك",
-100
-],
-[
-"روشيه بندق",
-100
-],
-[
-"موسي جلاكسي",
-100
-],
-[
-"دراجون بولز",
-100
-],
-[
-"كرواسان",
-80
-],
-[
-"كرواسان باستري",
-120
-]
-]
-},
-{
-"id": "extra",
-"name": "إضافات",
-"img": null,
-"items": [
-[
-"ويب كريم / صوص مارشميلو / ميجا بوبا",
-null
-]
-],
-"note": "السعر عند الطلب"
-},
-{
-"id": "soft",
-"name": "سوفت درينك",
-"img": null,
-"items": [
-[
-"مياه",
-10
-],
-[
-"بيبسي",
-40
-],
-[
-"بيبسي فري",
-40
-],
-[
-"في كولا",
-40
-],
-[
-"في كولا فري",
-40
-],
-[
-"رد بول",
-90
-],
-[
-"رد بول فري",
-90
-],
-[
-"رد بول توت",
-90
-],
-[
-"رد بول وايت",
-90
-]
-]
-},
-{
-"id": "shisha",
-"name": "شيشه",
-"img": null,
-"items": [
-[
-"شيشه ايمي",
-120
-],
-[
-"شيشه تيبول",
-100
-]
-]
-}
+ {
+  "id": "fresh",
+  "name": "فريش",
+  "img": null,
+  "items": [
+   [
+    "برقوق",
+    140
+   ],
+   [
+    "رمان",
+    140
+   ],
+   [
+    "ليمون نعناع",
+    125
+   ],
+   [
+    "كيوي",
+    135
+   ],
+   [
+    "فراولة",
+    125
+   ],
+   [
+    "خوخ",
+    140
+   ],
+   [
+    "برتقال",
+    140
+   ],
+   [
+    "ليمون",
+    120
+   ],
+   [
+    "مانجا",
+    135
+   ],
+   [
+    "بطيخ",
+    130
+   ],
+   [
+    "جوافة",
+    125
+   ],
+   [
+    "افوكادو",
+    100
+   ],
+   [
+    "افوكادو مكسرات",
+    120
+   ]
+  ]
+ },
+ {
+  "id": "soda",
+  "name": "صودا",
+  "img": null,
+  "items": [
+   [
+    "موهيتو",
+    125
+   ],
+   [
+    "صن شاين",
+    125
+   ],
+   [
+    "ترابدنت",
+    125
+   ],
+   [
+    "ريد كلاود",
+    125
+   ],
+   [
+    "بلو فاير",
+    125
+   ],
+   [
+    "ميكس بيري",
+    140
+   ],
+   [
+    "ميكس ريدبول",
+    160
+   ],
+   [
+    "موهيتو فليفر",
+    100
+   ],
+   [
+    "بلو باشون",
+    100
+   ],
+   [
+    "بلو بيتش",
+    100
+   ],
+   [
+    "شيري كولا",
+    80
+   ],
+   [
+    "جيلي كولا",
+    80
+   ],
+   [
+    "يوسفي فراوله كلاودي",
+    120
+   ],
+   [
+    "جيلي اناناس كلاودي",
+    120
+   ],
+   [
+    "مانجا فراوله كلاودي",
+    120
+   ],
+   [
+    "كيوي تفاح اخضر كلاودي",
+    120
+   ],
+   [
+    "جوز هند اناناس تفاح",
+    120
+   ],
+   [
+    "رد بول فليفر",
+    100
+   ]
+  ]
+ },
+ {
+  "id": "soft",
+  "name": "مشروبات غازية",
+  "img": null,
+  "items": [
+   [
+    "ريدبول",
+    120
+   ],
+   [
+    "بيبسي",
+    70
+   ],
+   [
+    "ميراندا",
+    70
+   ],
+   [
+    "شويبس",
+    75
+   ],
+   [
+    "مياه",
+    25
+   ],
+   [
+    "سفن",
+    70
+   ],
+   [
+    "فيروز",
+    75
+   ],
+   [
+    "بيريل",
+    75
+   ],
+   [
+    "بيبسي فري",
+    40
+   ],
+   [
+    "في كولا",
+    40
+   ],
+   [
+    "في كولا فري",
+    40
+   ],
+   [
+    "رد بول فري",
+    90
+   ],
+   [
+    "رد بول توت",
+    90
+   ],
+   [
+    "رد بول وايت",
+    90
+   ]
+  ]
+ },
+ {
+  "id": "waffle",
+  "name": "وافل وميني بان",
+  "img": null,
+  "items": [
+   [
+    "نوتيلا",
+    145
+   ],
+   [
+    "كندر",
+    150
+   ],
+   [
+    "بلوبيري",
+    145
+   ],
+   [
+    "فستق",
+    240
+   ],
+   [
+    "وايت",
+    145
+   ],
+   [
+    "كراميل",
+    145
+   ],
+   [
+    "لوتس",
+    145
+   ],
+   [
+    "ميكس",
+    205
+   ],
+   [
+    "دارك",
+    145
+   ],
+   [
+    "وافل اوريو",
+    null
+   ],
+   [
+    "وافل فروت",
+    null
+   ],
+   [
+    "وافل ويتش",
+    null
+   ]
+  ]
+ },
+ {
+  "id": "dessert",
+  "name": "حلويات",
+  "img": null,
+  "items": [
+   [
+    "سان اسبيستيان",
+    150
+   ],
+   [
+    "امريكان كوكيز",
+    150
+   ],
+   [
+    "سيتابون",
+    140
+   ],
+   [
+    "ريد فليفد",
+    145
+   ],
+   [
+    "روشيه بندق",
+    150
+   ],
+   [
+    "هاني كيك",
+    150
+   ],
+   [
+    "فادج كيك",
+    145
+   ],
+   [
+    "براونز كوكيز",
+    160
+   ],
+   [
+    "داناش فروت",
+    160
+   ],
+   [
+    "تشيز كيك",
+    150
+   ],
+   [
+    "مولتن كيك",
+    150
+   ],
+   [
+    "فانيليا كيك",
+    150
+   ],
+   [
+    "كوكيز تارت",
+    120
+   ],
+   [
+    "تراميسو",
+    120
+   ],
+   [
+    "مولتن ميجا",
+    120
+   ],
+   [
+    "موسي جلاكسي",
+    100
+   ],
+   [
+    "دراجون بولز",
+    100
+   ],
+   [
+    "كرواسان",
+    80
+   ],
+   [
+    "كرواسان باستري",
+    120
+   ]
+  ]
+ },
+ {
+  "id": "breakfast",
+  "name": "إفطار",
+  "img": null,
+  "items": [
+   [
+    "توست جبن",
+    140
+   ],
+   [
+    "توست تونه",
+    200
+   ],
+   [
+    "كرواسون ميكس",
+    145
+   ],
+   [
+    "حلو و حادق",
+    145
+   ]
+  ]
+ },
+ {
+  "id": "hot",
+  "name": "المشروبات الساخنة",
+  "img": null,
+  "items": [
+   [
+    "شاي",
+    55
+   ],
+   [
+    "شاي اخضر",
+    55
+   ],
+   [
+    "شاي نعناع",
+    55
+   ],
+   [
+    "شاي اخضر نعناع",
+    55
+   ],
+   [
+    "شاي قرنفل",
+    55
+   ],
+   [
+    "خسمينه",
+    55
+   ],
+   [
+    "كشري",
+    55
+   ],
+   [
+    "شاي نكهات مانجا",
+    60
+   ],
+   [
+    "شاي نكهات فانيليا",
+    60
+   ],
+   [
+    "شاي نكهات فراوله",
+    60
+   ],
+   [
+    "شاي نكهات خوخ",
+    60
+   ],
+   [
+    "شاي نكهات تفاح",
+    60
+   ],
+   [
+    "شاي كرك فرد",
+    60
+   ],
+   [
+    "شاي كرك فردين",
+    120
+   ],
+   [
+    "شاي كرك 3 افراد",
+    180
+   ],
+   [
+    "شاي كرك 4 افراد",
+    240
+   ],
+   [
+    "شاي كرك 5 افراد",
+    240
+   ],
+   [
+    "شاي كرك 6 افراد",
+    360
+   ],
+   [
+    "شاي براد فرد",
+    60
+   ],
+   [
+    "شاي براد فردين",
+    120
+   ],
+   [
+    "شاي براد 3 افراد",
+    180
+   ],
+   [
+    "شاي براد 4 افراد",
+    240
+   ],
+   [
+    "شاي براد 5 افراد",
+    300
+   ],
+   [
+    "شاي براد 6 افراد",
+    240
+   ],
+   [
+    "ابل سيدر",
+    80
+   ],
+   [
+    "قهوه تركي فاتح",
+    70
+   ],
+   [
+    "قهوه تركي وسط",
+    70
+   ],
+   [
+    "قهوه تركي غامق",
+    70
+   ],
+   [
+    "قهوه تركي محوج فاتح",
+    70
+   ],
+   [
+    "قهوه تركي محوج وسط",
+    70
+   ],
+   [
+    "قهوه تركي محوج غامق",
+    70
+   ],
+   [
+    "قهوه عميد فاتح",
+    90
+   ],
+   [
+    "قهوه عميد وسط",
+    90
+   ],
+   [
+    "قهوه عميد غامق",
+    90
+   ],
+   [
+    "قهوه عميد محوج فاتح",
+    90
+   ],
+   [
+    "قهوه عميد محوج وسط",
+    90
+   ],
+   [
+    "قهوه عميد محوج غامق",
+    90
+   ],
+   [
+    "فرنساوي كلاسيك",
+    90
+   ],
+   [
+    "فرنساوي بندق",
+    90
+   ],
+   [
+    "كابتشينو",
+    105
+   ],
+   [
+    "نسكافيه",
+    85
+   ],
+   [
+    "فلات وايت",
+    105
+   ],
+   [
+    "ميكاتو سنجل",
+    90
+   ],
+   [
+    "ميكاتو دبل",
+    110
+   ],
+   [
+    "هامر هد",
+    145
+   ],
+   [
+    "توليفه",
+    90
+   ],
+   [
+    "قرفه بلبن",
+    85
+   ],
+   [
+    "حمص",
+    100
+   ],
+   [
+    "بليله",
+    150
+   ],
+   [
+    "شاي روسي",
+    75
+   ],
+   [
+    "قهوه جينسيك",
+    95
+   ],
+   [
+    "قهوه عربي",
+    75
+   ],
+   [
+    "شاي بريك فاست",
+    25
+   ],
+   [
+    "شاي فروت",
+    35
+   ],
+   [
+    "هوت سيدار",
+    50
+   ],
+   [
+    "قرفه",
+    60
+   ],
+   [
+    "نيوتيلا",
+    70
+   ],
+   [
+    "لوتس",
+    70
+   ],
+   [
+    "ديبو",
+    50
+   ],
+   [
+    "كروتادو",
+    70
+   ],
+   [
+    "لاتيه",
+    80
+   ],
+   [
+    "سولتد كراميل",
+    100
+   ],
+   [
+    "وايت دراك موكا",
+    100
+   ],
+   [
+    "اسبانش",
+    100
+   ],
+   [
+    "امريكان",
+    80
+   ],
+   [
+    "اسبرسو افوكادو",
+    80
+   ],
+   [
+    "ماتشا",
+    120
+   ]
+  ]
+ },
+ {
+  "id": "iced",
+  "name": "المشروبات الباردة",
+  "img": null,
+  "items": [
+   [
+    "ايس لاتيه",
+    125
+   ],
+   [
+    "ايس اسبانيش",
+    175
+   ],
+   [
+    "ايس موكا",
+    145
+   ],
+   [
+    "ايس ميكاتو كراميل",
+    145
+   ],
+   [
+    "V60",
+    145
+   ],
+   [
+    "افوجاتو",
+    110
+   ],
+   [
+    "لاتيه كراميل",
+    125
+   ],
+   [
+    "V60 كولومبي",
+    null
+   ],
+   [
+    "V60 اربيكا",
+    null
+   ],
+   [
+    "V60 رواندي",
+    null
+   ],
+   [
+    "كولد كوفي",
+    null
+   ],
+   [
+    "ايس سولتد كراميل",
+    100
+   ],
+   [
+    "ايس كريم بروليه",
+    120
+   ],
+   [
+    "ايس امريكان",
+    80
+   ],
+   [
+    "ايس لاتيه ميجا",
+    120
+   ],
+   [
+    "ايس لاتيه بوبا",
+    120
+   ],
+   [
+    "ماتشا",
+    120
+   ]
+  ]
+ },
+ {
+  "id": "milk",
+  "name": "الميك والفرابيه",
+  "img": null,
+  "items": [
+   [
+    "ميلك فانيليا",
+    125
+   ],
+   [
+    "ميلك شوكلات",
+    125
+   ],
+   [
+    "ميلك فراوله",
+    125
+   ],
+   [
+    "ميلك مانجا",
+    125
+   ],
+   [
+    "ميلك توت",
+    125
+   ],
+   [
+    "ميلك اوريو",
+    135
+   ],
+   [
+    "ميلك كندر",
+    145
+   ],
+   [
+    "ميلك نوتس",
+    145
+   ],
+   [
+    "ميلك بيستاشيو",
+    185
+   ],
+   [
+    "ميلك نوتيلا",
+    185
+   ],
+   [
+    "ميلك كراميل",
+    185
+   ],
+   [
+    "ميلك مكسرات",
+    200
+   ],
+   [
+    "ميلك ليمون نعناع",
+    120
+   ],
+   [
+    "ميلك تشيز",
+    145
+   ],
+   [
+    "ميلك فرابيه",
+    125
+   ],
+   [
+    "ميلك موز شوكلت",
+    135
+   ],
+   [
+    "فرابتشينو",
+    135
+   ],
+   [
+    "سحلب",
+    135
+   ],
+   [
+    "سحلب اسبيشيال",
+    150
+   ]
+  ]
+ },
+ {
+  "id": "cocktail",
+  "name": "الكوكتيلات",
+  "img": null,
+  "items": [
+   [
+    "افوكادو",
+    145
+   ],
+   [
+    "افوكادو مكسرات",
+    185
+   ],
+   [
+    "ماريتو",
+    175
+   ],
+   [
+    "نيتو",
+    175
+   ],
+   [
+    "فلوريدا",
+    175
+   ],
+   [
+    "باور اب",
+    180
+   ],
+   [
+    "كنج فروت",
+    185
+   ],
+   [
+    "بوس",
+    185
+   ],
+   [
+    "موز حليب",
+    145
+   ],
+   [
+    "جوافه حليب",
+    145
+   ]
+  ]
+ },
+ {
+  "id": "choco",
+  "name": "هوت شوكلت",
+  "img": null,
+  "items": [
+   [
+    "هوت شوكلت دارك",
+    70
+   ],
+   [
+    "هوت شوكلت اوريو",
+    80
+   ],
+   [
+    "هوت شوكلت وايت كراميل",
+    80
+   ],
+   [
+    "هوت شوكلت مارشيملو",
+    80
+   ],
+   [
+    "هوت شوكلت ويب كريم",
+    80
+   ],
+   [
+    "هوت شوكلت لوتس",
+    80
+   ],
+   [
+    "هوت شوكلت مالتيزر",
+    100
+   ],
+   [
+    "هوت شوكلت ترامسيو",
+    100
+   ]
+  ]
+ },
+ {
+  "id": "frappe",
+  "name": "فرابيه",
+  "img": null,
+  "items": [
+   [
+    "فرابيه موكا",
+    100
+   ],
+   [
+    "فرابيه كوفي",
+    100
+   ],
+   [
+    "فرابيه وايت موكا",
+    100
+   ],
+   [
+    "فرابيه كراميل",
+    100
+   ],
+   [
+    "فرابيه تشيز كيك",
+    150
+   ],
+   [
+    "فرابيه كوفي كريمي",
+    120
+   ],
+   [
+    "فرابيه كوكيز",
+    150
+   ]
+  ]
+ },
+ {
+  "id": "shake",
+  "name": "ميلك شيك",
+  "img": null,
+  "items": [
+   [
+    "ميلك شيك مانجا",
+    80
+   ],
+   [
+    "ميلك شيك باشون",
+    80
+   ],
+   [
+    "ميلك شيك تشيز كيك",
+    120
+   ],
+   [
+    "ميلك شيك براونيز",
+    120
+   ],
+   [
+    "ميلك شيك كاجو",
+    100
+   ],
+   [
+    "ميلك شيك بلوبيري",
+    100
+   ],
+   [
+    "ميلك شيك اوريو",
+    100
+   ],
+   [
+    "ميلك شيك كيندر",
+    120
+   ],
+   [
+    "ميلك شيك لوتس",
+    100
+   ],
+   [
+    "ميلك شيك فسدق",
+    150
+   ],
+   [
+    "ميلك شيك نيوتيلا بندق",
+    120
+   ]
+  ]
+ },
+ {
+  "id": "ichoco",
+  "name": "ايس شوكلت",
+  "img": null,
+  "items": [
+   [
+    "ايس شوكلت دراك",
+    80
+   ],
+   [
+    "ايس شوكلت نيوتيلا",
+    100
+   ],
+   [
+    "ايس شوكلت براونيز",
+    100
+   ],
+   [
+    "ايس شوكلت كراميل",
+    80
+   ],
+   [
+    "ايس شوكلت لوتس",
+    100
+   ]
+  ]
+ },
+ {
+  "id": "boba",
+  "name": "ايس بوبا",
+  "img": null,
+  "items": [
+   [
+    "ايس بوبا فراوله",
+    80
+   ],
+   [
+    "ايس بوبا مانجا",
+    80
+   ],
+   [
+    "ايس بوبا بلوبيري",
+    80
+   ],
+   [
+    "ايس بوبا خوخ",
+    80
+   ]
+  ]
+ },
+ {
+  "id": "extra",
+  "name": "إضافات",
+  "img": null,
+  "items": [
+   [
+    "ويب كريم / صوص مارشميلو / ميجا بوبا",
+    null
+   ]
+  ]
+ },
+ {
+  "id": "shisha",
+  "name": "شيشه",
+  "img": null,
+  "items": [
+   [
+    "شيشه ايمي",
+    120
+   ],
+   [
+    "شيشه تيبول",
+    100
+   ]
+  ]
+ }
 ];
 
 /* one photo per item, keyed by section + name, from the same shoot */
 const PHOTOS = {
-  "hot|شاي بريك فاست":"img/d-tea-black.webp",
-  "hot|شاي فروت":"img/d-tea-fruit.webp",
-  "hot|شاي كرك":"img/d-tea-karak.webp",
-  "hot|نسكافيه":"img/d-nescafe.webp",
-  "hot|هوت سيدار":"img/d-cider.webp",
-  "turkish|قهوة تركي":"img/d-turkish.webp",
-  "turkish|قهوة تركي محوج":"img/d-turkish-spiced.webp",
-  "turkish|قهوة تركي غامق":"img/d-turkish.webp",
-  "turkish|قهوه العميد":"img/d-turkish.webp",
-  "french|فرنساوي":"img/d-french.webp",
-  "french|بندق":"img/d-french.webp",
-  "french|قرفه":"img/d-french.webp",
-  "french|نيوتيلا":"img/d-french-nutella.webp",
-  "french|لوتس":"img/d-french-lotus.webp",
-  "choco|هوت شوكلت دارك":"img/d-hotchoc-dark.webp",
-  "choco|هوت شوكلت اوريو":"img/d-hotchoc-oreo.webp",
-  "choco|هوت شوكلت وايت كراميل":"img/d-hotchoc-white.webp",
-  "choco|هوت شوكلت مارشيملو":"img/d-hotchoc-cream.webp",
-  "choco|هوت شوكلت ويب كريم":"img/d-hotchoc-cream.webp",
-  "choco|هوت شوكلت لوتس":"img/d-hotchoc-lotus.webp",
-  "choco|هوت شوكلت مالتيزر":"img/d-hotchoc-malteser.webp",
-  "choco|هوت شوكلت ترامسيو":"img/d-hotchoc-tiramisu.webp",
-  "espresso|ديبو":"img/d-piccolo.webp",
-  "espresso|فلات وايت":"img/d-flatwhite.webp",
-  "espresso|كروتادو":"img/d-cortado.webp",
-  "espresso|لاتيه":"img/d-latte.webp",
-  "espresso|كابتشينو":"img/d-cappuccino.webp",
-  "espresso|سولتد كراميل":"img/d-salted-caramel.webp",
-  "espresso|وايت دراك موكا":"img/d-white-mocha.webp",
-  "espresso|اسبانش":"img/d-spanish-latte.webp",
-  "espresso|امريكان":"img/d-americano.webp",
-  "espresso|اسبرسو افوكادو":"img/d-espresso-avocado.webp",
-  "espresso|ماتشا":"img/d-matcha-hot.webp",
-  "filter|V60 كولومبي":"img/d-v60.webp",
-  "filter|V60 اربيكا":"img/d-v60.webp",
-  "filter|V60 رواندي":"img/d-v60.webp",
-  "filter|كولد كوفي":"img/d-coldbrew.webp",
-  "iced|ايس لاتيه":"img/d-iced-latte.webp",
-  "iced|ايس سولتد كراميل":"img/d-iced-salted-caramel.webp",
-  "iced|ايس كراميل ميكاتو":"img/d-iced-caramel-macchiato.webp",
-  "iced|ايس اسبانش لاتيه":"img/d-iced-spanish.webp",
-  "iced|ايس كريم بروليه":"img/d-iced-creme-brulee.webp",
-  "iced|ايس موكا":"img/d-iced-mocha.webp",
-  "iced|ايس امريكان":"img/d-iced-americano.webp",
-  "iced|ايس لاتيه ميجا":"img/d-iced-latte-mega.webp",
-  "iced|ايس لاتيه بوبا":"img/d-iced-boba-latte.webp",
-  "iced|ماتشا":"img/d-iced-matcha.webp",
-  "frappe|فرابيه موكا":"img/d-frappe-mocha.webp",
-  "frappe|فرابيه كوفي":"img/d-frappe-coffee.webp",
-  "frappe|فرابيه وايت موكا":"img/d-frappe-white-mocha.webp",
-  "frappe|فرابيه كراميل":"img/d-frappe-caramel.webp",
-  "frappe|فرابيه تشيز كيك":"img/d-frappe-cheesecake.webp",
-  "frappe|فرابيه كوفي كريمي":"img/d-frappe-coffee.webp",
-  "frappe|فرابيه كوكيز":"img/d-frappe-cookies.webp",
-  "fresh|مانجا":"img/d-juice-mango.webp",
-  "fresh|فراوله":"img/d-juice-strawberry.webp",
+  "fresh|ليمون نعناع":"img/d-juice-lemon.webp",
+  "fresh|كيوي":"img/d-juice-kiwi.webp",
+  "fresh|فراولة":"img/d-juice-strawberry.webp",
   "fresh|برتقال":"img/d-juice-orange.webp",
   "fresh|ليمون":"img/d-juice-lemon.webp",
-  "fresh|كيوي":"img/d-juice-kiwi.webp",
+  "fresh|مانجا":"img/d-juice-mango.webp",
   "fresh|افوكادو":"img/d-juice-avocado.webp",
   "fresh|افوكادو مكسرات":"img/d-juice-avocado-nuts.webp",
-  "soda|موهيتو كلاسك":"img/d-mojito.webp",
+  "soda|موهيتو":"img/d-mojito.webp",
   "soda|موهيتو فليفر":"img/d-mojito-berry.webp",
   "soda|بلو باشون":"img/d-blue-passion.webp",
   "soda|بلو بيتش":"img/d-blue-peach.webp",
@@ -721,6 +1070,104 @@ const PHOTOS = {
   "soda|كيوي تفاح اخضر كلاودي":"img/d-cloudy-kiwi-apple.webp",
   "soda|جوز هند اناناس تفاح":"img/d-cloudy-coconut-pineapple.webp",
   "soda|رد بول فليفر":"img/d-energy.webp",
+  "soft|بيبسي":"img/d-cola.webp",
+  "soft|مياه":"img/d-water.webp",
+  "soft|بيبسي فري":"img/d-cola.webp",
+  "soft|في كولا":"img/d-cola.webp",
+  "soft|في كولا فري":"img/d-cola.webp",
+  "soft|رد بول فري":"img/d-energy.webp",
+  "soft|رد بول توت":"img/d-energy.webp",
+  "soft|رد بول وايت":"img/d-energy.webp",
+  "waffle|وايت":"img/d-flatwhite.webp",
+  "waffle|كراميل":"img/d-salted-caramel.webp",
+  "waffle|لوتس":"img/d-french-lotus.webp",
+  "waffle|وافل اوريو":"img/d-waffle-oreo.webp",
+  "waffle|وافل فروت":"img/d-waffle-fruit.webp",
+  "waffle|وافل ويتش":"img/d-waffle-mega.webp",
+  "dessert|امريكان كوكيز":"img/d-americano.webp",
+  "dessert|روشيه بندق":"img/d-rocher.webp",
+  "dessert|هاني كيك":"img/d-honey-cake.webp",
+  "dessert|براونز كوكيز":"img/d-cookies.webp",
+  "dessert|تشيز كيك":"img/r-cheesecake.webp",
+  "dessert|مولتن كيك":"img/d-molten.webp",
+  "dessert|كوكيز تارت":"img/d-cookie-tart.webp",
+  "dessert|تراميسو":"img/d-tiramisu.webp",
+  "dessert|مولتن ميجا":"img/d-molten.webp",
+  "dessert|موسي جلاكسي":"img/d-galaxy-mousse.webp",
+  "dessert|دراجون بولز":"img/d-dragon-balls.webp",
+  "dessert|كرواسان":"img/d-croissant.webp",
+  "dessert|كرواسان باستري":"img/d-croissant.webp",
+  "hot|شاي":"img/d-tea-fruit.webp",
+  "hot|شاي كرك فرد":"img/d-tea-karak.webp",
+  "hot|شاي كرك فردين":"img/d-tea-karak.webp",
+  "hot|شاي كرك 3 افراد":"img/d-tea-karak.webp",
+  "hot|شاي كرك 4 افراد":"img/d-tea-karak.webp",
+  "hot|شاي كرك 5 افراد":"img/d-tea-karak.webp",
+  "hot|شاي كرك 6 افراد":"img/d-tea-karak.webp",
+  "hot|قهوه تركي فاتح":"img/d-turkish.webp",
+  "hot|قهوه تركي وسط":"img/d-turkish.webp",
+  "hot|قهوه تركي غامق":"img/d-turkish.webp",
+  "hot|قهوه تركي محوج فاتح":"img/d-turkish-spiced.webp",
+  "hot|قهوه تركي محوج وسط":"img/d-turkish-spiced.webp",
+  "hot|قهوه تركي محوج غامق":"img/d-turkish-spiced.webp",
+  "hot|قهوه عميد غامق":"img/d-turkish.webp",
+  "hot|فرنساوي كلاسيك":"img/d-french.webp",
+  "hot|فرنساوي بندق":"img/d-french.webp",
+  "hot|كابتشينو":"img/d-cappuccino.webp",
+  "hot|نسكافيه":"img/d-nescafe.webp",
+  "hot|فلات وايت":"img/d-flatwhite.webp",
+  "hot|قرفه بلبن":"img/d-french.webp",
+  "hot|شاي بريك فاست":"img/d-tea-black.webp",
+  "hot|شاي فروت":"img/d-tea-fruit.webp",
+  "hot|هوت سيدار":"img/d-cider.webp",
+  "hot|قرفه":"img/d-french.webp",
+  "hot|نيوتيلا":"img/d-french-nutella.webp",
+  "hot|لوتس":"img/d-french-lotus.webp",
+  "hot|ديبو":"img/d-piccolo.webp",
+  "hot|كروتادو":"img/d-cortado.webp",
+  "hot|لاتيه":"img/d-latte.webp",
+  "hot|سولتد كراميل":"img/d-salted-caramel.webp",
+  "hot|وايت دراك موكا":"img/d-white-mocha.webp",
+  "hot|اسبانش":"img/d-spanish-latte.webp",
+  "hot|امريكان":"img/d-americano.webp",
+  "hot|اسبرسو افوكادو":"img/d-espresso-avocado.webp",
+  "hot|ماتشا":"img/d-matcha-hot.webp",
+  "iced|ايس لاتيه":"img/d-iced-latte.webp",
+  "iced|ايس موكا":"img/d-iced-mocha.webp",
+  "iced|ايس ميكاتو كراميل":"img/d-iced-caramel-macchiato.webp",
+  "iced|V60":"img/d-v60.webp",
+  "iced|لاتيه كراميل":"img/d-latte.webp",
+  "iced|V60 كولومبي":"img/d-v60.webp",
+  "iced|V60 اربيكا":"img/d-v60.webp",
+  "iced|V60 رواندي":"img/d-v60.webp",
+  "iced|كولد كوفي":"img/d-coldbrew.webp",
+  "iced|ايس سولتد كراميل":"img/d-iced-salted-caramel.webp",
+  "iced|ايس كريم بروليه":"img/d-iced-creme-brulee.webp",
+  "iced|ايس امريكان":"img/d-iced-americano.webp",
+  "iced|ايس لاتيه ميجا":"img/d-iced-latte-mega.webp",
+  "iced|ايس لاتيه بوبا":"img/d-iced-boba-latte.webp",
+  "iced|ماتشا":"img/d-iced-matcha.webp",
+  "milk|ميلك فراوله":"img/d-juice-strawberry.webp",
+  "milk|ميلك مانجا":"img/d-shake-mango.webp",
+  "milk|ميلك اوريو":"img/d-shake-oreo.webp",
+  "milk|ميلك تشيز":"img/d-shake-cheesecake.webp",
+  "cocktail|افوكادو":"img/d-juice-avocado.webp",
+  "cocktail|افوكادو مكسرات":"img/d-juice-avocado-nuts.webp",
+  "choco|هوت شوكلت دارك":"img/d-hotchoc-dark.webp",
+  "choco|هوت شوكلت اوريو":"img/d-hotchoc-oreo.webp",
+  "choco|هوت شوكلت وايت كراميل":"img/d-hotchoc-white.webp",
+  "choco|هوت شوكلت مارشيملو":"img/d-hotchoc-cream.webp",
+  "choco|هوت شوكلت ويب كريم":"img/d-hotchoc-cream.webp",
+  "choco|هوت شوكلت لوتس":"img/d-hotchoc-lotus.webp",
+  "choco|هوت شوكلت مالتيزر":"img/d-hotchoc-malteser.webp",
+  "choco|هوت شوكلت ترامسيو":"img/d-hotchoc-tiramisu.webp",
+  "frappe|فرابيه موكا":"img/d-frappe-mocha.webp",
+  "frappe|فرابيه كوفي":"img/d-frappe-coffee.webp",
+  "frappe|فرابيه وايت موكا":"img/d-frappe-white-mocha.webp",
+  "frappe|فرابيه كراميل":"img/d-frappe-caramel.webp",
+  "frappe|فرابيه تشيز كيك":"img/d-frappe-cheesecake.webp",
+  "frappe|فرابيه كوفي كريمي":"img/d-frappe-coffee.webp",
+  "frappe|فرابيه كوكيز":"img/d-frappe-cookies.webp",
   "shake|ميلك شيك مانجا":"img/d-shake-mango.webp",
   "shake|ميلك شيك باشون":"img/d-shake-passion.webp",
   "shake|ميلك شيك تشيز كيك":"img/d-shake-cheesecake.webp",
@@ -741,41 +1188,99 @@ const PHOTOS = {
   "boba|ايس بوبا مانجا":"img/d-boba-mango.webp",
   "boba|ايس بوبا بلوبيري":"img/d-boba-blueberry.webp",
   "boba|ايس بوبا خوخ":"img/d-boba-peach.webp",
-  "waffle|وافل نيوتيلا":"img/r-waffle-nutella.webp",
-  "waffle|وافل اوريو":"img/d-waffle-oreo.webp",
-  "waffle|وافل وايت شوكلت":"img/d-waffle-white.webp",
-  "waffle|وافل كيندر":"img/d-waffle-kinder.webp",
-  "waffle|وافل لوتس":"img/d-waffle-lotus.webp",
-  "waffle|وافل فسدق":"img/d-waffle-pistachio.webp",
-  "waffle|وافل فروت":"img/d-waffle-fruit.webp",
-  "waffle|وافل ميجا":"img/d-waffle-mega.webp",
-  "waffle|وافل ويتش":"img/d-waffle-mega.webp",
-  "dessert|كوكيز":"img/d-cookies.webp",
-  "dessert|كوكيز تارت":"img/d-cookie-tart.webp",
-  "dessert|براونيز":"img/d-brownies.webp",
-  "dessert|تشيز كيك":"img/r-cheesecake.webp",
-  "dessert|تراميسو":"img/d-tiramisu.webp",
-  "dessert|مولتن كيك":"img/d-molten.webp",
-  "dessert|مولتن ميجا":"img/d-molten.webp",
-  "dessert|سان سبتيان":"img/d-san-sebastian.webp",
-  "dessert|هاني كيك":"img/d-honey-cake.webp",
-  "dessert|روشيه بندق":"img/d-rocher.webp",
-  "dessert|موسي جلاكسي":"img/d-galaxy-mousse.webp",
-  "dessert|دراجون بولز":"img/d-dragon-balls.webp",
-  "dessert|كرواسان":"img/d-croissant.webp",
-  "dessert|كرواسان باستري":"img/d-croissant.webp",
   "extra|ويب كريم / صوص مارشميلو / ميجا بوبا":"img/d-whipped.webp",
-  "soft|مياه":"img/d-water.webp",
-  "soft|بيبسي":"img/d-cola.webp",
-  "soft|بيبسي فري":"img/d-cola.webp",
-  "soft|في كولا":"img/d-cola.webp",
-  "soft|في كولا فري":"img/d-cola.webp",
-  "soft|رد بول":"img/d-energy.webp",
-  "soft|رد بول فري":"img/d-energy.webp",
-  "soft|رد بول توت":"img/d-energy.webp",
-  "soft|رد بول وايت":"img/d-energy.webp",
   "shisha|شيشه ايمي":"img/d-shisha.webp",
-  "shisha|شيشه تيبول":"img/d-shisha.webp"
+  "shisha|شيشه تيبول":"img/d-shisha.webp",
+  "fresh|برقوق":"img/d-juice-strawberry.webp",
+  "fresh|رمان":"img/d-juice-strawberry.webp",
+  "fresh|خوخ":"img/d-juice-orange.webp",
+  "fresh|بطيخ":"img/d-juice-strawberry.webp",
+  "fresh|جوافة":"img/d-juice-lemon.webp",
+  "soda|صن شاين":"img/d-blue-passion.webp",
+  "soda|ترابدنت":"img/d-mojito-berry.webp",
+  "soda|ريد كلاود":"img/d-cherry-cola.webp",
+  "soda|بلو فاير":"img/d-blue-peach.webp",
+  "soda|ميكس بيري":"img/d-mojito-berry.webp",
+  "soda|ميكس ريدبول":"img/d-energy.webp",
+  "soft|ريدبول":"img/d-energy.webp",
+  "soft|ميراندا":"img/d-cola.webp",
+  "soft|شويبس":"img/d-cola.webp",
+  "soft|سفن":"img/d-cola.webp",
+  "soft|فيروز":"img/d-cola.webp",
+  "soft|بيريل":"img/d-water.webp",
+  "waffle|نوتيلا":"img/r-waffle-nutella.webp",
+  "waffle|كندر":"img/d-waffle-kinder.webp",
+  "waffle|بلوبيري":"img/d-waffle-fruit.webp",
+  "waffle|فستق":"img/d-waffle-pistachio.webp",
+  "waffle|ميكس":"img/d-waffle-mega.webp",
+  "waffle|دارك":"img/d-waffle-nutella.webp",
+  "dessert|سان اسبيستيان":"img/d-san-sebastian.webp",
+  "dessert|سيتابون":"img/d-cookie-tart.webp",
+  "dessert|ريد فليفد":"img/d-brownies.webp",
+  "dessert|فادج كيك":"img/d-molten.webp",
+  "dessert|داناش فروت":"img/d-cookie-tart.webp",
+  "dessert|فانيليا كيك":"img/d-honey-cake.webp",
+  "breakfast|توست جبن":"img/d-croissant.webp",
+  "breakfast|توست تونه":"img/d-croissant.webp",
+  "breakfast|كرواسون ميكس":"img/d-croissant.webp",
+  "breakfast|حلو و حادق":"img/d-croissant.webp",
+  "hot|شاي اخضر":"img/d-tea-black.webp",
+  "hot|شاي نعناع":"img/d-tea-black.webp",
+  "hot|شاي اخضر نعناع":"img/d-tea-black.webp",
+  "hot|شاي قرنفل":"img/d-tea-black.webp",
+  "hot|خسمينه":"img/d-tea-black.webp",
+  "hot|كشري":"img/d-tea-black.webp",
+  "hot|شاي نكهات مانجا":"img/d-tea-fruit.webp",
+  "hot|شاي نكهات فانيليا":"img/d-tea-fruit.webp",
+  "hot|شاي نكهات فراوله":"img/d-tea-fruit.webp",
+  "hot|شاي نكهات خوخ":"img/d-tea-fruit.webp",
+  "hot|شاي نكهات تفاح":"img/d-tea-fruit.webp",
+  "hot|شاي براد فرد":"img/d-tea-karak.webp",
+  "hot|شاي براد فردين":"img/d-tea-karak.webp",
+  "hot|شاي براد 3 افراد":"img/d-tea-karak.webp",
+  "hot|شاي براد 4 افراد":"img/d-tea-karak.webp",
+  "hot|شاي براد 5 افراد":"img/d-tea-karak.webp",
+  "hot|شاي براد 6 افراد":"img/d-tea-karak.webp",
+  "hot|ابل سيدر":"img/d-cider.webp",
+  "hot|قهوه عميد فاتح":"img/d-turkish.webp",
+  "hot|قهوه عميد وسط":"img/d-turkish.webp",
+  "hot|قهوه عميد محوج فاتح":"img/d-turkish-spiced.webp",
+  "hot|قهوه عميد محوج وسط":"img/d-turkish-spiced.webp",
+  "hot|قهوه عميد محوج غامق":"img/d-turkish-spiced.webp",
+  "hot|ميكاتو سنجل":"img/d-cortado.webp",
+  "hot|ميكاتو دبل":"img/d-cortado.webp",
+  "hot|هامر هد":"img/d-latte.webp",
+  "hot|توليفه":"img/d-latte.webp",
+  "hot|حمص":"img/d-turkish.webp",
+  "hot|بليله":"img/d-tea-black.webp",
+  "hot|شاي روسي":"img/d-tea-black.webp",
+  "hot|قهوه جينسيك":"img/d-turkish.webp",
+  "hot|قهوه عربي":"img/d-turkish.webp",
+  "iced|ايس اسبانيش":"img/d-iced-spanish.webp",
+  "iced|افوجاتو":"img/d-iced-mocha.webp",
+  "milk|ميلك فانيليا":"img/d-shake-cashew.webp",
+  "milk|ميلك شوكلات":"img/d-shake-brownies.webp",
+  "milk|ميلك توت":"img/d-shake-blueberry.webp",
+  "milk|ميلك كندر":"img/d-shake-kinder.webp",
+  "milk|ميلك نوتس":"img/d-shake-cashew.webp",
+  "milk|ميلك بيستاشيو":"img/d-shake-pistachio.webp",
+  "milk|ميلك نوتيلا":"img/d-shake-nutella.webp",
+  "milk|ميلك كراميل":"img/d-frappe-caramel.webp",
+  "milk|ميلك مكسرات":"img/d-shake-cashew.webp",
+  "milk|ميلك ليمون نعناع":"img/d-shake-passion.webp",
+  "milk|ميلك فرابيه":"img/d-frappe-coffee.webp",
+  "milk|ميلك موز شوكلت":"img/d-shake-nutella.webp",
+  "milk|فرابتشينو":"img/d-frappe-coffee.webp",
+  "milk|سحلب":"img/d-whipped.webp",
+  "milk|سحلب اسبيشيال":"img/d-whipped.webp",
+  "cocktail|ماريتو":"img/d-cloudy-tangerine-strawberry.webp",
+  "cocktail|نيتو":"img/d-cloudy-kiwi-apple.webp",
+  "cocktail|فلوريدا":"img/d-cloudy-mango-strawberry.webp",
+  "cocktail|باور اب":"img/d-energy.webp",
+  "cocktail|كنج فروت":"img/d-cloudy-pineapple-jelly.webp",
+  "cocktail|بوس":"img/d-cloudy-coconut-pineapple.webp",
+  "cocktail|موز حليب":"img/d-shake-mango.webp",
+  "cocktail|جوافه حليب":"img/d-cloudy-tangerine-strawberry.webp",
 };
 
 

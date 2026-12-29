@@ -1,4 +1,4 @@
-/* MYANO — editorial menu. Warm paper base, one brass accent, photos carry the colour. */
+/* MYANO — editorial menu. Cream paper on deep chocolate, copper and gold accents, photos carry the colour. */
 
 @font-face{font-family:'Cormorant';src:url('fonts/cormorant-600.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('fonts/plexar-600.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -7,20 +7,20 @@
 @font-face{font-family:'Messiri';src:url('fonts/messiri-arabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --paper:#F6F1E7;
-  --paper-2:#FBF7F0;
-  --paper-3:#EDE5D6;
-  --ink:#241F1B;
-  --ink-2:#5C5349;
-  --ink-3:#8B8175;
-  --line:rgba(36,31,27,.11);
-  --line-2:rgba(36,31,27,.18);
-  --gold:#A5813A;
-  --gold-l:#C9A961;
-  --green:#0F3A32;
-  --green-2:#0A2A25;
-  --dark:#1C1A17;
-  --cream:#F6F1E7;
+  --paper:#F7F0E3;
+  --paper-2:#FCF7EE;
+  --paper-3:#EFE3D0;
+  --ink:#2B1B10;
+  --ink-2:#5A4331;
+  --ink-3:#8B7360;
+  --line:rgba(43,27,16,.12);
+  --line-2:rgba(43,27,16,.20);
+  --gold:#A6673A;
+  --gold-l:#C08A55;
+  --green:#2B1B10;
+  --green-2:#1A0F08;
+  --dark:#1A0F08;
+  --cream:#F7F0E3;
 
   --f-display:'Cormorant',Georgia,'PlexAr',serif;
   --f-head:'PlexAr','Tajawal',system-ui,sans-serif;
