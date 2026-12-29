@@ -869,12 +869,6 @@ function buildMenu(menu) {
     items.forEach(it => grid.appendChild(dishCard(it, sec)));
     el.appendChild(grid);
 
-    if (sec.note) {
-      const n = document.createElement('p');
-      n.className = 'sec-note';
-      n.textContent = sec.note;
-      el.appendChild(n);
-    }
     sectionsEl.appendChild(el);
 
     const chip = document.createElement('a');
