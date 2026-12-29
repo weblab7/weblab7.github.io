@@ -684,8 +684,11 @@ function api(fn, body) {
 }
 
 function normItem(it) {
-  if (Array.isArray(it)) return { n: it[0], p: it[1] };
-  return { n: it.n, p: (it.p === undefined ? null : it.p), hidden: !!it.hidden, photo: it.photo || PHOTOS[it.n] || null };
+  const o = Array.isArray(it)
+    ? { n: it[0], p: it[1] }
+    : { n: it.n, p: (it.p === undefined ? null : it.p), hidden: !!it.hidden, photo: it.photo || null };
+  o.photo = o.photo || PHOTOS[o.n] || null;
+  return o;
 }
 
 const sectionsEl = $('#menu-sections');
