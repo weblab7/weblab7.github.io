@@ -76,7 +76,7 @@ const DEFAULT_MENU = [
     125
    ],
    [
-    "ترابدنت",
+    "ترايدنت",
     125
    ],
    [
@@ -265,19 +265,19 @@ const DEFAULT_MENU = [
   "img": null,
   "items": [
    [
-    "سان اسبيستيان",
+    "سان سيباستيان",
     150
    ],
    [
-    "امريكان كوكيز",
+    "اميركان كوكيز",
     150
    ],
    [
-    "سيتابون",
+    "سينابون",
     140
    ],
    [
-    "ريد فليفد",
+    "ريد فيلفيد",
     145
    ],
    [
@@ -297,7 +297,7 @@ const DEFAULT_MENU = [
     160
    ],
    [
-    "داناش فروت",
+    "دانلش فروت",
     160
    ],
    [
@@ -391,7 +391,7 @@ const DEFAULT_MENU = [
     55
    ],
    [
-    "خسمينه",
+    "خمسينه",
     55
    ],
    [
@@ -464,7 +464,7 @@ const DEFAULT_MENU = [
    ],
    [
     "شاي براد 6 افراد",
-    240
+    360
    ],
    [
     "ابل سيدر",
@@ -1084,7 +1084,7 @@ const PHOTOS = {
   "waffle|وافل اوريو":"img/d-waffle-oreo.webp",
   "waffle|وافل فروت":"img/d-waffle-fruit.webp",
   "waffle|وافل ويتش":"img/d-waffle-mega.webp",
-  "dessert|امريكان كوكيز":"img/g-dessert-american-cookie.webp",
+  "dessert|اميركان كوكيز":"img/g-dessert-american-cookie.webp",
   "dessert|روشيه بندق":"img/d-rocher.webp",
   "dessert|هاني كيك":"img/d-honey-cake.webp",
   "dessert|براونز كوكيز":"img/g-dessert-cookie-brownie.webp",
@@ -1197,7 +1197,7 @@ const PHOTOS = {
   "fresh|بطيخ":"img/g-juice-watermelon.webp",
   "fresh|جوافة":"img/g-juice-guava.webp",
   "soda|صن شاين":"img/g-soda-sunshine.webp",
-  "soda|ترابدنت":"img/g-soda-tropical.webp",
+  "soda|ترايدنت":"img/g-soda-tropical.webp",
   "soda|ريد كلاود":"img/g-soda-redcloud.webp",
   "soda|بلو فاير":"img/g-soda-bluefire.webp",
   "soda|ميكس بيري":"img/g-soda-mixberry.webp",
@@ -1214,11 +1214,11 @@ const PHOTOS = {
   "waffle|فستق":"img/d-waffle-pistachio.webp",
   "waffle|ميكس":"img/d-waffle-mega.webp",
   "waffle|دارك":"img/g-waffle-dark.webp",
-  "dessert|سان اسبيستيان":"img/d-san-sebastian.webp",
-  "dessert|سيتابون":"img/g-dessert-setabon.webp",
-  "dessert|ريد فليفد":"img/g-dessert-redvelvet.webp",
+  "dessert|سان سيباستيان":"img/d-san-sebastian.webp",
+  "dessert|سينابون":"img/g-dessert-setabon.webp",
+  "dessert|ريد فيلفيد":"img/g-dessert-redvelvet.webp",
   "dessert|فادج كيك":"img/g-dessert-fudge.webp",
-  "dessert|داناش فروت":"img/g-dessert-donut-fruit.webp",
+  "dessert|دانلش فروت":"img/g-dessert-donut-fruit.webp",
   "dessert|فانيليا كيك":"img/g-dessert-vanilla.webp",
   "breakfast|توست جبن":"img/g-toast-cheese.webp",
   "breakfast|توست تونه":"img/g-toast-tuna.webp",
@@ -1228,7 +1228,7 @@ const PHOTOS = {
   "hot|شاي نعناع":"img/g-tea-mint.webp",
   "hot|شاي اخضر نعناع":"img/g-tea-green-mint.webp",
   "hot|شاي قرنفل":"img/g-tea-clove.webp",
-  "hot|خسمينه":"img/g-tea-chamomile.webp",
+  "hot|خمسينه":"img/g-tea-plain.webp",
   "hot|كشري":"img/g-tea-koshary.webp",
   "hot|شاي نكهات مانجا":"img/g-tea-flavor-mango.webp",
   "hot|شاي نكهات فانيليا":"img/g-tea-flavor-vanilla.webp",
@@ -1557,7 +1557,7 @@ function renderPlace(c) {
       '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join('');
   }
   const ml = $('#map-link'); if (ml && c.map) ml.href = c.map;
-  const me = $('#map-embed'); if (me && c.embed) { me.src = c.embed; me.style.width = (me.parentElement.clientWidth || 340) + 'px'; }
+  const mc = $('#map-card'); if (mc && c.map) mc.href = c.map;
   const g = $('#rev-grid');
   if (g) {
     if (c.reviews && c.reviews.length) {

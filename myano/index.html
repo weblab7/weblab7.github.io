@@ -9,8 +9,8 @@
 <meta property="og:title" content="MYANO — منيو الكافيه">
 <meta property="og:description" content="دمياط الجديدة، المنطقة المركزية. من ٨ الصبح لحد ٣ الفجر.">
 <meta property="og:type" content="restaurant">
-<meta property="og:image" content="img/hero-warm.webp">
-<link rel="preload" href="img/hero-warm.webp" as="image">
+<meta property="og:image" content="img/hero-warm2.webp">
+<link rel="preload" href="img/hero-warm2.webp" as="image">
 <link rel="preload" href="fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plexar-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1A17'/%3E%3Cpath d='M12 44h40M15 43l-3-19 12 9 8-17 8 17 12-9-3 19' fill='none' stroke='%23C9A961' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
 
   <section class="hero">
     <div class="hero-media">
-      <img src="img/hero-warm.webp" alt="داخل MYANO كافيه في دمياط الجديدة" fetchpriority="high" decoding="async">
+      <img src="img/hero-warm2.webp" alt="فنجان لاتيه على ترابيزة خشب في MYANO كافيه" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-inner">
       <p class="eyebrow">دمياط الجديدة · المنطقة المركزية</p>
@@ -122,14 +122,34 @@
         </ul>
         <div class="visit-actions">
           <a class="btn btn-primary" href="https://wa.me/201001223343" target="_blank" rel="noopener">اطلب على واتساب</a>
-          <a class="btn btn-line" href="https://maps.google.com/?q=MYANO+cafe+New+Damietta" target="_blank" rel="noopener">الموقع على الخريطة</a>
+          <a class="btn btn-line" id="map-link" href="https://maps.google.com/?q=MYANO+cafe+New+Damietta" target="_blank" rel="noopener">الموقع على الخريطة</a>
         </div>
+        <div class="socials" id="socials"></div>
       </div>
       <aside class="visit-side">
         <p class="rate-num">3.9</p>
         <p class="rate-txt">تقييم جوجل من 296 شخص</p>
         <p class="tiny">الأسعار بالجنيه المصري وبتتحدّث من لوحة تحكم الكافيه.</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="mapsec" id="mapsec">
+    <div class="wrap">
+      <a class="map-card" id="map-card" href="https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z" target="_blank" rel="noopener" aria-label="موقع MYANO كافيه على الخريطة — افتح في جوجل ماب">
+        <img src="img/map-place.webp" alt="خريطة موقع MYANO كافيه في المنطقة المركزية، دمياط الجديدة" width="800" height="620" loading="lazy" decoding="async">
+        <span class="map-go">الاتجاهات ↗</span>
+        <span class="map-chip"><b>MYANO</b><span>المنطقة المركزية · دمياط الجديدة</span></span>
+      </a>
+      <p class="map-note">الخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">تقييمات</p>
+      <h2>رأي الناس فينا</h2>
+      <div class="rev-grid" id="rev-grid"></div>
     </div>
   </section>
 
