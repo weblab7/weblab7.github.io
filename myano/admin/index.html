@@ -4,79 +4,929 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة تحكم المنيو — ميانو</title>
+<meta name="theme-color" content="#F6F1E7">
+<title>MYANO — لوحة التحكم</title>
+<link rel="preload" href="../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
 <style>
-:root{--g:#07211D;--g2:#0D322B;--gold:#D9B463;--cream:#F3ECDC;--dim:#CBBFA6;--line:rgba(217,180,99,.22)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--g);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 4rem}
-h1{font-size:1.3rem;margin:.4rem 0 1rem}
-.card{background:var(--g2);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.9rem}
-input,select,button{font:inherit;color:inherit}
-input[type=password],input[type=text],input[type=number],select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;color:var(--cream)}
-.btn{display:inline-block;background:linear-gradient(180deg,#E4C177,#B98F35);color:#1A1206;border:0;border-radius:999px;padding:.65rem 1.2rem;font-weight:700;cursor:pointer}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--gold)}
+@font-face{font-family:'Cormorant';src:url('../fonts/cormorant-600.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('../fonts/plexar-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('../fonts/tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('../fonts/tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 var(--pad) 4rem}
+
+/* header */
+.pbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6rem;padding:.7rem var(--pad);
+  background:rgba(246,241,231,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pbar .crown{stroke:var(--gold)}
+.pbar .crown circle{fill:var(--gold)}
+.pbar .mark{font-family:var(--f-display);font-size:1.05rem;letter-spacing:.3em;font-weight:600}
+.pbar .sep{color:var(--line-2);font-size:.8rem}
+.pbar .sub{font-size:.82rem;color:var(--ink-3)}
+.pbar .btn{margin-inline-start:auto}
+
+/* login */
+.login{max-width:400px;margin:clamp(3rem,12vh,7rem) auto 0;text-align:center}
+.login .crown{width:38px;height:28px;margin:0 auto .9rem;stroke:var(--gold)}
+.login .crown circle{fill:var(--gold)}
+.login h1{font-size:1.35rem;margin-bottom:.4rem}
+.login p{color:var(--ink-2);font-size:.9rem;margin:0 0 1.6rem}
+.login .box{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;text-align:start}
+
+/* fields */
+label.fl{display:block;font-size:.78rem;color:var(--ink-3);margin-bottom:.35rem;letter-spacing:.02em}
+input[type=password],input[type=text],input[type=number],select{
+  width:100%;background:#fff;border:1px solid var(--line-2);border-radius:10px;
+  padding:.62rem .7rem;color:var(--ink);font:inherit;font-size:.92rem;outline:none;
+  transition:border-color .2s;
+}
+input:focus,select:focus{border-color:var(--gold-l)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--gold-l);color:#20180B;
+  border:0;border-radius:999px;padding:.68rem 1.3rem;font-weight:700;font-size:.9rem;cursor:pointer;
+  transition:background .2s,transform .15s}
+.btn:hover{background:#D3B673}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.wide{width:100%;margin-top:1rem}
+.err{color:#A2432F;font-size:.82rem;margin:.6rem 0 0;min-height:1.2em}
+
+/* panel */
+.savebar{position:sticky;top:52px;z-index:19;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  padding:.7rem var(--pad);background:rgba(246,241,231,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.status{font-size:.8rem;color:var(--ink-3)}
+.status.dirty{color:var(--gold)}
+.status.ok{color:#3F6B4A}
+
+.sec-title{display:flex;align-items:baseline;gap:.5rem;margin:2rem 0 .5rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);
+  font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.sec-title small{margin-inline-start:auto;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--ink-3)}
+
+.item{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.item .th{width:34px;height:34px;border-radius:9px;object-fit:cover;background:var(--paper-3);flex:0 0 auto}
+.item .th.empty{display:grid;place-items:center;font-family:var(--f-display);color:var(--gold);font-size:.9rem}
+.item .nm{flex:1;font-size:.9rem;line-height:1.45}
+.item input[type=number]{width:78px;text-align:center;padding:.45rem .3rem;font-size:.88rem;flex:0 0 auto}
+.item.off .nm{color:var(--ink-3);text-decoration:line-through}
+.item.off .th{opacity:.45}
+
+/* switch */
+.sw{position:relative;flex:0 0 auto;width:40px;height:23px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;background:var(--paper-3);border:1px solid var(--line-2);border-radius:999px;transition:.2s}
+.sw i::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:17px;height:17px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(36,31,27,.3);transition:transform .2s}
+.sw input:checked + i{background:var(--gold-l);border-color:var(--gold)}
+.sw input:checked + i::after{transform:translateX(-17px)}
+.sw-lbl{font-size:.68rem;color:var(--ink-3);flex:0 0 auto}
+
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin-top:1.6rem}
+.card h2{font-size:1rem;margin:0 0 .8rem}
 .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.sec-title{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 .4rem;font-weight:700;color:var(--gold)}
-.item{display:flex;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(217,180,99,.12)}
-.item .nm{flex:1;font-size:.95rem}
-.item input[type=number]{width:88px;text-align:center}
-.item .hid{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--dim)}
-.item.off .nm{opacity:.45;text-decoration:line-through}
-.hint{font-size:.8rem;color:var(--dim)}
-#toast{position:fixed;inset-inline:0;bottom:1rem;text-align:center;pointer-events:none}
-#toast span{background:#0f4a3e;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.85rem;display:inline-block}
+.row > *{min-width:0}
+.hint{font-size:.8rem;color:var(--ink-3);margin:.6rem 0 0;line-height:1.7}
+#history .item .nm{font-size:.85rem}
 .hide{display:none!important}
+#toast{position:fixed;inset-inline:0;bottom:1rem;text-align:center;pointer-events:none;z-index:60}
+#toast span{background:var(--dark);color:var(--cream);border-radius:999px;padding:.55rem 1.1rem;font-size:.82rem;display:inline-block;box-shadow:0 12px 30px -18px #000}
 </style>
 </head>
 <body>
+
+<div class="pbar">
+  <svg class="crown" viewBox="0 0 64 48" aria-hidden="true"><path d="M7 40h50M11 39 7.5 16.5 22 27 32 6l10 21 14.5-10.5L53 39"/><circle cx="32" cy="3.6" r="2.1"/></svg>
+  <span class="mark">MYANO</span>
+  <span class="sep">·</span>
+  <span class="sub">لوحة التحكم</span>
+  <button class="btn ghost hide" id="logout">خروج</button>
+</div>
+
 <div class="wrap">
 
-  <div id="login">
-    <h1>لوحة تحكم منيو ميانو</h1>
-    <div class="card">
-      <p class="hint">ادخل كلمة السر عشان تعدّل الأسعار والأصناف. التعديلات بتظهر على المنيو فورًا بعد الحفظ.</p>
-      <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
-      <p></p>
-      <button class="btn" id="go">دخول</button>
-      <p class="hint" id="loginErr" style="color:#f2a3a3"></p>
+  <div id="login" class="login">
+    <svg class="crown" viewBox="0 0 64 48" aria-hidden="true"><path d="M7 40h50M11 39 7.5 16.5 22 27 32 6l10 21 14.5-10.5L53 39"/><circle cx="32" cy="3.6" r="2.1"/></svg>
+    <h1>الدخول للوحة المنيو</h1>
+    <p>من هنا تغيّر الأسعار وتخفي صنف أو تضيف صنف جديد. أي حفظ بيظهر على المنيو فورًا.</p>
+    <div class="box">
+      <label class="fl" for="pass">كلمة السر</label>
+      <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button class="btn wide" id="go">دخول</button>
+      <p class="err" id="loginErr"></p>
     </div>
   </div>
 
   <div id="panel" class="hide">
-    <div class="row" style="justify-content:space-between">
-      <h1 style="margin:0">تعديل المنيو</h1>
-      <button class="btn ghost" id="logout">خروج</button>
+    <div class="savebar">
+      <button class="btn" id="save">حفظ ونشر</button>
+      <span class="status" id="status">كل حاجة محفوظة</span>
     </div>
-    <div class="card">
-      <div class="row">
-        <button class="btn" id="save">حفظ ونشر</button>
-        <span class="hint" id="status">لسه محفوظش</span>
-      </div>
-      <p class="hint">غيّر السعر أو علّم على «مخفي» عشان تشيل صنف من المنيو. السعر الفاضي = «السعر عند الطلب».</p>
-    </div>
+
+    <p class="hint" style="margin-top:1.2rem">غيّر السعر في الخانة، أو شيل الصنف من المنيو بالمفتاح اللي جنبه. السعر الفاضي معناه «السعر عند الطلب».</p>
+
     <div id="menu"></div>
+
     <div class="card">
-      <div class="sec-title"><span>إضافة صنف جديد</span></div>
+      <h2>إضافة صنف جديد</h2>
       <div class="row">
-        <select id="newSec" style="flex:1 1 160px"></select>
-        <input id="newName" type="text" placeholder="اسم الصنف" style="flex:2 1 200px">
-        <input id="newPrice" type="number" placeholder="السعر" style="width:100px">
+        <select id="newSec" style="flex:1 1 140px"></select>
+        <input id="newName" type="text" placeholder="اسم الصنف" style="flex:2 1 170px">
+        <input id="newPrice" type="number" inputmode="numeric" placeholder="السعر" style="width:92px;flex:0 0 auto">
         <button class="btn" id="add">إضافة</button>
       </div>
+      <p class="hint">بعد الإضافة اضغط «حفظ ونشر» فوق عشان يظهر على المنيو.</p>
     </div>
+
     <div class="card">
-      <div class="sec-title"><span>الرجوع لنسخة قديمة</span><button class="btn ghost" id="hist">تحديث القائمة</button></div>
-      <div id="history" class="hint">اضغط «تحديث القائمة».</div>
+      <h2>الرجوع لنسخة قديمة</h2>
+      <button class="btn ghost" id="hist">تحديث قائمة النسخ</button>
+      <div id="history" class="hint" style="margin-top:.8rem">كل حفظ بياخد نسخة من المنيو قبل التغيير.</div>
     </div>
   </div>
 </div>
+
 <div id="toast"></div>
 
 <script>
 const URL='https://bvaiifpnxpoxmabjadfn.supabase.co';
 const KEY='sb_publishable_f-FNL5-pc7XFA2cziBMJaA_jR2ZXI5n';
-const DEFAULT_MENU=[{"id": "hot", "name": "هوت درينك", "img": null, "items": [["شاي بريك فاست", 25], ["شاي فروت", 35], ["شاي كرك", 60], ["نسكافيه", 60], ["هوت سيدار", 50]]}, {"id": "turkish", "name": "قهوة تركي", "img": "img/turk.webp", "items": [["قهوة تركي", 30], ["قهوة تركي محوج", 35], ["قهوة تركي غامق", 35], ["قهوه العميد", 50]]}, {"id": "french", "name": "كلاسيك فرنساوي", "img": null, "items": [["فرنساوي", 60], ["بندق", 60], ["قرفه", 60], ["نيوتيلا", 70], ["لوتس", 70]]}, {"id": "choco", "name": "هوت شوكلت", "img": null, "items": [["هوت شوكلت دارك", 70], ["هوت شوكلت اوريو", 80], ["هوت شوكلت وايت كراميل", 80], ["هوت شوكلت مارشيملو", 80], ["هوت شوكلت ويب كريم", 80], ["هوت شوكلت لوتس", 80], ["هوت شوكلت مالتيزر", 100], ["هوت شوكلت ترامسيو", 100]]}, {"id": "espresso", "name": "هوت اسبرسو", "img": "img/coffee1.webp", "items": [["ديبو", 50], ["فلات وايت", 80], ["كروتادو", 70], ["لاتيه", 80], ["كابتشينو", 80], ["سولتد كراميل", 100], ["وايت دراك موكا", 100], ["اسبانش", 100], ["امريكان", 80], ["اسبرسو افوكادو", 80], ["ماتشا", 120]]}, {"id": "filter", "name": "قهوة فلتر", "img": "img/coffee2.webp", "items": [["V60 كولومبي", null], ["V60 اربيكا", null], ["V60 رواندي", null], ["كولد كوفي", null]], "note": "السعر عند الطلب"}, {"id": "iced", "name": "ايس كوفي", "img": "img/iced.webp", "items": [["ايس لاتيه", 80], ["ايس سولتد كراميل", 100], ["ايس كراميل ميكاتو", 100], ["ايس اسبانش لاتيه", 120], ["ايس كريم بروليه", 120], ["ايس موكا", 100], ["ايس امريكان", 80], ["ايس لاتيه ميجا", 120], ["ايس لاتيه بوبا", 120], ["ماتشا", 120]]}, {"id": "frappe", "name": "فرابيه", "img": null, "items": [["فرابيه موكا", 100], ["فرابيه كوفي", 100], ["فرابيه وايت موكا", 100], ["فرابيه كراميل", 100], ["فرابيه تشيز كيك", 150], ["فرابيه كوفي كريمي", 120], ["فرابيه كوكيز", 150]]}, {"id": "fresh", "name": "فريش", "img": null, "items": [["مانجا", 80], ["فراوله", 70], ["برتقال", 70], ["ليمون", 70], ["كيوي", 100], ["افوكادو", 100], ["افوكادو مكسرات", 120]]}, {"id": "soda", "name": "صودا", "img": "img/cloud.webp", "items": [["موهيتو كلاسك", 80], ["موهيتو فليفر", 100], ["بلو باشون", 100], ["بلو بيتش", 100], ["شيري كولا", 80], ["جيلي كولا", 80], ["يوسفي فراوله كلاودي", 120], ["جيلي اناناس كلاودي", 120], ["مانجا فراوله كلاودي", 120], ["كيوي تفاح اخضر كلاودي", 120], ["جوز هند اناناس تفاح", 120], ["رد بول فليفر", 100]]}, {"id": "shake", "name": "ميلك شيك", "img": "img/sign.webp", "items": [["ميلك شيك مانجا", 80], ["ميلك شيك باشون", 80], ["ميلك شيك تشيز كيك", 120], ["ميلك شيك براونيز", 120], ["ميلك شيك كاجو", 100], ["ميلك شيك بلوبيري", 100], ["ميلك شيك اوريو", 100], ["ميلك شيك كيندر", 120], ["ميلك شيك لوتس", 100], ["ميلك شيك فسدق", 150], ["ميلك شيك نيوتيلا بندق", 120]]}, {"id": "ichoco", "name": "ايس شوكلت", "img": null, "items": [["ايس شوكلت دراك", 80], ["ايس شوكلت نيوتيلا", 100], ["ايس شوكلت براونيز", 100], ["ايس شوكلت كراميل", 80], ["ايس شوكلت لوتس", 100]]}, {"id": "boba", "name": "ايس بوبا", "img": null, "items": [["ايس بوبا فراوله", 80], ["ايس بوبا مانجا", 80], ["ايس بوبا بلوبيري", 80], ["ايس بوبا خوخ", 80]]}, {"id": "waffle", "name": "وافل", "img": null, "items": [["وافل نيوتيلا", null], ["وافل اوريو", null], ["وافل وايت شوكلت", null], ["وافل كيندر", null], ["وافل لوتس", null], ["وافل فسدق", null], ["وافل فروت", null], ["وافل ميجا", null], ["وافل ويتش", null]], "note": "السعر عند الطلب"}, {"id": "dessert", "name": "الديزرت", "img": "img/cake3.webp", "items": [["كوكيز", 80], ["كوكيز تارت", 120], ["براونيز", 100], ["تشيز كيك", 100], ["تراميسو", 120], ["مولتن كيك", 100], ["مولتن ميجا", 120], ["سان سبتيان", 120], ["هاني كيك", 100], ["روشيه بندق", 100], ["موسي جلاكسي", 100], ["دراجون بولز", 100], ["كرواسان", 80], ["كرواسان باستري", 120]]}, {"id": "extra", "name": "إضافات", "img": null, "items": [["ويب كريم / صوص مارشميلو / ميجا بوبا", null]], "note": "السعر عند الطلب"}, {"id": "soft", "name": "سوفت درينك", "img": null, "items": [["مياه", 10], ["بيبسي", 40], ["بيبسي فري", 40], ["في كولا", 40], ["في كولا فري", 40], ["رد بول", 90], ["رد بول فري", 90], ["رد بول توت", 90], ["رد بول وايت", 90]]}, {"id": "shisha", "name": "شيشه", "img": null, "items": [["شيشه ايمي", 120], ["شيشه تيبول", 100]]}];
+const DEFAULT_MENU=[
+{
+"id": "hot",
+"name": "هوت درينك",
+"img": null,
+"items": [
+[
+"شاي بريك فاست",
+25
+],
+[
+"شاي فروت",
+35
+],
+[
+"شاي كرك",
+60
+],
+[
+"نسكافيه",
+60
+],
+[
+"هوت سيدار",
+50
+]
+]
+},
+{
+"id": "turkish",
+"name": "قهوة تركي",
+"img": "img/turk.webp",
+"items": [
+[
+"قهوة تركي",
+30
+],
+[
+"قهوة تركي محوج",
+35
+],
+[
+"قهوة تركي غامق",
+35
+],
+[
+"قهوه العميد",
+50
+]
+]
+},
+{
+"id": "french",
+"name": "كلاسيك فرنساوي",
+"img": null,
+"items": [
+[
+"فرنساوي",
+60
+],
+[
+"بندق",
+60
+],
+[
+"قرفه",
+60
+],
+[
+"نيوتيلا",
+70
+],
+[
+"لوتس",
+70
+]
+]
+},
+{
+"id": "choco",
+"name": "هوت شوكلت",
+"img": null,
+"items": [
+[
+"هوت شوكلت دارك",
+70
+],
+[
+"هوت شوكلت اوريو",
+80
+],
+[
+"هوت شوكلت وايت كراميل",
+80
+],
+[
+"هوت شوكلت مارشيملو",
+80
+],
+[
+"هوت شوكلت ويب كريم",
+80
+],
+[
+"هوت شوكلت لوتس",
+80
+],
+[
+"هوت شوكلت مالتيزر",
+100
+],
+[
+"هوت شوكلت ترامسيو",
+100
+]
+]
+},
+{
+"id": "espresso",
+"name": "هوت اسبرسو",
+"img": "img/coffee1.webp",
+"items": [
+[
+"ديبو",
+50
+],
+[
+"فلات وايت",
+80
+],
+[
+"كروتادو",
+70
+],
+[
+"لاتيه",
+80
+],
+[
+"كابتشينو",
+80
+],
+[
+"سولتد كراميل",
+100
+],
+[
+"وايت دراك موكا",
+100
+],
+[
+"اسبانش",
+100
+],
+[
+"امريكان",
+80
+],
+[
+"اسبرسو افوكادو",
+80
+],
+[
+"ماتشا",
+120
+]
+]
+},
+{
+"id": "filter",
+"name": "قهوة فلتر",
+"img": "img/coffee2.webp",
+"items": [
+[
+"V60 كولومبي",
+null
+],
+[
+"V60 اربيكا",
+null
+],
+[
+"V60 رواندي",
+null
+],
+[
+"كولد كوفي",
+null
+]
+],
+"note": "السعر عند الطلب"
+},
+{
+"id": "iced",
+"name": "ايس كوفي",
+"img": "img/iced.webp",
+"items": [
+[
+"ايس لاتيه",
+80
+],
+[
+"ايس سولتد كراميل",
+100
+],
+[
+"ايس كراميل ميكاتو",
+100
+],
+[
+"ايس اسبانش لاتيه",
+120
+],
+[
+"ايس كريم بروليه",
+120
+],
+[
+"ايس موكا",
+100
+],
+[
+"ايس امريكان",
+80
+],
+[
+"ايس لاتيه ميجا",
+120
+],
+[
+"ايس لاتيه بوبا",
+120
+],
+[
+"ماتشا",
+120
+]
+]
+},
+{
+"id": "frappe",
+"name": "فرابيه",
+"img": null,
+"items": [
+[
+"فرابيه موكا",
+100
+],
+[
+"فرابيه كوفي",
+100
+],
+[
+"فرابيه وايت موكا",
+100
+],
+[
+"فرابيه كراميل",
+100
+],
+[
+"فرابيه تشيز كيك",
+150
+],
+[
+"فرابيه كوفي كريمي",
+120
+],
+[
+"فرابيه كوكيز",
+150
+]
+]
+},
+{
+"id": "fresh",
+"name": "فريش",
+"img": null,
+"items": [
+[
+"مانجا",
+80
+],
+[
+"فراوله",
+70
+],
+[
+"برتقال",
+70
+],
+[
+"ليمون",
+70
+],
+[
+"كيوي",
+100
+],
+[
+"افوكادو",
+100
+],
+[
+"افوكادو مكسرات",
+120
+]
+]
+},
+{
+"id": "soda",
+"name": "صودا",
+"img": "img/cloud.webp",
+"items": [
+[
+"موهيتو كلاسك",
+80
+],
+[
+"موهيتو فليفر",
+100
+],
+[
+"بلو باشون",
+100
+],
+[
+"بلو بيتش",
+100
+],
+[
+"شيري كولا",
+80
+],
+[
+"جيلي كولا",
+80
+],
+[
+"يوسفي فراوله كلاودي",
+120
+],
+[
+"جيلي اناناس كلاودي",
+120
+],
+[
+"مانجا فراوله كلاودي",
+120
+],
+[
+"كيوي تفاح اخضر كلاودي",
+120
+],
+[
+"جوز هند اناناس تفاح",
+120
+],
+[
+"رد بول فليفر",
+100
+]
+]
+},
+{
+"id": "shake",
+"name": "ميلك شيك",
+"img": "img/sign.webp",
+"items": [
+[
+"ميلك شيك مانجا",
+80
+],
+[
+"ميلك شيك باشون",
+80
+],
+[
+"ميلك شيك تشيز كيك",
+120
+],
+[
+"ميلك شيك براونيز",
+120
+],
+[
+"ميلك شيك كاجو",
+100
+],
+[
+"ميلك شيك بلوبيري",
+100
+],
+[
+"ميلك شيك اوريو",
+100
+],
+[
+"ميلك شيك كيندر",
+120
+],
+[
+"ميلك شيك لوتس",
+100
+],
+[
+"ميلك شيك فسدق",
+150
+],
+[
+"ميلك شيك نيوتيلا بندق",
+120
+]
+]
+},
+{
+"id": "ichoco",
+"name": "ايس شوكلت",
+"img": null,
+"items": [
+[
+"ايس شوكلت دراك",
+80
+],
+[
+"ايس شوكلت نيوتيلا",
+100
+],
+[
+"ايس شوكلت براونيز",
+100
+],
+[
+"ايس شوكلت كراميل",
+80
+],
+[
+"ايس شوكلت لوتس",
+100
+]
+]
+},
+{
+"id": "boba",
+"name": "ايس بوبا",
+"img": null,
+"items": [
+[
+"ايس بوبا فراوله",
+80
+],
+[
+"ايس بوبا مانجا",
+80
+],
+[
+"ايس بوبا بلوبيري",
+80
+],
+[
+"ايس بوبا خوخ",
+80
+]
+]
+},
+{
+"id": "waffle",
+"name": "وافل",
+"img": null,
+"items": [
+[
+"وافل نيوتيلا",
+null
+],
+[
+"وافل اوريو",
+null
+],
+[
+"وافل وايت شوكلت",
+null
+],
+[
+"وافل كيندر",
+null
+],
+[
+"وافل لوتس",
+null
+],
+[
+"وافل فسدق",
+null
+],
+[
+"وافل فروت",
+null
+],
+[
+"وافل ميجا",
+null
+],
+[
+"وافل ويتش",
+null
+]
+],
+"note": "السعر عند الطلب"
+},
+{
+"id": "dessert",
+"name": "الديزرت",
+"img": "img/cake3.webp",
+"items": [
+[
+"كوكيز",
+80
+],
+[
+"كوكيز تارت",
+120
+],
+[
+"براونيز",
+100
+],
+[
+"تشيز كيك",
+100
+],
+[
+"تراميسو",
+120
+],
+[
+"مولتن كيك",
+100
+],
+[
+"مولتن ميجا",
+120
+],
+[
+"سان سبتيان",
+120
+],
+[
+"هاني كيك",
+100
+],
+[
+"روشيه بندق",
+100
+],
+[
+"موسي جلاكسي",
+100
+],
+[
+"دراجون بولز",
+100
+],
+[
+"كرواسان",
+80
+],
+[
+"كرواسان باستري",
+120
+]
+]
+},
+{
+"id": "extra",
+"name": "إضافات",
+"img": null,
+"items": [
+[
+"ويب كريم / صوص مارشميلو / ميجا بوبا",
+null
+]
+],
+"note": "السعر عند الطلب"
+},
+{
+"id": "soft",
+"name": "سوفت درينك",
+"img": null,
+"items": [
+[
+"مياه",
+10
+],
+[
+"بيبسي",
+40
+],
+[
+"بيبسي فري",
+40
+],
+[
+"في كولا",
+40
+],
+[
+"في كولا فري",
+40
+],
+[
+"رد بول",
+90
+],
+[
+"رد بول فري",
+90
+],
+[
+"رد بول توت",
+90
+],
+[
+"رد بول وايت",
+90
+]
+]
+},
+{
+"id": "shisha",
+"name": "شيشه",
+"img": null,
+"items": [
+[
+"شيشه ايمي",
+120
+],
+[
+"شيشه تيبول",
+100
+]
+]
+}
+];
+const PHOTOS={
+  "hot|شاي بريك فاست":"img/d-tea-black.webp",
+  "hot|شاي فروت":"img/d-tea-fruit.webp",
+  "hot|شاي كرك":"img/d-tea-karak.webp",
+  "hot|نسكافيه":"img/d-nescafe.webp",
+  "hot|هوت سيدار":"img/d-cider.webp",
+  "turkish|قهوة تركي":"img/d-turkish.webp",
+  "turkish|قهوة تركي محوج":"img/d-turkish-spiced.webp",
+  "turkish|قهوة تركي غامق":"img/d-turkish.webp",
+  "turkish|قهوه العميد":"img/d-turkish.webp",
+  "french|فرنساوي":"img/d-french.webp",
+  "french|بندق":"img/d-french.webp",
+  "french|قرفه":"img/d-french.webp",
+  "french|نيوتيلا":"img/d-french-nutella.webp",
+  "french|لوتس":"img/d-french-lotus.webp",
+  "choco|هوت شوكلت دارك":"img/d-hotchoc-dark.webp",
+  "choco|هوت شوكلت اوريو":"img/d-hotchoc-oreo.webp",
+  "choco|هوت شوكلت وايت كراميل":"img/d-hotchoc-white.webp",
+  "choco|هوت شوكلت مارشيملو":"img/d-hotchoc-cream.webp",
+  "choco|هوت شوكلت ويب كريم":"img/d-hotchoc-cream.webp",
+  "choco|هوت شوكلت لوتس":"img/d-hotchoc-lotus.webp",
+  "choco|هوت شوكلت مالتيزر":"img/d-hotchoc-malteser.webp",
+  "choco|هوت شوكلت ترامسيو":"img/d-hotchoc-tiramisu.webp",
+  "espresso|ديبو":"img/d-piccolo.webp",
+  "espresso|فلات وايت":"img/d-flatwhite.webp",
+  "espresso|كروتادو":"img/d-cortado.webp",
+  "espresso|لاتيه":"img/d-latte.webp",
+  "espresso|كابتشينو":"img/d-cappuccino.webp",
+  "espresso|سولتد كراميل":"img/d-salted-caramel.webp",
+  "espresso|وايت دراك موكا":"img/d-white-mocha.webp",
+  "espresso|اسبانش":"img/d-spanish-latte.webp",
+  "espresso|امريكان":"img/d-americano.webp",
+  "espresso|اسبرسو افوكادو":"img/d-espresso-avocado.webp",
+  "espresso|ماتشا":"img/d-matcha-hot.webp",
+  "filter|V60 كولومبي":"img/d-v60.webp",
+  "filter|V60 اربيكا":"img/d-v60.webp",
+  "filter|V60 رواندي":"img/d-v60.webp",
+  "filter|كولد كوفي":"img/d-coldbrew.webp",
+  "iced|ايس لاتيه":"img/d-iced-latte.webp",
+  "iced|ايس سولتد كراميل":"img/d-iced-salted-caramel.webp",
+  "iced|ايس كراميل ميكاتو":"img/d-iced-caramel-macchiato.webp",
+  "iced|ايس اسبانش لاتيه":"img/d-iced-spanish.webp",
+  "iced|ايس كريم بروليه":"img/d-iced-creme-brulee.webp",
+  "iced|ايس موكا":"img/d-iced-mocha.webp",
+  "iced|ايس امريكان":"img/d-iced-americano.webp",
+  "iced|ايس لاتيه ميجا":"img/d-iced-latte-mega.webp",
+  "iced|ايس لاتيه بوبا":"img/d-iced-boba-latte.webp",
+  "iced|ماتشا":"img/d-iced-matcha.webp",
+  "frappe|فرابيه موكا":"img/d-frappe-mocha.webp",
+  "frappe|فرابيه كوفي":"img/d-frappe-coffee.webp",
+  "frappe|فرابيه وايت موكا":"img/d-frappe-white-mocha.webp",
+  "frappe|فرابيه كراميل":"img/d-frappe-caramel.webp",
+  "frappe|فرابيه تشيز كيك":"img/d-frappe-cheesecake.webp",
+  "frappe|فرابيه كوفي كريمي":"img/d-frappe-coffee.webp",
+  "frappe|فرابيه كوكيز":"img/d-frappe-cookies.webp",
+  "fresh|مانجا":"img/d-juice-mango.webp",
+  "fresh|فراوله":"img/d-juice-strawberry.webp",
+  "fresh|برتقال":"img/d-juice-orange.webp",
+  "fresh|ليمون":"img/d-juice-lemon.webp",
+  "fresh|كيوي":"img/d-juice-kiwi.webp",
+  "fresh|افوكادو":"img/d-juice-avocado.webp",
+  "fresh|افوكادو مكسرات":"img/d-juice-avocado-nuts.webp",
+  "soda|موهيتو كلاسك":"img/d-mojito.webp",
+  "soda|موهيتو فليفر":"img/d-mojito-berry.webp",
+  "soda|بلو باشون":"img/d-blue-passion.webp",
+  "soda|بلو بيتش":"img/d-blue-peach.webp",
+  "soda|شيري كولا":"img/d-cherry-cola.webp",
+  "soda|جيلي كولا":"img/d-jelly-cola.webp",
+  "soda|يوسفي فراوله كلاودي":"img/d-cloudy-tangerine-strawberry.webp",
+  "soda|جيلي اناناس كلاودي":"img/d-cloudy-pineapple-jelly.webp",
+  "soda|مانجا فراوله كلاودي":"img/d-cloudy-mango-strawberry.webp",
+  "soda|كيوي تفاح اخضر كلاودي":"img/d-cloudy-kiwi-apple.webp",
+  "soda|جوز هند اناناس تفاح":"img/d-cloudy-coconut-pineapple.webp",
+  "soda|رد بول فليفر":"img/d-energy.webp",
+  "shake|ميلك شيك مانجا":"img/d-shake-mango.webp",
+  "shake|ميلك شيك باشون":"img/d-shake-passion.webp",
+  "shake|ميلك شيك تشيز كيك":"img/d-shake-cheesecake.webp",
+  "shake|ميلك شيك براونيز":"img/d-shake-brownies.webp",
+  "shake|ميلك شيك كاجو":"img/d-shake-cashew.webp",
+  "shake|ميلك شيك بلوبيري":"img/d-shake-blueberry.webp",
+  "shake|ميلك شيك اوريو":"img/d-shake-oreo.webp",
+  "shake|ميلك شيك كيندر":"img/d-shake-kinder.webp",
+  "shake|ميلك شيك لوتس":"img/d-shake-lotus.webp",
+  "shake|ميلك شيك فسدق":"img/d-shake-pistachio.webp",
+  "shake|ميلك شيك نيوتيلا بندق":"img/d-shake-nutella.webp",
+  "ichoco|ايس شوكلت دراك":"img/d-ichoco-dark.webp",
+  "ichoco|ايس شوكلت نيوتيلا":"img/d-ichoco-nutella.webp",
+  "ichoco|ايس شوكلت براونيز":"img/d-ichoco-brownies.webp",
+  "ichoco|ايس شوكلت كراميل":"img/d-ichoco-caramel.webp",
+  "ichoco|ايس شوكلت لوتس":"img/d-ichoco-lotus.webp",
+  "boba|ايس بوبا فراوله":"img/d-boba-strawberry.webp",
+  "boba|ايس بوبا مانجا":"img/d-boba-mango.webp",
+  "boba|ايس بوبا بلوبيري":"img/d-boba-blueberry.webp",
+  "boba|ايس بوبا خوخ":"img/d-boba-peach.webp",
+  "waffle|وافل نيوتيلا":"img/d-waffle-nutella.webp",
+  "waffle|وافل اوريو":"img/d-waffle-oreo.webp",
+  "waffle|وافل وايت شوكلت":"img/d-waffle-white.webp",
+  "waffle|وافل كيندر":"img/d-waffle-kinder.webp",
+  "waffle|وافل لوتس":"img/d-waffle-lotus.webp",
+  "waffle|وافل فسدق":"img/d-waffle-pistachio.webp",
+  "waffle|وافل فروت":"img/d-waffle-fruit.webp",
+  "waffle|وافل ميجا":"img/d-waffle-mega.webp",
+  "waffle|وافل ويتش":"img/d-waffle-mega.webp",
+  "dessert|كوكيز":"img/d-cookies.webp",
+  "dessert|كوكيز تارت":"img/d-cookie-tart.webp",
+  "dessert|براونيز":"img/d-brownies.webp",
+  "dessert|تشيز كيك":"img/d-cheesecake.webp",
+  "dessert|تراميسو":"img/d-tiramisu.webp",
+  "dessert|مولتن كيك":"img/d-molten.webp",
+  "dessert|مولتن ميجا":"img/d-molten.webp",
+  "dessert|سان سبتيان":"img/d-san-sebastian.webp",
+  "dessert|هاني كيك":"img/d-honey-cake.webp",
+  "dessert|روشيه بندق":"img/d-rocher.webp",
+  "dessert|موسي جلاكسي":"img/d-galaxy-mousse.webp",
+  "dessert|دراجون بولز":"img/d-dragon-balls.webp",
+  "dessert|كرواسان":"img/d-croissant.webp",
+  "dessert|كرواسان باستري":"img/d-croissant.webp",
+  "extra|ويب كريم / صوص مارشميلو / ميجا بوبا":"img/d-whipped.webp",
+  "soft|مياه":"img/d-water.webp",
+  "soft|بيبسي":"img/d-cola.webp",
+  "soft|بيبسي فري":"img/d-cola.webp",
+  "soft|في كولا":"img/d-cola.webp",
+  "soft|في كولا فري":"img/d-cola.webp",
+  "soft|رد بول":"img/d-energy.webp",
+  "soft|رد بول فري":"img/d-energy.webp",
+  "soft|رد بول توت":"img/d-energy.webp",
+  "soft|رد بول وايت":"img/d-energy.webp",
+  "shisha|شيشه ايمي":"img/d-shisha.webp",
+  "shisha|شيشه تيبول":"img/d-shisha.webp"
+};
+
 let pass='', data=null, dirty=false;
 
 function api(fn, body){
@@ -84,7 +934,8 @@ function api(fn, body){
     .then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)));
 }
 function toast(m){const t=document.getElementById('toast');t.innerHTML='<span>'+m+'</span>';setTimeout(()=>t.innerHTML='',2600);}
-const norm=it=>Array.isArray(it)?{n:it[0],p:it[1]}:{n:it.n,p:it.p===undefined?null:it.p,hidden:!!it.hidden};
+const norm=it=>Array.isArray(it)?{n:it[0],p:it[1]}:{n:it.n,p:it.p===undefined?null:it.p,hidden:!!it.hidden,photo:it.photo||null};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 async function login(){
   pass=document.getElementById('pass').value.trim();
@@ -99,6 +950,7 @@ async function login(){
 async function open(){
   document.getElementById('login').classList.add('hide');
   document.getElementById('panel').classList.remove('hide');
+  document.getElementById('logout').classList.remove('hide');
   let d=null;
   try{ d=await api('menu_read',{}); }catch(e){}
   data = (d && d.sections && d.sections.length) ? d : {sections:DEFAULT_MENU};
@@ -109,13 +961,20 @@ function draw(){
   const sel=document.getElementById('newSec'); sel.innerHTML='';
   data.sections.forEach((sec,si)=>{
     const opt=document.createElement('option'); opt.value=si; opt.textContent=sec.name; sel.appendChild(opt);
-    const t=document.createElement('div'); t.className='sec-title'; t.textContent=sec.name; box.appendChild(t);
+    const t=document.createElement('div'); t.className='sec-title';
+    t.innerHTML='<span>'+esc(sec.name)+'</span><small>'+(sec.items||[]).length+' صنف</small>';
+    box.appendChild(t);
     (sec.items||[]).forEach((raw,ii)=>{
-      const it=norm(raw); sec.items[ii]=it;
+      const it=norm(raw); it.sec=sec.id; sec.items[ii]=it;
+      const photo = it.photo || PHOTOS[sec.id+'|'+it.n] || null;
       const row=document.createElement('div'); row.className='item'+(it.hidden?' off':'');
-      row.innerHTML='<span class="nm">'+it.n+'</span>'+
-        '<input type="number" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—">'+
-        '<label class="hid"><input type="checkbox" '+(it.hidden?'checked':'')+'> مخفي</label>';
+      row.innerHTML=
+        (photo?'<img class="th" src="../'+photo+'" alt="" loading="lazy" decoding="async">'
+              :'<span class="th empty">'+esc(it.n.slice(0,1))+'</span>')+
+        '<span class="nm">'+esc(it.n)+'</span>'+
+        '<input type="number" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—" aria-label="سعر '+esc(it.n)+'">'+
+        '<span class="sw-lbl">مخفي</span>'+
+        '<label class="sw"><input type="checkbox" '+(it.hidden?'checked':'')+' aria-label="إخفاء '+esc(it.n)+'"><i></i></label>';
       row.querySelector('input[type=number]').addEventListener('input',e=>{
         it.p = e.target.value===''?null:Number(e.target.value); dirty=true; setStatus();
       });
@@ -126,7 +985,11 @@ function draw(){
     });
   });
 }
-function setStatus(){document.getElementById('status').textContent = dirty?'فيه تعديلات لسه متحفظتش':'كل حاجة محفوظة';}
+function setStatus(){
+  const s=document.getElementById('status');
+  s.className='status '+(dirty?'dirty':'ok');
+  s.textContent = dirty?'فيه تعديلات لسه متحفظتش':'كل حاجة محفوظة';
+}
 document.getElementById('go').addEventListener('click',login);
 document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 document.getElementById('logout').addEventListener('click',()=>{sessionStorage.removeItem('myano-pass');location.reload();});
