@@ -1376,12 +1376,13 @@ function buildMenu(menu) {
 
     sectionsEl.appendChild(el);
 
-    const chip = document.createElement('a');
-    chip.href = '#sec-' + sec.id;
-    chip.className = 'chip';
-    chip.textContent = sec.name;
-    chip.dataset.target = 'sec-' + sec.id;
-    railEl.appendChild(chip);
+    const tile = document.createElement('a');
+    tile.href = '#sec-' + sec.id;
+    tile.className = 'tile';
+    tile.dataset.target = 'sec-' + sec.id;
+    tile.innerHTML = '<span class="tnm">' + esc(sec.name) + '</span>' +
+      '<span class="tct">' + items.length + ' صنف</span>';
+    railEl.appendChild(tile);
   });
 
   FEATURED.forEach(f => {
@@ -1499,6 +1500,8 @@ if (search) {
       const chip = railEl.querySelector('[data-target="' + sec.id + '"]');
       if (chip) chip.style.display = shown ? '' : 'none';
     });
+    const anyShown = [].some.call(document.querySelectorAll('.sec'), s => s.style.display !== 'none');
+    const nh = $('#no-hit'); if (nh) nh.hidden = !q || anyShown;
   });
 }
 
@@ -1514,7 +1517,7 @@ function observeSections() {
   secObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.target === e.target.id));
+        document.querySelectorAll('.tile').forEach(c => c.classList.toggle('on', c.dataset.target === e.target.id));
       }
     });
   }, { rootMargin: '-56px 0px -68% 0px' });
