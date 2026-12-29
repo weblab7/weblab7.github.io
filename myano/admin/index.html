@@ -107,6 +107,14 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .btn-save{margin-top:.7rem;padding:.62rem 1.2rem;border:0;border-radius:999px;background:var(--gold-l);color:#20180B;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,transform .15s}
 .btn-save:hover{background:#D3B673}
 .btn-save:active{transform:scale(.98)}
+.mv{margin-inline-start:.5rem;display:inline-flex;gap:.25rem}
+.mv button{width:26px;height:26px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink-2);font-size:.8rem;line-height:1;cursor:pointer}
+.mv button:hover{border-color:var(--gold);color:var(--gold)}
+.revrow{padding:.7rem 0;border-bottom:1px solid var(--line);display:flex;gap:.7rem;align-items:flex-start}
+.revrow .rvbody{flex:1;font-size:.86rem;line-height:1.7;color:var(--ink-2)}
+.revrow .rvmeta{font-size:.72rem;color:var(--ink-3);margin-top:.2rem}
+.revrow .rvdel{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--ink-3);cursor:pointer;font-size:.8rem;line-height:1}
+.revrow .rvdel:hover{border-color:#A2432F;color:#A2432F}
 </style>
 </head>
 <body>
@@ -150,6 +158,21 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
       <label class="fld">لينك التقييم<input id="cfg-review" type="url" dir="ltr" placeholder="https://g.page/.../review"></label>
       <button class="btn-save" id="cfg-save" type="button">حفظ بيانات المكان</button>
     </div>
+
+    <div class="place-card">
+      <div class="sec-title"><span>تقييمات الناس</span><small>امسح أي تقييم مش عاجبك</small></div>
+      <button class="btn ghost" id="rev-refresh" type="button">تحديث التقييمات</button>
+      <div id="rev-list" style="margin-top:.6rem"><p class="hint">بنجيب التقييمات…</p></div>
+    </div>
+
+    <div class="place-card">
+      <div class="sec-title"><span>كلمة السر</span><small>تغييرها من هنا</small></div>
+      <label class="fld">كلمة السر الحالية<input id="pw-old" type="password" autocomplete="current-password"></label>
+      <label class="fld">كلمة السر الجديدة<input id="pw-new" type="password" autocomplete="new-password"></label>
+      <label class="fld">تأكيد الجديدة<input id="pw-new2" type="password" autocomplete="new-password"></label>
+      <button class="btn-save" id="pw-save" type="button">غيّر كلمة السر</button>
+    </div>
+
     <div id="menu"></div>
 
     <div class="card">
@@ -161,6 +184,15 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
         <button class="btn" id="add">إضافة</button>
       </div>
       <p class="hint">بعد الإضافة اضغط «حفظ ونشر» فوق عشان يظهر على المنيو.</p>
+    </div>
+
+    <div class="card">
+      <h2>إضافة قسم جديد</h2>
+      <div class="row">
+        <input id="newSecName" type="text" placeholder="اسم القسم، مثال: عصائر" style="flex:1 1 200px">
+        <button class="btn" id="addSec">إضافة القسم</button>
+      </div>
+      <p class="hint">القسم بيظهر آخر المنيو. ترتيبه بالسهام اللي جنب اسم القسم فوق.</p>
     </div>
 
     <div class="card">
@@ -993,7 +1025,9 @@ function draw(){
   data.sections.forEach((sec,si)=>{
     const opt=document.createElement('option'); opt.value=si; opt.textContent=sec.name; sel.appendChild(opt);
     const t=document.createElement('div'); t.className='sec-title';
-    t.innerHTML='<span>'+esc(sec.name)+'</span><small>'+(sec.items||[]).length+' صنف</small>';
+    t.innerHTML='<span>'+esc(sec.name)+'</span><small>'+(sec.items||[]).length+' صنف</small>'+
+      '<span class="mv"><button type="button" data-up="'+si+'" aria-label="فوق">↑</button>'+
+      '<button type="button" data-dn="'+si+'" aria-label="تحت">↓</button></span>';
     box.appendChild(t);
     (sec.items||[]).forEach((raw,ii)=>{
       const it=norm(raw); it.sec=sec.id; sec.items[ii]=it;
@@ -1124,6 +1158,69 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   const r = await api('menu_save', { p: pass, d: data });
   toast(r && r.ok ? 'اتحفظت بيانات المكان' : 'مش عارف أحفظ');
 });
+
+/* reorder sections */
+document.getElementById('menu').addEventListener('click',e=>{
+  const b=e.target.closest('.mv button'); if(!b) return;
+  const si=Number(b.dataset.up!==undefined?b.dataset.up:b.dataset.dn);
+  const to=b.dataset.up!==undefined?si-1:si+1;
+  if(to<0||to>=data.sections.length) return;
+  const tmp=data.sections[si]; data.sections[si]=data.sections[to]; data.sections[to]=tmp;
+  dirty=true; draw(); setStatus(); toast('اتغيّر الترتيب — اضغط حفظ ونشر');
+});
+
+/* add section */
+document.getElementById('addSec').addEventListener('click',()=>{
+  const name=(document.getElementById('newSecName').value||'').trim();
+  if(name.length<2){toast('اكتب اسم القسم');return;}
+  const id='s'+Date.now().toString(36);
+  data.sections.push({id:id,name:name,img:null,items:[]});
+  document.getElementById('newSecName').value='';
+  dirty=true; draw(); setStatus(); toast('اتضاف القسم — اضغط حفظ ونشر');
+});
+
+/* password change */
+document.getElementById('pw-save').addEventListener('click',async()=>{
+  const o=document.getElementById('pw-old').value, n=document.getElementById('pw-new').value, n2=document.getElementById('pw-new2').value;
+  if(n.length<6){toast('كلمة السر الجديدة ٦ حروف على الأقل');return;}
+  if(n!==n2){toast('التأكيد مش زي كلمة السر');return;}
+  const r=await api('auth_set',{p_old:o,p_new:n});
+  if(r && r.ok){
+    pass=n; try{sessionStorage.setItem('myano-pass',n);}catch(e){}
+    document.getElementById('pw-old').value=''; document.getElementById('pw-new').value=''; document.getElementById('pw-new2').value='';
+    toast('اتغيرت كلمة السر');
+  } else {
+    toast(r && r.error==='short' ? 'كلمة السر الجديدة قصيرة' : 'كلمة السر الحالية غلط');
+  }
+});
+
+/* reviews moderation */
+async function loadRevPanel(){
+  const box=document.getElementById('rev-list'); if(!box) return;
+  try{
+    const list=await api('review_list',{});
+    const arr=Array.isArray(list)?list:[];
+    if(!arr.length){box.innerHTML='<p class="hint">مفيش تقييمات لسه.</p>';return;}
+    box.innerHTML='';
+    arr.forEach(r=>{
+      const d=document.createElement('div'); d.className='revrow';
+      const st=Math.max(0,Math.min(5,Number(r.stars)||0));
+      d.innerHTML='<div class="rvbody">'+esc(r.body)+'<div class="rvmeta">'+esc(r.name)+(st?' · '+'★'.repeat(st):'')+'</div></div>'+
+        '<button class="rvdel" type="button" data-id="'+r.id+'" aria-label="امسح التقييم">✕</button>';
+      box.appendChild(d);
+    });
+  }catch(e){ box.innerHTML='<p class="hint">مش عارفين نجيب التقييمات دلوقتي.</p>'; }
+}
+document.getElementById('rev-refresh').addEventListener('click',loadRevPanel);
+document.getElementById('rev-list').addEventListener('click',async e=>{
+  const b=e.target.closest('.rvdel'); if(!b) return;
+  b.disabled=true;
+  const r=await api('review_del',{p:pass,p_id:Number(b.dataset.id)});
+  if(r && r.ok){ toast('اتمسح التقييم'); loadRevPanel(); }
+  else { b.disabled=false; toast('مش عارف أمسح — جرّب تدخل تاني'); }
+});
+let revLoaded=false;
+setInterval(()=>{ if(pass && !revLoaded){ revLoaded=true; loadRevPanel(); } }, 800);
 </script>
 </body>
 </html>
