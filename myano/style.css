@@ -1,5 +1,6 @@
 @font-face{font-family:'Messiri';src:url('fonts/messiri-arabic-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Messiri';src:url('fonts/messiri-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('fonts/plexar-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Tajawal';src:url('fonts/tajawal-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Tajawal';src:url('fonts/tajawal-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
 
@@ -29,7 +30,7 @@ body{
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{font-family:'Messiri','Tajawal',serif;font-weight:700;line-height:1.15;margin:0}
+h1,h2,h3{font-family:'PlexAr','Tajawal',sans-serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.01em}
 ::selection{background:var(--gold);color:var(--green-950)}
 
 .grain{
