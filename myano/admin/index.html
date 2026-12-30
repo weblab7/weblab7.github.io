@@ -125,6 +125,9 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .place-card .sec-title{margin:0 0 .7rem;font-size:1rem;display:flex;align-items:baseline;gap:.5rem}
 .place-card .fld{display:block;margin:.65rem 0;font-size:.85rem;color:var(--ink-2)}
 .place-card .fld input{display:block;width:100%;margin-top:.3rem;padding:.55rem .7rem;border:1px solid var(--line-2);border-radius:12px;font:inherit;font-size:.9rem;background:var(--paper)}
+.place-card .fld .trow{display:flex;gap:.55rem;margin-top:.35rem}
+.place-card .fld .trow label{flex:1 1 0;display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;color:var(--ink-3)}
+.place-card .fld .trow input{width:100%;margin-top:0;padding:.55rem .7rem;border:1px solid var(--line-2);border-radius:12px;font:inherit;font-size:.9rem;background:var(--paper);color:var(--ink)}
 .btn-save{margin-top:.7rem;padding:.62rem 1.2rem;border:0;border-radius:999px;background:var(--gold-l);color:#20180B;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,transform .15s}
 .btn-save:hover{background:#D3B673}
 .btn-save:active{transform:scale(.98)}
@@ -231,7 +234,9 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     </div>
 
     <div class="place-card">
-      <div class="sec-title"><span>بيانات المكان</span><small>اللينكات والخريطة</small></div>
+      <div class="sec-title"><span>بيانات المكان</span><small>التليفون والمواعيد واللينكات</small></div>
+      <label class="fld">رقم التلفون<input id="cfg-phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+      <div class="fld">المواعيد<span class="trow"><label>يفتح<input id="cfg-open" type="time" dir="ltr"></label><label>يقفل<input id="cfg-close" type="time" dir="ltr"></label></span></div>
       <label class="fld">انستجرام<input id="cfg-ig" type="url" dir="ltr" placeholder="https://instagram.com/..."></label>
       <label class="fld">فيسبوك<input id="cfg-fb" type="url" dir="ltr" placeholder="https://facebook.com/..."></label>
       <label class="fld">تيك توك<input id="cfg-tt" type="url" dir="ltr" placeholder="https://tiktok.com/@..."></label>
@@ -1210,6 +1215,8 @@ async function open(){
 function fillCfg(){
   const c=data.cfg||{};
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v||'';};
+  set('cfg-phone', c.phone || '01001223343');
+  set('cfg-open', c.open || '08:00'); set('cfg-close', c.close || '03:00');
   set('cfg-ig',c.ig); set('cfg-fb',c.fb); set('cfg-tt',c.tt); set('cfg-map',c.map); set('cfg-review',c.review);
 }
 function draw(){
@@ -1361,6 +1368,11 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   const g = id => (document.getElementById(id).value || '').trim();
   data.cfg.ig = g('cfg-ig'); data.cfg.fb = g('cfg-fb'); data.cfg.tt = g('cfg-tt');
   data.cfg.map = g('cfg-map'); data.cfg.review = g('cfg-review');
+  const phEl = document.getElementById('cfg-phone');
+  if (phEl) { const d = (phEl.value || '').replace(/[^0-9]/g, ''); if (d.length >= 8) { data.cfg.phone = d; phEl.value = d; } }
+  const opEl = document.getElementById('cfg-open'), clEl = document.getElementById('cfg-close');
+  if (opEl && opEl.value) data.cfg.open = opEl.value;
+  if (clEl && clEl.value) data.cfg.close = clEl.value;
   const mlink = data.cfg.map || '';
   const mco = mlink.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || mlink.match(/[?&](?:q|ll|center)=(-?\d+\.\d+),(-?\d+\.\d+)/);
   if (mco) data.cfg.embed = 'https://maps.google.com/maps?q=' + mco[1] + ',' + mco[2] + '&z=17&hl=ar&output=embed';
