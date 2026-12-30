@@ -23,11 +23,6 @@
     <svg class="crown" viewBox="0 0 64 48" aria-hidden="true"><path d="M7 40h50M11 39 7.5 16.5 22 27 32 6l10 21 14.5-10.5L53 39"/><circle cx="32" cy="3.6" r="2.1"/></svg>
     <span class="brand-name">MYANO</span>
   </a>
-  <nav class="nav">
-    <a href="#menu">المنيو</a>
-    <a href="#place">المكان</a>
-    <a href="#visit">تواصل</a>
-  </nav>
 </header>
 
 <main id="top">
@@ -123,6 +118,7 @@
         <div class="visit-actions">
           <a class="btn btn-primary" id="map-link" href="https://maps.google.com/?q=MYANO+cafe+New+Damietta" target="_blank" rel="noopener">الموقع على الخريطة</a>
         </div>
+        <p class="socials-h" id="socials-h">مواقع التواصل</p>
         <div class="socials" id="socials"></div>
       </div>
       <aside class="visit-side">
@@ -193,6 +189,25 @@
     </div>
   </div>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="تنقل سريع">
+  <a class="tab" href="#menu" data-tab="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.6" cy="6.5" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="17.5" r="1.1"/><path d="M9 6.5h10M9 12h10M9 17.5h7"/></svg>
+    <span>المنيو</span>
+  </a>
+  <a class="tab" href="#mapsec" data-tab="mapsec">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.8-6.1 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span>الموقع</span>
+  </a>
+  <a class="tab" href="#reviews" data-tab="reviews">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.7 2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+    <span>التقييمات</span>
+  </a>
+  <a class="tab" href="#visit" data-tab="visit">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-3.9M8.4 13.2l6.8 3.9"/></svg>
+    <span>مواقع التواصل</span>
+  </a>
+</nav>
 
 <script src="app.js" defer></script>
 </body>

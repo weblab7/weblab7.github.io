@@ -1470,6 +1470,47 @@ function onScroll() {
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 
+/* ---------- quick tab bar ---------- */
+const tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
+const tabTargets = tabs.map(t => document.querySelector(t.getAttribute('href')));
+
+function syncTabs() {
+  const probe = window.scrollY + 130;
+  let best = -1, bestTop = -Infinity;
+  tabTargets.forEach((el, i) => {
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const top = r.top + window.scrollY;
+    if (probe >= top && probe < top + r.height) { best = i; bestTop = Infinity; return; }
+    if (bestTop === Infinity) return;
+    if (top <= probe && top > bestTop) { bestTop = top; best = i; }
+  });
+  tabs.forEach((t, i) => {
+    const on = i === best;
+    t.classList.toggle('on', on);
+    if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', ev => {
+    const el = tabTargets[i];
+    if (!el) return;
+    ev.preventDefault();
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 74);
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, top);
+    root.style.scrollBehavior = prev;
+    try { history.replaceState(null, '', t.getAttribute('href')); } catch (e) {}
+    syncTabs();
+  });
+});
+window.addEventListener('scroll', syncTabs, { passive: true });
+window.addEventListener('resize', syncTabs);
+window.addEventListener('load', syncTabs);
+syncTabs();
+
 
 /* ---------- place settings (editable from the owner panel) ---------- */
 const CFG = {
@@ -1482,6 +1523,13 @@ const CFG = {
   reviews: []
 };
 
+const SOC_ICON = {
+  'فيسبوك': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5H17V5.6h-2.6A3.9 3.9 0 0 0 10.5 9.5v2H8v3h2.5V21h3.2v-6.5h2.6l.5-3h-3.1V9.6c0-.7.3-1.1.8-1.1z"/></svg>',
+  'انستجرام': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.9" cy="7.1" r=".9" fill="currentColor" stroke="none"/></svg>',
+  'تيك توك': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 19.4a3.4 3.4 0 1 0 3.4-3.4V5.2c.6 1.9 2.1 3 4.3 3.2"/></svg>',
+  'جوجل ماب': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.8-6.1 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+};
+
 function renderPlace(c) {
   const s = $('#socials');
   if (s) {
@@ -1489,8 +1537,10 @@ function renderPlace(c) {
     if (c.fb) L.push(['فيسبوك', c.fb]);
     if (c.ig) L.push(['انستجرام', c.ig]);
     if (c.tt) L.push(['تيك توك', c.tt]);
+    if (!L.length && c.map) L.push(['جوجل ماب', c.map]);
     s.innerHTML = L.map(([t, u]) =>
-      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join('');
+      '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (SOC_ICON[t] || '') + esc(t) + '</a>').join('');
+    const h = $('#socials-h'); if (h) h.hidden = !L.length;
   }
   const ml = $('#map-link'); if (ml && c.map) ml.href = c.map;
   const mc = $('#map-card'); if (mc && c.map) mc.href = c.map;
