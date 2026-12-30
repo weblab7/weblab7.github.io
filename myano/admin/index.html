@@ -1323,6 +1323,13 @@ if(pq){
       let n=0, x=t.nextElementSibling;
       while(x && !x.classList.contains('sec-title')){ if(x.classList.contains('item') && x.style.display!=='none') n++; x=x.nextElementSibling; }
       t.style.display = (q && !n) ? 'none' : '';
+      const sm = t.querySelector('small');
+      if (sm) {
+        if (!sm.dataset.total) sm.dataset.total = (sm.textContent.match(/\d+/) || ['0'])[0];
+        const total = sm.dataset.total;
+        const next = (q ? n : total) + ' صنف';
+        if (sm.textContent !== next) sm.textContent = next;
+      }
     });
   });
 }
