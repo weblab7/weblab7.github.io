@@ -1599,6 +1599,9 @@ const CFG = {
   fb: '',
   tt: '',
   banner: '',
+  phone: '01001223343',
+  open: '08:00',
+  close: '03:00',
   map: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
   embed: 'https://maps.google.com/maps?q=31.4369981,31.676366&z=17&hl=ar&output=embed',
   review: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
@@ -1612,6 +1615,28 @@ const SOC_ICON = {
   'جوجل ماب': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.8-6.1 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 };
 
+const AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arNum(n){ return String(n).split('').map(c => /[0-9]/.test(c) ? AR_D[+c] : c).join(''); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function parseHM(v){ const m = /^(\d{1,2}):(\d{2})/.exec(String(v || '')); if (!m) return null; return { h: (+m[1]) % 24, mi: +m[2] }; }
+function hourLabel(h, mi, latin){
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const suffix = h <= 4 ? 'ف' : (h <= 11 ? 'ص' : 'م');
+  const hh = latin ? String(h12) : arNum(h12);
+  const mm = latin ? ':' + pad2(mi) : (mi ? ':' + arNum(mi) : '');
+  return hh + mm + ' ' + suffix;
+}
+function hoursText(c, latin){
+  const o = parseHM(c && c.open), cl = parseHM(c && c.close);
+  if (!o || !cl) return '';
+  return hourLabel(o.h, o.mi, latin) + ' — ' + hourLabel(cl.h, cl.mi, latin);
+}
+function digitsOnly(v){ return String(v || '').replace(/[^0-9]/g, ''); }
+function formatPhone(d){
+  if (d.length === 11) return d.slice(0,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7);
+  if (d.length === 10) return d.slice(0,3) + ' ' + d.slice(3,6) + ' ' + d.slice(6);
+  return d.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+}
 const HERO_DEFAULT = 'img/hero-warm2.webp';
 function applyBanner(c) {
   const hero = document.querySelector('.hero');
@@ -1622,6 +1647,19 @@ function applyBanner(c) {
 }
 function renderPlace(c) {
   applyBanner(c);
+  const ph = digitsOnly(c && c.phone) || '01001223343';
+  const phShown = formatPhone(ph);
+  const tel = '+20' + ph.replace(/^0+/, '');
+  const setT = (id, v) => { const el = document.getElementById(id); if (el && v && el.textContent !== v) el.textContent = v; };
+  setT('ph-facts', phShown);
+  setT('ph-foot', phShown);
+  const pv = document.getElementById('ph-visit');
+  if (pv) { if (pv.textContent !== phShown) pv.textContent = phShown; if (pv.getAttribute('href') !== 'tel:' + tel) pv.setAttribute('href', 'tel:' + tel); }
+  const hvLat = hoursText(c, true), hvAr = hoursText(c, false);
+  if (hvLat) { setT('hr-facts', hvLat); setT('hr-visit', hvLat); }
+  if (hvAr) setT('hr-place', hvAr);
+  const o = parseHM(c && c.open), cl = parseHM(c && c.close);
+  if (o && cl) setT('hr-hero', 'من ' + hourLabel(o.h, o.mi, false) + ' لحد ' + hourLabel(cl.h, cl.mi, false));
   const s = $('#socials');
   if (s) {
     const L = [];
@@ -1662,19 +1700,44 @@ function paintStars(n) {
   });
 }
 
+const AR_MONTHS = ['يناير','فبراير','مارس','ابريل','مايو','يونيو','يوليو','اغسطس','سبتمبر','اكتوبر','نوفمبر','ديسمبر'];
+function timeAgo(iso) {
+  if (!iso) return '';
+  const t = new Date(iso).getTime();
+  if (isNaN(t)) return '';
+  const now = Date.now();
+  const secs = Math.max(0, Math.floor((now - t) / 1000));
+  if (secs < 60) return 'دلوقتي';
+  const mins = Math.floor(secs / 60);
+  if (mins < 60) return mins === 1 ? 'من دقيقة' : (mins === 2 ? 'من دقيقتين' : 'من ' + arNum(mins) + ' دقيقة');
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs === 1 ? 'من ساعة' : (hrs === 2 ? 'من ساعتين' : 'من ' + arNum(hrs) + ' ساعات');
+  const dayStart = x => { const q = new Date(x); q.setHours(0,0,0,0); return q.getTime(); };
+  const days = Math.round((dayStart(now) - dayStart(t)) / 86400000);
+  if (days <= 1) return 'امبارح';
+  if (days < 7) return days === 2 ? 'من يومين' : 'من ' + arNum(days) + ' ايام';
+  const dt = new Date(t);
+  const s = arNum(dt.getDate()) + ' ' + AR_MONTHS[dt.getMonth()];
+  return dt.getFullYear() === new Date(now).getFullYear() ? s : s + ' ' + arNum(dt.getFullYear());
+}
+let revCache = [];
 function renderReviews(list) {
   const g = $('#rev-grid');
   if (!g) return;
-  if (!list.length) {
+  revCache = Array.isArray(list) ? list : [];
+  if (!revCache.length) {
     g.innerHTML = '<p class="rev-empty">لسه مفيش تقييمات — كن أول واحد يقول رأيه في MYANO.</p>';
     return;
   }
-  g.innerHTML = list.slice(0, 30).map(r => {
+  g.innerHTML = revCache.slice(0, 30).map(r => {
     const st = Math.max(0, Math.min(5, Number(r.stars) || 0));
+    const when = timeAgo(r.created_at);
     return '<figure class="rev"><blockquote>' + esc(r.body) + '</blockquote>' +
-      '<figcaption>' + esc(r.name) + (st ? ' · ' + '★'.repeat(st) : '') + '</figcaption></figure>';
+      '<figcaption><span class="rev-who">' + esc(r.name) + (st ? ' · ' + '★'.repeat(st) : '') + '</span>' +
+      (when ? '<span class="rev-when">' + esc(when) + '</span>' : '') + '</figcaption></figure>';
   }).join('');
 }
+setInterval(() => { if (revCache.length) renderReviews(revCache); }, 60000);
 
 function loadReviews() {
   return api('review_list', {}).then(r => {
