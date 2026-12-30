@@ -71,13 +71,14 @@
         <input id="search" type="search" placeholder="دوّر على صنف في المنيو…" autocomplete="off" aria-label="بحث في المنيو">
       </div>
     </div>
-    <button class="railnow" id="rail-all" type="button" aria-haspopup="dialog" aria-controls="sec-sheet">
-      <span class="rn-lbl">انت في:</span>
-      <b id="rail-now">المنيو</b>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
-    </button>
     <div class="railwrap">
+      <button class="railnav" id="rail-prev" type="button" aria-label="الأقسام اللي فاتت">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
+      </button>
       <nav class="seclist" id="rail" aria-label="أقسام المنيو"></nav>
+      <button class="railnav" id="rail-next" type="button" aria-label="أقسام تانية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>
+      </button>
     </div>
     <div class="wrap">
       <div id="menu-sections"></div>
@@ -194,18 +195,6 @@
       <p class="viewer-name" id="viewer-name"></p>
       <p class="viewer-price" id="viewer-price"></p>
     </div>
-  </div>
-</div>
-
-<div class="sheet" id="sec-sheet" hidden>
-  <div class="sheet-bd" id="sheet-bd"></div>
-  <div class="sheet-card" id="sheet-card" role="dialog" aria-modal="true" aria-label="كل الأقسام">
-    <span class="sheet-grip" aria-hidden="true"></span>
-    <div class="sheet-head">
-      <b>كل الأقسام</b>
-      <button class="sheet-x" id="sheet-x" type="button" aria-label="إغلاق">✕</button>
-    </div>
-    <div class="sheet-list" id="sheet-list"></div>
   </div>
 </div>
 

@@ -1345,8 +1345,6 @@ function buildMenu(menu) {
   sectionsEl.innerHTML = '';
   railEl.innerHTML = '';
   cardsEl.innerHTML = '';
-  const sheetListEl = $('#sheet-list');
-  if (sheetListEl) sheetListEl.innerHTML = '';
 
   menu.forEach((sec, i) => {
     const items = (sec.items || []).map(it => normItem(it, sec.id));
@@ -1379,21 +1377,10 @@ function buildMenu(menu) {
       '<span class="tct">' + items.length + ' صنف</span>';
     railEl.appendChild(tile);
 
-    const sl = $('#sheet-list');
-    if (sl) {
-      const a = document.createElement('a');
-      a.href = '#sec-' + sec.id;
-      a.className = 'sheet-item';
-      a.dataset.target = 'sec-' + sec.id;
-      a.innerHTML = '<span>' + esc(sec.name) + '</span><small>' + items.length + ' صنف</small>';
-      sl.appendChild(a);
-    }
   });
 
-  const firstNm = document.querySelector('.tile .tnm');
-  const nowLbl = $('#rail-now');
-  if (firstNm && nowLbl && nowLbl.textContent === 'المنيو') nowLbl.textContent = firstNm.textContent;
-  if (window.queueSync) window.queueSync();
+  if (window.railState) requestAnimationFrame(window.railState);
+  queueSync();
 
   FEATURED.forEach(f => {
     const sec = menu.find(s => s.id === f.sec);
@@ -1471,91 +1458,28 @@ if (search) {
   });
 }
 
-/* ---------- all sections sheet ---------- */
+/* ---------- section rail: arrows ---------- */
 (function(){
-  const sheet = $('#sec-sheet'), card = $('#sheet-card'), list = $('#sheet-list'), btn = $('#rail-all');
-  if (!sheet || !card || !btn) return;
-  let startY = null, dy = 0;
-
-  let lockY = 0;
-  function lockScroll() {
-    lockY = window.scrollY;
-    window.__sheetLocked = true;
-    document.body.style.position = 'fixed';
-    document.body.style.top = (-lockY) + 'px';
-    document.body.style.insetInlineStart = '0';
-    document.body.style.width = '100%';
+  const rail = $('#rail'), btnP = $('#rail-prev'), btnN = $('#rail-next');
+  if (!rail || !btnP || !btnN) return;
+  const rtl = () => getComputedStyle(rail).direction === 'rtl';
+  function railState() {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const pos = Math.abs(rail.scrollLeft);
+    btnP.disabled = pos <= 2;
+    btnN.disabled = pos >= max - 2;
   }
-  function unlockScroll() {
-    window.__sheetLocked = false;
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.insetInlineStart = '';
-    document.body.style.width = '';
-    window.scrollTo(0, lockY);
+  function step(dir) {
+    if (!rail.querySelector('.tile')) return;
+    const amount = rail.clientWidth * dir;
+    rail.scrollBy({ left: rtl() ? -amount : amount, behavior: 'smooth' });
   }
-  function open() {
-    const cur = document.querySelector('.tile.on');
-    const curTarget = cur ? cur.dataset.target : null;
-    lockScroll();
-    sheet.hidden = false;
-    markCurrent(curTarget);
-    const on = list && list.querySelector('.sheet-item.on');
-    if (on && list) list.scrollTop = Math.max(0, on.offsetTop - 120);
-    btn.setAttribute('aria-expanded', 'true');
-  }
-  function close() {
-    if (sheet.hidden) return;
-    card.style.transform = '';
-    sheet.hidden = true;
-    unlockScroll();
-    btn.setAttribute('aria-expanded', 'false');
-  }
-  function markCurrent(explicit) {
-    const cur = document.querySelector('.tile.on');
-    const t = explicit || (cur ? cur.dataset.target : null);
-    if (!list) return;
-    list.querySelectorAll('.sheet-item').forEach(a => a.classList.toggle('on', a.dataset.target === t));
-  }
-  function go(target) {
-    const el = document.getElementById(target);
-    close();
-    if (!el) return;
-    const root = document.documentElement;
-    const prev = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 74));
-    root.style.scrollBehavior = prev;
-    try { history.replaceState(null, '', '#' + target); } catch (e) {}
-  }
-
-  btn.addEventListener('click', open);
-  $('#sheet-x').addEventListener('click', close);
-  $('#sheet-bd').addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  if (list) list.addEventListener('click', e => {
-    const a = e.target.closest('.sheet-item');
-    if (!a) return;
-    e.preventDefault();
-    go(a.dataset.target);
-  });
-
-  /* swipe down to dismiss */
-  card.addEventListener('touchstart', e => { if (list && list.scrollTop > 0) { startY = null; return; } startY = e.touches[0].clientY; dy = 0; }, { passive: true });
-  card.addEventListener('touchmove', e => {
-    if (startY === null) return;
-    dy = e.touches[0].clientY - startY;
-    if (dy > 0) card.style.transform = 'translateY(' + dy + 'px)';
-  }, { passive: true });
-  card.addEventListener('touchend', () => {
-    if (startY === null) return;
-    startY = null;
-    if (dy > 80) close(); else card.style.transform = '';
-    dy = 0;
-  });
-  window.sheetMark = markCurrent;
-  window.openSheet = open;
-  window.queueSync = queueSync;
+  btnP.addEventListener('click', () => step(-1));
+  btnN.addEventListener('click', () => step(1));
+  rail.addEventListener('scroll', railState, { passive: true });
+  window.addEventListener('resize', railState);
+  window.railState = railState;
+  railState();
 })();
 
 /* ---------- scroll ---------- */
@@ -1592,15 +1516,8 @@ function currentSectionId() {
 let syncQueued = false;
 function syncCurrent() {
   syncQueued = false;
-  if (window.__sheetLocked) return;
   const id = currentSectionId();
   document.querySelectorAll('.tile').forEach(c => c.classList.toggle('on', c.dataset.target === id));
-  const lbl = $('#rail-now');
-  if (id && lbl) {
-    const nm = document.querySelector('.tile[data-target="' + id + '"] .tnm');
-    if (nm && lbl.textContent !== nm.textContent) lbl.textContent = nm.textContent;
-  }
-  if (window.sheetMark) window.sheetMark();
 }
 function queueSync() {
   if (syncQueued) return;
@@ -1645,7 +1562,6 @@ tabs.forEach((t, i) => {
     const el = tabTargets[i];
     if (!el) return;
     ev.preventDefault();
-    if (t.dataset.tab === 'menu' && window.openSheet) { window.openSheet(); return; }
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 74);
     const root = document.documentElement;
     const prev = root.style.scrollBehavior;
