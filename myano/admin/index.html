@@ -1357,7 +1357,8 @@ function pBuild(){
     b.addEventListener('click',()=>{
       const t=document.querySelector('#menu .sec-title[data-si="'+si+'"]');
       pClose();
-      if(t) window.scrollTo(0, t.getBoundingClientRect().top+window.scrollY-96);
+      if(t){ const sb=document.querySelector('.savebar'); const off=(sb?sb.getBoundingClientRect().bottom:96)+10;
+        window.scrollTo(0, t.getBoundingClientRect().top+window.scrollY-off); }
     });
     plist.appendChild(b);
   });
