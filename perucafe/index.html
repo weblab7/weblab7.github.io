@@ -168,7 +168,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card{position:relative}
 .card__panel{
   position:relative;aspect-ratio:3/4;border-radius:2px;overflow:hidden;
-  display:grid;place-items:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;padding:9% 0;
   background:linear-gradient(178deg,var(--c1) 0%,var(--c2) 100%);
   isolation:isolate;
 }
@@ -177,16 +177,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:radial-gradient(65% 55% at 50% 52%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
 }
 .card__prod{
-  position:relative;z-index:1;width:74%;height:auto;max-height:66%;
+  position:relative;z-index:1;order:1;width:var(--pw,94%);height:auto;max-height:70%;
   object-fit:contain;
   filter:drop-shadow(0 14px 18px rgba(0,0,0,.30));
   transition:transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .card:hover .card__prod{transform:translateY(-4px) scale(1.02)}
 .card__shadow{
-  position:absolute;z-index:0;bottom:16%;width:52%;height:20px;
-  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,0) 70%);
-  filter:blur(6px);
+  position:relative;z-index:0;order:2;width:calc(var(--pw,94%) * .68);height:11px;margin-top:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,0) 70%);
+  filter:blur(5px);
 }
 .heart{
   position:absolute;z-index:3;top:10px;right:10px;
@@ -289,7 +289,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
-  .coll__grid{grid-template-columns:repeat(3,1fr)}
+  .coll__grid{grid-template-columns:repeat(6,1fr)}
+  .coll__grid .card{grid-column:span 2}
+  .coll__grid .card:nth-child(4){grid-column:2/span 2}
+  .coll__grid .card:nth-child(5){grid-column:4/span 2}
   .menu__grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
@@ -317,6 +320,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (max-width:620px){
   .coll__grid{grid-template-columns:repeat(2,1fr);gap:14px 12px}
+  .coll__grid .card:nth-child(n){grid-column:auto}
+  .coll__grid .card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
   .menu__grid{grid-template-columns:1fr}
   .hero__actions{gap:14px}
   .pill{padding:13px 20px;font-size:13.5px}
@@ -393,7 +398,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <div class="coll__grid">
       <article class="card">
-        <div class="card__panel" style="--c1:#a11a2a;--c2:#e6213b">
+        <div class="card__panel" style="--c1:#a11a2a;--c2:#e6213b;--pw:96%">
           <span class="card__shadow" style="bottom:16%"></span>
           <img class="card__prod" src="latte.png" alt="لاتيه" width="826" height="758">
           <button class="heart" aria-pressed="false" aria-label="أضف لاتيه للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4 4 0 0 1 12 7a4 4 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg></button>
@@ -403,7 +408,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </article>
 
       <article class="card">
-        <div class="card__panel" style="--c1:#6a3a1e;--c2:#b0612c">
+        <div class="card__panel" style="--c1:#6a3a1e;--c2:#b0612c;--pw:100%">
           <span class="card__shadow" style="bottom:20%"></span>
           <img class="card__prod" src="cookiemelt.png" alt="كوكي ميلت" width="786" height="454">
           <button class="heart" aria-pressed="false" aria-label="أضف كوكي ميلت للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4 4 0 0 1 12 7a4 4 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg></button>
@@ -413,7 +418,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </article>
 
       <article class="card">
-        <div class="card__panel" style="--c1:#3b2f8f;--c2:#5a4bd8">
+        <div class="card__panel" style="--c1:#3b2f8f;--c2:#5a4bd8;--pw:100%">
           <span class="card__shadow" style="bottom:24%"></span>
           <img class="card__prod" src="blueberry.png" alt="بلو بيري" width="1102" height="570">
           <button class="heart" aria-pressed="false" aria-label="أضف بلو بيري للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4 4 0 0 1 12 7a4 4 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg></button>
@@ -423,7 +428,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </article>
 
       <article class="card">
-        <div class="card__panel" style="--c1:#8a6a12;--c2:#d99a1e">
+        <div class="card__panel" style="--c1:#8a6a12;--c2:#d99a1e;--pw:100%">
           <span class="card__shadow" style="bottom:26%"></span>
           <img class="card__prod" src="english.png" alt="إنجلش بريكفاست" width="1252" height="380">
           <button class="heart" aria-pressed="false" aria-label="أضف إنجلش بريكفاست للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4 4 0 0 1 12 7a4 4 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg></button>
@@ -433,7 +438,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       </article>
 
       <article class="card">
-        <div class="card__panel" style="--c1:#8a5a2c;--c2:#c98a4e">
+        <div class="card__panel" style="--c1:#8a5a2c;--c2:#c98a4e;--pw:100%">
           <span class="card__shadow" style="bottom:22%"></span>
           <img class="card__prod" src="cappuccino.png" alt="كابوتشينو" width="964" height="462">
           <button class="heart" aria-pressed="false" aria-label="أضف كابوتشينو للمفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.4A4 4 0 0 1 12 7a4 4 0 0 1 7 3.6C19 15.4 12 20 12 20z"/></svg></button>
@@ -463,7 +468,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <span class="acc__t">اختار</span>
               <span class="acc__ic" aria-hidden="true"></span>
             </button>
-            <div class="acc__body"><p>المنيو قدامك بكل حاجة فيه وسعرها. لو محتار، اسألنا — بنعرف نرشّح لك اللي على مزاجك.</p></div>
+            <div class="acc__body"><p>المنيو قدامك بكل حاجة فيه وسعرها. لو محتار، اسألنا. بنعرف نرشّح لك اللي على مزاجك.</p></div>
           </div>
           <div class="acc__item">
             <button class="acc__btn" aria-expanded="false">
