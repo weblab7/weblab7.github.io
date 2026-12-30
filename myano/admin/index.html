@@ -124,6 +124,23 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .revrow .rvmeta{font-size:.72rem;color:var(--ink-3);margin-top:.2rem}
 .revrow .rvdel{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--ink-3);cursor:pointer;font-size:.8rem;line-height:1}
 .revrow .rvdel:hover{border-color:#A2432F;color:#A2432F}
+
+.sec-title{cursor:pointer}
+.sec-title .mv button{cursor:pointer}
+.psheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.psheet[hidden]{display:none}
+.psheet-bd{position:absolute;inset:0;background:rgba(20,15,10,.45)}
+.psheet-card{position:relative;width:100%;max-width:520px;max-height:72vh;display:flex;flex-direction:column;background:#FCF7EE;border:1px solid rgba(43,27,16,.2);border-bottom:0;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -18px 50px -20px rgba(26,15,8,.5)}
+.psheet-grip{width:36px;height:4px;border-radius:99px;background:rgba(43,27,16,.2);margin:.6rem auto .1rem;flex:0 0 auto}
+.psheet-head{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.1rem .7rem;border-bottom:1px solid rgba(43,27,16,.12);flex:0 0 auto}
+.psheet-head b{font-size:1rem}
+.psheet-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(43,27,16,.2);background:transparent;font-size:.9rem;cursor:pointer}
+.psheet-list{overflow-y:auto;padding:.5rem .7rem 1rem;display:grid;gap:.12rem}
+.pitem{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem .7rem;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink,#2B1B10);font-family:inherit;font-size:.9rem;text-align:start;cursor:pointer}
+.pitem small{font-size:.72rem;color:#8B7360}
+.pitem:hover{background:#EFE3D0}
+.pitem.on{border-color:#A6673A;background:#FBF2E4;font-weight:700}
+.pitem.on small{color:#A6673A}
 </style>
 </head>
 <body>
@@ -210,6 +227,15 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
       <button class="btn ghost" id="hist">تحديث قائمة النسخ</button>
       <div id="history" class="hint" style="margin-top:.8rem">كل حفظ بياخد نسخة من المنيو قبل التغيير.</div>
     </div>
+  </div>
+</div>
+
+<div class="psheet" id="psheet" hidden>
+  <div class="psheet-bd" id="psheet-bd"></div>
+  <div class="psheet-card" role="dialog" aria-modal="true" aria-label="كل الأقسام">
+    <span class="psheet-grip" aria-hidden="true"></span>
+    <div class="psheet-head"><b>كل الأقسام</b><button type="button" class="psheet-x" id="psheet-x" aria-label="إغلاق">✕</button></div>
+    <div class="psheet-list" id="psheet-list"></div>
   </div>
 </div>
 
@@ -1148,7 +1174,7 @@ function draw(){
   const sel=document.getElementById('newSec'); sel.innerHTML='';
   data.sections.forEach((sec,si)=>{
     const opt=document.createElement('option'); opt.value=si; opt.textContent=sec.name; sel.appendChild(opt);
-    const t=document.createElement('div'); t.className='sec-title';
+    const t=document.createElement('div'); t.className='sec-title'; t.dataset.si=si;
     t.innerHTML='<span>'+esc(sec.name)+'</span><small>'+(sec.items||[]).length+' صنف</small>'+
       '<span class="mv"><button type="button" data-up="'+si+'" aria-label="فوق">↑</button>'+
       '<button type="button" data-dn="'+si+'" aria-label="تحت">↓</button></span>';
@@ -1303,10 +1329,45 @@ function nrm(v){
     .replace(/\u0629/g,'\u0647')
     .replace(/\s+/g,' ').trim().toLowerCase();
 }
+/* ---- section picker ---- */
+const psheet=document.getElementById('psheet'), plist=document.getElementById('psheet-list');
+function pClose(){ if(!psheet) return; psheet.hidden=true; }
+function pBuild(){
+  if(!plist||!data) return;
+  plist.innerHTML='';
+  const atTop=(()=>{ const ts=[...document.querySelectorAll('#menu .sec-title')]; let best=null, bestTop=-1e9;
+    ts.forEach(t=>{ if(t.offsetParent===null) return; const top=t.getBoundingClientRect().top;
+      if(top<=150 && top>bestTop){ bestTop=top; best=t; } });
+    return best?best.dataset.si:null; })();
+  data.sections.forEach((sec,si)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='pitem'+(String(si)===atTop?' on':'');
+    b.innerHTML='<span>'+esc(sec.name)+'</span><small>'+((sec.items||[]).length)+' صنف</small>';
+    b.addEventListener('click',()=>{
+      const t=document.querySelector('#menu .sec-title[data-si="'+si+'"]');
+      pClose();
+      if(t) window.scrollTo(0, t.getBoundingClientRect().top+window.scrollY-96);
+    });
+    plist.appendChild(b);
+  });
+}
+function pOpen(){ if(!psheet) return; pBuild(); psheet.hidden=false; }
+if(psheet){
+  document.getElementById('psheet-bd').addEventListener('click',pClose);
+  document.getElementById('psheet-x').addEventListener('click',pClose);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') pClose(); });
+  document.getElementById('menu').addEventListener('click',e=>{
+    if(e.target.closest('button')) return;
+    if(e.target.closest('.sec-title')) pOpen();
+  });
+}
+
+let preSearchY=null;
 const pq=document.getElementById('pq');
 if(pq){
   pq.addEventListener('input',()=>{
     const q=nrm(pq.value);
+    if(q && preSearchY===null) preSearchY=window.scrollY;
     document.querySelectorAll('#menu .item').forEach(row=>{
       row.style.display = (!q || nrm(row.dataset.name).indexOf(q)!==-1) ? '' : 'none';
     });
@@ -1331,6 +1392,7 @@ if(pq){
         if (sm.textContent !== next) sm.textContent = next;
       }
     });
+    if(!q && preSearchY!==null){ const y=preSearchY; preSearchY=null; requestAnimationFrame(()=>window.scrollTo(0,y)); }
   });
 }
 
