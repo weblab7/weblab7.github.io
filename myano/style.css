@@ -215,6 +215,10 @@ h2{font-size:clamp(1.7rem,5.4vw,2.5rem)}
 .dish .pr{font-size:.92rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .dish .pr i{font-style:normal;font-size:.68rem;font-weight:400;color:var(--ink-3);margin-inline-start:.15rem}
 .dish .pr.ask{font-size:.74rem;font-weight:400;color:var(--ink-3);font-style:normal}
+.dish.out{position:relative;opacity:.62;filter:grayscale(.55)}
+.dish.out .ph img{filter:saturate(.5)}
+.dish.out .pr{color:var(--ink-3)}
+.out-tag{position:absolute;inset-inline-start:.5rem;top:.5rem;z-index:2;padding:.22rem .55rem;border-radius:999px;background:rgba(43,27,16,.82);color:#F6F1E7;font-size:.62rem;letter-spacing:.02em}
 .dish.flat{cursor:default}
 .dish.flat:hover{transform:none;box-shadow:none}
 

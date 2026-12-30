@@ -1320,7 +1320,7 @@ function dishCard(it, sec) {
   const flat = it.p === null || it.p === undefined;
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'dish' + (flat ? ' flat' : '');
+  b.className = 'dish' + (flat ? ' flat' : '') + (it.hidden ? ' out' : '');
   b.dataset.name = it.n;
   b.dataset.sec = sec.id;
   if (!flat) b.dataset.price = it.p;
@@ -1330,13 +1330,14 @@ function dishCard(it, sec) {
     : '<span class="ph ph-empty"><b>' + esc(it.n.slice(0, 1)) + '</b></span>';
 
   b.innerHTML = ph +
+    (it.hidden ? '<span class="out-tag">خلصان</span>' : '') +
     '<span class="body">' +
       '<span class="nm">' + esc(it.n) + '</span>' +
       (flat ? '<span class="pr ask">السعر عند الطلب</span>'
             : '<span class="pr">' + it.p + '<i>ج.م</i></span>') +
     '</span>';
 
-  b.addEventListener('click', () => openViewer(it));
+  if (!it.hidden) b.addEventListener('click', () => openViewer(it));
   return b;
 }
 
@@ -1346,7 +1347,7 @@ function buildMenu(menu) {
   cardsEl.innerHTML = '';
 
   menu.forEach((sec, i) => {
-    const items = (sec.items || []).map(it => normItem(it, sec.id)).filter(x => !x.hidden);
+    const items = (sec.items || []).map(it => normItem(it, sec.id));
     if (!items.length) return;
 
     const el = document.createElement('section');
