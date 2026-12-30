@@ -159,11 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .coll__title h2{
   margin:12px 0 0;font-size:clamp(30px,3.6vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.015em;
 }
-.coll__title h2::before{
-  content:attr(data-ghost);position:absolute;inset:0;top:auto;
-  font-size:clamp(30px,3.6vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.015em;
-  color:rgba(16,13,12,.045);transform:translateY(10px);z-index:-1;pointer-events:none;white-space:nowrap;
-}
+.coll__title h2::before{content:none}
 .coll__all{font-size:12px;font-weight:700;letter-spacing:.03em;border-bottom:1px solid var(--line);padding-bottom:3px;opacity:.8}
 .coll__grid{
   display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px);
