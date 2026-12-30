@@ -1377,6 +1377,7 @@ function buildMenu(menu) {
       '<span class="tct">' + items.length + ' صنف</span>';
     railEl.appendChild(tile);
   });
+  if (window.railState) requestAnimationFrame(window.railState);
 
   FEATURED.forEach(f => {
     const sec = menu.find(s => s.id === f.sec);
@@ -1420,15 +1421,28 @@ if (viewer) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
 }
 
+/* Arabic-insensitive text normaliser: alef forms, ة/ه, ى/ي, tashkeel, tatweel */
+function nrm(v){
+  return (v == null ? '' : String(v))
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
 /* ---------- search ---------- */
 const search = $('#search');
 if (search) {
   search.addEventListener('input', () => {
     const q = search.value.trim();
+    const nq = nrm(q);
     document.querySelectorAll('.sec').forEach(sec => {
       let shown = 0;
       sec.querySelectorAll('.dish').forEach(el => {
-        const hit = !q || el.dataset.name.indexOf(q) !== -1;
+        const hit = !q || nrm(el.dataset.name).indexOf(nq) !== -1;
         el.style.display = hit ? '' : 'none';
         if (hit) shown++;
       });
@@ -1438,8 +1452,33 @@ if (search) {
     });
     const anyShown = [].some.call(document.querySelectorAll('.sec'), s => s.style.display !== 'none');
     const nh = $('#no-hit'); if (nh) nh.hidden = !q || anyShown;
+    if (window.railState) requestAnimationFrame(window.railState);
   });
 }
+
+/* ---------- section rail: arrows ---------- */
+(function(){
+  const rail = $('#rail'), btnP = $('#rail-prev'), btnN = $('#rail-next');
+  if (!rail || !btnP || !btnN) return;
+  const rtl = () => getComputedStyle(rail).direction === 'rtl';
+  function railState() {
+    const max = rail.scrollWidth - rail.clientWidth;
+    const pos = Math.abs(rail.scrollLeft);
+    btnP.disabled = pos <= 2;
+    btnN.disabled = pos >= max - 2;
+  }
+  function step(dir) {
+    if (!rail.querySelector('.tile')) return;
+    const amount = rail.clientWidth * dir;
+    rail.scrollBy({ left: rtl() ? -amount : amount, behavior: 'smooth' });
+  }
+  btnP.addEventListener('click', () => step(-1));
+  btnN.addEventListener('click', () => step(1));
+  rail.addEventListener('scroll', railState, { passive: true });
+  window.addEventListener('resize', railState);
+  window.railState = railState;
+  railState();
+})();
 
 /* ---------- scroll ---------- */
 const bar = $('#bar');

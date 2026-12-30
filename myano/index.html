@@ -71,7 +71,15 @@
         <input id="search" type="search" placeholder="دوّر على صنف في المنيو…" autocomplete="off" aria-label="بحث في المنيو">
       </div>
     </div>
-    <nav class="seclist" id="rail" aria-label="أقسام المنيو"></nav>
+    <div class="railwrap">
+      <button class="railnav" id="rail-prev" type="button" aria-label="الأقسام اللي فاتت">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <nav class="seclist" id="rail" aria-label="أقسام المنيو"></nav>
+      <button class="railnav" id="rail-next" type="button" aria-label="أقسام تانية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
     <div class="wrap">
       <div id="menu-sections"></div>
       <p class="empty" id="no-hit" hidden>مفيش حاجة بالاسم ده. جرّب كلمة تانية، أو اتفرج على الأقسام فوق.</p>
