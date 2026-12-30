@@ -68,6 +68,11 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .sec-title .st-top{display:flex;align-items:baseline;gap:.5rem}
 .sec-title small{margin-inline-start:auto;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--ink-3)}
 .sec-title .st-ord{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;padding-top:.45rem;border-top:1px dashed var(--line)}
+.sec-title .sact{margin-inline-start:auto;padding:.3rem .55rem;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);color:var(--ink-2);font:inherit;font-family:var(--f-body);font-size:.72rem;cursor:pointer;line-height:1.4}
+.sec-title .sact.addi{color:#8A5A2B;border-color:rgba(166,103,58,.45);font-weight:600}
+.sec-title .sact.addi:hover{background:#FBF2E4;border-color:#A6673A}
+.sec-title .sact.dels:hover{color:#A2432F;border-color:#A2432F}
+.sec-title .sact + .sact{margin-inline-start:.3rem}
 .sec-title .ord-lbl{font-family:var(--f-body);font-weight:400;font-size:.7rem;color:var(--ink-3);letter-spacing:.03em}
 .sec-title.moved{animation:movedflash 1s ease}
 @keyframes movedflash{0%{border-color:var(--gold);box-shadow:0 0 0 0 rgba(166,103,58,.5)}60%{border-color:var(--gold);box-shadow:0 0 0 8px rgba(166,103,58,0)}100%{border-color:var(--line);box-shadow:0 10px 26px -26px rgba(43,27,16,.8)}}
@@ -877,21 +882,6 @@ null
 90
 ]
 ]
-},
-{
-"id": "shisha",
-"name": "شيشه",
-"img": null,
-"items": [
-[
-"شيشه ايمي",
-120
-],
-[
-"شيشه تيبول",
-100
-]
-]
 }
 ];
 const PHOTOS = {
@@ -1184,7 +1174,9 @@ function draw(){
     t.innerHTML='<div class="st-top"><span class="st-nm">'+esc(sec.name)+'</span><small>'+(sec.items||[]).length+' صنف</small></div>'+
       '<div class="st-ord"><span class="ord-lbl">ترتيب</span>'+
       '<span class="mv"><button type="button" data-up="'+si+'" aria-label="حرّك القسم لفوق">↑</button>'+
-      '<button type="button" data-dn="'+si+'" aria-label="حرّك القسم لتحت">↓</button></span></div>';
+      '<button type="button" data-dn="'+si+'" aria-label="حرّك القسم لتحت">↓</button></span>'+
+      '<button class="sact addi" type="button" data-add="'+si+'">+ صنف</button>'+
+      '<button class="sact dels" type="button" data-del="'+si+'">امسح القسم</button></div>';
     box.appendChild(t);
     (sec.items||[]).forEach((raw,ii)=>{
       const it=norm(raw); it.sec=sec.id; sec.items[ii]=it;
@@ -1408,8 +1400,30 @@ if(pq){
   });
 }
 
+/* add an item straight into a section */
+function addToSection(si){
+  const sec=data.sections[si]; if(!sec) return;
+  const sel=document.getElementById('newSec'); if(sel) sel.value=String(si);
+  const card=document.getElementById('newName');
+  card.scrollIntoView({block:'center'});
+  setTimeout(()=>{ try{ card.focus({preventScroll:true}); }catch(e){ card.focus(); } },250);
+  toast('صنف جديد في «'+sec.name+'»');
+}
+/* delete a section */
+function delSection(si){
+  const sec=data.sections[si]; if(!sec) return;
+  const n=(sec.items||[]).length;
+  if(!confirm('تمسح قسم «'+sec.name+'»'+(n?' ومعاه '+n+' صنف':'')+'؟ الحذف بيتم بعد «حفظ ونشر».')) return;
+  data.sections.splice(si,1); dirty=true; changeCount++; draw(); setStatus();
+  toast('اتمسح القسم — اضغط حفظ ونشر');
+}
+
 /* reorder sections */
 document.getElementById('menu').addEventListener('click',e=>{
+  const ad=e.target.closest('button[data-add]');
+  if(ad){ addToSection(Number(ad.dataset.add)); return; }
+  const dl=e.target.closest('button[data-del]');
+  if(dl){ delSection(Number(dl.dataset.del)); return; }
   const b=e.target.closest('.mv button'); if(!b) return;
   const si=Number(b.dataset.up!==undefined?b.dataset.up:b.dataset.dn);
   const to=b.dataset.up!==undefined?si-1:si+1;
