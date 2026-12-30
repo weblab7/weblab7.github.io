@@ -125,9 +125,12 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .place-card .sec-title{margin:0 0 .7rem;font-size:1rem;display:flex;align-items:baseline;gap:.5rem}
 .place-card .fld{display:block;margin:.65rem 0;font-size:.85rem;color:var(--ink-2)}
 .place-card .fld input{display:block;width:100%;margin-top:.3rem;padding:.55rem .7rem;border:1px solid var(--line-2);border-radius:12px;font:inherit;font-size:.9rem;background:var(--paper)}
-.place-card .fld .trow{display:flex;gap:.55rem;margin-top:.35rem}
-.place-card .fld .trow label{flex:1 1 0;display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;color:var(--ink-3)}
-.place-card .fld .trow input{width:100%;margin-top:0;padding:.55rem .7rem;border:1px solid var(--line-2);border-radius:12px;font:inherit;font-size:.9rem;background:var(--paper);color:var(--ink)}
+.place-card .fld .trow{display:flex;flex-direction:column;gap:.45rem;margin-top:.4rem}
+.place-card .fld .tbox{display:flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--ink-2)}
+.place-card .fld .tbox > span{flex:0 0 auto;min-width:2.6em;color:var(--ink-3);font-size:.75rem}
+.place-card .fld .tsel{display:flex;gap:.35rem;flex:1 1 auto}
+.place-card .fld .tsel select{flex:1 1 0;min-width:0;padding:.5rem .4rem;border:1px solid var(--line-2);border-radius:12px;font:inherit;font-size:.88rem;background:var(--paper);color:var(--ink);text-align:center;text-align-last:center;cursor:pointer}
+.place-card .fld .tnote{margin:.5rem 0 0;font-size:.72rem;color:#8A5A2B;line-height:1.6;min-height:0}
 .btn-save{margin-top:.7rem;padding:.62rem 1.2rem;border:0;border-radius:999px;background:var(--gold-l);color:#20180B;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,transform .15s}
 .btn-save:hover{background:#D3B673}
 .btn-save:active{transform:scale(.98)}
@@ -236,7 +239,25 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     <div class="place-card">
       <div class="sec-title"><span>بيانات المكان</span><small>التليفون والمواعيد واللينكات</small></div>
       <label class="fld">رقم التلفون<input id="cfg-phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
-      <div class="fld">المواعيد<span class="trow"><label>يفتح<input id="cfg-open" type="time" dir="ltr"></label><label>يقفل<input id="cfg-close" type="time" dir="ltr"></label></span></div>
+      <div class="fld">المواعيد
+        <div class="trow">
+          <div class="tbox"><span>يفتح</span>
+            <div class="tsel">
+              <select id="t-open-h" aria-label="ساعة الفتح"></select>
+              <select id="t-open-m" aria-label="دقيقة الفتح"></select>
+              <select id="t-open-p" aria-label="الفتح صبح ولا مسا ولا فجر"></select>
+            </div>
+          </div>
+          <div class="tbox"><span>يقفل</span>
+            <div class="tsel">
+              <select id="t-close-h" aria-label="ساعة الغلق"></select>
+              <select id="t-close-m" aria-label="دقيقة الغلق"></select>
+              <select id="t-close-p" aria-label="الغلق صبح ولا مسا ولا فجر"></select>
+            </div>
+          </div>
+        </div>
+        <p class="tnote" id="t-note"></p>
+      </div>
       <label class="fld">انستجرام<input id="cfg-ig" type="url" dir="ltr" placeholder="https://instagram.com/..."></label>
       <label class="fld">فيسبوك<input id="cfg-fb" type="url" dir="ltr" placeholder="https://facebook.com/..."></label>
       <label class="fld">تيك توك<input id="cfg-tt" type="url" dir="ltr" placeholder="https://tiktok.com/@..."></label>
@@ -1216,7 +1237,7 @@ function fillCfg(){
   const c=data.cfg||{};
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v||'';};
   set('cfg-phone', c.phone || '01001223343');
-  set('cfg-open', c.open || '08:00'); set('cfg-close', c.close || '03:00');
+  setHoursUI('open', c.open || '08:00'); setHoursUI('close', c.close || '03:00'); hoursNote();
   set('cfg-ig',c.ig); set('cfg-fb',c.fb); set('cfg-tt',c.tt); set('cfg-map',c.map); set('cfg-review',c.review);
 }
 function draw(){
@@ -1370,9 +1391,8 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   data.cfg.map = g('cfg-map'); data.cfg.review = g('cfg-review');
   const phEl = document.getElementById('cfg-phone');
   if (phEl) { const d = (phEl.value || '').replace(/[^0-9]/g, ''); if (d.length >= 8) { data.cfg.phone = d; phEl.value = d; } }
-  const opEl = document.getElementById('cfg-open'), clEl = document.getElementById('cfg-close');
-  if (opEl && opEl.value) data.cfg.open = opEl.value;
-  if (clEl && clEl.value) data.cfg.close = clEl.value;
+  if (document.getElementById('t-open-h')) data.cfg.open = readHours('open');
+  if (document.getElementById('t-close-h')) data.cfg.close = readHours('close');
   const mlink = data.cfg.map || '';
   const mco = mlink.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || mlink.match(/[?&](?:q|ll|center)=(-?\d+\.\d+),(-?\d+\.\d+)/);
   if (mco) data.cfg.embed = 'https://maps.google.com/maps?q=' + mco[1] + ',' + mco[2] + '&z=17&hl=ar&output=embed';
@@ -1381,6 +1401,66 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   const r = await api('menu_save', { p: pass, d: data });
   toast(r && r.ok ? 'اتحفظت بيانات المكان' : 'مش عارف أحفظ');
 });
+
+/* ---- opening hours (Arabic, no AM/PM) ---- */
+const TPER = [['ص',5,11],['م',12,23],['ف',0,4]];
+const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arN(n){ return String(n).split('').map(c=>/[0-9]/.test(c)?ARD[+c]:c).join(''); }
+function tParts(h24){ const h=((Number(h24)||0)%24+24)%24;
+  for(const [k,a,b] of TPER){ if(h>=a && h<=b) return {p:k, h12: h===0?12:(h>12?h-12:h)}; }
+  return {p:'ص', h12: h||12}; }
+function tH24(h12,p){ const n=Number(h12)||12;
+  if(p==='ف') return n===12?0:n;
+  if(p==='م') return n===12?12:n+12;
+  return n===12?12:n; }
+function tHM(str){ const m=/^(\d{1,2}):(\d{2})/.exec(String(str||'')); return m?{h:(+m[1])%24, mi:+m[2]}:{h:8,mi:0}; }
+function hourOpts(p, cur){
+  const per=TPER.find(x=>x[0]===p)||TPER[0];
+  const out=[];
+  for(let h=per[1]; h<=per[2]; h++){ out.push(h===0?12:(h>12?h-12:h)); }
+  if(!out.includes(cur)) out.push(cur);
+  out.sort((a,b)=>a-b);
+  return out;
+}
+function fillSel(el, vals, cur, label){
+  if(!el) return; el.innerHTML='';
+  vals.forEach(v=>{ const o=document.createElement('option'); o.value=String(v); o.textContent=label?label(v):arN(v); if(String(v)===String(cur)) o.selected=true; el.appendChild(o); });
+}
+function setHoursUI(prefix, hm){
+  const {h,mi}=tHM(hm); const {p,h12}=tParts(h);
+  const pEl=document.getElementById('t-'+prefix+'-p');
+  fillSel(pEl, ['ص','م','ف'], p, v=>v);
+  const hEl=document.getElementById('t-'+prefix+'-h');
+  fillSel(hEl, hourOpts(p,h12), h12);
+  const mins=[0,15,30,45]; if(!mins.includes(mi)) mins.push(mi); mins.sort((a,b)=>a-b);
+  fillSel(document.getElementById('t-'+prefix+'-m'), mins, mi, v=>(v<10?'0':'')+v);
+}
+function readHours(prefix){
+  const p=(document.getElementById('t-'+prefix+'-p')||{}).value||'ص';
+  const h=(document.getElementById('t-'+prefix+'-h')||{}).value||12;
+  const mi=(document.getElementById('t-'+prefix+'-m')||{}).value||0;
+  const h24=tH24(h,p);
+  return (h24<10?'0':'')+h24+':'+((Number(mi)<10?'0':'')+Number(mi));
+}
+function hoursNote(){
+  const n=document.getElementById('t-note'); if(!n) return;
+  const o=tHM(readHours('open')).h, c=tHM(readHours('close')).h;
+  const wraps = (c*60+tHM(readHours('close')).mi) <= (o*60+tHM(readHours('open')).mi);
+  n.textContent = wraps ? 'بيقفل بعد نص الليل — يعني تاني يوم.' : '';
+}
+function wireHours(){
+  ['open','close'].forEach(prefix=>{
+    const p=document.getElementById('t-'+prefix+'-p');
+    if(p) p.addEventListener('change', ()=>{
+      const hEl=document.getElementById('t-'+prefix+'-h');
+      const cur=hEl?Number(hEl.value):12;
+      fillSel(hEl, hourOpts(p.value, cur), hourOpts(p.value,cur).includes(cur)?cur:hourOpts(p.value,cur)[0]);
+      hoursNote();
+    });
+    ['h','m'].forEach(k=>{ const el=document.getElementById('t-'+prefix+'-'+k); if(el) el.addEventListener('change', hoursNote); });
+  });
+}
+wireHours();
 
 /* ---- banner (first image on the site) ---- */
 const BANNER_DEFAULT='../img/hero-warm2.webp';
