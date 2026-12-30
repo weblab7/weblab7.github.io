@@ -1120,7 +1120,9 @@ const PHOTOS = {
   "cocktail|جوافه حليب":"img/g-cocktail-guava-milk.webp",
 };
 
-let pass='', data=null, dirty=false, changeCount=0, savedJson='';
+let pass='', data=null, dirty=false, changeCount=0, savedJson='', editKeys=new Set(), editSeq=0;
+function markEdit(k){ editKeys.add(k || ('e'+(++editSeq))); dirty=true; changeCount=editKeys.size; }
+function resetEdits(){ dirty=false; changeCount=0; editKeys.clear(); }
 function canon(d){
   try{
     return JSON.stringify(d, (k,v)=>{
@@ -1160,7 +1162,7 @@ async function open(){
   draw();
   fillCfg();
   savedJson = canon(data);
-  dirty=false; changeCount=0; setStatus();
+  resetEdits(); setStatus();
 }
 function fillCfg(){
   const c=data.cfg||{};
@@ -1208,19 +1210,19 @@ function draw(){
         '</div>';
       row.querySelector('.ithumb').addEventListener('click',()=>{ row.classList.toggle('open'); });
       row.querySelector('.nm').addEventListener('click',()=>{ row.classList.toggle('open'); });
-      row.querySelector('.f-cam').addEventListener('change',e=>{ uploadFor(it, e.target); });
-      row.querySelector('.f-gal').addEventListener('change',e=>{ uploadFor(it, e.target); });
+      row.querySelector('.f-cam').addEventListener('change',e=>{ uploadFor(it, e.target, si, ii); });
+      row.querySelector('.f-gal').addEventListener('change',e=>{ uploadFor(it, e.target, si, ii); });
       const rv=row.querySelector('.rv');
       if(rv) rv.addEventListener('click',async()=>{
-        it.photo=null; dirty=true; changeCount++; draw();
+        it.photo=null; markEdit('photo:'+si+':'+ii); draw();
         const r=await api('menu_save',{p:pass,d:data});
-        if(r&&r.ok){dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
+        if(r&&r.ok){resetEdits();savedJson=canon(data);setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
       });
       row.querySelector('input[type=number]').addEventListener('input',e=>{
-        it.p = e.target.value===''?null:Number(e.target.value); dirty=true; changeCount++; setStatus();
+        it.p = e.target.value===''?null:Number(e.target.value); markEdit('p:'+si+':'+ii); setStatus();
       });
       row.querySelector('input[type=checkbox]').addEventListener('change',e=>{
-        it.hidden=e.target.checked; row.classList.toggle('off',it.hidden); dirty=true; changeCount++; setStatus();
+        it.hidden=e.target.checked; row.classList.toggle('off',it.hidden); markEdit('h:'+si+':'+ii); setStatus();
       });
       box.appendChild(row);
     });
@@ -1241,7 +1243,7 @@ function resizeImage(file, max){
     img.src=url;
   });
 }
-async function uploadFor(it, input){
+async function uploadFor(it, input, si, ii){
   const f=input.files&&input.files[0];
   if(!f) return;
   toast('بنرفع الصورة…');
@@ -1255,16 +1257,16 @@ async function uploadFor(it, input){
     });
     if(!up.ok) throw new Error('upload '+up.status);
     it.photo=URL+'/storage/v1/object/public/menu/'+name;
-    dirty=true; changeCount++; draw();
+    markEdit('photo:'+si+':'+ii); draw();
     const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
+    if(r&&r.ok){resetEdits();savedJson=canon(data);setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
     else toast('الصورة اترفعت بس الحفظ فشل');
   }catch(err){ toast('مش عارف أرفع الصورة'); }
 }
 function setStatus(){
   const s=document.getElementById('status');
   if(!s) return;
-  if(data && savedJson && canon(data)===savedJson){ dirty=false; changeCount=0; }
+  if(data && savedJson && canon(data)===savedJson){ resetEdits(); }
   s.className='status '+(dirty?'dirty':'ok');
   s.textContent = dirty ? (changeCount?changeCount+' تعديل لسه متحفظتش':'فيه تعديلات لسه متحفظتش') : 'كل حاجة محفوظة';
 }
@@ -1274,7 +1276,7 @@ document.getElementById('logout').addEventListener('click',()=>{try{localStorage
 document.getElementById('save').addEventListener('click',async()=>{
   try{
     const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){const n=changeCount;dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));}
+    if(r&&r.ok){const n=changeCount;resetEdits();savedJson=canon(data);setStatus();toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));}
     else toast('كلمة السر اتغيرت أو مش مقبولة');
   }catch(e){toast('فشل الحفظ');}
 });
@@ -1286,7 +1288,7 @@ document.getElementById('add').addEventListener('click',()=>{
   const sec=data.sections[si];
   sec.items=sec.items||[];
   sec.items.push({n:name,p:price===''?null:Number(price),hidden:false});
-  dirty=true; changeCount++; document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
+  markEdit(); document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
   draw(); setStatus(); toast('اتضاف — اضغط حفظ ونشر');
 });
 document.getElementById('hist').addEventListener('click',async()=>{
@@ -1316,8 +1318,11 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   const g = id => (document.getElementById(id).value || '').trim();
   data.cfg.ig = g('cfg-ig'); data.cfg.fb = g('cfg-fb'); data.cfg.tt = g('cfg-tt');
   data.cfg.map = g('cfg-map'); data.cfg.review = g('cfg-review');
-  if (data.cfg.map) data.cfg.embed = 'https://maps.google.com/maps?q=' +
-    encodeURIComponent(data.cfg.map) + '&z=17&hl=ar&output=embed';
+  const mlink = data.cfg.map || '';
+  const mco = mlink.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || mlink.match(/[?&](?:q|ll|center)=(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (mco) data.cfg.embed = 'https://maps.google.com/maps?q=' + mco[1] + ',' + mco[2] + '&z=17&hl=ar&output=embed';
+  else if (mlink) data.cfg.embed = 'https://maps.google.com/maps?q=' +
+    encodeURIComponent(mlink) + '&z=17&hl=ar&output=embed';
   const r = await api('menu_save', { p: pass, d: data });
   toast(r && r.ok ? 'اتحفظت بيانات المكان' : 'مش عارف أحفظ');
 });
@@ -1417,7 +1422,7 @@ function delItem(si,ii){
   const sec=data.sections[si]; if(!sec||!sec.items||!sec.items[ii]) return;
   const nm=sec.items[ii].n;
   if(!confirm('تمسح «'+nm+'» من «'+sec.name+'»؟ الحذف بيتم بعد «حفظ ونشر».')) return;
-  sec.items.splice(ii,1); dirty=true; changeCount++; draw(); setStatus();
+  sec.items.splice(ii,1); markEdit(); draw(); setStatus();
   toast('اتمسح الصنف — اضغط حفظ ونشر');
 }
 
@@ -1426,7 +1431,7 @@ function delSection(si){
   const sec=data.sections[si]; if(!sec) return;
   const n=(sec.items||[]).length;
   if(!confirm('تمسح قسم «'+sec.name+'»'+(n?' ومعاه '+n+' صنف':'')+'؟ الحذف بيتم بعد «حفظ ونشر».')) return;
-  data.sections.splice(si,1); dirty=true; changeCount++; draw(); setStatus();
+  data.sections.splice(si,1); markEdit(); draw(); setStatus();
   toast('اتمسح القسم — اضغط حفظ ونشر');
 }
 
@@ -1443,7 +1448,7 @@ document.getElementById('menu').addEventListener('click',e=>{
   const to=b.dataset.up!==undefined?si-1:si+1;
   if(to<0||to>=data.sections.length) return;
   const tmp=data.sections[si]; data.sections[si]=data.sections[to]; data.sections[to]=tmp;
-  dirty=true; changeCount++; draw(); setStatus(); toast('اتغيّر الترتيب — اضغط حفظ ونشر');
+  markEdit('order'); draw(); setStatus(); toast('اتغيّر الترتيب — اضغط حفظ ونشر');
   const nt=document.querySelector('#menu .sec-title[data-si="'+to+'"]');
   if(nt){ nt.classList.add('moved'); setTimeout(()=>nt.classList.remove('moved'),1100); }
 });
@@ -1455,7 +1460,7 @@ document.getElementById('addSec').addEventListener('click',()=>{
   const id='s'+Date.now().toString(36);
   data.sections.push({id:id,name:name,img:null,items:[]});
   document.getElementById('newSecName').value='';
-  dirty=true; changeCount++; draw(); setStatus(); toast('اتضاف القسم — اضغط حفظ ونشر');
+  markEdit(); draw(); setStatus(); toast('اتضاف القسم — اضغط حفظ ونشر');
 });
 
 /* password change */
