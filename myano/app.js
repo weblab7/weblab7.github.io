@@ -1598,6 +1598,7 @@ const CFG = {
   ig: 'https://www.instagram.com/myano.cafe/',
   fb: '',
   tt: '',
+  banner: '',
   map: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
   embed: 'https://maps.google.com/maps?q=31.4369981,31.676366&z=17&hl=ar&output=embed',
   review: 'https://www.google.com/maps/place/MYANO+cafe/@31.4369981,31.676366,17z',
@@ -1611,7 +1612,16 @@ const SOC_ICON = {
   'جوجل ماب': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.8-6.1 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 };
 
+const HERO_DEFAULT = 'img/hero-warm2.webp';
+function applyBanner(c) {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const src = (c && c.banner) ? c.banner : HERO_DEFAULT;
+  hero.querySelectorAll('.hero-media img').forEach(i => { if (i.getAttribute('src') !== src) i.src = src; });
+  hero.classList.toggle('has-banner', !!(c && c.banner));
+}
 function renderPlace(c) {
+  applyBanner(c);
   const s = $('#socials');
   if (s) {
     const L = [];
