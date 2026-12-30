@@ -431,4 +431,5 @@ h2{font-size:clamp(1.7rem,5.4vw,2.5rem)}
 .sheet-item:hover{background:var(--paper-3)}
 .sheet-item.on{border-color:var(--gold);background:#FBF2E4;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(166,103,58,.28);font-weight:700}
 .sheet-item.on small{color:var(--gold);font-weight:600}
+.sheet-item.on span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:.5rem;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.sheet-card{animation:none;transition:none}}

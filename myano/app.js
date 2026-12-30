@@ -1393,6 +1393,7 @@ function buildMenu(menu) {
   const firstNm = document.querySelector('.tile .tnm');
   const nowLbl = $('#rail-now');
   if (firstNm && nowLbl && nowLbl.textContent === 'المنيو') nowLbl.textContent = firstNm.textContent;
+  if (window.queueSync) window.queueSync();
 
   FEATURED.forEach(f => {
     const sec = menu.find(s => s.id === f.sec);
@@ -1476,24 +1477,43 @@ if (search) {
   if (!sheet || !card || !btn) return;
   let startY = null, dy = 0;
 
+  let lockY = 0;
+  function lockScroll() {
+    lockY = window.scrollY;
+    window.__sheetLocked = true;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-lockY) + 'px';
+    document.body.style.insetInlineStart = '0';
+    document.body.style.width = '100%';
+  }
+  function unlockScroll() {
+    window.__sheetLocked = false;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.insetInlineStart = '';
+    document.body.style.width = '';
+    window.scrollTo(0, lockY);
+  }
   function open() {
+    const cur = document.querySelector('.tile.on');
+    const curTarget = cur ? cur.dataset.target : null;
+    lockScroll();
     sheet.hidden = false;
-    document.body.style.overflow = 'hidden';
-    markCurrent();
+    markCurrent(curTarget);
     const on = list && list.querySelector('.sheet-item.on');
-    if (on) list.scrollTop = Math.max(0, on.offsetTop - 120);
+    if (on && list) list.scrollTop = Math.max(0, on.offsetTop - 120);
     btn.setAttribute('aria-expanded', 'true');
   }
   function close() {
     if (sheet.hidden) return;
     card.style.transform = '';
     sheet.hidden = true;
-    document.body.style.overflow = '';
+    unlockScroll();
     btn.setAttribute('aria-expanded', 'false');
   }
-  function markCurrent() {
+  function markCurrent(explicit) {
     const cur = document.querySelector('.tile.on');
-    const t = cur ? cur.dataset.target : null;
+    const t = explicit || (cur ? cur.dataset.target : null);
     if (!list) return;
     list.querySelectorAll('.sheet-item').forEach(a => a.classList.toggle('on', a.dataset.target === t));
   }
@@ -1535,6 +1555,7 @@ if (search) {
   });
   window.sheetMark = markCurrent;
   window.openSheet = open;
+  window.queueSync = queueSync;
 })();
 
 /* ---------- scroll ---------- */
@@ -1549,19 +1570,47 @@ function observeSections() {
   secObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        document.querySelectorAll('.tile').forEach(c => c.classList.toggle('on', c.dataset.target === e.target.id));
-        const now = document.querySelector('.tile.on .tnm');
-        const lbl = $('#rail-now');
-        if (now && lbl) lbl.textContent = now.textContent;
-        if (window.sheetMark) window.sheetMark();
+        queueSync();
       }
     });
   }, { rootMargin: '-56px 0px -68% 0px' });
   document.querySelectorAll('.sec').forEach(s => secObserver.observe(s));
 }
 
+/* one source of truth: the section under the top of the viewport */
+function currentSectionId() {
+  const probe = window.scrollY + 130;
+  let best = null, bestTop = -Infinity, inside = null;
+  document.querySelectorAll('.sec').forEach(el => {
+    const r = el.getBoundingClientRect();
+    const top = r.top + window.scrollY;
+    if (probe >= top && probe < top + r.height) { inside = el.id; return; }
+    if (top <= probe && top > bestTop) { bestTop = top; best = el.id; }
+  });
+  return inside || best;
+}
+let syncQueued = false;
+function syncCurrent() {
+  syncQueued = false;
+  if (window.__sheetLocked) return;
+  const id = currentSectionId();
+  document.querySelectorAll('.tile').forEach(c => c.classList.toggle('on', c.dataset.target === id));
+  const lbl = $('#rail-now');
+  if (id && lbl) {
+    const nm = document.querySelector('.tile[data-target="' + id + '"] .tnm');
+    if (nm && lbl.textContent !== nm.textContent) lbl.textContent = nm.textContent;
+  }
+  if (window.sheetMark) window.sheetMark();
+}
+function queueSync() {
+  if (syncQueued) return;
+  syncQueued = true;
+  requestAnimationFrame(syncCurrent);
+}
+
 let lastY = 0;
 function onScroll() {
+  queueSync();
   const y = window.scrollY;
   bar.classList.toggle('solid', y > 60);
   if (y > 320 && y > lastY + 6) bar.classList.add('hide');
