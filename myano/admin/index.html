@@ -128,6 +128,25 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .btn-save{margin-top:.7rem;padding:.62rem 1.2rem;border:0;border-radius:999px;background:var(--gold-l);color:#20180B;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,transform .15s}
 .btn-save:hover{background:#D3B673}
 .btn-save:active{transform:scale(.98)}
+.brow{display:flex;gap:.9rem;align-items:flex-start;margin:.2rem 0 .8rem}
+.bthumb{flex:0 0 auto;text-align:center}
+.bthumb img{width:88px;height:88px;object-fit:cover;border-radius:12px;border:1px solid var(--line-2);display:block;background:#141210}
+.bthumb span{display:block;margin-top:.35rem;font-size:.66rem;color:var(--ink-3);line-height:1.4;max-width:96px}
+.bprev{flex:1 1 auto;max-width:206px;aspect-ratio:390/844;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:#141210;display:flex;flex-direction:column;container-type:inline-size}
+.bp-poster{flex:0 1 auto;max-height:64%;min-height:0;display:flex;align-items:center;justify-content:center;background:#141210;padding-top:4cqw}
+.bp-poster img{width:100%;height:100%;object-fit:contain;display:block}
+.bp-txt{flex:0 0 auto;padding:2.5cqw 6cqw 4cqw;color:#F6F1E7;display:flex;flex-direction:column;gap:1.2cqw;text-align:center}
+.bp-eyebrow{font-size:3.4cqw;color:#E9CF9B}
+.bp-mark{font-size:11cqw;line-height:1;letter-spacing:.03em;font-family:var(--f-mark,Georgia,serif)}
+.bp-sub{font-size:3.2cqw;opacity:.86;line-height:1.6}
+.bp-cta{display:flex;gap:2.2cqw;justify-content:center;margin-top:1.6cqw}
+.bp-cta i{font-style:normal;font-size:3.1cqw;padding:2cqw 4.6cqw;border-radius:99px;background:#C9A961;color:#20180B;font-weight:700}
+.bp-cta i.ghost{background:rgba(246,241,231,.1);color:#F6F1E7;border:1px solid rgba(246,241,231,.35)}
+.bacts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .5rem}
+.bacts .swbtn{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;padding:.5rem .8rem;border:1px solid var(--line-2);border-radius:999px;background:var(--paper);color:var(--ink-2);cursor:pointer;font-family:inherit}
+.bhint{margin:.3rem 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.7}
+.btn-save.pending{background:#8A5A2B;color:#FFF6E8}
+
 .mv{display:inline-flex;gap:.25rem}
 .mv button{width:30px;height:30px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink-2);font-size:.8rem;line-height:1;cursor:pointer}
 .mv button:hover{border-color:var(--gold);color:var(--gold)}
@@ -187,6 +206,29 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     </div>
 
     <p class="hint" style="margin-top:1.2rem">غيّر السعر في الخانة، أو شيل الصنف من المنيو بالمفتاح اللي جنبه. السعر الفاضي معناه «السعر عند الطلب».</p>
+
+    <div class="place-card" id="banner-card">
+      <div class="sec-title"><span>تغيير البانر</span><small>الصورة الأولى في أول الموقع</small></div>
+      <div class="brow">
+        <div class="bthumb"><img id="b-now" alt="البانر الحالي"><span>اللي على الموقع دلوقتي</span></div>
+        <div class="bprev">
+          <div class="bp-poster"><img id="b-prev-img" alt=""></div>
+          <div class="bp-txt">
+            <span class="bp-eyebrow">دمياط الجديدة · المنطقة المركزية</span>
+            <span class="bp-mark">MYANO</span>
+            <span class="bp-sub">قهوة على مزاجك، شوكلت وفرابيه وحلويات</span>
+            <span class="bp-cta"><i>شوف المنيو</i><i class="ghost">الموقع والمواعيد</i></span>
+          </div>
+        </div>
+      </div>
+      <div class="bacts">
+        <label class="swbtn">📷 من الكاميرا<input id="b-cam" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="swbtn">🖼 من المعرض<input id="b-gal" type="file" accept="image/*" hidden></label>
+        <button class="swbtn" id="b-reset" type="button">↺ رجّع الأصلي</button>
+      </div>
+      <p class="bhint" id="b-hint"></p>
+      <button class="btn-save" id="b-save" type="button">حفظ ونشر البانر</button>
+    </div>
 
     <div class="place-card">
       <div class="sec-title"><span>بيانات المكان</span><small>اللينكات والخريطة</small></div>
@@ -1161,6 +1203,7 @@ async function open(){
   data.cfg = (d && d.cfg) || {};
   draw();
   fillCfg();
+  drawBanner();
   savedJson = canon(data);
   resetEdits(); setStatus();
 }
@@ -1326,6 +1369,73 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   const r = await api('menu_save', { p: pass, d: data });
   toast(r && r.ok ? 'اتحفظت بيانات المكان' : 'مش عارف أحفظ');
 });
+
+/* ---- banner (first image on the site) ---- */
+const BANNER_DEFAULT='../img/hero-warm2.webp';
+let bannerPending=undefined;   // undefined = nothing pending, '' = back to default, url = new image
+function bannerNow(){ return (data && data.cfg && data.cfg.banner) ? data.cfg.banner : BANNER_DEFAULT; }
+function drawBanner(){
+  const now=bannerNow();
+  const show = (bannerPending!==undefined) ? (bannerPending||BANNER_DEFAULT) : now;
+  const set=(id,v)=>{const el=document.getElementById(id); if(el&&v&&el.getAttribute('src')!==v) el.src=v;};
+  set('b-now',now); set('b-prev-img',show);
+  const h=document.getElementById('b-hint');
+  if(h) h.textContent = (bannerPending!==undefined)
+    ? 'دي شكلها بالظبط فوق في أول الموقع. لسه محتاجة «حفظ ونشر البانر» عشان تظهر للناس.'
+    : 'الصورة اللي على الموقع دلوقتي. اختار صورة وهتشوف شكلها هنا قبل ما تنشر — ومفيش حاجة بتتغير لحد ما تدوس حفظ ونشر.';
+  const b=document.getElementById('b-save');
+  if(b) b.classList.toggle('pending', bannerPending!==undefined);
+}
+function resizeBanner(file, max){
+  return new Promise((res,rej)=>{
+    const img=new Image(), url=window.URL.createObjectURL(file);
+    img.onload=()=>{
+      window.URL.revokeObjectURL(url);
+      let w=img.width, h=img.height;
+      const s=Math.min(1, max/Math.max(w,h));
+      w=Math.round(w*s); h=Math.round(h*s);
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/webp',0.86);
+    };
+    img.onerror=()=>{window.URL.revokeObjectURL(url);rej(new Error('decode'));};
+    img.src=url;
+  });
+}
+async function bannerPick(input){
+  const f=input.files&&input.files[0];
+  if(!f) return;
+  toast('بنرفع الصورة…');
+  try{
+    const blob=await resizeBanner(f,1600);
+    const name='u/b'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.webp';
+    const up=await fetch(URL+'/storage/v1/object/menu/'+name,{
+      method:'POST',
+      headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'image/webp','x-upsert':'false'},
+      body:blob
+    });
+    if(!up.ok) throw new Error('upload '+up.status);
+    bannerPending=URL+'/storage/v1/object/public/menu/'+name;
+    drawBanner();
+    toast('الصورة جاهزة — شوف شكلها وادوس حفظ ونشر البانر');
+  }catch(err){ toast('مش عارف أرفع الصورة'); }
+  input.value='';
+}
+if(document.getElementById('b-cam')){
+  document.getElementById('b-cam').addEventListener('change',e=>bannerPick(e.target));
+  document.getElementById('b-gal').addEventListener('change',e=>bannerPick(e.target));
+  document.getElementById('b-reset').addEventListener('click',()=>{ bannerPending=''; drawBanner(); toast('هنرجع البانر الأصلي بعد الحفظ'); });
+  document.getElementById('b-save').addEventListener('click', async ()=>{
+    if(bannerPending===undefined){ toast('اختار صورة الأول'); return; }
+    data.cfg=data.cfg||{};
+    data.cfg.banner=bannerPending;
+    try{
+      const r=await api('menu_save',{p:pass,d:data});
+      if(r&&r.ok){ bannerPending=undefined; resetEdits(); savedJson=canon(data); setStatus(); drawBanner(); toast('البانر اتحفظ وظهر على الموقع'); }
+      else toast('كلمة السر اتغيرت أو مش مقبولة');
+    }catch(e){ toast('فشل الحفظ'); }
+  });
+}
 
 /* search items */
 function nrm(v){
