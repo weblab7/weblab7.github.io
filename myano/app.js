@@ -1387,9 +1387,8 @@ function buildMenu(menu) {
     if (!sec) return;
     const prices = (sec.items || []).map(it => normItem(it, sec.id)).filter(x => !x.hidden && x.p !== null).map(x => x.p);
     const from = prices.length ? Math.min.apply(null, prices) : null;
-    const a = document.createElement('a');
+    const a = document.createElement('div');
     a.className = 'card reveal';
-    a.href = '#sec-' + sec.id;
     a.innerHTML =
       '<span class="ph"><img src="' + f.img + '" alt="' + esc(f.title) + '" loading="lazy" decoding="async" width="420" height="525"></span>' +
       '<span class="card-row"><h3>' + esc(f.title) + '</h3>' +
@@ -1469,13 +1468,44 @@ if (search) {
     btnP.disabled = pos <= 2;
     btnN.disabled = pos >= max - 2;
   }
-  function step(dir) {
-    if (!rail.querySelector('.tile')) return;
-    const amount = rail.clientWidth * dir;
-    rail.scrollBy({ left: rtl() ? -amount : amount, behavior: 'smooth' });
+  function firstIndex() {
+    const tiles = Array.prototype.slice.call(rail.querySelectorAll('.tile'));
+    const rr = rail.getBoundingClientRect();
+    const edge = rtl() ? rr.right : rr.left;
+    let idx = 0, best = 1e9;
+    tiles.forEach((t, i) => {
+      const tr = t.getBoundingClientRect();
+      const d = Math.abs((rtl() ? tr.right : tr.left) - edge);
+      if (d < best) { best = d; idx = i; }
+    });
+    return idx;
   }
-  btnP.addEventListener('click', () => step(-1));
-  btnN.addEventListener('click', () => step(1));
+  function step(dir) {
+    const tiles = Array.prototype.slice.call(rail.querySelectorAll('.tile'));
+    if (!tiles.length) return;
+    const cur = firstIndex();
+    const target = Math.max(0, Math.min(tiles.length - 1, cur + dir * 3));
+    if (target === cur) { railState(); return; }
+    tiles[target].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+  }
+  /* tap once moves one screen; holding keeps moving */
+  function bindHold(btn, dir) {
+    let holdTimer = null, repTimer = null, didRepeat = false;
+    const stop = () => { clearTimeout(holdTimer); clearInterval(repTimer); holdTimer = repTimer = null; };
+    btn.addEventListener('click', () => { if (!didRepeat) step(dir); didRepeat = false; });
+    btn.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      didRepeat = false;
+      holdTimer = setTimeout(() => {
+        didRepeat = true;
+        step(dir);
+        repTimer = setInterval(() => step(dir), 420);
+      }, 420);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => btn.addEventListener(ev, stop));
+  }
+  bindHold(btnP, -1);
+  bindHold(btnN, 1);
   rail.addEventListener('scroll', railState, { passive: true });
   window.addEventListener('resize', railState);
   window.railState = railState;
