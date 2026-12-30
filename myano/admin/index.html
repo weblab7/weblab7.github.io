@@ -993,7 +993,16 @@ const PHOTOS={
   "shisha|شيشه تيبول":"img/d-shisha.webp"
 };
 
-let pass='', data=null, dirty=false, changeCount=0;
+let pass='', data=null, dirty=false, changeCount=0, savedJson='';
+function canon(d){
+  try{
+    return JSON.stringify(d, (k,v)=>{
+      if(k==='p' && v!==null && v!=='' && !isNaN(Number(v))) return Number(v);
+      if(k==='hidden') return !!v;
+      return v;
+    });
+  }catch(e){ return ''; }
+}
 
 function api(fn, body){
   return fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -1023,6 +1032,8 @@ async function open(){
   data.cfg = (d && d.cfg) || {};
   draw();
   fillCfg();
+  savedJson = canon(data);
+  dirty=false; changeCount=0; setStatus();
 }
 function fillCfg(){
   const c=data.cfg||{};
@@ -1072,7 +1083,7 @@ function draw(){
       if(rv) rv.addEventListener('click',async()=>{
         it.photo=null; dirty=true; changeCount++; draw();
         const r=await api('menu_save',{p:pass,d:data});
-        if(r&&r.ok){dirty=false;changeCount=0;setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
+        if(r&&r.ok){dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
       });
       row.querySelector('input[type=number]').addEventListener('input',e=>{
         it.p = e.target.value===''?null:Number(e.target.value); dirty=true; changeCount++; setStatus();
@@ -1115,12 +1126,14 @@ async function uploadFor(it, input){
     it.photo=URL+'/storage/v1/object/public/menu/'+name;
     dirty=true; changeCount++; draw();
     const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){dirty=false;changeCount=0;setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
+    if(r&&r.ok){dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
     else toast('الصورة اترفعت بس الحفظ فشل');
   }catch(err){ toast('مش عارف أرفع الصورة'); }
 }
 function setStatus(){
   const s=document.getElementById('status');
+  if(!s) return;
+  if(data && savedJson && canon(data)===savedJson){ dirty=false; changeCount=0; }
   s.className='status '+(dirty?'dirty':'ok');
   s.textContent = dirty ? (changeCount?changeCount+' تعديل لسه متحفظتش':'فيه تعديلات لسه متحفظتش') : 'كل حاجة محفوظة';
 }
@@ -1130,7 +1143,7 @@ document.getElementById('logout').addEventListener('click',()=>{try{localStorage
 document.getElementById('save').addEventListener('click',async()=>{
   try{
     const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){const n=changeCount;dirty=false;changeCount=0;setStatus();toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));}
+    if(r&&r.ok){const n=changeCount;dirty=false;changeCount=0;savedJson=canon(data);setStatus();toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));}
     else toast('كلمة السر اتغيرت أو مش مقبولة');
   }catch(e){toast('فشل الحفظ');}
 });
