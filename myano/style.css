@@ -230,21 +230,21 @@ h2{font-size:clamp(1.7rem,5.4vw,2.5rem)}
 .tile .tct{font-size:.6rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .tile.on{border-color:var(--gold);background:#FBF2E4}
 .tile.on .tct{color:var(--gold)}
-.railnav{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-  width:30px;height:30px;display:grid;place-items:center;
-  border:1px solid var(--line-2);border-radius:50%;background:var(--paper-2);
-  color:var(--ink);cursor:pointer;
-  box-shadow:0 10px 22px -14px rgba(36,31,27,.9);
-  transition:opacity .2s,border-color .2s,color .2s;
+.railnow{
+  display:flex;align-items:center;gap:.42rem;width:calc(100% - 2*var(--pad));
+  margin:clamp(1.3rem,3.4vw,1.9rem) var(--pad) 0;padding:.42rem .1rem;
+  border:0;border-bottom:1px solid var(--line);background:transparent;
+  font-family:var(--f-head);font-size:.8rem;color:var(--ink-3);
+  text-align:start;cursor:pointer;
 }
-.railnav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.railnav:hover{border-color:var(--gold);color:var(--gold)}
-.railnav:active{transform:translateY(-50%) scale(.94)}
-.railnav[disabled]{opacity:.4;cursor:default;box-shadow:none;background:rgba(252,247,238,.6)}
-.railnav[disabled]:hover{border-color:var(--line-2);color:var(--ink)}
-#rail-prev{inset-inline-start:-26px}
-#rail-next{inset-inline-end:-26px}
+.railnow .rn-lbl{color:var(--ink-3)}
+.railnow b{color:var(--ink);font-weight:600;font-size:.85rem}
+.railnow svg{width:14px;height:14px;margin-inline-start:auto;fill:none;stroke:var(--ink-3);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.railnow:hover b,.railnow:hover svg{color:var(--gold);stroke:var(--gold)}
+@media(min-width:640px){
+  .railnow{max-width:1120px;margin-inline:auto;padding-inline:calc(var(--pad) + 26px);width:100%}
+}
+}
 @media(min-width:640px){
   .railwrap{max-width:1120px;margin-inline:auto;padding-inline:calc(var(--pad) + 26px)}
   .tile{flex-basis:calc((100% - 2.5rem)/6)}
@@ -401,3 +401,34 @@ h2{font-size:clamp(1.7rem,5.4vw,2.5rem)}
 .rev-msg{margin:.7rem 0 0;font-size:.8rem;min-height:1.1em;color:var(--gold)}
 .rev-msg.bad{color:#A2432F}
 .rev-empty{margin:0;padding:1.4rem 1.2rem;border:1px dashed var(--line-2);border-radius:var(--r);color:var(--ink-3);font-size:.88rem;text-align:center;background:var(--paper-2)}
+
+/* ---------- all-sections sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:48;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-bd{position:absolute;inset:0;background:rgba(20,15,10,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .18s ease}
+.sheet-card{
+  position:relative;width:100%;max-width:520px;max-height:74svh;
+  display:flex;flex-direction:column;
+  background:var(--paper-2);border:1px solid var(--line);border-bottom:0;
+  border-radius:22px 22px 0 0;box-shadow:0 -18px 50px -20px rgba(26,15,8,.55);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:up .26s cubic-bezier(.2,.8,.2,1);
+  transition:transform .22s ease;
+}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:.6rem auto .1rem;flex:0 0 auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1.15rem .7rem;border-bottom:1px solid var(--line);flex:0 0 auto}
+.sheet-head b{font-family:var(--f-head);font-size:1rem;color:var(--ink)}
+.sheet-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);cursor:pointer;font-size:.9rem;line-height:1}
+.sheet-x:hover{border-color:var(--gold);color:var(--gold)}
+.sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.5rem .8rem 1.1rem;display:grid;gap:.15rem}
+.sheet-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.78rem .6rem;border-radius:12px;text-decoration:none;color:var(--ink);
+  font-family:var(--f-head);font-size:.9rem;border:1px solid transparent;
+}
+.sheet-item span{flex:1 1 auto}
+.sheet-item small{font-size:.72rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sheet-item:hover{background:var(--paper-3)}
+.sheet-item.on{border-color:var(--gold);background:#FBF2E4;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(166,103,58,.28);font-weight:700}
+.sheet-item.on small{color:var(--gold);font-weight:600}
+@media(prefers-reduced-motion:reduce){.sheet-card{animation:none;transition:none}}

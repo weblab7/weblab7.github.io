@@ -1376,8 +1376,21 @@ function buildMenu(menu) {
     tile.innerHTML = '<span class="tnm">' + esc(sec.name) + '</span>' +
       '<span class="tct">' + items.length + ' صنف</span>';
     railEl.appendChild(tile);
+
+    const sl = $('#sheet-list');
+    if (sl) {
+      const a = document.createElement('a');
+      a.href = '#sec-' + sec.id;
+      a.className = 'sheet-item';
+      a.dataset.target = 'sec-' + sec.id;
+      a.innerHTML = '<span>' + esc(sec.name) + '</span><small>' + items.length + ' صنف</small>';
+      sl.appendChild(a);
+    }
   });
-  if (window.railState) requestAnimationFrame(window.railState);
+
+  const firstNm = document.querySelector('.tile .tnm');
+  const nowLbl = $('#rail-now');
+  if (firstNm && nowLbl && nowLbl.textContent === 'المنيو') nowLbl.textContent = firstNm.textContent;
 
   FEATURED.forEach(f => {
     const sec = menu.find(s => s.id === f.sec);
@@ -1452,32 +1465,74 @@ if (search) {
     });
     const anyShown = [].some.call(document.querySelectorAll('.sec'), s => s.style.display !== 'none');
     const nh = $('#no-hit'); if (nh) nh.hidden = !q || anyShown;
-    if (window.railState) requestAnimationFrame(window.railState);
   });
 }
 
-/* ---------- section rail: arrows ---------- */
+/* ---------- all sections sheet ---------- */
 (function(){
-  const rail = $('#rail'), btnP = $('#rail-prev'), btnN = $('#rail-next');
-  if (!rail || !btnP || !btnN) return;
-  const rtl = () => getComputedStyle(rail).direction === 'rtl';
-  function railState() {
-    const max = rail.scrollWidth - rail.clientWidth;
-    const pos = Math.abs(rail.scrollLeft);
-    btnP.disabled = pos <= 2;
-    btnN.disabled = pos >= max - 2;
+  const sheet = $('#sec-sheet'), card = $('#sheet-card'), list = $('#sheet-list'), btn = $('#rail-all');
+  if (!sheet || !card || !btn) return;
+  let startY = null, dy = 0;
+
+  function open() {
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    markCurrent();
+    const on = list && list.querySelector('.sheet-item.on');
+    if (on) list.scrollTop = Math.max(0, on.offsetTop - 120);
+    btn.setAttribute('aria-expanded', 'true');
   }
-  function step(dir) {
-    if (!rail.querySelector('.tile')) return;
-    const amount = rail.clientWidth * dir;
-    rail.scrollBy({ left: rtl() ? -amount : amount, behavior: 'smooth' });
+  function close() {
+    if (sheet.hidden) return;
+    card.style.transform = '';
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    btn.setAttribute('aria-expanded', 'false');
   }
-  btnP.addEventListener('click', () => step(-1));
-  btnN.addEventListener('click', () => step(1));
-  rail.addEventListener('scroll', railState, { passive: true });
-  window.addEventListener('resize', railState);
-  window.railState = railState;
-  railState();
+  function markCurrent() {
+    const cur = document.querySelector('.tile.on');
+    const t = cur ? cur.dataset.target : null;
+    if (!list) return;
+    list.querySelectorAll('.sheet-item').forEach(a => a.classList.toggle('on', a.dataset.target === t));
+  }
+  function go(target) {
+    const el = document.getElementById(target);
+    close();
+    if (!el) return;
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 74));
+    root.style.scrollBehavior = prev;
+    try { history.replaceState(null, '', '#' + target); } catch (e) {}
+  }
+
+  btn.addEventListener('click', open);
+  $('#sheet-x').addEventListener('click', close);
+  $('#sheet-bd').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  if (list) list.addEventListener('click', e => {
+    const a = e.target.closest('.sheet-item');
+    if (!a) return;
+    e.preventDefault();
+    go(a.dataset.target);
+  });
+
+  /* swipe down to dismiss */
+  card.addEventListener('touchstart', e => { if (list && list.scrollTop > 0) { startY = null; return; } startY = e.touches[0].clientY; dy = 0; }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (startY === null) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy > 0) card.style.transform = 'translateY(' + dy + 'px)';
+  }, { passive: true });
+  card.addEventListener('touchend', () => {
+    if (startY === null) return;
+    startY = null;
+    if (dy > 80) close(); else card.style.transform = '';
+    dy = 0;
+  });
+  window.sheetMark = markCurrent;
+  window.openSheet = open;
 })();
 
 /* ---------- scroll ---------- */
@@ -1493,6 +1548,10 @@ function observeSections() {
     entries.forEach(e => {
       if (e.isIntersecting) {
         document.querySelectorAll('.tile').forEach(c => c.classList.toggle('on', c.dataset.target === e.target.id));
+        const now = document.querySelector('.tile.on .tnm');
+        const lbl = $('#rail-now');
+        if (now && lbl) lbl.textContent = now.textContent;
+        if (window.sheetMark) window.sheetMark();
       }
     });
   }, { rootMargin: '-56px 0px -68% 0px' });
@@ -1535,6 +1594,7 @@ tabs.forEach((t, i) => {
     const el = tabTargets[i];
     if (!el) return;
     ev.preventDefault();
+    if (t.dataset.tab === 'menu' && window.openSheet) { window.openSheet(); return; }
     const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 74);
     const root = document.documentElement;
     const prev = root.style.scrollBehavior;
