@@ -1345,6 +1345,8 @@ function buildMenu(menu) {
   sectionsEl.innerHTML = '';
   railEl.innerHTML = '';
   cardsEl.innerHTML = '';
+  const sheetListEl = $('#sheet-list');
+  if (sheetListEl) sheetListEl.innerHTML = '';
 
   menu.forEach((sec, i) => {
     const items = (sec.items || []).map(it => normItem(it, sec.id));
