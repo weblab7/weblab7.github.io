@@ -68,6 +68,8 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .sec-title .st-top{display:flex;align-items:baseline;gap:.5rem}
 .sec-title small{margin-inline-start:auto;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--ink-3)}
 .sec-title .st-ord{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;padding-top:.45rem;border-top:1px dashed var(--line)}
+.imore .idel{margin-inline-start:auto;padding:.28rem .5rem;border:0;border-radius:8px;background:none;color:#9A8B7C;font:inherit;font-family:var(--f-body);font-size:.72rem;cursor:pointer;line-height:1.4}
+.imore .idel:hover{color:#A2432F;background:rgba(162,67,47,.08)}
 .sec-title .sact{margin-inline-start:auto;padding:.3rem .55rem;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);color:var(--ink-2);font:inherit;font-family:var(--f-body);font-size:.72rem;cursor:pointer;line-height:1.4}
 .sec-title .sact.addi{color:#8A5A2B;border-color:rgba(166,103,58,.45);font-weight:600}
 .sec-title .sact.addi:hover{background:#FBF2E4;border-color:#A6673A}
@@ -1200,6 +1202,7 @@ function draw(){
             '<label class="swbtn"><input class="f-gal" type="file" accept="image/*" hidden>🖼 المعرض</label>'+
             (it.photo ? '<button class="rv" type="button">↺ الأصلية</button>' : '')+
             '<label class="sw"><input type="checkbox" '+(it.hidden?'checked':'')+' aria-label="خلصان '+esc(it.n)+'"><i></i></label>'+
+            '<button class="idel" type="button" data-idel="'+si+':'+ii+'" aria-label="امسح '+esc(it.n)+'">امسح</button>'+
             '<span class="outlbl">خلصان</span>'+
           '</div>'+
         '</div>';
@@ -1409,6 +1412,15 @@ function addToSection(si){
   setTimeout(()=>{ try{ card.focus({preventScroll:true}); }catch(e){ card.focus(); } },250);
   toast('صنف جديد في «'+sec.name+'»');
 }
+/* delete one item */
+function delItem(si,ii){
+  const sec=data.sections[si]; if(!sec||!sec.items||!sec.items[ii]) return;
+  const nm=sec.items[ii].n;
+  if(!confirm('تمسح «'+nm+'» من «'+sec.name+'»؟ الحذف بيتم بعد «حفظ ونشر».')) return;
+  sec.items.splice(ii,1); dirty=true; changeCount++; draw(); setStatus();
+  toast('اتمسح الصنف — اضغط حفظ ونشر');
+}
+
 /* delete a section */
 function delSection(si){
   const sec=data.sections[si]; if(!sec) return;
@@ -1424,6 +1436,8 @@ document.getElementById('menu').addEventListener('click',e=>{
   if(ad){ addToSection(Number(ad.dataset.add)); return; }
   const dl=e.target.closest('button[data-del]');
   if(dl){ delSection(Number(dl.dataset.del)); return; }
+  const di=e.target.closest('button[data-idel]');
+  if(di){ const p2=di.dataset.idel.split(':').map(Number); delItem(p2[0],p2[1]); return; }
   const b=e.target.closest('.mv button'); if(!b) return;
   const si=Number(b.dataset.up!==undefined?b.dataset.up:b.dataset.dn);
   const to=b.dataset.up!==undefined?si-1:si+1;
