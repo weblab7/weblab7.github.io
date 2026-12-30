@@ -414,3 +414,7 @@ h2{font-size:clamp(1.7rem,5.4vw,2.5rem)}
 .railnav[disabled]:hover{background:var(--paper-3);color:var(--ink-3)}
 #rail-prev{inset-inline-start:-34px}
 #rail-next{inset-inline-end:-34px}
+
+/* dynamic phone + hours */
+.facts .dyn{font-weight:600;font-style:normal}
+.rev-when{display:block;margin-top:.32rem;font-size:.72rem;letter-spacing:.02em;color:var(--ink-3);font-family:var(--f-body)}
