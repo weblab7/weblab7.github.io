@@ -1295,12 +1295,20 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
 });
 
 /* search items */
+function nrm(v){
+  return (v==null?'':String(v))
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0649/g,'\u064A')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/\s+/g,' ').trim().toLowerCase();
+}
 const pq=document.getElementById('pq');
 if(pq){
   pq.addEventListener('input',()=>{
-    const q=pq.value.trim();
+    const q=nrm(pq.value);
     document.querySelectorAll('#menu .item').forEach(row=>{
-      row.style.display = (!q || (row.dataset.name||'').indexOf(q)!==-1) ? '' : 'none';
+      row.style.display = (!q || nrm(row.dataset.name).indexOf(q)!==-1) ? '' : 'none';
     });
     let lastTitle=null, any=false;
     [...document.querySelectorAll('#menu > *')].forEach(el=>{
