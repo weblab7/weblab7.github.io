@@ -1,0 +1,263 @@
+{
+ "sections": [
+  {
+   "id": "hot",
+   "name": "قهوة ساخنة",
+   "items": [
+    {
+     "n": "إسبريسو",
+     "p": 40,
+     "photo": "img/i-hot-2.webp"
+    },
+    {
+     "n": "أمريكانو",
+     "p": 80,
+     "photo": "img/i-hot-1.webp"
+    },
+    {
+     "n": "كابتشينو",
+     "p": 105,
+     "photo": "img/i-hot-4.webp"
+    },
+    {
+     "n": "لاتيه",
+     "p": 80,
+     "photo": "img/f-coffee.webp"
+    },
+    {
+     "n": "فلات وايت",
+     "p": 105,
+     "photo": "img/i-hot-3.webp"
+    },
+    {
+     "n": "سبانيش لاتيه",
+     "p": 100,
+     "photo": "img/i-hot-1.webp"
+    }
+   ]
+  },
+  {
+   "id": "iced",
+   "name": "آيس كوفي",
+   "items": [
+    {
+     "n": "آيس أمريكانو",
+     "p": 80,
+     "photo": "img/i-iced-1.webp"
+    },
+    {
+     "n": "آيس لاتيه",
+     "p": 125,
+     "photo": "img/i-iced-2.webp"
+    },
+    {
+     "n": "آيس سبانيش لاتيه",
+     "p": 175,
+     "photo": "img/i-iced-3.webp"
+    },
+    {
+     "n": "آيس موكا",
+     "p": 145,
+     "photo": "img/i-iced-4.webp"
+    },
+    {
+     "n": "كولد برو",
+     "p": 80,
+     "photo": "img/i-iced-1.webp"
+    }
+   ]
+  },
+  {
+   "id": "frappe",
+   "name": "فرابيه وميلك شيك",
+   "items": [
+    {
+     "n": "فرابيه كراميل",
+     "p": 100,
+     "photo": "img/i-frappe-1.webp"
+    },
+    {
+     "n": "فرابيه فانيلا",
+     "p": 85,
+     "photo": "img/i-frappe-2.webp"
+    },
+    {
+     "n": "فرابيه بندق",
+     "p": 85,
+     "photo": "img/i-frappe-3.webp"
+    },
+    {
+     "n": "ميلك شيك شوكليت",
+     "p": 125,
+     "photo": "img/i-frappe-4.webp"
+    },
+    {
+     "n": "ميلك شيك لوتس",
+     "p": 100,
+     "photo": "img/f-frappe.webp"
+    }
+   ]
+  },
+  {
+   "id": "juice",
+   "name": "عصاير فريش",
+   "items": [
+    {
+     "n": "برتقال",
+     "p": 140,
+     "photo": "img/i-juice-1.webp"
+    },
+    {
+     "n": "مانجا",
+     "p": 135,
+     "photo": "img/i-juice-2.webp"
+    },
+    {
+     "n": "فراولة",
+     "p": 125,
+     "photo": "img/i-juice-3.webp"
+    },
+    {
+     "n": "ليمون بالنعناع",
+     "p": 125,
+     "photo": "img/i-juice-4.webp"
+    }
+   ]
+  },
+  {
+   "id": "soda",
+   "name": "موهيتو وصودا",
+   "items": [
+    {
+     "n": "موهيتو كلاسيك",
+     "p": 125,
+     "photo": "img/i-soda-1.webp"
+    },
+    {
+     "n": "موهيتو بلو",
+     "p": 100,
+     "photo": "img/i-soda-2.webp"
+    },
+    {
+     "n": "صودا بلوباشون",
+     "p": 100,
+     "photo": "img/i-soda-3.webp"
+    },
+    {
+     "n": "شيري كولا",
+     "p": 80,
+     "photo": "img/i-soda-4.webp"
+    }
+   ]
+  },
+  {
+   "id": "waffle",
+   "name": "وافل",
+   "items": [
+    {
+     "n": "وافل بلجيكي",
+     "p": 90,
+     "photo": "img/i-waffle-1.webp"
+    },
+    {
+     "n": "وافل نوتيلا",
+     "p": 145,
+     "photo": "img/i-waffle-2.webp"
+    },
+    {
+     "n": "وافل لوتس",
+     "p": 145,
+     "photo": "img/i-waffle-3.webp"
+    },
+    {
+     "n": "وافل فستق",
+     "p": 240,
+     "photo": "img/i-waffle-4.webp"
+    }
+   ]
+  },
+  {
+   "id": "pancake",
+   "name": "بان كيك",
+   "items": [
+    {
+     "n": "بان كيك نوتيلا",
+     "p": 115,
+     "photo": "img/i-pancake-1.webp"
+    },
+    {
+     "n": "ميني بان كيك",
+     "p": 90,
+     "photo": "img/i-pancake-2.webp"
+    },
+    {
+     "n": "بان كيك لوتس",
+     "p": 115,
+     "photo": "img/i-pancake-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "dessert",
+   "name": "حلويات",
+   "items": [
+    {
+     "n": "تشيز كيك لوتس",
+     "p": 150,
+     "photo": "img/i-dessert-1.webp"
+    },
+    {
+     "n": "براوني بالآيس كريم",
+     "p": 105,
+     "photo": "img/i-dessert-2.webp"
+    },
+    {
+     "n": "تراميسو",
+     "p": 120,
+     "photo": "img/i-dessert-3.webp"
+    },
+    {
+     "n": "كيكة الشوكولاتة",
+     "p": 90,
+     "photo": "img/i-dessert-4.webp"
+    }
+   ]
+  },
+  {
+   "id": "snack",
+   "name": "سناكس",
+   "items": [
+    {
+     "n": "بانيني فراخ",
+     "p": 95,
+     "photo": "img/i-snack-1.webp"
+    },
+    {
+     "n": "كلوب ساندويتش",
+     "p": 110,
+     "photo": "img/i-snack-2.webp"
+    },
+    {
+     "n": "بطاطس ودجز",
+     "p": 60,
+     "photo": "img/i-snack-3.webp"
+    },
+    {
+     "n": "أصابع موتزاريلا",
+     "p": 85,
+     "photo": "img/i-snack-4.webp"
+    }
+   ]
+  }
+ ],
+ "cfg": {
+  "ig": "https://www.instagram.com/twist.cafe/",
+  "fb": "",
+  "tt": "",
+  "phone": "",
+  "open": "10:00",
+  "close": "03:00",
+  "map": "https://maps.google.com/?q=Twist+cafe+شارع+الوزير",
+  "banner": ""
+ }
+}
