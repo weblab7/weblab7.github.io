@@ -1,227 +1,267 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TWIST — منيو الكافيه | شارع الوزير</title>
-<meta name="description" content="منيو كافيه TWIST كامل بالصور والأسعار: قهوة ساخنة، آيس كوفي، فرابيه وميلك شيك، عصاير، وافل وحلويات وسناكس.">
-<meta name="theme-color" content="#0B0B0C">
-<meta property="og:title" content="TWIST — منيو الكافيه">
-<meta property="og:description" content="قهوة، آيس كوفي، فرابيه وحلويات. كافيه TWIST، شارع الوزير بجوار ماركت الريان.">
-<meta property="og:type" content="restaurant">
-<meta property="og:image" content="img/hero.webp">
-<link rel="preload" href="img/hero.webp" as="image">
-<link rel="preload" href="fonts/plex-400-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A0A0A'/%3E%3Cpath d='M19 4 7 19h6.6L12 28l12-15.6h-7.2z' fill='%23FFD400'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تمال — قهوة مختصة</title>
+<meta name="description" content="تمال، قهوة مختصة في جدة، حي الصفا. منيو تجريبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f2ea;
+  --card:#fffdf9;
+  --ink:#2e2620;
+  --ink2:#7a6c5f;
+  --accent:#a4763b;
+  --hair:#e7ddcd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  font-weight:400;
+}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(247,242,234,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--hair);
+}
+nav .bar{
+  max-width:680px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+nav .brand{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:18px}
+nav .links a{
+  color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:400;
+  padding:6px 2px;
+}
+nav .links a:hover{color:var(--accent)}
+
+/* Header */
+header{text-align:center;padding:52px 20px 26px}
+.ornament{color:var(--accent);font-size:20px;letter-spacing:6px;margin-bottom:14px}
+h1{
+  font-family:'Amiri',serif;
+  font-size:58px;
+  font-weight:700;
+  line-height:1.2;
+}
+.tagline{color:var(--ink2);font-size:15px;font-weight:300;margin-top:8px;letter-spacing:.5px}
+.divider{width:56px;height:1px;background:var(--accent);margin:22px auto 0;opacity:.6}
+
+/* Hero */
+.hero{padding:12px 0 8px}
+.hero img{
+  width:100%;border-radius:18px;display:block;
+  box-shadow:0 10px 30px rgba(46,38,32,.10);
+}
+
+/* About */
+.about{margin-top:44px;text-align:center;padding:0 6px}
+.about h2,.section h2{
+  font-family:'Amiri',serif;font-size:27px;color:var(--ink);font-weight:700;
+}
+.about p{
+  color:var(--ink2);font-weight:300;font-size:15px;
+  margin-top:12px;max-width:460px;margin-inline:auto;
+}
+
+/* Menu */
+.section{margin-top:48px}
+.section h2{text-align:center}
+.section .sub{
+  text-align:center;color:var(--ink2);font-size:13px;font-weight:300;margin-top:2px;
+}
+.card{
+  background:var(--card);border:1px solid var(--hair);
+  border-radius:16px;padding:8px 22px;margin-top:18px;
+}
+.item{display:flex;align-items:baseline;gap:10px;padding:15px 0}
+.item + .item{border-top:1px dashed var(--hair)}
+.item .name{font-weight:500;font-size:16px;white-space:nowrap}
+.item .dots{flex:1;border-bottom:2px dotted var(--hair);transform:translateY(-4px);min-width:24px}
+.item .price{font-weight:700;color:var(--accent);font-size:15px;white-space:nowrap}
+.item .price small{font-weight:400;font-size:11px;color:var(--ink2)}
+.item .desc{display:block;font-size:12.5px;color:var(--ink2);font-weight:300;margin-top:2px}
+.item .col{flex:0 1 auto}
+.star{
+  display:inline-block;color:var(--accent);font-size:11px;
+  border:1px solid var(--accent);border-radius:20px;
+  padding:1px 8px;margin-right:8px;vertical-align:2px;opacity:.85;
+}
+.note{
+  text-align:center;color:var(--ink2);font-size:12px;font-weight:300;margin-top:14px;
+}
+
+/* Gallery */
+.gallery{margin-top:48px}
+.gallery .grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;
+}
+.gallery img{
+  width:100%;border-radius:14px;display:block;
+  box-shadow:0 6px 18px rgba(46,38,32,.08);
+}
+
+/* Info */
+.info{
+  margin-top:48px;background:var(--card);border:1px solid var(--hair);
+  border-radius:16px;padding:28px 24px;text-align:center;
+}
+.info h2{font-family:'Amiri',serif;font-size:25px;margin-bottom:14px}
+.info p{color:var(--ink2);font-size:14.5px;font-weight:300;margin:6px 0}
+.info b{color:var(--ink);font-weight:500}
+.info a{color:var(--accent);text-decoration:none;font-weight:500}
+.info .row{margin:12px 0}
+.qr-link{
+  display:inline-block;margin-top:16px;
+  border:1px solid var(--accent);color:var(--accent);
+  border-radius:30px;padding:9px 22px;font-size:14px;font-weight:500;
+  text-decoration:none;
+}
+
+footer{text-align:center;padding:38px 20px 48px;color:var(--ink2);font-size:12px;font-weight:300}
+footer .f-orn{color:var(--accent);margin-bottom:8px;font-size:14px;letter-spacing:4px}
+
+@media (min-width:768px){
+  .wrap{max-width:680px}
+  h1{font-size:66px}
+  .gallery .grid{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
 
-<header class="bar" id="bar">
-  <a class="brand" href="#top" aria-label="TWIST">
-    <svg class="bolt" viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 5 19h7.4L11 30 27 12h-8.2z"/></svg>
-    <span class="brand-name">TWIST</span>
-  </a>
-</header>
-
-<main id="top">
-
-  <section class="hero">
-    <div class="hero-media">
-      <img class="hero-blur" src="img/hero.webp" alt="" aria-hidden="true" decoding="async">
-      <img class="hero-img hero-img-d" src="img/hero.webp" alt="فنجان قهوة على بار أسود في كافيه TWIST وإضاءة صفراء" fetchpriority="high" decoding="async">
-      <img class="hero-img hero-img-p" src="img/hero-p.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-    </div>
-    <div class="hero-inner">
-      <p class="eyebrow">شارع الوزير · بجوار ماركت الريان</p>
-      <h1 class="wordmark">TWIST</h1>
-      <p class="wordmark-ar">تويست كافيه</p>
-      <p class="hero-sub">قهوة على مزاجك، آيس كوفي، فرابيه وحلويات — <span id="hr-hero">من ١٠ ص لحد ٣ ف</span>.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#menu">شوف المنيو</a>
-        <a class="btn btn-line" href="#visit">الموقع والمواعيد</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="facts">
-    <p><span>مفتوح يوميًا</span><b class="dyn" id="hr-facts">10:00 ص — 3:00 ف</b></p>
-    <p><span>المنيو</span><b class="dyn" id="count-facts">٥٦ صنف</b></p>
-    <p><span>العنوان</span>شارع الوزير، بجوار ماركت الريان</p>
-  </div>
-
-  <section class="featured" id="featured">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">من المنيو</p>
-        <h2>الأكثر طلبًا</h2>
-      </div>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section class="menu" id="menu">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">المنيو</p>
-        <h2>كل الأصناف</h2>
-        <p class="lede">كل صنف بصورته وسعره — دوس عليه تشوفه أكبر.</p>
-      </div>
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        <input id="search" type="search" placeholder="دوّر على صنف في المنيو…" autocomplete="off" aria-label="بحث في المنيو">
-      </div>
-    </div>
-    <div class="railwrap">
-      <button class="railnav" id="rail-prev" type="button" aria-label="الأقسام اللي فاتت">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
-      </button>
-      <nav class="seclist" id="rail" aria-label="أقسام المنيو"></nav>
-      <button class="railnav" id="rail-next" type="button" aria-label="أقسام تانية">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>
-      </button>
-    </div>
-    <div class="wrap">
-      <div id="menu-sections"></div>
-      <p class="empty" id="no-hit" hidden>مفيش حاجة بالاسم ده. جرّب كلمة تانية، أو اتفرج على الأقسام فوق.</p>
-    </div>
-  </section>
-
-  <section class="place" id="place">
-    <div class="wrap place-grid">
-      <div class="place-media">
-        <img src="img/interior.webp" alt="صالة كافيه TWIST من جوه" loading="lazy" decoding="async">
-        <img src="img/barista.webp" alt="باريستا بيحضّر قهوة في TWIST" loading="lazy" decoding="async">
-      </div>
-      <div class="place-copy">
-        <p class="eyebrow">المكان</p>
-        <h2>برق على حيطة سودة</h2>
-        <p>أسود على أصفر، برق على الحيطة، وبار قهوة شغال طول اليوم. مكان ينفع تقعد فيه مع أصحابك، أو تاخد اللابتوب وتشتغل براحتك.</p>
-        <ul class="rows">
-          <li><span>يوميًا</span><b id="hr-place">١٠ ص — ٣ ف</b></li>
-          <li><span>العنوان</span><b>شارع الوزير، بجوار ماركت الريان</b></li>
-          <li><span>إنستجرام</span><b><a dir="ltr" href="https://www.instagram.com/twist.cafe/" target="_blank" rel="noopener">@twist.cafe</a></b></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="quote">
-    <div class="wrap">
-      <span class="q-rule" aria-hidden="true"></span>
-      <blockquote>برق أصفر على أسود: سريع، حاد، وبيصحّي. قهوة بتتحضّر قدامك، وحلوى بتطلع من الفرن على طول.</blockquote>
-      <p class="q-by">TWIST</p>
-    </div>
-  </section>
-
-  <section class="visit" id="visit">
-    <div class="wrap visit-grid">
-      <div class="visit-main">
-        <p class="eyebrow">زورنا</p>
-        <h2>مستنيينك</h2>
-        <ul class="rows rows-lg" id="visit-rows">
-          <li><span>مفتوح كل يوم</span><b id="hr-visit">10:00 ص — 3:00 ف</b></li>
-          <li><span>العنوان</span><b>شارع الوزير، بجوار ماركت الريان</b></li>
-        </ul>
-        <div class="visit-actions">
-          <a class="btn btn-primary" id="map-link" href="https://maps.google.com/?q=Twist+cafe+شارع+الوزير" target="_blank" rel="noopener">الموقع على الخريطة</a>
-        </div>
-        <p class="socials-h" id="socials-h">مواقع التواصل</p>
-        <div class="socials" id="socials"></div>
-      </div>
-      <aside class="visit-side">
-        <div class="rate-stars" aria-hidden="true">★★★★★</div>
-        <p class="rate-txt"><b>رأيك يفرق معانا</b><br>اكتب تقييمك في صفحة المنيو، وقولنا القهوة والحلويات طلعت إزاي.</p>
-        <a class="btn btn-line btn-sm" id="visit-review" href="#reviews" style="margin-top:.9rem">اكتب تقييمك</a>
-        <p class="tiny">الأسعار بالجنيه المصري وبتتحدّث من لوحة تحكم الكافيه.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="mapsec" id="mapsec">
-    <a class="loc-card" id="map-card" href="https://maps.google.com/?q=Twist+cafe+شارع+الوزير" target="_blank" rel="noopener" aria-label="موقع كافيه TWIST — افتح في خرائط جوجل">
-      <span class="loc-in">
-        <svg class="loc-bolt" viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 5 19h7.4L11 30 27 12h-8.2z"/></svg>
-        <span class="loc-txt">
-          <b>TWIST · شارع الوزير</b>
-          <span>بجوار ماركت الريان — مفتوح يوميًا لحد ٣ الفجر</span>
-        </span>
-        <span class="loc-go">الاتجاهات ↗</span>
-      </span>
-    </a>
-  </section>
-
-  <section class="reviews" id="reviews">
-    <div class="wrap">
-      <p class="eyebrow">تقييمات</p>
-      <h2>قول رأيك في TWIST</h2>
-      <p class="lede">اكتب اللي حسّيت بيه وإحنا بننشره على طول. صاحب المكان بيقرا كل كلمة.</p>
-      <form class="rev-form" id="rev-form" novalidate>
-        <div class="rev-stars" id="rev-stars" role="radiogroup" aria-label="تقييم بالنجوم">
-          <button type="button" data-star="1" aria-label="نجمة">★</button>
-          <button type="button" data-star="2" aria-label="نجمتين">★</button>
-          <button type="button" data-star="3" aria-label="٣ نجوم">★</button>
-          <button type="button" data-star="4" aria-label="٤ نجوم">★</button>
-          <button type="button" data-star="5" aria-label="٥ نجوم">★</button>
-        </div>
-        <label class="rev-fld"><span>اسمك</span>
-          <input id="rev-name" type="text" maxlength="24" autocomplete="name" placeholder="مثال: أحمد">
-        </label>
-        <label class="rev-fld"><span>رأيك</span>
-          <textarea id="rev-body" maxlength="400" rows="3" placeholder="القهوة، الحلويات، القعدة… قولنا بصراحة."></textarea>
-        </label>
-        <div class="rev-actions">
-          <button class="btn btn-primary" id="rev-send" type="submit">انشر التقييم</button>
-        </div>
-        <p class="rev-msg" id="rev-msg" role="status"></p>
-      </form>
-      <div class="rev-grid" id="rev-grid"></div>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <svg class="bolt" viewBox="0 0 32 32" aria-hidden="true"><path d="M19 2 5 19h7.4L11 30 27 12h-8.2z"/></svg>
-    <p class="foot-name">TWIST</p>
-    <p class="foot-line">شارع الوزير — بجوار ماركت الريان · <span id="ph-foot">مفتوح يوميًا</span></p>
-    <div class="ownstrip">
-      <a href="https://wa.me/201008119151" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.45 5.2L2 22l5.1-1.6a9.9 9.9 0 0 0 4.94 1.32c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2m0 17.9c-1.6 0-3.1-.44-4.4-1.2l-.32-.2-3 .95.96-2.9-.22-.34a7.98 7.98 0 0 1-1.25-4.3c0-4.42 3.6-8.02 8.03-8.02 4.42 0 8.02 3.6 8.02 8.02s-3.6 8-8.02 8m4.5-5.98c-.24-.12-1.44-.7-1.66-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.38.1-.5.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.24 1.02.38 1.38.5.58.18 1.1.16 1.52.1.46-.06 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28"/></svg><span class="own-line">حابب منيو زي ده لمكانك؟ ابعتلنا واتساب <span class="own-num" dir="ltr">0100 811 9151</span></span></a>
-    </div>
-  </footer>
-
-</main>
-
-<div class="viewer" id="viewer" hidden>
-  <div class="viewer-backdrop" id="viewer-backdrop"></div>
-  <div class="viewer-card" role="dialog" aria-modal="true" aria-label="تفاصيل الصنف">
-    <button class="viewer-close" id="viewer-close" type="button" aria-label="إغلاق">✕</button>
-    <div class="viewer-img"><img id="viewer-img" alt="" decoding="async"></div>
-    <div class="viewer-body">
-      <p class="viewer-name" id="viewer-name"></p>
-      <p class="viewer-price" id="viewer-price"></p>
+<nav>
+  <div class="bar">
+    <a class="brand" href="#top">تمال</a>
+    <div class="links">
+      <a href="#about">عنّا</a>
+      <a href="#menu">المنيو</a>
+      <a href="#visit">زيارتك</a>
     </div>
   </div>
-</div>
-
-<nav class="tabbar" id="tabbar" aria-label="تنقل سريع">
-  <a class="tab" href="#menu" data-tab="menu">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.6" cy="6.5" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="17.5" r="1.1"/><path d="M9 6.5h10M9 12h10M9 17.5h7"/></svg>
-    <span>المنيو</span>
-  </a>
-  <a class="tab" href="#mapsec" data-tab="mapsec">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.8-6.1 6.8-10.8a6.8 6.8 0 1 0-13.6 0C5.2 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>
-    <span>الموقع</span>
-  </a>
-  <a class="tab" href="#reviews" data-tab="reviews">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.7 2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
-    <span>التقييمات</span>
-  </a>
-  <a class="tab" href="#visit" data-tab="visit">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-3.9M8.4 13.2l6.8 3.9"/></svg>
-    <span>تواصل</span>
-  </a>
 </nav>
 
-<script src="app.js" defer></script>
+<header id="top">
+  <div class="ornament">✦ ✦ ✦</div>
+  <h1>تمال</h1>
+  <div class="tagline">قهوة مختصة · جدة، حي الصفا</div>
+  <div class="divider"></div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <img src="hero.jpg" alt="أجواء تمال: قهوة وتارت بيكان على طاولة خشبية">
+  </div>
+
+  <div class="about" id="about">
+    <h2>بيت ثاني لمحبي القهوة</h2>
+    <p>تمال كافيه قهوة مختصة بأجواء بيت دافية: سجاد فارسي، جلسات أرضية مريحة، وهدوء يخليك تطوّل. قهوتنا سلسة وكلاسيكية، وحلانا يُجهّز طازج كل يوم.</p>
+  </div>
+
+  <div id="menu">
+  <div class="section">
+    <h2>المشروبات الساخنة</h2>
+    <div class="sub">قهوة مختصة من بن محمّص بعناية</div>
+    <div class="card">
+      <div class="item"><span class="name">اسبريسو</span><span class="dots"></span><span class="price">12 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">أمريكانو</span><span class="dots"></span><span class="price">14 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كورتادو</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">فلات وايت</span><span class="dots"></span><span class="price">17 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كابتشينو</span><span class="dots"></span><span class="price">17 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">لاتيه</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">سبانيش لاتيه</span><span class="dots"></span><span class="price">19 <small>ر.س</small></span></div>
+      <div class="item"><span class="col"><span class="name">قهوة اليوم V60</span><span class="desc">محصول مختار يوميًا، إيحاءات واضحة</span></span><span class="dots"></span><span class="price">22 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>المشروبات الباردة</h2>
+    <div class="sub">منعشة على مدار السنة</div>
+    <div class="card">
+      <div class="item"><span class="name">آيس لاتيه</span><span class="dots"></span><span class="price">19 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس سبانيش لاتيه</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس أمريكانو</span><span class="dots"></span><span class="price">15 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس V60</span><span class="dots"></span><span class="price">23 <small>ر.س</small></span></div>
+      <div class="item"><span class="col"><span class="name">كولد برو الخريف<span class="star">موسمي</span></span><span class="desc">كولد برو منقوع بقشر البرتقال والقرفة</span></span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>المنعشات</h2>
+    <div class="sub">خفيفة ومرطبة</div>
+    <div class="card">
+      <div class="item"><span class="name">ماتشا لاتيه</span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس ماتشا</span><span class="dots"></span><span class="price">25 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">موهيتو التوت</span><span class="dots"></span><span class="price">22 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">آيس تي خوخ</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كركديه بارد</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>الفطور والمخبوزات</h2>
+    <div class="sub">تُخبز كل صباح</div>
+    <div class="card">
+      <div class="item"><span class="name">كرواسون زبدة</span><span class="dots"></span><span class="price">12 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كرواسون جبن</span><span class="dots"></span><span class="price">16 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">توست أفوكادو</span><span class="dots"></span><span class="price">26 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">سينامون رول</span><span class="dots"></span><span class="price">18 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كوكيز</span><span class="dots"></span><span class="price">10 <small>ر.س</small></span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>الحلا</h2>
+    <div class="sub">يُجهّز طازج كل يوم</div>
+    <div class="card">
+      <div class="item"><span class="col"><span class="name">تارت البيكان بالكراميل<span class="star">الأكثر طلبًا</span></span><span class="desc">طبقة كراميل غنية فوق بيكان محمّص</span></span><span class="dots"></span><span class="price">26 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كيكة الليمون</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">كيكة الجزر</span><span class="dots"></span><span class="price">21 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">تشيز كيك</span><span class="dots"></span><span class="price">24 <small>ر.س</small></span></div>
+      <div class="item"><span class="name">تيراميسو</span><span class="dots"></span><span class="price">25 <small>ر.س</small></span></div>
+    </div>
+    <div class="note">الأسعار تجريبية لغرض العرض</div>
+  </div>
+  </div>
+
+  <div class="gallery">
+    <div class="section" style="margin-top:0">
+      <h2>من أجوائنا</h2>
+      <div class="sub">دفء البيت ورائحة البن</div>
+    </div>
+    <div class="grid">
+      <img src="gal-1.jpg" alt="فلات وايت بجانب كرواسون على طاولة خشبية">
+      <img src="gal-2.jpg" alt="ركن جلسات أرضية بسجاد فارسي ووسائد">
+    </div>
+  </div>
+
+  <div class="info" id="visit">
+    <h2>تفضّل بزيارتنا</h2>
+    <div class="row"><p><b>العنوان</b></p><p>جدة، حي الصفا، شارع ملا نيازي</p></div>
+    <div class="row"><p><b>الدوام</b></p><p>السبت – الأربعاء: ٧ صباحًا – ١ منتصف الليل<br>الخميس: ٧ صباحًا – ٢ بعد منتصف الليل<br>الجمعة: ١ ظهرًا – ٢ بعد منتصف الليل</p></div>
+    <div class="row"><p><b>التواصل</b></p><p><a href="tel:+966531180387" dir="ltr">+966 53 118 0387</a> · <a href="https://instagram.com/tmal.sa" dir="ltr">@tmal.sa</a></p></div>
+    <a class="qr-link" href="qr.html">صفحة رمز QR للطاولات</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="f-orn">✦</div>
+  <div>منيو تجريبي لغرض العرض — الأصناف والأسعار تُظبط على منيو الكافيه النهائي</div>
+</footer>
+
 </body>
 </html>
