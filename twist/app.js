@@ -1,48 +1,48 @@
 /* TWIST — منيو الكافيه. كل البيانات محلية في المتصفح (localStorage) — مفيش سيرفر ومفيش داتا بيس. */
 
-const STORE_KEY = 'twist-menu-v1';
+const STORE_KEY = 'twist-menu-v2';
 const REV_KEY = 'twist-reviews-v1';
 
 const DEFAULT_MENU = [
  { id:'hot', name:'قهوة ساخنة', items:[
    ['إسبريسو', 40, 'img/i-hot-2.webp'],
-   ['أمريكانو', 50, 'img/i-hot-1.webp'],
-   ['كابتشينو', 60, 'img/i-hot-2.webp'],
-   ['لاتيه', 65, 'img/f-coffee.webp'],
-   ['فلات وايت', 70, 'img/i-hot-1.webp'],
-   ['سبانيش لاتيه', 75, 'img/i-hot-3.webp']
+   ['أمريكانو', 80, 'img/i-hot-1.webp'],
+   ['كابتشينو', 105, 'img/i-hot-4.webp'],
+   ['لاتيه', 80, 'img/f-coffee.webp'],
+   ['فلات وايت', 105, 'img/i-hot-3.webp'],
+   ['سبانيش لاتيه', 100, 'img/i-hot-1.webp']
  ]},
  { id:'iced', name:'آيس كوفي', items:[
-   ['آيس أمريكانو', 65, 'img/i-iced-1.webp'],
-   ['آيس لاتيه', 75, 'img/i-iced-2.webp'],
-   ['آيس سبانيش لاتيه', 85, 'img/i-iced-3.webp'],
-   ['آيس موكا', 85, 'img/i-iced-4.webp'],
+   ['آيس أمريكانو', 80, 'img/i-iced-1.webp'],
+   ['آيس لاتيه', 125, 'img/i-iced-2.webp'],
+   ['آيس سبانيش لاتيه', 175, 'img/i-iced-3.webp'],
+   ['آيس موكا', 145, 'img/i-iced-4.webp'],
    ['كولد برو', 80, 'img/i-iced-1.webp']
  ]},
  { id:'frappe', name:'فرابيه وميلك شيك', items:[
-   ['فرابيه كراميل', 85, 'img/i-frappe-1.webp'],
+   ['فرابيه كراميل', 100, 'img/i-frappe-1.webp'],
    ['فرابيه فانيلا', 85, 'img/i-frappe-2.webp'],
    ['فرابيه بندق', 85, 'img/i-frappe-3.webp'],
-   ['ميلك شيك شوكليت', 90, 'img/i-frappe-4.webp'],
+   ['ميلك شيك شوكليت', 125, 'img/i-frappe-4.webp'],
    ['ميلك شيك لوتس', 100, 'img/f-frappe.webp']
  ]},
  { id:'juice', name:'عصاير فريش', items:[
-   ['برتقال', 55, 'img/i-juice-1.webp'],
-   ['مانجا', 65, 'img/i-juice-2.webp'],
-   ['فراولة', 65, 'img/i-juice-3.webp'],
-   ['ليمون بالنعناع', 50, 'img/i-juice-4.webp']
+   ['برتقال', 140, 'img/i-juice-1.webp'],
+   ['مانجا', 135, 'img/i-juice-2.webp'],
+   ['فراولة', 125, 'img/i-juice-3.webp'],
+   ['ليمون بالنعناع', 125, 'img/i-juice-4.webp']
  ]},
  { id:'soda', name:'موهيتو وصودا', items:[
-   ['موهيتو كلاسيك', 60, 'img/i-soda-1.webp'],
-   ['موهيتو بلو', 65, 'img/i-soda-2.webp'],
-   ['صودا بلوباشون', 65, 'img/i-soda-3.webp'],
-   ['شيري كولا', 55, 'img/i-soda-4.webp']
+   ['موهيتو كلاسيك', 125, 'img/i-soda-1.webp'],
+   ['موهيتو بلو', 100, 'img/i-soda-2.webp'],
+   ['صودا بلوباشون', 100, 'img/i-soda-3.webp'],
+   ['شيري كولا', 80, 'img/i-soda-4.webp']
  ]},
  { id:'waffle', name:'وافل', items:[
    ['وافل بلجيكي', 90, 'img/i-waffle-1.webp'],
-   ['وافل نوتيلا', 120, 'img/i-waffle-2.webp'],
-   ['وافل لوتس', 120, 'img/i-waffle-3.webp'],
-   ['وافل فستق', 150, 'img/i-waffle-4.webp']
+   ['وافل نوتيلا', 145, 'img/i-waffle-2.webp'],
+   ['وافل لوتس', 145, 'img/i-waffle-3.webp'],
+   ['وافل فستق', 240, 'img/i-waffle-4.webp']
  ]},
  { id:'pancake', name:'بان كيك', items:[
    ['بان كيك نوتيلا', 115, 'img/i-pancake-1.webp'],
@@ -50,9 +50,9 @@ const DEFAULT_MENU = [
    ['بان كيك لوتس', 115, 'img/i-pancake-3.webp']
  ]},
  { id:'dessert', name:'حلويات', items:[
-   ['تشيز كيك لوتس', 95, 'img/i-dessert-1.webp'],
+   ['تشيز كيك لوتس', 150, 'img/i-dessert-1.webp'],
    ['براوني بالآيس كريم', 105, 'img/i-dessert-2.webp'],
-   ['تراميسو', 95, 'img/i-dessert-3.webp'],
+   ['تراميسو', 120, 'img/i-dessert-3.webp'],
    ['كيكة الشوكولاتة', 90, 'img/i-dessert-4.webp']
  ]},
  { id:'snack', name:'سناكس', items:[
@@ -181,7 +181,7 @@ function buildMenu(menu) {
   });
 
   const cf = $('#count-facts');
-  if (cf) cf.textContent = arNum(total) + ' صنف';
+  if (cf) cf.textContent = total + ' صنف';
 
   if (window.railState) requestAnimationFrame(window.railState);
   queueSync();

@@ -11,28 +11,28 @@
     },
     {
      "n": "أمريكانو",
-     "p": 50,
+     "p": 80,
      "photo": "img/i-hot-1.webp"
     },
     {
      "n": "كابتشينو",
-     "p": 60,
-     "photo": "img/i-hot-2.webp"
+     "p": 105,
+     "photo": "img/i-hot-4.webp"
     },
     {
      "n": "لاتيه",
-     "p": 65,
+     "p": 80,
      "photo": "img/f-coffee.webp"
     },
     {
      "n": "فلات وايت",
-     "p": 70,
-     "photo": "img/i-hot-1.webp"
+     "p": 105,
+     "photo": "img/i-hot-3.webp"
     },
     {
      "n": "سبانيش لاتيه",
-     "p": 75,
-     "photo": "img/i-hot-3.webp"
+     "p": 100,
+     "photo": "img/i-hot-1.webp"
     }
    ]
   },
@@ -42,22 +42,22 @@
    "items": [
     {
      "n": "آيس أمريكانو",
-     "p": 65,
+     "p": 80,
      "photo": "img/i-iced-1.webp"
     },
     {
      "n": "آيس لاتيه",
-     "p": 75,
+     "p": 125,
      "photo": "img/i-iced-2.webp"
     },
     {
      "n": "آيس سبانيش لاتيه",
-     "p": 85,
+     "p": 175,
      "photo": "img/i-iced-3.webp"
     },
     {
      "n": "آيس موكا",
-     "p": 85,
+     "p": 145,
      "photo": "img/i-iced-4.webp"
     },
     {
@@ -73,7 +73,7 @@
    "items": [
     {
      "n": "فرابيه كراميل",
-     "p": 85,
+     "p": 100,
      "photo": "img/i-frappe-1.webp"
     },
     {
@@ -88,7 +88,7 @@
     },
     {
      "n": "ميلك شيك شوكليت",
-     "p": 90,
+     "p": 125,
      "photo": "img/i-frappe-4.webp"
     },
     {
@@ -104,22 +104,22 @@
    "items": [
     {
      "n": "برتقال",
-     "p": 55,
+     "p": 140,
      "photo": "img/i-juice-1.webp"
     },
     {
      "n": "مانجا",
-     "p": 65,
+     "p": 135,
      "photo": "img/i-juice-2.webp"
     },
     {
      "n": "فراولة",
-     "p": 65,
+     "p": 125,
      "photo": "img/i-juice-3.webp"
     },
     {
      "n": "ليمون بالنعناع",
-     "p": 50,
+     "p": 125,
      "photo": "img/i-juice-4.webp"
     }
    ]
@@ -130,22 +130,22 @@
    "items": [
     {
      "n": "موهيتو كلاسيك",
-     "p": 60,
+     "p": 125,
      "photo": "img/i-soda-1.webp"
     },
     {
      "n": "موهيتو بلو",
-     "p": 65,
+     "p": 100,
      "photo": "img/i-soda-2.webp"
     },
     {
      "n": "صودا بلوباشون",
-     "p": 65,
+     "p": 100,
      "photo": "img/i-soda-3.webp"
     },
     {
      "n": "شيري كولا",
-     "p": 55,
+     "p": 80,
      "photo": "img/i-soda-4.webp"
     }
    ]
@@ -161,17 +161,17 @@
     },
     {
      "n": "وافل نوتيلا",
-     "p": 120,
+     "p": 145,
      "photo": "img/i-waffle-2.webp"
     },
     {
      "n": "وافل لوتس",
-     "p": 120,
+     "p": 145,
      "photo": "img/i-waffle-3.webp"
     },
     {
      "n": "وافل فستق",
-     "p": 150,
+     "p": 240,
      "photo": "img/i-waffle-4.webp"
     }
    ]
@@ -203,7 +203,7 @@
    "items": [
     {
      "n": "تشيز كيك لوتس",
-     "p": 95,
+     "p": 150,
      "photo": "img/i-dessert-1.webp"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
      "n": "تراميسو",
-     "p": 95,
+     "p": 120,
      "photo": "img/i-dessert-3.webp"
     },
     {
