@@ -1232,6 +1232,30 @@ function sig(d){
   }catch(e){ return ''; }
 }
 function toast(m){const t=document.getElementById('toast');t.innerHTML='<span>'+m+'</span>';setTimeout(()=>t.innerHTML='',2600);}
+function saveFailed(){
+  try{localStorage.removeItem('myano-pass');}catch(e){}
+  try{sessionStorage.removeItem('myano-pass');}catch(e){}
+  pass=''; bannerPending=undefined;
+  document.getElementById('pass').value='';
+  document.getElementById('loginErr').textContent='الحفظ ما تأكدش وصوله للسيرفر. سجّل الدخول تاني قبل ما تحفظ.';
+  document.getElementById('panel').classList.add('hide');
+  document.getElementById('login').classList.remove('hide');
+  document.getElementById('logout').classList.add('hide');
+  window.scrollTo(0,0);
+}
+async function saveMenuAndReload(){
+  try{
+    const r=await api('menu_save',{p:pass,d:data});
+    if(!(r&&r.ok)){saveFailed();return false;}
+    const serverData=await api('menu_read',{});
+    if(!serverData||!Array.isArray(serverData.sections)||!serverData.sections.length){saveFailed();return false;}
+    data=serverData;
+    bannerPending=undefined;
+    draw(); fillCfg(); drawBanner();
+    savedJson=canon(data); resetEdits(); setStatus();
+    return true;
+  }catch(e){saveFailed();return false;}
+}
 const norm=it=>Array.isArray(it)?{n:it[0],p:it[1]}:{n:it.n,p:it.p===undefined?null:it.p,hidden:!!it.hidden,photo:it.photo||null};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1242,6 +1266,7 @@ async function login(){
     const ok=await api('myano_ok',{p:pass});
     if(!ok){document.getElementById('loginErr').textContent='كلمة السر غلط';return;}
     try{localStorage.setItem('myano-pass',pass);}catch(e){}
+    document.getElementById('loginErr').textContent='';
     await open();
   }catch(e){document.getElementById('loginErr').textContent='مش قادر أوصل للسيرفر';}
 }
@@ -1314,8 +1339,7 @@ function draw(){
       const rv=row.querySelector('.rv');
       if(rv) rv.addEventListener('click',async()=>{
         it.photo=null; markEdit('photo:'+si+':'+ii); draw();
-        const r=await api('menu_save',{p:pass,d:data});
-        if(r&&r.ok){resetEdits();savedJson=canon(data);setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
+        if(await saveMenuAndReload()) toast('رجعت الصورة الأصلية');
       });
       row.querySelector('input.prc').addEventListener('input',e=>{
         const raw=e.target.value, n=priceNum(raw);
@@ -1360,9 +1384,7 @@ async function uploadFor(it, input, si, ii){
     if(!up.ok) throw new Error('upload '+up.status);
     it.photo=URL+'/storage/v1/object/public/menu/'+name;
     markEdit('photo:'+si+':'+ii); draw();
-    const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){resetEdits();savedJson=canon(data);setStatus();toast('الصورة اتغيرت وظهرت على المنيو');}
-    else toast('الصورة اترفعت بس الحفظ فشل');
+    if(await saveMenuAndReload()) toast('الصورة اتغيرت وظهرت على المنيو');
   }catch(err){ toast('مش عارف أرفع الصورة'); }
 }
 function setStatus(){
@@ -1378,19 +1400,12 @@ document.getElementById('logout').addEventListener('click',()=>{try{localStorage
 document.getElementById('save').addEventListener('click',async()=>{
   const btn=document.getElementById('save');
   if(btn.dataset.busy==='1') return;
-  if(!loaded){ toast('مش قادر أوصل للسيرفر — استنى النت واعمل ريفريش'); return; }
+  if(!loaded){ saveFailed(); return; }
   btn.dataset.busy='1'; const label=btn.textContent; btn.textContent='بنحفظ…';
   try{
-    const r=await api('menu_save',{p:pass,d:data});
-    if(!(r&&r.ok)){ toast('كلمة السر اتغيرت أو مش مقبولة'); return; }
-    const chk=await api('menu_read',{});
-    if(chk && sig(chk)===sig(data)){
-      const n=changeCount; resetEdits(); savedJson=canon(data); setStatus();
-      toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));
-    } else {
-      toast('الحفظ مش وصل للسيرفر — جرّب تاني');
-    }
-  }catch(e){ toast('فشل الحفظ — اتأكد من النت وجرّب تاني'); }
+    const n=changeCount;
+    if(await saveMenuAndReload()) toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));
+  }catch(e){ saveFailed(); }
   finally{ btn.dataset.busy=''; btn.textContent=label; }
 });
 document.getElementById('add').addEventListener('click',()=>{
@@ -1440,8 +1455,7 @@ document.getElementById('cfg-save').addEventListener('click', async () => {
   if (mco) data.cfg.embed = 'https://maps.google.com/maps?q=' + mco[1] + ',' + mco[2] + '&z=17&hl=ar&output=embed';
   else if (mlink) data.cfg.embed = 'https://maps.google.com/maps?q=' +
     encodeURIComponent(mlink) + '&z=17&hl=ar&output=embed';
-  const r = await api('menu_save', { p: pass, d: data });
-  toast(r && r.ok ? 'اتحفظت بيانات المكان' : 'مش عارف أحفظ');
+  if(await saveMenuAndReload()) toast('اتحفظت بيانات المكان');
 });
 
 /* ---- opening hours (Arabic, no AM/PM) ---- */
@@ -1564,9 +1578,7 @@ if(document.getElementById('b-cam')){
     data.cfg=data.cfg||{};
     data.cfg.banner=bannerPending;
     try{
-      const r=await api('menu_save',{p:pass,d:data});
-      if(r&&r.ok){ bannerPending=undefined; resetEdits(); savedJson=canon(data); setStatus(); drawBanner(); toast('البانر اتحفظ وظهر على الموقع'); }
-      else toast('كلمة السر اتغيرت أو مش مقبولة');
+      if(await saveMenuAndReload()) toast('البانر اتحفظ وظهر على الموقع');
     }catch(e){ toast('فشل الحفظ'); }
   });
 }
