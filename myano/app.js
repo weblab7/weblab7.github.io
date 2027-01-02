@@ -1283,9 +1283,18 @@ const $ = (s, r = document) => r.querySelector(s);
 function api(fn, body) {
   return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, {
     method: 'POST',
+    cache: 'no-store',
     headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+}
+/* المنيو من السيرفر: 3 محاولات قبل ما نرجع لنسخة قديمة */
+function readMenu(tries) {
+  const n = (tries === undefined ? 3 : tries);
+  return api('menu_read', {}).catch(e => {
+    if (n > 1) return new Promise(res => setTimeout(res, 900)).then(() => readMenu(n - 1));
+    throw e;
+  });
 }
 
 function normItem(it, secId) {
@@ -1787,7 +1796,7 @@ if (revForm) {
 buildMenu(DEFAULT_MENU);
 onScroll();
 
-api('menu_read', {}).then(d => {
+readMenu(3).then(d => {
   if (d && d.sections && d.sections.length) {
     buildMenu(d.sections);
   }
