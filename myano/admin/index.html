@@ -288,7 +288,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
       <div class="row">
         <select id="newSec" style="flex:1 1 140px"></select>
         <input id="newName" type="text" placeholder="اسم الصنف" style="flex:2 1 170px">
-        <input id="newPrice" type="number" inputmode="numeric" placeholder="السعر" style="width:92px;flex:0 0 auto">
+        <input id="newPrice" type="text" inputmode="numeric" placeholder="السعر" style="width:92px;flex:0 0 auto">
         <button class="btn" id="add">إضافة</button>
       </div>
       <p class="hint">بعد الإضافة اضغط «حفظ ونشر» فوق عشان يظهر على المنيو.</p>
@@ -1188,7 +1188,7 @@ const PHOTOS = {
   "cocktail|جوافه حليب":"img/g-cocktail-guava-milk.webp",
 };
 
-let pass='', data=null, dirty=false, changeCount=0, savedJson='', editKeys=new Set(), editSeq=0;
+let pass='', data=null, dirty=false, changeCount=0, savedJson='', editKeys=new Set(), editSeq=0, loaded=false;
 function markEdit(k){ editKeys.add(k || ('e'+(++editSeq))); dirty=true; changeCount=editKeys.size; }
 function resetEdits(){ dirty=false; changeCount=0; editKeys.clear(); }
 function canon(d){
@@ -1201,9 +1201,35 @@ function canon(d){
   }catch(e){ return ''; }
 }
 
-function api(fn, body){
-  return fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)));
+function api(fn, body, tries){
+  const n = (tries===undefined?3:tries);
+  return fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)))
+    .catch(err=>{
+      const s=String((err&&err.message)||err);
+      if(n>1 && !/^HTTP 4/.test(s)){ return new Promise(res=>setTimeout(res,800)).then(()=>api(fn,body,n-1)); }
+      throw err;
+    });
+}
+/* سعر مكتوب بأرقام عربية أو إنجليزية — بيترجع رقم أو null */
+function priceNum(v){
+  let s=String(v===null||v===undefined?'':v).trim();
+  s=s.replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d))
+     .replace(/[\u06F0-\u06F9]/g,d=>'\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9'.indexOf(d))
+     .replace(/[^0-9.]/g,'');
+  if(s==='') return null;
+  const n=Number(s);
+  return isNaN(n)?null:n;
+}
+/* بصمة للمقارنة بين اللي على الشاشة واللي على السيرفر */
+function sig(d){
+  try{
+    const secs=(d&&d.sections)||[];
+    return JSON.stringify(secs.map(s=>({id:s.id,nm:s.name,img:s.img||null,it:(s.items||[]).map(it=>{
+      const o=Array.isArray(it)?{n:it[0],p:it[1]}:it;
+      return {n:o.n,p:(o.p===undefined||o.p===null||o.p==='')?null:Number(o.p),h:!!o.hidden,ph:o.photo||null};
+    })})));
+  }catch(e){ return ''; }
 }
 function toast(m){const t=document.getElementById('toast');t.innerHTML='<span>'+m+'</span>';setTimeout(()=>t.innerHTML='',2600);}
 const norm=it=>Array.isArray(it)?{n:it[0],p:it[1]}:{n:it.n,p:it.p===undefined?null:it.p,hidden:!!it.hidden,photo:it.photo||null};
@@ -1225,8 +1251,10 @@ async function open(){
   document.getElementById('logout').classList.remove('hide');
   let d=null;
   try{ d=await api('menu_read',{}); }catch(e){}
-  data = (d && d.sections && d.sections.length) ? d : {sections:DEFAULT_MENU};
+  loaded = !!(d && d.sections && d.sections.length);
+  data = loaded ? d : {sections:DEFAULT_MENU};
   data.cfg = (d && d.cfg) || {};
+  if(!loaded) toast('مش قادر أجيب المنيو من السيرفر — التعديل مش هيتحفظ');
   draw();
   fillCfg();
   drawBanner();
@@ -1268,7 +1296,7 @@ function draw(){
         '<div class="imain">'+
           '<div class="itop">'+
             '<span class="nm">'+esc(it.n)+'</span>'+
-            '<input type="number" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—" aria-label="سعر '+esc(it.n)+'">'+
+            '<input class="prc" type="text" inputmode="numeric" value="'+(it.p===null?'':it.p)+'" placeholder="—" aria-label="سعر '+esc(it.n)+'">'+
           '</div>'+
           '<div class="imore">'+
             '<label class="swbtn"><input class="f-cam" type="file" accept="image/*" capture="environment" hidden>📷 صورة</label>'+
@@ -1289,8 +1317,11 @@ function draw(){
         const r=await api('menu_save',{p:pass,d:data});
         if(r&&r.ok){resetEdits();savedJson=canon(data);setStatus();toast('رجعت الصورة الأصلية');}else toast('مش عارف أحفظ');
       });
-      row.querySelector('input[type=number]').addEventListener('input',e=>{
-        it.p = e.target.value===''?null:Number(e.target.value); markEdit('p:'+si+':'+ii); setStatus();
+      row.querySelector('input.prc').addEventListener('input',e=>{
+        const raw=e.target.value, n=priceNum(raw);
+        it.p=n;
+        if(raw!=='' && String(n)!==raw.trim()) e.target.value=(n===null?'':n);
+        markEdit('p:'+si+':'+ii); setStatus();
       });
       row.querySelector('input[type=checkbox]').addEventListener('change',e=>{
         it.hidden=e.target.checked; row.classList.toggle('off',it.hidden); markEdit('h:'+si+':'+ii); setStatus();
@@ -1345,20 +1376,31 @@ document.getElementById('go').addEventListener('click',login);
 document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 document.getElementById('logout').addEventListener('click',()=>{try{localStorage.removeItem('myano-pass');}catch(e){} try{sessionStorage.removeItem('myano-pass');}catch(e){} location.reload();});
 document.getElementById('save').addEventListener('click',async()=>{
+  const btn=document.getElementById('save');
+  if(btn.dataset.busy==='1') return;
+  if(!loaded){ toast('مش قادر أوصل للسيرفر — استنى النت واعمل ريفريش'); return; }
+  btn.dataset.busy='1'; const label=btn.textContent; btn.textContent='بنحفظ…';
   try{
     const r=await api('menu_save',{p:pass,d:data});
-    if(r&&r.ok){const n=changeCount;resetEdits();savedJson=canon(data);setStatus();toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));}
-    else toast('كلمة السر اتغيرت أو مش مقبولة');
-  }catch(e){toast('فشل الحفظ');}
+    if(!(r&&r.ok)){ toast('كلمة السر اتغيرت أو مش مقبولة'); return; }
+    const chk=await api('menu_read',{});
+    if(chk && sig(chk)===sig(data)){
+      const n=changeCount; resetEdits(); savedJson=canon(data); setStatus();
+      toast('اتحفظ — المنيو اتحدّث'+(n?' ('+n+' تعديل)':''));
+    } else {
+      toast('الحفظ مش وصل للسيرفر — جرّب تاني');
+    }
+  }catch(e){ toast('فشل الحفظ — اتأكد من النت وجرّب تاني'); }
+  finally{ btn.dataset.busy=''; btn.textContent=label; }
 });
 document.getElementById('add').addEventListener('click',()=>{
   const si=Number(document.getElementById('newSec').value);
   const name=document.getElementById('newName').value.trim();
-  const price=document.getElementById('newPrice').value;
+  const price=priceNum(document.getElementById('newPrice').value);
   if(!name){toast('اكتب اسم الصنف');return;}
   const sec=data.sections[si];
   sec.items=sec.items||[];
-  sec.items.push({n:name,p:price===''?null:Number(price),hidden:false});
+  sec.items.push({n:name,p:(price===null?null:Number(price)),hidden:false});
   markEdit(); document.getElementById('newName').value=''; document.getElementById('newPrice').value='';
   draw(); setStatus(); toast('اتضاف — اضغط حفظ ونشر');
 });
